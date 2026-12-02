@@ -72,8 +72,12 @@ function isoDate(value) {
 
 function cents(value) {
   if (typeof value !== 'string' && typeof value !== 'number') return null;
-  if (!/^\d+(\.\d+)?$/.test(String(value)) || !Number.isFinite(Number(value)) || Number(value) < 0) return null;
-  const result = Math.round(Number(value) * 100);
+  const text = String(value);
+  const match = /^(\d+)(?:\.(\d+))?$/.exec(text);
+  if (!match) return null;
+  // Read the decimal text exactly. Number("19.995") * 100 is 1999.4999..., which rounded a half cent down.
+  const fraction = (match[2] ?? '').padEnd(3, '0');
+  const result = Number(match[1]) * 100 + Number(fraction.slice(0, 2)) + (fraction[2] >= '5' ? 1 : 0);
   return Number.isSafeInteger(result) ? result : null;
 }
 
@@ -83,6 +87,7 @@ function rate(value, deadline) {
   let deadlineAssessment = 'unknown';
   if (min && max && min > max) return { ...value, deadlineAssessment };
   if (max) deadlineAssessment = max <= deadline ? 'estimated_on_time' : min && min > deadline ? 'estimated_late' : 'uncertain';
+  else if (min && min > deadline) deadlineAssessment = 'estimated_late';
   else if (value.deliveryDate) deadlineAssessment = value.deliveryDate <= deadline ? 'estimated_on_time' : 'estimated_late';
   return { ...value, deadlineAssessment };
 }

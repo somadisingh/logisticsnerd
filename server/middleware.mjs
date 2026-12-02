@@ -23,6 +23,7 @@ export function shippingMiddleware(getEnv) {
       }
       let body;
       try { body = JSON.parse(content); } catch { return send(400, { error: 'Send a valid JSON parcel request.' }); }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return send(400, { error: 'Send a valid JSON parcel request.' });
       const result = await run(body.parcel, body.providers);
       send(200, result);
     } catch (error) {
