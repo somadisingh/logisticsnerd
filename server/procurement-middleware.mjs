@@ -1,5 +1,6 @@
 import { createEstimateRunner, estimateAccess, EstimateError } from './procurement.mjs';
 import { CacheError, createRedisCache } from './redis-cache.mjs';
+import { BodyNotUtf8, BodyTooLarge, readTextBody } from './request-body.mjs';
 
 export function procurementMiddleware(getEnv, rules, catalog) {
   const cache = createRedisCache({ getEnv });
@@ -20,10 +21,11 @@ export function procurementMiddleware(getEnv, rules, catalog) {
     const cancel = () => controller.abort();
     res.once('close', cancel);
     try {
-      let content = '';
-      for await (const chunk of req) {
-        content += chunk;
-        if (content.length > 16384) return send(413, { error: 'The procurement request is too large.' });
+      let content;
+      try { content = await readTextBody(req, 16384); } catch (error) {
+        if (error instanceof BodyTooLarge) return send(413, { error: 'The procurement request is too large.' });
+        if (error instanceof BodyNotUtf8) return send(400, { error: 'Send a valid JSON procurement request.' });
+        throw error;
       }
       let body;
       try { body = JSON.parse(content); } catch { return send(400, { error: 'Send a valid JSON procurement request.' }); }

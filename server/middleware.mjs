@@ -1,4 +1,5 @@
 import { createComparisonRunner, providerAccess } from './shipping.mjs';
+import { BodyNotUtf8, BodyTooLarge, readTextBody } from './request-body.mjs';
 
 export function shippingMiddleware(getEnv) {
   const fetcher = (...args) => fetch(...args);
@@ -16,10 +17,11 @@ export function shippingMiddleware(getEnv) {
     if (active) return send(429, { error: 'A comparison is already running. Wait for it to finish.' });
     active = true;
     try {
-      let content = '';
-      for await (const chunk of req) {
-        content += chunk;
-        if (content.length > 16384) return send(413, { error: 'The parcel request is too large.' });
+      let content;
+      try { content = await readTextBody(req, 16384); } catch (error) {
+        if (error instanceof BodyTooLarge) return send(413, { error: 'The parcel request is too large.' });
+        if (error instanceof BodyNotUtf8) return send(400, { error: 'Send a valid JSON parcel request.' });
+        throw error;
       }
       let body;
       try { body = JSON.parse(content); } catch { return send(400, { error: 'Send a valid JSON parcel request.' }); }
