@@ -506,6 +506,19 @@ def submit_customer_order(conn, *, record_id, expected_version, idempotency_key)
         dict(record_id=record_id, expected_version=expected_version), work)
 
 
+def submitted_order_number(conn, order_ref):
+    prefix = 'local:customer_orders:'
+    if not order_ref.startswith(prefix):
+        return order_ref
+    if not conn.execute("SELECT to_regclass('logistics.record_customer_orders') AS orders").fetchone()['orders']:
+        return None
+    row = conn.execute("""
+        SELECT order_number FROM logistics.record_customer_orders
+        WHERE _submitted_at IS NOT NULL AND id::text=%s
+    """, (order_ref[len(prefix):],)).fetchone()
+    return row['order_number'] if row else None
+
+
 def decorate_references(conn, references):
     """Overlay current local display fields without rewriting immutable bindings."""
     if conn.execute("SELECT to_regclass('logistics.record_binding_links') AS name").fetchone()["name"] is None:

@@ -17,6 +17,17 @@ class Conflict(LogisticsError):
 class IdempotencyConflict(Conflict):
     pass
 
+class ReceiptReferenceConflict(Conflict):
+    issue = "reference-conflict"
+    public_code = "Conflict"
+
+class ReceiptValidationError(ValidationError):
+    public_code = "ValidationError"
+
+    def __init__(self, issue: str, message: str):
+        super().__init__(message)
+        self.issue = issue
+
 class InsufficientStock(Conflict):
     pass
 

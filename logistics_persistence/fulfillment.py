@@ -19,7 +19,7 @@ def _snapshot(conn):
         yield
 
 
-def _reservations(conn):
+def _reservations(conn, order_ref=None):
     return [dict(row) for row in conn.execute("""
         SELECT r.id AS reservation_id,r.item_id,r.location_id,
             COALESCE(d.order_ref,r.order_ref) AS order_ref,r.demand_line_id,
@@ -36,8 +36,9 @@ def _reservations(conn):
             WHERE NOT EXISTS(SELECT 1 FROM logistics.shipment_dispatches x WHERE x.shipment_id=l.shipment_id)
             GROUP BY l.reservation_id
         ) p ON p.reservation_id=r.id
+        WHERE (%s::text IS NULL OR COALESCE(d.order_ref,r.order_ref)=%s)
         ORDER BY r.id
-    """).fetchall()]
+    """, (order_ref, order_ref)).fetchall()]
 
 
 def _shipments(conn):
@@ -126,6 +127,42 @@ def workspace(conn):
                 'shipments': shipments, 'stock': levels, 'references': references}
 
 
+def guidance_snapshot(conn, order_ref, *, shipment_id=None):
+    """Return the order and reservation facts shown in the split review."""
+    with _snapshot(conn):
+        reservations = _reservations(conn, order_ref)
+        if not reservations and not conn.execute("""
+            SELECT 1 FROM logistics.demand_fulfillment WHERE order_ref=%s
+            UNION ALL
+            SELECT 1 FROM logistics.shipment_status WHERE order_ref=%s
+            LIMIT 1
+        """, (order_ref, order_ref)).fetchone():
+            raise NotFound('This customer order is no longer available in Shipping.')
+        order_number = records.submitted_order_number(conn, order_ref)
+        if order_number is None:
+            raise NotFound('This customer order could not be verified.')
+        selected = [row for row in reservations if row['status'] == 'active']
+        ids = sorted({row[field] for row in selected for field in ('item_id', 'location_id')})
+        references = records.decorate_references(conn, [dict(row) for row in conn.execute(
+            'SELECT * FROM logistics.core_bindings WHERE id = ANY(%s)', (ids,)).fetchall()]) if ids else []
+        names = {row['id']: str(row['snapshot'].get('name') or row['snapshot'].get('label') or row['external_key'])
+                 for row in references}
+        result = {'order_ref': order_ref, 'order_number': order_number, 'reservations': [
+            {'id': row['reservation_id'], 'item': names.get(row['item_id'], f"#{row['item_id']}"),
+             'location': names.get(row['location_id'], f"#{row['location_id']}"),
+             'remaining': row['remaining_quantity'], 'on_drafts': row['planned_quantity'],
+             'available': row['available_to_plan']}
+            for row in selected
+        ]}
+        if shipment_id is not None:
+            shipment = _shipment_details(conn, shipment_id)
+            if shipment['order_ref'] != order_ref:
+                raise NotFound('This shipment does not match the selected order.')
+            result['shipment'] = {key: shipment[key] for key in ('shipment_id', 'shipment_number', 'status')}
+            result['shipment']['line_count'] = len(shipment['lines'])
+        return result
+
+
 def list_shipments(conn):
     with _snapshot(conn):
         return {'shipments': _shipments(conn)}
@@ -133,21 +170,25 @@ def list_shipments(conn):
 
 def shipment(conn, shipment_id):
     with _snapshot(conn):
-        result = stock.shipment(conn, shipment_id)
-        rows = conn.execute("""
-            SELECT l.id AS line_id,r.location_id,r.demand_line_id,
-                COALESCE(d.order_ref,r.order_ref) AS order_ref
-            FROM logistics.shipment_lines l
-            JOIN logistics.stock_reservations r ON r.id=l.reservation_id
-            LEFT JOIN logistics.demand_lines d ON d.id=r.demand_line_id
-            WHERE l.shipment_id=%s ORDER BY l.id
-        """, (shipment_id,)).fetchall()
-        details = {row['line_id']: row for row in rows}
-        for line in result['lines']:
-            line.update(dict(details[line['line_id']]))
-        if result['order_ref'] is None and rows:
-            result['order_ref'] = rows[0]['order_ref']
-        return result
+        return _shipment_details(conn, shipment_id)
+
+
+def _shipment_details(conn, shipment_id):
+    result = stock.shipment(conn, shipment_id)
+    rows = conn.execute("""
+        SELECT l.id AS line_id,r.location_id,r.demand_line_id,
+            COALESCE(d.order_ref,r.order_ref) AS order_ref
+        FROM logistics.shipment_lines l
+        JOIN logistics.stock_reservations r ON r.id=l.reservation_id
+        LEFT JOIN logistics.demand_lines d ON d.id=r.demand_line_id
+        WHERE l.shipment_id=%s ORDER BY l.id
+    """, (shipment_id,)).fetchall()
+    details = {row['line_id']: row for row in rows}
+    for line in result['lines']:
+        line.update(dict(details[line['line_id']]))
+    if result['order_ref'] is None and rows:
+        result['order_ref'] = rows[0]['order_ref']
+    return result
 
 
 def _require_shipment(conn, shipment_id):

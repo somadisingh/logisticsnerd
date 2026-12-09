@@ -26,6 +26,8 @@ class FulfillmentApiTests(unittest.TestCase):
     def test_all_shipping_reads_and_commands_require_auth_before_database_access(self):
         for path in ('/workspace', '/shipments', '/shipments/1'):
             self.assertEqual(self.client.get('/api/fulfillment'+path).status_code, 401)
+        self.assertEqual(self.client.get('/internal/local-shipping-guidance?order_ref=customer-order').status_code, 401)
+        self.assertEqual(self.client.get('/internal/local-guide-records?kind=approval&purchase_order_id=1').status_code, 401)
         for path, body in (
             ('/shipments', {'shipment_number': 'S1', 'order_ref': 'order'}),
             ('/shipments/1/lines', {'reservation_id': 2, 'quantity': 3}),
@@ -34,6 +36,34 @@ class FulfillmentApiTests(unittest.TestCase):
             response = self.client.post('/api/fulfillment'+path, json={**body, 'idempotency_key': 'request'})
             self.assertEqual(response.status_code, 401)
         self.assertEqual(self.opened, [])
+
+    def test_guidance_denies_nonlocal_database_before_opening_connection(self):
+        settings = Settings('postgresql://remote.example/logistics', 'business-one', 'owner-token', 'owner')
+        with patch('logistics_persistence.api.database_connection') as connection:
+            client = TestClient(create_app(settings, connection_factory=connection))
+            response = client.get('/internal/local-shipping-guidance?order_ref=customer-order', headers=self.auth)
+            verified = client.get('/internal/local-guide-records?kind=approval&purchase_order_id=1', headers=self.auth)
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(verified.status_code, 503)
+        connection.assert_not_called()
+
+    def test_guidance_pins_loopback_destination_and_uses_configured_business(self):
+        settings = Settings('postgresql://localhost/logistics', 'business-one', 'owner-token', 'owner')
+        with patch.dict('os.environ', {'PGHOSTADDR': '192.0.2.1'}), \
+             patch('logistics_persistence.fulfillment.guidance_snapshot', return_value={'order_ref': 'customer-order'}) as read:
+            @contextmanager
+            def connection(values):
+                self.opened.append(values)
+                yield object()
+
+            client = TestClient(create_app(settings, connection_factory=connection))
+            response = client.get('/internal/local-shipping-guidance?order_ref=customer-order&business_key=other', headers=self.auth)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers['cache-control'], 'no-store')
+        self.assertEqual(response.json(), {'order_ref': 'customer-order'})
+        self.assertEqual(self.opened[0].business_key, 'business-one')
+        self.assertIn('hostaddr=127.0.0.1', self.opened[0].database_url)
+        self.assertEqual(read.call_args.args[1], 'customer-order')
 
     def test_reads_use_server_business_and_do_not_accept_arbitrary_database_routing(self):
         with patch('logistics_persistence.fulfillment.workspace', return_value={'orders': []}) as read:

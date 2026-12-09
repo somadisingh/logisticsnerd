@@ -2,8 +2,9 @@
 from datetime import date
 from typing import Annotated, Any, Callable, Literal
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Query
 from pydantic import AwareDatetime, Field, model_validator
+from starlette.responses import JSONResponse
 
 from .http_models import Command, PositiveInt, PositivePathInt
 
@@ -47,7 +48,7 @@ class TrackingInput(Command):
     detail: Annotated[str, Field(max_length=4000)] | None = None
 
 
-def register_routes(app: FastAPI, connection: Callable, public_json: Callable) -> None:
+def register_routes(app: FastAPI, connection: Callable, public_json: Callable, local_guidance_connection: Callable) -> None:
     from . import fulfillment, stock
 
     prefix = '/api/fulfillment'
@@ -55,6 +56,12 @@ def register_routes(app: FastAPI, connection: Callable, public_json: Callable) -
     @app.get(prefix + '/workspace')
     def workspace(conn: Any = Depends(connection)) -> Any:
         return public_json(fulfillment.workspace(conn))
+
+    @app.get('/internal/local-shipping-guidance')
+    def guidance(order_ref: Annotated[str, Query(min_length=1, max_length=200)],
+                 conn: Any = Depends(local_guidance_connection)) -> Any:
+        return JSONResponse(public_json(fulfillment.guidance_snapshot(conn, order_ref)),
+                            headers={'Cache-Control': 'no-store'})
 
     @app.get(prefix + '/shipments')
     def shipments(conn: Any = Depends(connection)) -> Any:

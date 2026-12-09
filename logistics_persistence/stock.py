@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from .db import run_command
-from .errors import Conflict, InsufficientStock, NotFound, ValidationError
+from .errors import Conflict, InsufficientStock, NotFound, ReceiptReferenceConflict, ReceiptValidationError, ValidationError
 
 
 # Compatibility names for the original stock API's domain exceptions.
@@ -308,7 +308,7 @@ def receive_delivery(conn, delivery_ref, lines, idempotency_key, received_on, as
                 raise ValidationError("allocation requires purchase_allocation_id, demand_line_id and quantity")
             row["allocations"].append({name: _int(name, allocation[name]) for name in allocation})
         if sum(a["quantity"] for a in row["allocations"]) > row["quantity"]:
-            raise ValidationError("allocation portions exceed physical receipt quantity")
+            raise ReceiptValidationError("portion-limit", "allocation portions exceed physical receipt quantity")
         normalized.append(row)
     payload = dict(delivery_ref=delivery_ref, lines=normalized, received_on=received_on, as_of=as_of)
     def work(c):
@@ -319,7 +319,7 @@ def receive_delivery(conn, delivery_ref, lines, idempotency_key, received_on, as
             _demand(c, did)
         _lock_resources(c, [(l["item_id"], l["location_id"]) for l in normalized])
         if _row(c, "SELECT 1 FROM logistics.receipts WHERE delivery_ref=%s", (delivery_ref,)):
-            raise Conflict("this physical delivery has already been recorded")
+            raise ReceiptReferenceConflict("this physical delivery has already been recorded")
         receipt_id = _id(c, "INSERT INTO logistics.receipts(delivery_ref,request_key,received_on) VALUES(%s,%s,%s)", (delivery_ref, idempotency_key, received_on))
         results = []
         for index, line in enumerate(normalized, 1):

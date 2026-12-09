@@ -96,6 +96,8 @@ test('all six built pages inject only the CSRF session helper and reject private
       const html = await response.text(); assert.match(html, /hosting-session\.js/); assert(!html.includes(password)); assert(!html.includes(apiToken));
     }
     for (const route of ['/.env', '/server/hosting-auth.mjs', '/assets/%2e%2e/%2eenv']) assert.equal((await app.request(route, session)).status, 404);
+    assert.equal((await app.request('/internal/local-shipping-guidance?order_ref=fictional', session)).status, 404);
+    assert.equal((await app.request('/internal/local-guide-records?kind=approval&purchase_order_id=1', session)).status, 404);
   } finally {await app.stop();}
 });
 

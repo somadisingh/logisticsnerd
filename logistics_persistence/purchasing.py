@@ -13,7 +13,7 @@ import re
 from logistics_rules.selection import Quote, select_quotes
 
 from .db import run_command
-from .errors import RuleViolation
+from .errors import ReceiptValidationError, RuleViolation
 
 
 def _positive(value, label, *, zero=False):
@@ -453,36 +453,36 @@ def _validate_receipt(conn, lines):
             allocation_totals[aid] = allocation_totals.get(aid, 0) + allocation["quantity"]
             pair = (po_line_id, allocation["demand_line_id"])
             if aid in allocation_demand and allocation_demand[aid] != pair:
-                raise RuleViolation("An allocation cannot refer to several purchase/customer lines")
+                raise ReceiptValidationError("split-mismatch", "An allocation cannot refer to several purchase/customer lines")
             allocation_demand[aid] = pair
             apportioned += allocation["quantity"]
         if apportioned > line["quantity"]:
-            raise RuleViolation("Reserved receipt portions exceed physical received quantity")
+            raise ReceiptValidationError("portion-limit", "Reserved receipt portions exceed physical received quantity")
     locked_lines = {row["id"]: row for row in conn.execute("""SELECT l.*,p.status
         FROM logistics.purchase_order_lines l JOIN logistics.purchase_orders p ON p.id=l.purchase_order_id
         WHERE l.id=ANY(%s) ORDER BY l.id FOR UPDATE OF l""", (sorted(totals),)).fetchall()}
     if len(locked_lines) != len(totals):
-        raise RuleViolation("Receipt refers to an unknown purchase line")
+        raise ReceiptValidationError("line", "Receipt refers to an unknown purchase line")
     locked_allocations = {row["id"]: row for row in conn.execute("SELECT * FROM logistics.purchase_allocations WHERE id=ANY(%s) ORDER BY id FOR UPDATE", (sorted(allocation_totals),)).fetchall()}
     if len(locked_allocations) != len(allocation_totals):
-        raise RuleViolation("Receipt refers to an unknown purchase allocation")
+        raise ReceiptValidationError("split-mismatch", "Receipt refers to an unknown purchase allocation")
     demand_ids = sorted({a["demand_line_id"] for a in locked_allocations.values()})
     conn.execute("SELECT id FROM logistics.demand_lines WHERE id=ANY(%s) ORDER BY id FOR UPDATE", (demand_ids,)).fetchall()
     for line in lines:
         po_line = locked_lines[line["po_line_id"]]
         if po_line["status"] != "approved" or po_line["item_id"] != line["item_id"]:
-            raise RuleViolation("Receiving requires an approved purchase line for the same item")
+            raise ReceiptValidationError("line", "Receiving requires an approved purchase line for the same item")
     for po_line_id, quantity in totals.items():
         received = conn.execute("SELECT COALESCE(sum(quantity),0) AS quantity FROM logistics.receipt_lines WHERE po_line_id=%s", (po_line_id,)).fetchone()["quantity"]
         if received + quantity > locked_lines[po_line_id]["quantity"]:
-            raise RuleViolation("Receipt exceeds outstanding purchase line quantity")
+            raise ReceiptValidationError("line-limit", "Receipt exceeds outstanding purchase line quantity")
     for aid, quantity in allocation_totals.items():
         allocation = locked_allocations[aid]
         if (allocation["po_line_id"], allocation["demand_line_id"]) != allocation_demand[aid]:
-            raise RuleViolation("Receipt allocation does not match its purchase and customer lines")
+            raise ReceiptValidationError("split-mismatch", "Receipt allocation does not match its purchase and customer lines")
         received = conn.execute("SELECT COALESCE(sum(quantity),0) AS quantity FROM logistics.receipt_allocations WHERE purchase_allocation_id=%s", (aid,)).fetchone()["quantity"]
         if received + quantity > allocation["quantity"]:
-            raise RuleViolation("Receipt exceeds outstanding purchase allocation quantity")
+            raise ReceiptValidationError("allocation-limit", "Receipt exceeds outstanding purchase allocation quantity")
 
 
 def get_purchase_order(conn, *, purchase_order_id):

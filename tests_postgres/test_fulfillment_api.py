@@ -61,6 +61,33 @@ class FulfillmentApiTests(PostgresCase):
     def movement_count(self):
         return self.conn.execute('SELECT count(*) AS n FROM logistics.stock_movements').fetchone()['n']
 
+    def guide_records(self, status=200, **selection):
+        response = self.client.get('/internal/local-guide-records', headers=self.auth, params=selection)
+        self.assertEqual(response.status_code, status, response.text)
+        if status == 200:
+            self.assertEqual(response.headers['cache-control'], 'no-store')
+            self.assertEqual(response.json()['selection'], selection)
+        return response.json()
+
+    def test_guidance_reads_selected_order_and_rechecks_remaining_draft_capacity(self):
+        reservation = self.reserve_receipt()['reservation_id']
+        self.reserve_receipt(demand_id=self.demand_b, quantity=4)
+        draft = self.draft()
+        endpoint = '/internal/local-shipping-guidance'
+        query = {'order_ref': 'customer-order-a'}
+        first = self.client.get(endpoint, headers=self.auth, params=query)
+        self.assertEqual(first.status_code, 200, first.text)
+        self.assertEqual(first.json(), {'order_ref': 'customer-order-a', 'order_number': 'customer-order-a',
+            'reservations': [{'id': reservation, 'item': 'Blue robot', 'location': 'Toy warehouse',
+                              'remaining': 6, 'on_drafts': 0, 'available': 6}]})
+        movements = self.movement_count()
+        self.add_line(draft, reservation, 2)
+        next_read = self.client.get(endpoint, headers=self.auth, params=query)
+        self.assertEqual(next_read.status_code, 200, next_read.text)
+        self.assertEqual(next_read.json()['reservations'][0]['available'], 4)
+        self.assertEqual(self.movement_count(), movements)
+        self.assertEqual(self.client.get(endpoint, headers=self.auth, params={'order_ref': 'missing'}).status_code, 404)
+
     def test_purchase_receipt_to_partial_shipment_changes_stock_once_through_http(self):
         now = datetime.now(timezone.utc)
         quote = self.purchase_post('/quotes', dict(supplier_id=self.supplier, item_id=self.item,
@@ -71,9 +98,26 @@ class FulfillmentApiTests(PostgresCase):
             currency='USD', idempotency_key='purchase'))
         line = self.purchase_post(f'/orders/{purchase["id"]}/lines', dict(
             quote_version_id=quote['id'], quantity=6, idempotency_key='purchase-line'))
+        before = self.guide_records(kind='allocation', purchase_line_id=line['id'], demand_line_id=self.demand_a)
+        self.assertEqual(before['facts']['Customer order'], 'customer-order-a')
+        self.assertEqual(before['facts']['Remaining customer shortage'], 6)
+        self.assertEqual(before['facts']['Usable free stock for the item'], 0)
+        self.assertEqual(before['blockers'], {})
+        self.guide_records(422, kind='allocation', purchase_line_id=line['id'])
+        self.guide_records(404, kind='receipt', purchase_line_id=999)
+        self.assertIn('approve', self.guide_records(kind='approval', purchase_order_id=purchase['id'])['blockers'])
         allocation = self.purchase_post(f'/lines/{line["id"]}/allocations', dict(
             demand_line_id=self.demand_a, quantity=6, idempotency_key='purchase-allocation'))
+        allocated = self.guide_records(kind='allocation', purchase_line_id=line['id'], demand_line_id=self.demand_a)
+        self.assertEqual(allocated['facts']['Existing allocation'], allocation['id'])
+        self.assertIn('allocate', allocated['blockers'])
+        self.assertEqual(self.guide_records(kind='approval', purchase_order_id=purchase['id'])['blockers'], {})
         self.purchase_post(f'/orders/{purchase["id"]}/approve', dict(idempotency_key='approve'), 200)
+        expected_receipt = self.guide_records(kind='receipt', purchase_line_id=line['id'])
+        self.assertEqual(expected_receipt['facts']['Outstanding quantity'], 6)
+        self.assertEqual(expected_receipt['facts'][f"Allocation #{allocation['id']}"],
+                         f'Customer line #{self.demand_a} · 6 outstanding')
+        self.assertEqual(self.movement_count(), 0)
         receipt = self.purchase_post('/deliveries', dict(delivery_ref='TOY-DELIVERY-1',
             received_on=date.today().isoformat(), idempotency_key='delivery', lines=[dict(
                 po_line_id=line['id'], item_id=self.item, location_id=self.location, quantity=6,
@@ -85,6 +129,14 @@ class FulfillmentApiTests(PostgresCase):
         saved_line = self.post(f'/shipments/{shipment_id}/lines', body)
         self.assertEqual(self.post(f'/shipments/{shipment_id}/lines', body), saved_line)
         self.assertEqual(stock.stock_summary(self.conn, self.item, self.location)['on_hand'], 6)
+        self.assertEqual(self.movement_count(), 1)
+        received = self.guide_records(kind='receipt', purchase_line_id=line['id'])
+        self.assertEqual(received['facts']['Outstanding quantity'], 0)
+        self.assertIn('receive', received['blockers'])
+        shipping = self.guide_records(kind='shipping', order_ref='customer-order-a', shipment_id=shipment_id)
+        self.assertEqual(shipping['facts']['Shipment lines'], 1)
+        self.assertIn('2 available to plan', shipping['facts'][f'Reservation #{reservation}'])
+        self.guide_records(404, kind='shipping', order_ref='customer-order-b', shipment_id=shipment_id)
         self.assertEqual(self.movement_count(), 1)
         self.assertEqual(self.get(f'/shipments/{shipment_id}')['status'], 'draft')
 
@@ -266,3 +318,8 @@ class FulfillmentApiTests(PostgresCase):
         self.assertEqual(projected['customer_name'], 'Toy customer')
         self.assertEqual(projected['ship_to_address'], '1 Toy Street')
         self.assertEqual(projected['lines'][0]['quantity'], 3)
+        guidance = self.client.get('/internal/local-shipping-guidance', headers=self.auth,
+                                   params={'order_ref': projected['order_ref']})
+        self.assertEqual(guidance.status_code, 200, guidance.text)
+        self.assertEqual(guidance.json(), {'order_ref': projected['order_ref'], 'order_number': 'SO-LOCAL-1',
+                                          'reservations': []})

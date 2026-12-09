@@ -18,8 +18,14 @@ function request(options, headers = {}) {
 describe('automatic local workspace access', () => {
   it('covers all persistent pages in development and preview', () => {
     expect(Object.keys(createWorkspaceProxies(configured))).toEqual([
-      '/api/purchasing', '/api/business', '/api/fulfillment',
+      '/api/purchasing', '/api/business', '/api/fulfillment', '/internal/local-shipping-guidance',
     ]);
+  });
+
+  it('keeps the local guidance route behind the same origin check', () => {
+    const options = createWorkspaceProxies(configured)['/internal/local-shipping-guidance'];
+    expect(request(options, {origin: 'https://another-site.example'}).res.status).toBe(403);
+    expect(request(options).res.end).not.toHaveBeenCalled();
   });
 
   it.each([

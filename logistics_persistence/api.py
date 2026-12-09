@@ -6,20 +6,21 @@ replace it with trusted business routing and actor resolution before deployment.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from decimal import Decimal
 from hmac import compare_digest
 import os
 from typing import Annotated, Any, Callable, Iterator, Literal
 
-from fastapi import Depends, FastAPI, Header, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import Field
 
 from .http_models import Command, Currency, Input, NonNegativeInt, PositiveInt, PositivePathInt
+from .guide_records import GuideSelection, read_selection
 
 
 @dataclass(frozen=True)
@@ -161,8 +162,11 @@ def create_app(
     service = service or WorkspaceService()
     app = FastAPI(title="LogisticsNerd local purchasing API", docs_url=None, redoc_url=None, openapi_url=None)
 
-    def error(status: int, code: str, message: str) -> JSONResponse:
-        return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
+    def error(status: int, code: str, message: str, issue: str | None = None) -> JSONResponse:
+        body = {"code": code, "message": message}
+        if issue:
+            body["issue"] = issue
+        return JSONResponse(status_code=status, content={"error": body})
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
@@ -175,7 +179,7 @@ def create_app(
         from . import errors
         if isinstance(exc, errors.LogisticsError):
             status = 403 if isinstance(exc, errors.AuthorizationError) else 404 if isinstance(exc, errors.NotFound) else 409 if isinstance(exc, errors.Conflict) else 422
-            return error(status, type(exc).__name__, str(exc))
+            return error(status, getattr(exc, "public_code", type(exc).__name__), str(exc), getattr(exc, "issue", None))
         # Connection and driver errors can contain passwords, hostnames or SQL.
         return error(503, "backend_unavailable", "The purchasing service is unavailable. Check the backend configuration.")
 
@@ -190,19 +194,44 @@ def create_app(
 
     def authorize(authorization: Annotated[str | None, Header()] = None) -> None:
         if not settings.configured:
-            from fastapi import HTTPException
             raise HTTPException(status_code=503, detail="Configure the local purchasing backend first.")
         expected = f"Bearer {settings.api_token}"
         if authorization is None or not compare_digest(authorization.encode(), expected.encode()):
-            from fastapi import HTTPException
             raise HTTPException(status_code=401, detail="A valid owner development token is required.", headers={"WWW-Authenticate": "Bearer"})
 
     def connection(_: None = Depends(authorize)) -> Iterator[Any]:
         with connection_factory(settings) as conn:
             yield conn
 
+    def local_guidance_connection(_: None = Depends(authorize)) -> Iterator[Any]:
+        from psycopg import ProgrammingError
+        from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+        try:
+            parts = conninfo_to_dict(settings.database_url)
+        except ProgrammingError:
+            parts = {}
+        loopback = {'127.0.0.1': '127.0.0.1', '::1': '::1', 'localhost': '127.0.0.1'}
+        host = parts.get('host', '')
+        address = loopback.get(host)
+        local_socket = host.startswith('/') and ',' not in host and not parts.get('hostaddr') and not os.getenv('PGHOSTADDR')
+        if ('service' in parts or os.getenv('PGSERVICE')
+                or not (local_socket or address and parts.get('hostaddr', address) == address)):
+            raise HTTPException(status_code=503, detail="Verified guidance requires a local PostgreSQL workspace.")
+        # Set the actual destination even when libpq inherits a PGHOSTADDR or
+        # the configured host is localhost. Keep normal business verification.
+        local_dsn = settings.database_url if local_socket else make_conninfo(settings.database_url, hostaddr=address)
+        with connection_factory(replace(settings, database_url=local_dsn)) as conn:
+            yield conn
+
     def invoke(conn: Any, name: str, values: dict[str, Any]) -> Any:
         return _public_json(service.call(conn, name, values))
+
+    @app.get("/internal/local-guide-records", include_in_schema=False)
+    def guide_records(selection: Annotated[GuideSelection, Query()],
+                      conn: Any = Depends(local_guidance_connection)) -> Any:
+        return JSONResponse(_public_json(read_selection(conn, selection, settings.actor_ref)),
+                            headers={"Cache-Control": "no-store"})
 
     @app.get("/api/purchasing/health")
     def health() -> dict[str, Any]:
@@ -283,7 +312,7 @@ def create_app(
     from .records_api import register_routes
     register_routes(app, connection, _public_json)
     from .fulfillment_api import register_routes as register_fulfillment_routes
-    register_fulfillment_routes(app, connection, _public_json)
+    register_fulfillment_routes(app, connection, _public_json, local_guidance_connection)
     return app
 
 

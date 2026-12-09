@@ -1,6 +1,6 @@
 // The local UI uses the server's credential; browsers never receive a token.
 // These routes stay on the loopback development server and reject other sites.
-const prefixes = ['/api/purchasing', '/api/business', '/api/fulfillment'];
+const prefixes = ['/api/purchasing', '/api/business', '/api/fulfillment', '/internal/local-shipping-guidance'];
 
 export function createWorkspaceProxies(getEnv, target = 'http://127.0.0.1:8001') {
   function reject(res, status, message) {
