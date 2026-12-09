@@ -1,0 +1,552 @@
+.shipping-chat-launch,
+.shipping-chat-panel {
+  position: fixed;
+  z-index: 10;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.shipping-chat-panel [hidden],
+.shipping-chat-panel[hidden],
+.shipping-chat-launch[hidden] {
+  display: none;
+}
+
+.shipping-chat-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 6px 24px #153f362d;
+  color: white;
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.shipping-chat-launch .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--lime);
+}
+
+.shipping-chat-panel {
+  --chat-paper: #fcfdf9;
+  --chat-line: #e1e8dd;
+  --chat-muted: #53675e;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(390px, calc(100vw - 48px));
+  height: min(510px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid #d7e2d6;
+  border-radius: 23px;
+  background: var(--chat-paper);
+  box-shadow: 0 24px 58px #18392c2a, 0 3px 12px #18392c12;
+  color: var(--ink);
+}
+
+.shipping-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 13px 13px 16px;
+  border-bottom: 1px solid var(--chat-line);
+  background: #f7faf3;
+}
+
+.shipping-chat-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--green);
+}
+
+.shipping-chat-header h2,
+.shipping-chat-header p {
+  margin: 0;
+}
+
+.shipping-chat-header h2 {
+  font-size: 15px;
+  font-weight: 740;
+  line-height: 1.35;
+}
+
+.shipping-chat-header p,
+.shipping-chat-note {
+  color: var(--chat-muted);
+  font-size: 11px;
+}
+
+.shipping-chat-header p {
+  margin-top: 2px;
+}
+
+.shipping-chat-close,
+.shipping-chat-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--green);
+}
+
+.shipping-chat-header > button:first-of-type,
+.shipping-chat-icon[hidden] + .shipping-chat-close {
+  margin-left: auto;
+}
+
+.shipping-chat-close:hover,
+.shipping-chat-icon:hover {
+  background: #e9f0e5;
+}
+
+.shipping-chat-history {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 17px;
+  scrollbar-width: thin;
+}
+
+.shipping-chat-history:focus-visible {
+  outline-offset: -3px;
+}
+
+.shipping-chat-start {
+  padding-top: 14px;
+}
+
+.shipping-chat-start h3 {
+  margin: 0 0 6px;
+  font-size: clamp(23px, 5vw, 28px);
+  letter-spacing: -0.05em;
+  line-height: 1.16;
+}
+
+.shipping-chat-start p {
+  margin: 0 0 18px;
+  color: var(--chat-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.shipping-chat-start-actions,
+.shipping-chat-messages {
+  display: grid;
+  gap: 8px;
+}
+
+.shipping-chat-start-actions button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--chat-line);
+  border-radius: 12px;
+  background: white;
+  color: var(--green);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.shipping-chat-start-actions button:hover {
+  border-color: #adcaab;
+  background: #eff6ea;
+}
+
+.shipping-chat-start-actions button .icon:last-child {
+  width: 16px;
+}
+
+.shipping-chat-messages {
+  gap: 14px;
+}
+
+.shipping-chat-message {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.shipping-chat-message.user {
+  justify-self: end;
+  max-width: 90%;
+  padding: 8px 12px;
+  border-radius: 15px 15px 4px 15px;
+  background: #eaf2e2;
+}
+
+.shipping-chat-message.assistant {
+  padding: 9px 12px 11px;
+  border: 1px solid var(--chat-line);
+  border-radius: 4px 15px 15px 15px;
+  background: white;
+}
+
+.shipping-chat-message > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--chat-muted);
+  font-size: 10px;
+  font-weight: 730;
+}
+
+.shipping-chat-message p,
+.shipping-chat-message ol {
+  margin: 0;
+}
+
+.shipping-chat-message p {
+  white-space: pre-wrap;
+}
+
+.shipping-chat-message ol {
+  padding-left: 21px;
+  margin-top: 8px;
+}
+
+.shipping-chat-message li + li,
+.shipping-chat-review li + li {
+  margin-top: 6px;
+}
+
+.shipping-chat-message details {
+  margin-top: 9px;
+  color: var(--chat-muted);
+  font-size: 11px;
+}
+
+.shipping-chat-message details p {
+  margin-top: 4px;
+}
+
+.shipping-chat-workspace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 10px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #edf4e8;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.shipping-chat-wait,
+.shipping-chat-notice {
+  margin: 0;
+  color: var(--chat-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shipping-chat-wait {
+  padding: 5px 0;
+}
+
+.shipping-chat-workflow:not(:empty) {
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.shipping-chat-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.shipping-chat-review h3,
+.shipping-chat-review p,
+.shipping-chat-review dl,
+.shipping-chat-review ol,
+.shipping-chat-review ul {
+  margin: 0;
+}
+
+.shipping-chat-review h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+
+.shipping-chat-review .shipping-chat-order {
+  color: var(--chat-muted);
+}
+
+.shipping-chat-review fieldset,
+.shipping-chat-review dl {
+  min-width: 0;
+  margin: 0;
+  padding: 9px 10px 11px;
+  border: 1px solid var(--chat-line);
+  border-radius: 12px;
+  background: white;
+}
+
+.shipping-chat-review legend,
+.shipping-chat-review dt {
+  padding: 0 4px;
+  color: var(--green);
+  font-weight: 720;
+}
+
+.shipping-chat-review dl dt {
+  padding: 0;
+}
+
+.shipping-chat-review dd {
+  margin: 1px 0 8px;
+}
+
+.shipping-chat-review dd:last-child {
+  margin-bottom: 0;
+}
+
+.shipping-chat-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 23%);
+  gap: 8px;
+}
+
+.shipping-chat-review label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 660;
+}
+
+.shipping-chat-review select,
+.shipping-chat-review input {
+  min-width: 0;
+  width: 100%;
+  min-height: 35px;
+  padding: 4px 7px;
+  border: 1px solid #d2ded0;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.shipping-chat-review ol,
+.shipping-chat-review ul {
+  padding-left: 21px;
+}
+
+.shipping-chat-review pre {
+  margin: 6px 0;
+  padding: 10px;
+  white-space: pre-wrap;
+  border-radius: 8px;
+  background: #eef3e9;
+}
+
+.shipping-chat-panel summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+}
+
+.shipping-chat-controls {
+  padding: 10px 13px 11px;
+  border-top: 1px solid var(--chat-line);
+  background: white;
+}
+
+.shipping-chat-controls:has(> :not([hidden])) {
+  min-height: 44px;
+}
+
+.shipping-chat-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--chat-muted);
+  font-size: 12px;
+}
+
+.shipping-chat-context select {
+  min-width: 0;
+  max-width: 72%;
+  padding: 4px 6px;
+  border: 1px solid var(--chat-line);
+  border-radius: 7px;
+  background: var(--chat-paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.shipping-chat-message dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px 8px;
+  margin: 5px 0 0;
+}
+
+.shipping-chat-action {
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.shipping-chat-form-help .shipping-chat-tool {
+  margin-bottom: 0;
+}
+
+.shipping-chat-form-help > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.shipping-chat-action .shipping-chat-context,
+.shipping-chat-confirm {
+  margin-top: 6px;
+}
+
+.shipping-chat-message dd {
+  margin: 0;
+}
+
+.shipping-chat-controls:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.shipping-chat-form,
+.shipping-chat-suggestions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.shipping-chat-suggestions {
+  flex-wrap: wrap;
+}
+
+.shipping-chat-form {
+  padding: 4px 5px 4px 10px;
+  border: 1px solid #cddbd0;
+  border-radius: 13px;
+  background: var(--chat-paper);
+}
+
+.shipping-chat-form:focus-within {
+  border-color: #829f82;
+}
+
+.shipping-chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 84px;
+  resize: none;
+  padding: 5px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  field-sizing: content;
+}
+
+.shipping-chat-form textarea::placeholder {
+  color: var(--chat-muted);
+}
+
+.shipping-chat-send {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.shipping-chat-submit {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+
+.shipping-chat-launch:hover,
+.shipping-chat-send:enabled:hover {
+  background: #225447;
+}
+
+.shipping-chat-send:disabled {
+  background: #e9efe7;
+  color: #617167;
+}
+
+.shipping-chat-suggestions [data-back],
+.shipping-chat-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--chat-line);
+  border-radius: 8px;
+  background: var(--chat-paper);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.shipping-chat-tool {
+  margin-bottom: 7px;
+}
+
+.shipping-chat-tool .icon {
+  width: 15px;
+}
+
+.shipping-chat-note {
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+@media (max-width: 480px), (max-height: 550px) {
+  .shipping-chat-launch,
+  .shipping-chat-panel {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .shipping-chat-panel {
+    width: min(390px, calc(100vw - 24px));
+    height: min(510px, calc(100dvh - 24px));
+  }
+
+  .shipping-chat-form textarea,
+  .shipping-chat-review select,
+  .shipping-chat-review input {
+    font-size: 16px;
+  }
+}

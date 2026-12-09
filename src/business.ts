@@ -3,6 +3,8 @@ import './styles.css';
 import './business.css';
 import { demoNavigation } from './demo-navigation';
 import { escapeHtml as escape } from './escape-html';
+import { mountShippingChat } from './shipping-chat';
+import type { WorkspaceHelp, WorkspaceStage } from './domain/workspace-guide';
 
 type FieldType = 'text' | 'integer' | 'money' | 'boolean' | 'date' | 'reference';
 type Values = Record<string, unknown>;
@@ -108,7 +110,7 @@ function recordControl(field: Field, value: unknown) {
   } else {
     const numeric = field.type === 'integer' || field.type === 'money';
     const type = numeric ? 'number' : field.type === 'date' ? 'date' : 'text';
-    control = `<input name="${escape(name)}" type="${type}" value="${escape(value)}" ${required} ${numeric ? `step="1" ${field.min_value != null ? `min="${field.min_value}"` : ''}` : ''}>`;
+    control = `<input name="${escape(name)}" type="${type}" value="${escape(value)}" ${required} ${field.type === 'money' ? 'data-guide-format="minor-money"' : ''} ${numeric ? `step="1" ${field.min_value != null ? `min="${field.min_value}"` : ''}` : ''}>`;
     if (field.type === 'money') help = 'Whole minor units: enter 1250 for 12.50. No decimals.';
   }
   return `<label>${escape(field.label)}${field.required ? ' *' : ''}${control}${help ? `<small>${escape(help)}</small>` : ''}</label>`;
@@ -168,12 +170,14 @@ function feedback(error: unknown) {
 async function run(work: () => Promise<unknown>, success: string, after?: () => void) {
   if (busy) return;
   busy = true;
+  invalidateGuide();
   completedRequests.clear();
   const progress = document.querySelector('.business-feedback')!;
   progress.textContent = 'Working…';
   progress.classList.remove('error');
-  document.querySelectorAll<HTMLButtonElement>('button').forEach(item => item.disabled = true);
-  document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input,select,textarea').forEach(item => item.disabled = true);
+  const controls = [...app.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+    'button,input,select,textarea')].filter(item => !item.disabled);
+  controls.forEach(item => item.disabled = true);
   try {
     await work();
     await refresh();
@@ -181,12 +185,13 @@ async function run(work: () => Promise<unknown>, success: string, after?: () => 
     completedRequests.forEach(identity => pending.delete(identity));
     message = success;
     failed = false;
+    busy = false;
     render();
   } catch (error) { feedback(error); }
   finally {
     busy = false;
-    document.querySelectorAll<HTMLButtonElement>('button').forEach(item => item.disabled = false);
-    document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input,select,textarea').forEach(item => item.disabled = false);
+    invalidateGuide();
+    controls.forEach(item => { if (item.isConnected) item.disabled = false; });
   }
 }
 
@@ -257,7 +262,7 @@ function bind() {
   document.querySelector('#open-setup')?.addEventListener('click', () => { showSetup = true; render(); });
   document.querySelector('#close-setup')?.addEventListener('click', () => { showSetup = false; render(); });
   bindForm('setup-form', form => request('/setup','POST',{ business_name: formText(form,'business_name'), currency: formText(form,'currency').toUpperCase(), business_type: optional(formText(form,'business_type')), uses_inventory: formText(form,'uses_inventory') === 'true', setup_notes: optional(formText(form,'setup_notes')) }), 'Business settings saved. Add your first records below.', () => { showSetup = false; });
-  document.querySelectorAll<HTMLButtonElement>('[data-table]').forEach(item => item.addEventListener('click', () => { if (busy) return; selected = item.dataset.table!; editing = null; message = ''; failed = false; render(); }));
+  document.querySelectorAll<HTMLButtonElement>('[data-table]').forEach(item => item.addEventListener('click', () => { if (busy) return; selected = item.dataset.table!; editing = null; message = ''; failed = false; invalidateGuide(); render(); }));
   document.querySelector('#show-archived')?.addEventListener('change', event => { includeArchived = (event.target as HTMLInputElement).checked; render(); });
   document.querySelector('#refresh')?.addEventListener('click', () => { void run(async () => {}, 'Records refreshed.'); });
   document.querySelector('#cancel-edit')?.addEventListener('click', () => { editing = null; render(); });
@@ -305,6 +310,7 @@ function bind() {
 
 async function loadWorkspace() {
   loading = true;
+  invalidateGuide();
   message = '';
   failed = false;
   render();
@@ -315,4 +321,26 @@ async function loadWorkspace() {
   } finally { loading = false; render(); }
 }
 
+function orderHelp(): WorkspaceHelp | undefined {
+  if (!catalog || busy || loading) return;
+  const active = (table: string) => (records.get(table) ?? []).filter(row => !row.archived);
+  const orders = active('customer_orders');
+  const drafts = orders.filter(order => status(order) !== 'submitted');
+  const businessStage = (): WorkspaceStage<'business'> => {
+    if (!catalog?.setup || showSetup) return 'setup';
+    if (!active('items').length) return 'item';
+    if (!active('customers').length) return 'customer';
+    if (drafts.length) {
+      const draftIds = new Set(drafts.map(order => order.id));
+      return active('customer_order_lines').some(line => draftIds.has(Number(line.values.order_id))) ? 'submit' : 'line';
+    }
+    return orders.length ? 'purchasing' : 'order';
+  };
+  return { workflow: 'business', stage: businessStage(), ...(failed ? { problem: 'check-form' } : {}) };
+}
+
+const invalidateGuide = mountShippingChat(document.querySelector<HTMLElement>('#business-chat')!, undefined, undefined, undefined, [
+  { workflow: 'business', formIds: ['setup-form', 'record-form'], label: 'First order help',
+    prompt: 'What should I do next for a customer order?', snapshot: orderHelp },
+]);
 void loadWorkspace();

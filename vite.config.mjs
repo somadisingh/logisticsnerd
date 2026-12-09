@@ -9,6 +9,7 @@ import { compareQuotes } from './src/domain/compare.ts';
 import { validateComparisonInput } from './src/domain/validate.ts';
 import { suppliers } from './src/data.ts';
 import { createWorkspaceProxies } from './server/workspace-proxy.mjs';
+import { localGuideMiddleware } from './server/local-guide.mjs';
 
 export default defineConfig(({ mode }) => {
   const getEnv = () => loadEnv(mode, process.cwd(), '');
@@ -25,6 +26,7 @@ export default defineConfig(({ mode }) => {
     plugins: [{
       name: 'local-shipping-comparison',
       configureServer(server) {
+        server.middlewares.use(localGuideMiddleware(getEnv));
         const workflow = workflowDemoMiddleware({ estimatesFactory });
         server.middlewares.use(workflow);
         server.httpServer?.once('close', () => workflow.close());
@@ -34,6 +36,7 @@ export default defineConfig(({ mode }) => {
         server.httpServer?.once('close', () => { void procurement.close(); });
       },
       configurePreviewServer(server) {
+        server.middlewares.use(localGuideMiddleware(getEnv));
         const workflow = workflowDemoMiddleware({ estimatesFactory });
         server.middlewares.use(workflow);
         server.httpServer?.once('close', () => workflow.close());

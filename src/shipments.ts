@@ -3,6 +3,8 @@ import './styles.css';
 import './shipments.css';
 import { demoNavigation } from './demo-navigation';
 import { escapeHtml as escape } from './escape-html';
+import { mountShippingChat } from './shipping-chat';
+import type { WorkspaceHelp, WorkspaceStage } from './domain/workspace-guide';
 
 type Values = Record<string, unknown>;
 interface Reference { id: number; kind: string; snapshot: Values; external_key: string; valid_to: string | null; local_archived?: boolean; }
@@ -42,6 +44,10 @@ let detail: Shipment | undefined;
 let busy = false;
 let message = '';
 let failed = false;
+let guideProblem: WorkspaceHelp['problem'];
+class ShippingFormError extends Error {
+  constructor(message: string, readonly problem: NonNullable<WorkspaceHelp['problem']>) { super(message); }
+}
 // Retain the logical request key until both its command and refreshed view succeed.
 const pending = new Map<string, string>();
 const completedRequests = new Set<string>();
@@ -49,6 +55,8 @@ const order = () => data?.orders.find(value => value.order_ref === selectedOrder
 const orderLabel = (reference: string | null) => data?.orders.find(value => value.order_ref === reference)?.order_number ?? reference ?? 'Order not specified';
 const referenceName = (id: number) => { const ref = data?.references.find(value => value.id === id); return String(ref?.snapshot.name ?? ref?.snapshot.label ?? ref?.external_key ?? `#${id}`); };
 const orderShipments = () => data?.shipments.filter(value => value.order_ref === selectedOrder) ?? [];
+const hasPlannableStock = () => data?.reservations.some(value =>
+  value.order_ref === selectedOrder && value.status === 'active' && value.available_to_plan > 0) ?? false;
 const plannableReservations = () => data?.reservations.filter(value => value.order_ref === selectedOrder && value.status === 'active' && value.available_to_plan > 0 && !detail?.lines.some(line => line.reservation_id === value.reservation_id)) ?? [];
 
 async function request<T>(path: string, body?: Values): Promise<T> {
@@ -87,8 +95,10 @@ function feedback(value: string, error = false) {
 async function run(work: () => Promise<unknown>, success: string) {
   if (busy) return false;
   busy = true;
+  guideProblem = undefined;
+  invalidateShippingGuidance();
   feedback('Working…');
-  const controls = [...document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement | HTMLTextAreaElement>('input,select,button,textarea')];
+  const controls = [...app.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement | HTMLTextAreaElement>('input,select,button,textarea')];
   const disabled = controls.map(control => control.disabled);
   controls.forEach(control => control.disabled = true);
   let commandFinished = false;
@@ -100,6 +110,7 @@ async function run(work: () => Promise<unknown>, success: string) {
     message = success; failed = false; busy = false; render();
     return true;
   } catch (error) {
+    guideProblem = error instanceof ShippingFormError ? error.problem : 'check-form';
     feedback(commandFinished && completedRequests.size > 0
       ? 'The action was saved, but the latest view could not be loaded. Retry with the same inputs, or select Refresh. The request key is retained to prevent duplicates.'
       : error instanceof Error ? error.message : 'The request could not be completed.', true);
@@ -107,6 +118,7 @@ async function run(work: () => Promise<unknown>, success: string) {
     return false;
   } finally {
     busy = false;
+    if (guideProblem) invalidateShippingGuidance();
     controls.forEach((control, index) => { if (control.isConnected) control.disabled = disabled[index]; });
   }
 }
@@ -128,7 +140,7 @@ function customerPanel() {
 
 function draftPanel() {
   const shipments = orderShipments();
-  const available = data!.reservations.some(value => value.order_ref === selectedOrder && value.status === 'active' && value.available_to_plan > 0);
+  const available = hasPlannableStock();
   return `<section class="shipping-panel"><h2>2. Prepare a shipment</h2><p>A shipment contains items for one customer order. Separate shipments can fulfill the order in portions.</p><form id="create-shipment-form"><div class="shipping-fields">${input('shipment_number','Shipment number','','text','required maxlength="200" placeholder="For example: SHIP-001"')}</div>${button('Create draft', !selectedOrder || !available ? 'disabled' : '')}</form>${!available && selectedOrder ? '<p>Receive and reserve goods, or select an order with stock available to plan.</p>' : ''}
     <h3>Shipments for this order</h3>${shipments.length ? `<label>Shipment<select id="shipment-select">${shipments.map(value => `<option value="${value.shipment_id}" ${value.shipment_id === selectedShipment ? 'selected' : ''}>${escape(value.shipment_number)} · ${escape(stateLabel(value.status))} · ${value.total_quantity} units</option>`).join('')}</select></label>` : '<p>No shipments created for this order yet.</p>'}</section>`;
 }
@@ -136,7 +148,7 @@ function draftPanel() {
 function linePanel() {
   if (!detail || detail.status !== 'draft') return '';
   const reservations = plannableReservations();
-  return `<section class="shipping-panel"><h2>Add reserved items</h2><p>Select a reservation and the quantity to send in this shipment. Partial quantities leave the rest for another shipment.</p>${reservations.length ? `<form id="shipment-line-form"><div class="shipping-fields"><label class="shipping-span">Reserved stock<select name="reservation_id" required><option value="">Select…</option>${reservations.map(value => `<option value="${value.reservation_id}">${escape(referenceName(value.item_id))} · ${escape(referenceName(value.location_id))} · ${value.available_to_plan} available</option>`).join('')}</select></label>${input('quantity','Quantity',1,'number','required min="1" step="1"')}<p id="reservation-limit">Choose a reservation to see its available quantity.</p></div>${button('Add shipment line')}</form>` : empty('No additional stock available to plan.', 'Reservations already on this shipment cannot be added again. Receive more goods or review the lines below.')}<p>Check the quantity before adding it. Saved shipment lines cannot be edited or removed in this version.</p></section>`;
+  return `<section class="shipping-panel"><h2>Add reserved items</h2><p>Select a reservation and the quantity to send in this shipment. Partial quantities leave the rest for another shipment.</p>${reservations.length ? `<form id="shipment-line-form"><div class="shipping-fields"><label class="shipping-span">Reserved stock<select name="reservation_id" required><option value="">Select…</option>${reservations.map(value => `<option value="${value.reservation_id}">#${value.reservation_id} · ${escape(referenceName(value.item_id))} · ${escape(referenceName(value.location_id))} · ${value.available_to_plan} available</option>`).join('')}</select></label>${input('quantity','Quantity',1,'number','required min="1" step="1"')}<p id="reservation-limit">Choose a reservation to see its available quantity.</p></div>${button('Add shipment line')}</form>` : empty('No additional stock available to plan.', 'Reservations already on this shipment cannot be added again. Receive more goods or review the lines below.')}<p>Check the quantity before adding it. Saved shipment lines cannot be edited or removed in this version.</p></section>`;
 }
 
 function detailPanel() {
@@ -191,7 +203,7 @@ function bind() {
     const reservationId = number(fields, 'reservation_id');
     const quantity = number(fields, 'quantity');
     const reservation = plannableReservations().find(value => value.reservation_id === reservationId);
-    if (!reservation || quantity > reservation.available_to_plan) throw new Error('The quantity exceeds stock available for this shipment. Refresh to see current reservations.');
+    if (!reservation || quantity > reservation.available_to_plan) throw new ShippingFormError('The quantity exceeds stock available for this shipment. Refresh to see current reservations.', 'reservation-limit');
     return request(`/shipments/${detail.shipment_id}/lines`, { reservation_id: reservationId, quantity });
   }, 'Shipment line added. Inventory is unchanged.');
   document.querySelector<HTMLSelectElement>('#shipment-line-form [name=reservation_id]')?.addEventListener('change', event => {
@@ -203,7 +215,7 @@ function bind() {
   bindForm('dispatch-form', fields => {
     if (!detail || detail.status !== 'draft' || !detail.lines.length) throw new Error('Add reserved items to a draft shipment before dispatch.');
     const tracking = text(fields, 'tracking_ref'), label = text(fields, 'label_ref');
-    if (!tracking && !label) throw new Error('Enter a tracking reference or a label reference before dispatch.');
+    if (!tracking && !label) throw new ShippingFormError('Enter a tracking reference or a label reference before dispatch.', 'dispatch-reference');
     return request(`/shipments/${detail.shipment_id}/dispatch`, { carrier: text(fields, 'carrier'), as_of: text(fields, 'as_of'), ...(tracking ? { tracking_ref: tracking } : {}), ...(label ? { label_ref: label } : {}) });
   }, 'Shipment dispatched. Inventory and reservations have been updated.');
   bindForm('tracking-form', fields => {
@@ -216,6 +228,7 @@ function bind() {
 
 async function loadWorkspace() {
   loading = true;
+  guideProblem = undefined;
   message = '';
   failed = false;
   render();
@@ -226,4 +239,34 @@ async function loadWorkspace() {
   } finally { loading = false; render(); }
 }
 
+function shippingHelp(): WorkspaceHelp | undefined {
+  if (!data || busy || loading) return;
+  const stage = (): WorkspaceStage<'shipping'> => {
+    if (!selectedOrder) return 'order';
+    if (detail?.status === 'draft') {
+      if (detail.lines.length) return 'dispatch';
+      return plannableReservations().length ? 'items' : 'stock';
+    }
+    if (detail && detail.status !== 'delivered') return 'delivery';
+    if (hasPlannableStock()) return 'draft';
+    return detail?.status === 'delivered' ? 'complete' : 'stock';
+  };
+  return { workflow: 'shipping', stage: stage(), problem: guideProblem };
+}
+
+app.addEventListener('input', () => { guideProblem = undefined; });
+app.addEventListener('invalid', event => {
+  const control = event.target;
+  guideProblem = control instanceof HTMLInputElement && control.form?.id === 'shipment-line-form'
+    && control.name === 'quantity' && control.validity.rangeOverflow ? 'reservation-limit' : 'check-form';
+  invalidateShippingGuidance();
+}, true);
+const invalidateShippingGuidance = mountShippingChat(document.querySelector<HTMLElement>('#shipping-chat')!,
+  () => busy || loading ? '' : selectedOrder, undefined, {
+    choices: [{kind:'shipping', label:'Selected order and shipment'}],
+    selection: kind => busy || loading ? { kind } : { kind, order_ref: selectedOrder, shipment_id: selectedShipment },
+  }, [
+    { workflow: 'shipping', formIds: ['create-shipment-form', 'shipment-line-form', 'dispatch-form', 'tracking-form'],
+      label: 'Help with shipping', prompt: 'What should I do next in Shipping?', snapshot: shippingHelp },
+  ]);
 void loadWorkspace();

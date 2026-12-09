@@ -91,7 +91,19 @@ The configured `LOGISTICS_ACTOR_REF` must resolve to a current actor binding who
 
 The delivery reference identifies physical goods independently of the request key. Reusing the same physical-delivery reference with a fresh key cannot create a second receipt. Distinct real deliveries need distinct references.
 
-The page reuses a pending request key after a network failure while it stays open. It mints a new key for a new logical request. After an uncertain response, retry without editing that request; changing its content is a new request. A page reload clears its in-memory retry keys. The delivery reference remains an independent protection against recording the same physical delivery again.
+### Receiving help in the local chat
+
+Open **Help with receiving** for the next step on the current form. Use **Guided** for one step at a time and **Concise** for a direct answer. You can also ask about an allocation ID, a new delivery reference, or a save that did not finish.
+
+| Point in the workflow | What the guide checks or explains |
+| --- | --- |
+| Before receiving | A user with approval permission checks the quoted terms, expiry, dates, demand, stock and cost in **Review and approve**. The **Approved PO line** list reflects the approved lines that are available to select. |
+| Identify the delivery | Use the exact document reference for these goods. Use a different reference for a distinct delivery on the same purchase. Enter the date the goods arrived. |
+| Enter each physical portion | Choose **Approved PO line** and **Stock location**, then enter **Physical quantity received**. Use **Add received portion** for additional physical rows. |
+| Reserve for an order | Find **Allocation** in **Review and approve → Customer allocations** on the row matching the purchase line and customer line. Use **Read progress** for the outstanding quantities. Enter `Allocation ID, Customer line ID, quantity` in **Reservation splits** for that portion. Leaving splits empty puts the goods into free stock. |
+| Verify a save | A successful command response confirms this submission. If only the refresh fails, refresh the view and verify progress. If the save response is uncertain or the reference conflicts, keep the original reference and inputs. Have an authorized operator check the exact receipt before submitting again. Aggregate progress shows quantities and cannot establish a receipt's identity. |
+
+The page reuses a pending request key after a network failure while it stays open. It mints a new key for a new logical request. After an uncertain response, retry without editing that request only if an authorized operator verifies that retrying is appropriate and the original form is still open. A page reload clears its in-memory retry keys. The delivery reference remains an independent protection against recording the same physical delivery again.
 
 ## Access and deployment boundary
 

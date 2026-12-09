@@ -7,6 +7,7 @@ import { estimateStatus } from './estimates-client';
 import { parseMoney } from './domain/validate';
 import { dateLabel, money } from './domain/reasons';
 import { getSnapshot, sendAction, type Snapshot, type WorkflowAction } from './workflow-client';
+import { mountShippingChat } from './shipping-chat';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let snapshot: Snapshot | null = null;
@@ -204,4 +205,15 @@ app.addEventListener('input', event => {
   if ((event.target as HTMLInputElement).id === 'purchase-budget') budgetDraft = (event.target as HTMLInputElement).value;
 });
 
+const guide = document.createElement('div');
+document.body.append(guide);
+mountShippingChat(guide, undefined, () => {
+  if (!snapshot || busy || snapshot.source === 'ai') return undefined;
+  const ordered = snapshot.scenario.quantity;
+  const reserved = snapshot.lines[0]?.shortage.reserved ?? 0;
+  const order = snapshot.order?.status ?? 'none';
+  const actions = [...app.querySelectorAll<HTMLButtonElement>('button[data-action]:enabled')]
+    .map(button => button.textContent?.trim() || '');
+  return { order, ordered, reserved, remaining: order === 'fulfilled' ? 0 : ordered - reserved, actions };
+});
 void load();

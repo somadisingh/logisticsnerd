@@ -3,6 +3,9 @@ import './styles.css';
 import './purchasing.css';
 import { demoNavigation } from './demo-navigation';
 import { escapeHtml as escape } from './escape-html';
+import { mountShippingChat } from './shipping-chat';
+import { parseReceiptSplits, ReceiptFormError, receiptIssues, type ReceiptHelp, type ReceiptIssueCode, type ReceiptOutcome, type ReceiptStage } from './domain/receiving-guide';
+import type { WorkspaceHelp, WorkspaceStage } from './domain/workspace-guide';
 
 type Row = Record<string, unknown>;
 interface Binding extends Row { id: number; kind: string; external_key: string; snapshot: Row; valid_to: string | null; }
@@ -21,6 +24,7 @@ let busy = false;
 let progress: Row | undefined;
 let message = '';
 let failed = false;
+let receiptAttempt: { outcome: ReceiptOutcome; issue?: ReceiptIssueCode } | undefined;
 // Pending request identities survive network failures while this page remains open.
 // Refreshing the page clears them. A delivery_ref also identifies physical goods.
 const pending = new Map<string, string>();
@@ -42,6 +46,10 @@ const text = (form: FormData, name: string) => String(form.get(name) ?? '').trim
 const dateNow = () => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; };
 const button = (label: string) => `<button class="purchasing-button" ${busy ? 'disabled' : ''}>${label}</button>`;
 
+class PurchasingRequestError extends Error {
+  constructor(message: string, readonly code?: string, readonly issue?: string) { super(message); }
+}
+
 async function request(path: string, body?: Row): Promise<unknown> {
   const identity = `${path}:${JSON.stringify(body)}`;
   let key: string | undefined;
@@ -53,10 +61,10 @@ async function request(path: string, body?: Row): Promise<unknown> {
     method: body ? 'POST' : 'GET', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}) },
     ...(body ? { body: JSON.stringify({ ...body, idempotency_key: key }) } : {}),
   });
-  const value = await response.json() as { error?: { message?: string; fields?: { location: unknown[]; message: string }[] }; detail?: string };
+  const value = await response.json() as { error?: { code?: string; issue?: string; message?: string; fields?: { location: unknown[]; message: string }[] }; detail?: string };
   if (!response.ok) {
     const fields = value.error?.fields?.map(issue => `${issue.location.slice(1).join('.')}: ${issue.message}`).join('; ');
-    throw new Error(fields || value.error?.message || value.detail || 'The request failed.');
+    throw new PurchasingRequestError(fields || value.error?.message || value.detail || 'The request failed.', value.error?.code, value.error?.issue);
   }
   if (body) pending.delete(identity);
   return value;
@@ -89,10 +97,10 @@ function render() {
     <p class="purchasing-connection">Purchasing</p>
     <div class="purchasing-grid">
       <section class="purchasing-panel purchasing-wide"><h2>Customer demand</h2>${table(['Line', 'Order', 'Item', 'Ordered', 'Reserved', 'Inbound', 'Remaining to buy', 'Currency'], data!.demands.map(d => [d.id, d.order_ref, referenceName(d.item_id), d.quantity, d.reserved_quantity, d.inbound_quantity, d.remaining_to_buy, d.currency]))}</section>
-      <section class="purchasing-panel"><h2>1. Record a supplier quote</h2><p>Each saved version preserves its terms. Amounts below are integer minor units: 100 means 1.00.</p><form id="quote"><div class="purchasing-fields">${select('supplier_id','Supplier',refs('supplier'),r=>referenceName(r.id))}${select('item_id','Item',refs('item'),r=>referenceName(r.id))}${field('quantity_priced','Priced quantity','number','min="1" step="1"')}${field('capacity_quantity','Available quantity','number','min="1" step="1"')}${field('price_minor','Unit price in minor units','number','min="0" step="1"')}${field('currency','Currency','text','pattern="[A-Z]{3}" maxlength="3" value="USD"')}${field('expected_date','Expected delivery date','date')}${field('expires_at','Quote expiry','datetime-local')}</div>${button('Save quote version')}</form></section>
+      <section class="purchasing-panel"><h2>1. Record a supplier quote</h2><p>Each saved version preserves its terms. Amounts below are integer minor units: 100 means 1.00.</p><form id="quote"><div class="purchasing-fields">${select('supplier_id','Supplier',refs('supplier'),r=>referenceName(r.id))}${select('item_id','Item',refs('item'),r=>referenceName(r.id))}${field('quantity_priced','Priced quantity','number','min="1" step="1"')}${field('capacity_quantity','Available quantity','number','min="1" step="1"')}${field('price_minor','Unit price in minor units','number','min="0" step="1" data-guide-format="minor-money"')}${field('currency','Currency','text','pattern="[A-Z]{3}" maxlength="3" value="USD"')}${field('expected_date','Expected delivery date','date')}${field('expires_at','Quote expiry','datetime-local')}</div>${button('Save quote version')}</form></section>
       <section class="purchasing-panel"><h2>2. Create a purchase draft</h2><p>Choose one supplier for this purchase. Add lines and customer allocations below.</p><form id="draft"><div class="purchasing-fields">${select('supplier_id','Supplier',refs('supplier'),r=>referenceName(r.id))}${field('currency','Currency','text','pattern="[A-Z]{3}" maxlength="3" value="USD"')}</div>${button('Create draft')}</form><h3>Available quote versions</h3>${table(['Quote', 'Supplier', 'Item', 'Quantity', 'Price'], data!.quotes.map(q => [q.id, referenceName(q.supplier_id), referenceName(q.item_id), q.quantity_priced, `${q.price_minor} ${q.currency}`]))}</section>
       <section class="purchasing-panel"><h2>3. Add a purchase line</h2><p>The quote must belong to the purchase’s supplier and currency. Use the exact priced quantity.</p><form id="line"><div class="purchasing-fields">${select('purchase_order_id','Draft purchase',draft,r=>`PO #${r.id} · ${referenceName(r.supplier_id)}`)}${select('quote_version_id','Quote version',data!.quotes,r=>`#${r.id} · ${referenceName(r.supplier_id)} · ${referenceName(r.item_id)}`)}${field('quantity','Quantity','number','min="1" step="1"')}</div>${button('Add line')}</form></section>
-      <section class="purchasing-panel"><h2>4. Allocate to a customer</h2><p>A purchase line can supply several customer lines. This interface keeps each customer shortage with one supplier; the data model also supports split sourcing.</p><form id="allocation"><div class="purchasing-fields">${select('po_line_id','Draft purchase line',draftLines,r=>`Line #${r.id} · PO #${r.purchase_order_id} · ${referenceName(r.item_id)}`)}${select('demand_line_id','Customer line',data!.demands,r=>`#${r.id} · ${r.order_ref} · ${referenceName(r.item_id)}`)}${field('quantity','Allocated quantity','number','min="1" step="1"')}<label>Cost share in minor units (if required)<input name="cost_share_minor" type="number" min="0" step="1"></label></div>${button('Save allocation')}</form></section>
+      <section class="purchasing-panel"><h2>4. Allocate to a customer</h2><p>A purchase line can supply several customer lines. This interface keeps each customer shortage with one supplier; the data model also supports split sourcing.</p><form id="allocation"><div class="purchasing-fields">${select('po_line_id','Draft purchase line',draftLines,r=>`Line #${r.id} · PO #${r.purchase_order_id} · ${referenceName(r.item_id)}`)}${select('demand_line_id','Customer line',data!.demands,r=>`#${r.id} · ${r.order_ref} · ${referenceName(r.item_id)}`)}${field('quantity','Allocated quantity','number','min="1" step="1"')}<label>Cost share in minor units (if required)<input name="cost_share_minor" type="number" min="0" step="1" data-guide-format="minor-money"></label></div>${button('Save allocation')}</form></section>
       <section class="purchasing-panel purchasing-wide"><h2>5. Review and approve</h2><p>Approval freezes the purchase terms and allocations. It adds no stock. Approved amendments and cancellation need a separate policy.</p>${table(['PO', 'Supplier', 'Currency', 'Status'], data!.purchase_orders.map(po => [po.id, referenceName(po.supplier_id), po.currency, po.status]))}<h3>Purchase lines</h3>${table(['Line','PO','Item','Quantity'],data!.purchase_lines.map(l=>[l.id,l.purchase_order_id,referenceName(l.item_id),l.quantity]))}<h3>Customer allocations</h3>${table(['Allocation','Purchase line','Customer line','Quantity'],data!.allocations.map(a=>[a.id,a.po_line_id,a.demand_line_id,a.quantity]))}<form id="approve"><div class="purchasing-fields">${select('purchase_order_id','Draft purchase to approve',draft,r=>`PO #${r.id} · ${referenceName(r.supplier_id)}`)}</div>${button('Approve purchase')}</form></section>
       <section class="purchasing-panel purchasing-wide"><h2>6. Receive a whole delivery</h2><p>Enter the actual received portions. Each portion can reserve stock for several waiting customer lines. All portions and reservations save together. Reuse the same delivery reference for the same physical delivery.</p><form id="delivery"><div class="purchasing-fields">${field('delivery_ref','Delivery / supplier document reference')}${field('received_on','Received date','date',`value="${dateNow()}"`)}</div><div id="receipt-portions"></div><button type="button" class="purchasing-button secondary" id="add-portion">Add received portion</button><p>Each row is physical stock received once. Allocations divide that quantity; they do not create additional stock.</p>${button('Record delivery and reservations')}</form></section>
       <section class="purchasing-panel"><h2>Purchase progress</h2><form id="progress"><div class="purchasing-fields">${select('purchase_order_id','Purchase order',data!.purchase_orders,r=>`PO #${r.id} · ${r.status}`)}</div>${button('Read progress')}</form>${progressReport()}</section>
@@ -110,30 +118,85 @@ function addPortion() {
   const container = document.createElement('fieldset');
   container.className = 'purchasing-panel';
   container.innerHTML = `<legend>Received portion</legend><div class="purchasing-fields">${select('po_line_id','Approved PO line',lines,r=>`Line #${r.id} · PO #${r.purchase_order_id} · ${referenceName(r.item_id)}`)}${select('location_id','Stock location',refs('location'),r=>referenceName(r.id))}${field('quantity','Physical quantity received','number','min="1" step="1"')}<label>Lot number (optional)<input name="lot_number"></label><label>Expiry date (optional)<input name="expiry_date" type="date"></label></div><label>Reservation splits (one per line: allocation ID, customer line ID, quantity)<textarea name="allocations" placeholder="12, 5, 3&#10;13, 6, 2" aria-label="Reservation splits"></textarea></label><p>Leave splits empty to receive free stock.</p><button type="button" class="purchasing-button secondary" data-remove-portion>Remove portion</button>`;
-  container.querySelector('[data-remove-portion]')?.addEventListener('click', () => container.remove());
+  container.querySelector('[data-remove-portion]')?.addEventListener('click', () => {
+    container.remove();
+    receiptEdited();
+    invalidateGuide();
+  });
   document.querySelector('#receipt-portions')?.append(container);
+}
+
+const receiptFields: Record<string, ReceiptStage> = {
+  delivery_ref: 'reference', received_on: 'date', po_line_id: 'line', location_id: 'location', quantity: 'quantity',
+};
+const uncertainReceipt = () => receiptAttempt?.outcome === 'uncertain' || receiptAttempt?.outcome === 'reference-conflict';
+
+function receiptEdited() {
+  if (!uncertainReceipt()) receiptAttempt = undefined;
+}
+
+function receiptFieldProblem(form: HTMLFormElement) {
+  for (const control of form.elements) {
+    if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) continue;
+    const stage = receiptFields[control.name];
+    if (stage && (!control.value.trim() || !control.validity.valid)) return stage;
+  }
+}
+
+function receiptHelp(): ReceiptHelp | undefined {
+  const form = app.querySelector<HTMLFormElement>('#delivery');
+  if (!form || !data || loading || busy) return;
+  let stage: ReceiptStage = 'review';
+  if (!data.purchase_orders.some(order => order.status === 'approved')) stage = 'approval';
+  else if (!form.querySelector('#receipt-portions fieldset')) stage = 'portion';
+  else stage = receiptFieldProblem(form) ?? stage;
+  return { workflow: 'receiving', stage, ...receiptAttempt };
+}
+
+const rejectedCodes = new Set(['invalid_request', 'ValidationError', 'AuthorizationError', 'NotFound', 'InsufficientStock']);
+function failedReceipt(error: unknown, acknowledged: boolean): NonNullable<typeof receiptAttempt> {
+  if (acknowledged) return { outcome: 'saved-refresh-failed' };
+  if (error instanceof PurchasingRequestError && (error.issue === 'reference-conflict' || error.code === 'IdempotencyConflict')) {
+    return { outcome: 'reference-conflict' };
+  }
+  if (uncertainReceipt()) return { outcome: 'uncertain' };
+  if (error instanceof ReceiptFormError) return { outcome: 'invalid', issue: error.issue };
+  if (error instanceof PurchasingRequestError && error.code && rejectedCodes.has(error.code)) {
+    const issue = receiptIssues.find(code => code === error.issue) ?? 'other';
+    return { outcome: 'rejected', issue };
+  }
+  return { outcome: 'uncertain' };
 }
 
 async function submit(form: HTMLFormElement, work: (fields: FormData) => Promise<unknown>, success: string) {
   if (busy) return;
   busy = true;
+  invalidateGuide();
   form.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.disabled = true);
+  const receiving = form.id === 'delivery';
+  let acknowledged = false;
   try {
     const value = await work(new FormData(form));
+    acknowledged = true;
+    if (receiving) receiptAttempt = { outcome: 'saved' };
     await refresh();
     if (value && typeof value === 'object' && 'lines' in value && 'status' in value) progress = value as Row;
     message = success; failed = false;
+    busy = false;
     render();
   } catch (error) {
+    if (receiving) receiptAttempt = failedReceipt(error, acknowledged);
     message = error instanceof Error ? error.message : 'The request failed.';
+    if (receiving && acknowledged) message = 'Delivery saved. The latest view could not be loaded. Refresh Purchasing to check the result.';
+    else if (receiving && uncertainReceipt()) message += ' Verify the original delivery reference before submitting again.';
     failed = true;
     const feedback = document.querySelector('.purchasing-message')!;
     feedback.textContent = message;
     feedback.classList.add('error');
-    form.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.disabled = false);
   } finally {
     busy = false;
-    document.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.disabled = false);
+    if (receiving) invalidateGuide();
+    form.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.disabled = false);
   }
 }
 
@@ -175,18 +238,28 @@ function bind() {
     }));
     document.querySelector<HTMLSelectElement>('#allocation [name="demand_line_id"]')!.innerHTML = '<option value="">Select…</option>' + options(available, d => `#${d.id} · ${d.order_ref} · ${referenceName(d.item_id)}`);
   });
-  document.querySelector('#add-portion')?.addEventListener('click',addPortion);
+  document.querySelector('#add-portion')?.addEventListener('click', () => {
+    addPortion();
+    receiptEdited();
+    invalidateGuide();
+  });
+  const delivery = app.querySelector<HTMLFormElement>('#delivery');
+  delivery?.addEventListener('input', receiptEdited);
+  delivery?.addEventListener('change', receiptEdited);
+  delivery?.addEventListener('invalid', () => {
+    const stage = receiptFieldProblem(delivery);
+    const issue = receiptIssues.find(code => code === stage);
+    if (!uncertainReceipt() && issue) receiptAttempt = { outcome: 'invalid', issue };
+    invalidateGuide();
+  }, true);
   bindForm('delivery', f => {
     const portions = [...document.querySelectorAll<HTMLFieldSetElement>('#receipt-portions fieldset')];
-    if (!portions.length) throw new Error('Add at least one received portion.');
+    if (!portions.length) throw new ReceiptFormError('portion', 'Add at least one received portion.');
     const lines = portions.map(portion => {
       const read = (name:string) => (portion.querySelector(`[name="${name}"]`) as HTMLInputElement|HTMLTextAreaElement).value.trim();
-      const poLine = data!.purchase_lines.find(l=>l.id===Number(read('po_line_id')))!;
-      const allocations=read('allocations').split('\n').filter(s=>s.trim()).map(row=>{
-        const parts=row.split(',').map(v=>Number(v.trim()));
-        if(parts.length!==3 || parts.some(n=>!Number.isSafeInteger(n)||n<=0)) throw new Error('Use allocation ID, customer line ID, quantity for each reservation split.');
-        return {purchase_allocation_id:parts[0],demand_line_id:parts[1],quantity:parts[2]};
-      });
+      const poLine = data!.purchase_lines.find(l=>l.id===Number(read('po_line_id')));
+      if (!poLine) throw new ReceiptFormError('line', 'Choose an approved purchase line.');
+      const allocations = parseReceiptSplits(read('allocations'));
       return {po_line_id:poLine.id,item_id:poLine.item_id,location_id:Number(read('location_id')),quantity:Number(read('quantity')),allocations,...(read('lot_number')?{lot_number:read('lot_number')} : {}),...(read('expiry_date')?{expiry_date:read('expiry_date')} : {})};
     });
     return request('/deliveries',{delivery_ref:text(f,'delivery_ref'),received_on:text(f,'received_on'),lines});
@@ -195,14 +268,60 @@ function bind() {
 
 async function loadWorkspace() {
   loading = true;
+  invalidateGuide();
   message = '';
   failed = false;
   render();
-  try { await refresh(); }
+  try {
+    await refresh();
+    if (receiptAttempt?.outcome === 'saved-refresh-failed') receiptAttempt = { outcome: 'saved' };
+  }
   catch (error) {
     message = error instanceof Error ? error.message : 'Could not load purchasing.';
     failed = true;
   } finally { loading = false; render(); }
 }
 
+const selectedId = (selector: string) => {
+  const value = Number(app.querySelector<HTMLSelectElement>(selector)?.value);
+  return Number.isSafeInteger(value) && value > 0 ? value : undefined;
+};
+function purchasingHelp(): WorkspaceHelp | undefined {
+  if (!data || busy || loading) return;
+  const stage = (): WorkspaceStage<'purchasing'> => {
+    if (!refs('supplier').length) return 'supplier';
+    if (!refs('item').length) return 'item';
+    if (!data?.demands.length) return 'demand';
+    if (!data.quotes.length) return 'quote';
+    const drafts = new Set(data.purchase_orders.filter(order => order.status === 'draft').map(order => order.id));
+    if (!drafts.size) return data.purchase_orders.some(order => order.status === 'approved') ? 'receiving' : 'draft';
+    const lines = data.purchase_lines.filter(line => drafts.has(line.purchase_order_id));
+    if (!lines.length) return 'line';
+    const allocated = new Map<number, number>();
+    for (const value of data.allocations) allocated.set(value.po_line_id, (allocated.get(value.po_line_id) ?? 0) + value.quantity);
+    return lines.every(line => (allocated.get(line.id) ?? 0) === line.quantity) ? 'approval' : 'allocation';
+  };
+  return { workflow: 'purchasing', stage: stage(), ...(failed && !receiptAttempt ? { problem: 'check-form' } : {}) };
+}
+
+const invalidateGuide = mountShippingChat(document.querySelector<HTMLElement>('#purchasing-chat')!, undefined, undefined, {
+  choices: [
+    {kind:'allocation', label:'Selected allocation lines'},
+    {kind:'approval', label:'Selected purchase for approval'},
+    {kind:'receipt', label:'Selected receipt line'},
+  ],
+  selection(kind) {
+    if (!data || loading || busy) return { kind };
+    if (kind === 'allocation') return { kind, purchase_line_id: selectedId('#allocation [name=po_line_id]'),
+      demand_line_id: selectedId('#allocation [name=demand_line_id]') };
+    if (kind === 'approval') return { kind, purchase_order_id: selectedId('#approve [name=purchase_order_id]') };
+    const portions = app.querySelectorAll('#delivery [name=po_line_id]');
+    return { kind, purchase_line_id: portions.length === 1 ? selectedId('#delivery [name=po_line_id]') : undefined };
+  },
+}, [
+  { workflow: 'purchasing', formIds: ['quote', 'draft', 'line', 'allocation', 'approve'], label: 'Help with purchasing',
+    prompt: 'What should I do next in Purchasing?', snapshot: purchasingHelp },
+  { workflow: 'receiving', formIds: ['delivery'], label: 'Help with receiving',
+    prompt: 'What should I do next to record this delivery?', snapshot: receiptHelp },
+]);
 void loadWorkspace();
