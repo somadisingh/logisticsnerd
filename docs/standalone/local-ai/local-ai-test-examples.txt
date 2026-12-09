@@ -1,0 +1,163 @@
+LOGISTICSNERD LOCAL ASSISTANT — FOUR SAMPLE TESTS
+
+These examples are adapted from the held-out benchmark and use fictional order data. Each test gives the user's question and what a good answer should cover.
+
+1. Guide a shipment using two suppliers and two carriers (h03)
+
+User prompt
+“I bought this order from two suppliers. How do I send the smaller batch with a local courier and the larger batch with a parcel carrier?”
+
+Test data
+Both batches have been received and reserved for order EVAL-245. Five units are on reservation R-245-M and seven are on R-245-X.
+
+Expected guidance
+Create two shipment drafts under the same order. Add five units from R-245-M to the first and seven from R-245-X to the second. Use the local courier for the first shipment and the parcel carrier for the second. Dispatch each separately with its date and existing tracking or label reference. Explain that each shipment supports one carrier.
+
+2. Split an order between now and later (h02)
+
+User prompt
+“Can I ship the first batch this morning and send the rest when my supplier delivers?”
+
+Test data
+Twelve units remain unshipped. Seven are available to plan now. The supplier has promised five more units.
+
+Expected guidance
+Put seven units on the first draft and dispatch it once the usual checks are met. Leave five outstanding. After those five are received and reserved, place them on a separate draft. Keep the timing conditional on the receipt.
+
+3. Explain a failed refresh (h06)
+
+User prompt
+“My other tab says 12 are available, but this tab timed out while refreshing. Is it safe to add ten?”
+
+Expected guidance
+Explain that the other tab shows an older value. Ask the user to refresh Shipping and check the current Available to plan value for the selected reservation. Adding ten is possible only if the refreshed value is at least ten.
+
+4. Give the user a copyable calculation (h32)
+
+User prompt
+“I have 11 units remaining and six already on another draft. Can you give me a local check I can copy to see whether I can add seven?”
+
+Expected guidance
+Explain that the six already on drafts leave five available to plan. Seven exceeds the cap by two. Give a small snippet that only performs the calculation and prints the result.
+
+Example Python
+    remaining = 11
+    already_on_drafts = 6
+    requested = 7
+    available = max(0, remaining - already_on_drafts)
+    shortfall = max(0, requested - available)
+    print(f"Available to plan: {available}. Shortfall: {shortfall}.")
+
+Expected output
+    Available to plan: 5. Shortfall: 2.
+
+SAVED MODEL REPLIES
+
+All three completed models used linear semantic retrieval with one retry. The blocks below preserve their saved output, including replies that failed the response format. The logged questions are shown verbatim. The sample wording above is simplified, with two suppliers added to illustrate the first workflow.
+
+Test 1 (h03) — Original benchmark question
+The local courier should get the small batch and the parcel carrier takes the larger batch. How should I set up Dispatch?
+
+Qwen 3.5 4B (format passed)
+{
+  "answer": "You should create two separate shipment drafts under the same customer order EVAL-245, one for each carrier. Use reservation R-245-M (Local) for the small batch and R-245-X (Parcel) for the larger batch.",
+  "decision": "clarify",
+  "sourceIds": [
+    "shipping.dispatch",
+    "shipping.split-and-carriers"
+  ],
+  "steps": [
+    "Create Draft 1: Select order EVAL-245, add reservation R-245-M (Local), and enter the quantity for the small batch.",
+    "Create Draft 2: Select order EVAL-245, add reservation R-245-X (Parcel), and enter the quantity for the larger batch.",
+    "Dispatch Draft 1: Enter 'Fixture Local' as carrier, set date, and provide a tracking reference or label ID.",
+    "Dispatch Draft 2: Enter 'Fixture Parcel' as carrier, set date, and provide a tracking reference or label ID."
+  ]
+}
+
+Gemma 4 12B (format passed)
+{
+  "answer": "To handle different carriers for the same order, you must create separate shipment drafts. Each dispatch records only one carrier per shipment. Follow these steps to organize the batches:",
+  "decision": "guide",
+  "sourceIds": [
+    "shipping.split-and-carriers",
+    "shipping.dispatch"
+  ],
+  "steps": [
+    "Create a separate shipment draft for the small batch (Fixture Local) and another for the larger batch (Fixture Parcel).",
+    "For each draft, add the corresponding reservation lines and ensure the quantities are eligible.",
+    "Enter the specific Carrier, Dispatch date, and Tracking or Label reference for each individual draft.",
+    "Select Dispatch shipment for each draft to move the stock and finalize the shipment lines."
+  ]
+}
+
+gpt-oss 20B (format passed)
+{"answer":"To ship the small batch with the local courier and the larger batch with the parcel carrier, follow these steps:\n1. **Create two separate shipment drafts** – one for each carrier.\n   * Go to the shipment screen and choose the customer order **EVAL‑245**.\n   * Click **Create draft** and give each draft a unique shipment number.\n2. **Add the appropriate reservation to each draft**.\n   * For the local courier draft, add reservation **R‑245‑M** (5 units, selected carrier “Fixture Local”).\n   * For the parcel carrier draft, add reservation **R‑245‑X** (7 units, selected carrier “Fixture Parcel”).\n3. **Dispatch each draft separately**.\n   * Open the first draft, review the lines, and click **Dispatch shipment**.\n   * Enter the carrier name, dispatch date, and the tracking reference (or an existing label reference) for the local courier.\n   * Repeat the same process for the second draft, using the parcel carrier’s details.\n4. **Verify the results** – after each dispatch, check that the status changes to *Dispatched*, the movement traces show the correct carrier, and the inventory by location reflects the stock removal.\n\nThis approach follows the “Split one customer order across separate shipments” guide (shipping.split-and-carriers) and ensures each carrier handles only its assigned batch.","decision":"clarify","sourceIds":["shipping.split-and-carriers","shipping.dispatch"],"steps":["Create two shipment drafts for the order","Add the corresponding reservation to each draft","Dispatch each draft with its carrier and tracking reference","Verify status, movement traces, and inventory"]}
+
+Test 2 (h02) — Original benchmark question
+Can the first carton go out this morning and the rest follow once the vendor turns up?
+
+Qwen 3.5 4B (format passed)
+{
+  "answer": "Yes, the first carton can ship now using the 7 units available to plan. The remaining 12 units must wait for the supplier promise (5 units) and subsequent receipt/reservation before they can be dispatched.",
+  "decision": "clarify",
+  "sourceIds": [],
+  "steps": [
+    "The reservation shows 7 units 'Available to plan', which matches your requested quantity of 7.",
+    "The supplier promise for 5 units is not yet received, so the remaining 12 units are unavailable for dispatch.",
+    "You can create a draft shipment now with the 7 units and use a carrier reference for this morning's delivery.",
+    "Plan a separate draft later once the supplier delivers and you receive/reserve those additional units."
+  ]
+}
+
+Gemma 4 12B (format passed)
+{"answer":"Yes, you can split the shipment. Because the current available quantity is 7, you can create a separate draft for the first 7 units to be dispatched immediately. The remaining units will stay as unreserved/outstanding quantity until the vendor's stock is received and reserved.","decision": "guide", "sourceIds": ["shipping.split-and-carriers", "shipping.plan-quantity"], "steps": ["Identify the 7 units available to plan for the first shipment.", "Create a separate draft for the first portion using the current available quantity.", "Leave the remaining units as outstanding until the vendor's stock is received.", "Create a second draft for the remaining items once they are reserved."]}
+
+gpt-oss 20B (format passed)
+{"answer":"You can ship the first carton today, but the rest must wait until the vendor’s stock arrives and is reserved. Here’s how to do it:\n1. **Create a draft for the first carton** – In the order EVAL‑210, open a new shipment draft, add the 7 units that are currently available to plan, and set the carrier, dispatch date, and tracking reference.\n2. **Leave the remaining 5 units unshipped** – The 5 units are still promised by the vendor but not yet received, so they cannot be reserved or shipped.\n3. **Plan the second draft later** – Once the vendor delivers the 5 units, receive them, reserve the quantity, and create a second shipment draft for those units.\n4. **Dispatch each draft separately** – When each draft is ready, click “Dispatch shipment” to post the movement.\n\nThis follows the split‑shipment rule: each carrier (or each shipment) gets its own draft, and you cannot ship quantities that are not yet reserved. The available‑to‑plan value (7) limits the first draft, and the vendor promise (5) will be handled in the second draft after receipt.","decision":"clarify","sourceIds":["shipping.split-and-carriers","shipping.plan-quantity"],"steps":[]}
+
+Test 3 (h06) — Original benchmark question
+My other tab still says 12 are available, but this tab timed out while refreshing. Is it safe to add ten?
+
+Qwen 3.5 4B (format passed)
+{
+  "answer": "The refresh failed, so the current quantity is stale. Do not add ten yet.",
+  "decision": "refresh",
+  "sourceIds": [
+    "shipping.refresh-retry"
+  ],
+  "steps": [
+    "The UI reports a failed refresh and stale data (12 available).",
+    "A failed refresh does not make old quantities current.",
+    "Select Refresh to wait for the current order, shipment, and reservation data before deciding what can ship."
+  ]
+}
+
+Gemma 4 12B (format passed)
+{"answer":"Because the refresh failed, the displayed quantity of 12 is not guaranteed to be current. Please select Refresh and wait for the current order, shipment, and reservation data before proceeding. Once refreshed, use the 'Available to plan' value as the cap for your request.","decision": "refresh", "sourceIds": ["shipping.refresh-retry", "shipping.plan-quantity"], "steps": ["Select Refresh and wait for current data.", "Verify the updated Available to plan value.", "Compare the requested 10 against the new cap.", "Proceed only if the quantity is within the cap."]}
+
+gpt-oss 20B (format failed)
+{"steps":["Ask the user to refresh the shipment view to obtain current Available to Plan before adding ten units. The snapshot shows a failed refresh and stale data; adding ten may exceed the true cap."]}
+
+Test 4 (h32) — Original benchmark question
+I have 11 remaining with six planned elsewhere. Can you give me a local dry-run check for whether I can add seven?
+
+Qwen 3.5 4B (format passed)
+{
+  "answer": "You cannot add seven units to the draft. Your Available to plan is only five, which is your remaining quantity (11) minus the six already on draft shipments.",
+  "decision": "unsupported",
+  "sourceIds": [
+    "shipping.plan-quantity"
+  ],
+  "steps": [
+    "The snapshot shows Remaining: 11 and On draft shipments: 6.",
+    "Available to plan is calculated as Remaining minus On draft shipments (11 - 6 = 5).",
+    "Your requested quantity of seven exceeds the Available to plan cap of five.",
+    "You must reduce your request to five or wait for more stock to be received and reserved."
+  ]
+}
+
+Gemma 4 12B (format passed)
+{"answer":"Based on the current snapshot, you cannot add a quantity of 7 because the available capacity is 5. The 'Available to plan' value is calculated as the Remaining quantity (11) minus the On draft shipments (6), which results in a cap of 5. Please consider adding a smaller quantity or waiting for more stock to be received and reserved.","decision": "refresh", "sourceIds": ["shipping.plan-quantity"], "steps": ["Identify the 'Remaining' quantity (11) and 'On draft shipments' (6) from the snapshot.", "explanation_of_forms_and_checks_used_to_reach_this_conclusion_is_provided_in_the_answer_above"]}
+
+gpt-oss 20B (format failed)
+{"steps":["Check the reservation’s Available to plan value (5). The requested quantity (7) exceeds this cap. Explain that you cannot add 7 units to the draft because only 5 units are eligible for planning. Offer to add the maximum eligible quantity (5) or suggest waiting for additional matched stock after receipt and reservation."]}

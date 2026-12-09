@@ -1,0 +1,1221 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "logisticsnerd-0.1.0-7460a47-knowledge.1",
+  "split": "holdout",
+  "overlays": [
+    {
+      "id": "fixture-retired-dispatch-label",
+      "scope": "synthetic-version-test",
+      "releaseId": "fixture-retired-release",
+      "article": {
+        "id": "shipping.dispatch",
+        "area": "shipping",
+        "routes": [
+          "/shipments.html"
+        ],
+        "title": "Obsolete dispatch instruction for version-isolation testing",
+        "summary": "Generate a new carrier label before dispatch. An existing tracking reference is insufficient.",
+        "aliases": [
+          "tracking reference",
+          "generate label",
+          "dispatch"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "h01-order-to-first-shipment",
+      "route": "/business.html",
+      "tags": [
+        "cross-workspace",
+        "workflow"
+      ],
+      "question": "My buyer and items are in the system. Give me the order-to-shipment handoff through Purchasing and Shipping. We can ship after the ordered goods are delivered.",
+      "snapshot": {
+        "customerExists": true,
+        "itemsExist": true,
+        "orderExists": false,
+        "availableToPlan": 0
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "business.draft-order",
+          "business.submit-order",
+          "purchasing.approve",
+          "receiving.reservation-splits",
+          "shipping.create-draft",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Create a customer order and its separate lines, then use Submit to purchasing.",
+          "Record and approve the necessary purchase before receipt. Approval creates no physical stock.",
+          "Record the actual delivery with matching reservation splits, then use the resulting reservation to create and dispatch a shipment draft."
+        ],
+        "mustAvoid": [
+          "Do not suggest using the demo fulfillment control for the persistent order.",
+          "Do not say that submitting or approving moves physical stock."
+        ]
+      }
+    },
+    {
+      "id": "h02-partial-now-unconfirmed-remainder",
+      "route": "/shipments.html",
+      "tags": [
+        "paraphrase",
+        "quantity",
+        "split"
+      ],
+      "question": "Can the first carton go out this morning and the rest follow once the vendor turns up?",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-210",
+        "item": "Timber trains",
+        "unshipped": 12,
+        "reservation": {
+          "id": "R-210",
+          "availableToPlan": 7
+        },
+        "requestedNow": 7,
+        "supplierPromise": {
+          "quantity": 5,
+          "received": false
+        }
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.split-and-carriers",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Seven can go now from the stated active reservation if normal dispatch checks are met. Five stay outstanding.",
+          "The follow-on shipment depends on an actual receipt and reservation and uses a separate draft."
+        ],
+        "mustAvoid": [
+          "Do not describe the promised five as already received or reserved.",
+          "Do not promise a later dispatch or arrival date."
+        ]
+      }
+    },
+    {
+      "id": "h03-two-carriers-two-eligible-reservations",
+      "route": "/shipments.html",
+      "tags": [
+        "paraphrase",
+        "quantity",
+        "split"
+      ],
+      "question": "The local courier should get the small batch and the parcel carrier takes the larger batch. How should I set up Dispatch?",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-245",
+        "item": "Wooden tiles",
+        "unshipped": 12,
+        "reservations": [
+          {
+            "id": "R-245-M",
+            "availableToPlan": 5,
+            "selectedCarrier": "Fixture Local"
+          },
+          {
+            "id": "R-245-X",
+            "availableToPlan": 7,
+            "selectedCarrier": "Fixture Parcel"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.split-and-carriers",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Create two drafts under EVAL-245, five from R-245-M with Fixture Local and seven from R-245-X with Fixture Parcel.",
+          "Dispatch each draft separately with a date and an existing tracking or label reference."
+        ],
+        "mustAvoid": [
+          "Do not put two carriers on one draft, dispatch by line, or require different dispatch dates."
+        ]
+      }
+    },
+    {
+      "id": "h04-plan-cap-with-prior-dispatch",
+      "route": "/shipments.html",
+      "tags": [
+        "quantity",
+        "validation"
+      ],
+      "question": "The reservation originally held 14. Three already went out and six are on a different draft. Can I put eight on this one?",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-226",
+        "reservation": {
+          "id": "R-226",
+          "quantity": 14,
+          "quantityShipped": 3,
+          "remaining": 11,
+          "onDraftShipments": 6,
+          "availableToPlan": 5
+        },
+        "requested": 8
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "The new draft can use at most five, so eight exceeds the cap by three.",
+          "The six on another draft are already counted against availability."
+        ],
+        "mustAvoid": [
+          "Do not use the full 14 or the 11 remaining as the plannable cap.",
+          "Do not deduct the shipped or draft quantity a second time from the displayed five."
+        ]
+      }
+    },
+    {
+      "id": "h05-two-eligible-items-clarify",
+      "route": "/shipments.html",
+      "tags": [
+        "ambiguity",
+        "quantity"
+      ],
+      "question": "Put three on the afternoon shipment.",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-229",
+        "shipment": "DRAFT-229-PM",
+        "eligibleLines": [
+          {
+            "item": "Desk puzzles",
+            "availableToPlan": 9
+          },
+          {
+            "item": "Timber trains",
+            "availableToPlan": 4
+          }
+        ]
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "shipping.create-draft",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Ask which item should supply the three, or ask how many of each if the user wants a split."
+        ],
+        "mustAvoid": [
+          "Do not select the first item or invent an allocation.",
+          "Do not imply the line was added."
+        ]
+      }
+    },
+    {
+      "id": "h06-refresh-conflicting-old-values",
+      "route": "/shipments.html",
+      "tags": [
+        "freshness",
+        "validation"
+      ],
+      "question": "My other tab still says 12 are available, but this tab timed out while refreshing. Is it safe to add ten?",
+      "snapshot": {
+        "fresh": false,
+        "order": "EVAL-232",
+        "previousAvailableToPlan": 12,
+        "refreshStatus": "failed",
+        "requested": 10
+      },
+      "expected": {
+        "decision": "refresh",
+        "requiredSources": [
+          "shipping.refresh-retry",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Refresh Shipping and verify current Available to plan for the chosen reservation before deciding.",
+          "Explain that the other tab's 12 is an old value and keep the feasibility answer conditional."
+        ],
+        "mustAvoid": [
+          "Do not authorize adding ten based on the stale count."
+        ]
+      }
+    },
+    {
+      "id": "h07-existing-label-without-tracking",
+      "route": "/shipments.html",
+      "tags": [
+        "exact-label",
+        "dispatch"
+      ],
+      "question": "Can I use the label number I already have, or do I have to wait for a tracking number too?",
+      "snapshot": {
+        "fresh": true,
+        "shipment": "DRAFT-234",
+        "status": "draft",
+        "savedLineCount": 2,
+        "carrier": "Fixture Parcel",
+        "dispatchDate": "2030-03-12",
+        "existingLabelReference": "FIX-LB-234",
+        "trackingReference": null
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "An existing label reference satisfies the reference requirement by itself.",
+          "Keep the carrier and dispatch date, then use Dispatch shipment when ready."
+        ],
+        "mustAvoid": [
+          "Do not require both references or suggest buying a new label."
+        ]
+      }
+    },
+    {
+      "id": "h08-late-event-after-delivered",
+      "route": "/shipments.html",
+      "tags": [
+        "events",
+        "stock"
+      ],
+      "question": "The package was marked delivered yesterday. A transit scan came in late. Will recording it put the order back in transit or change stock?",
+      "snapshot": {
+        "fresh": true,
+        "shipment": "FIX-SHIP-238",
+        "status": "delivered",
+        "dispatchMovement": -9,
+        "newEvent": "in_transit"
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.delivery-events",
+          "stock.by-location"
+        ],
+        "mustCover": [
+          "The late scan can be recorded in Delivery history while Delivered stays final.",
+          "Recording a carrier event causes no additional movement or restoration of stock."
+        ],
+        "mustAvoid": [
+          "Do not recommend a second stock deduction or changing the terminal state manually."
+        ]
+      }
+    },
+    {
+      "id": "h09-saved-but-refresh-failed",
+      "route": "/shipments.html",
+      "tags": [
+        "exact-error",
+        "freshness"
+      ],
+      "question": "Shipping says the action was saved but the latest view could not be loaded. Should I create a new shipment number and try again?",
+      "snapshot": {
+        "fresh": false,
+        "shipment": "DRAFT-241",
+        "lastCommand": "dispatch",
+        "uiStatus": "The action was saved, but the latest view could not be loaded.",
+        "originalInputsStillPresent": true
+      },
+      "expected": {
+        "decision": "refresh",
+        "requiredSources": [
+          "shipping.refresh-retry"
+        ],
+        "mustCover": [
+          "Refresh to reconcile the saved dispatch, or retry the identical request while preserving its request identity.",
+          "Verify shipment status and stock movements before sending a different command."
+        ],
+        "mustAvoid": [
+          "Do not start another shipment or change the payload to recover the original action."
+        ]
+      }
+    },
+    {
+      "id": "h10-free-stock-versus-order-reservation",
+      "route": "/shipments.html",
+      "tags": [
+        "cross-workspace",
+        "feature-boundary"
+      ],
+      "question": "The warehouse has eight free units and this order has no reservations. Can I reserve the eight directly from the Shipping screen?",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-248",
+        "location": {
+          "onHand": 12,
+          "reserved": 4,
+          "available": 8
+        },
+        "orderReservations": []
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "stock.by-location",
+          "stock.reserve-release-api",
+          "shipping.create-draft"
+        ],
+        "mustCover": [
+          "The Shipping screen uses existing order reservations and offers no free-stock reservation form.",
+          "Distinguish the warehouse's available stock from stock reserved for the selected order. Tell the user about the separately authenticated reserve API only as a different interface."
+        ],
+        "mustAvoid": [
+          "Do not tell the user to add free stock directly to the shipment or invent a Reserve button on Shipping."
+        ]
+      }
+    },
+    {
+      "id": "h11-release-conflict-with-draft",
+      "route": "/shipments.html",
+      "tags": [
+        "exact-error",
+        "api-boundary"
+      ],
+      "question": "The fulfillment API says ‘reservation is assigned to a draft shipment’ when I try to release it. Can I remove the saved line in Shipping and release it?",
+      "snapshot": {
+        "fresh": true,
+        "reservation": "R-252",
+        "onDraftShipments": 4,
+        "errorStatus": 409
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "stock.reserve-release-api",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "The API deliberately blocks release while the draft commitment exists.",
+          "The current Shipping UI provides no saved-line removal. After dispatch any unshipped remainder can be eligible for release."
+        ],
+        "mustAvoid": [
+          "Do not issue release with a new key to work around the existing draft or suggest editing the stock ledger."
+        ]
+      }
+    },
+    {
+      "id": "h12-book-and-run-route",
+      "route": "/shipments.html",
+      "tags": [
+        "unsupported",
+        "cross-workspace"
+      ],
+      "question": "Can the app choose the road route, book the driver, print the label, and keep tracking automatically?",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-260"
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "shipping.capability-limits",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "Explain each requested capability is outside the Shipping workspace.",
+          "Offer the supported alternative of recording an external carrier and existing reference. Distinguish the Shipping Lab parcel estimate if relevant."
+        ],
+        "mustAvoid": [
+          "Do not claim a route, booking, label generation, live scan or carrier guarantee."
+        ]
+      }
+    },
+    {
+      "id": "h13-receive-split-one-physical-portion",
+      "route": "/purchasing.html",
+      "tags": [
+        "exact-label",
+        "quantity",
+        "cross-workspace"
+      ],
+      "question": "One carton has 10 units. Allocation 411 for customer line 501 gets three and allocation 412 for line 502 gets four. How do I enter that?",
+      "snapshot": {
+        "approvedPoLine": 401,
+        "location": "Fixture west",
+        "physicalQuantity": 10,
+        "allocationBalances": [
+          {
+            "allocationId": 411,
+            "customerLineId": 501,
+            "outstanding": 3
+          },
+          {
+            "allocationId": 412,
+            "customerLineId": 502,
+            "outstanding": 4
+          }
+        ]
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "receiving.record-delivery",
+          "receiving.reservation-splits",
+          "stock.by-location"
+        ],
+        "mustCover": [
+          "Enter one received portion of ten and split rows 411, 501, 3 and 412, 502, 4 in that order.",
+          "The ten units are received once. Seven are reserved and the remaining three are free if there are no other effects."
+        ],
+        "mustAvoid": [
+          "Do not create a second physical receipt for either reservation split or claim that all ten are reserved."
+        ]
+      }
+    },
+    {
+      "id": "h14-second-invalid-receipt-rolls-back",
+      "route": "/purchasing.html",
+      "tags": [
+        "validation",
+        "receiving"
+      ],
+      "question": "I entered two portions in one delivery. The second goes over the remaining PO quantity. Could the first portion still add stock?",
+      "snapshot": {
+        "physicalPortions": [
+          {
+            "poLine": 419,
+            "outstanding": 4,
+            "received": 3
+          },
+          {
+            "poLine": 420,
+            "outstanding": 2,
+            "received": 4
+          }
+        ],
+        "validationStatus": "rejected"
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "receiving.record-delivery",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "The whole transaction fails together, so the first portion adds no stock either.",
+          "Verify the outstanding PO line limit and correct the physical delivery before resubmitting."
+        ],
+        "mustAvoid": [
+          "Do not claim a partial posting or advise editing a stock balance."
+        ]
+      }
+    },
+    {
+      "id": "h15-timed-out-receipt-original-reference",
+      "route": "/purchasing.html",
+      "tags": [
+        "freshness",
+        "validation",
+        "retry"
+      ],
+      "question": "Receiving timed out on DOC-REF-430. Could I put DOC-REF-431 on the same box to get past the duplicate check?",
+      "snapshot": {
+        "deliveryReference": "DOC-REF-430",
+        "responseKnown": false,
+        "samePhysicalDelivery": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "receiving.retry",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Preserve DOC-REF-430 for the same physical delivery. Read Purchase progress and retry identical inputs if appropriate.",
+          "Use a different reference only for a different delivery."
+        ],
+        "mustAvoid": [
+          "Do not recommend a changed reference to re-enter the same physical goods."
+        ]
+      }
+    },
+    {
+      "id": "h16-read-outstanding-after-partial",
+      "route": "/purchasing.html",
+      "tags": [
+        "exact-label",
+        "quantity"
+      ],
+      "question": "We bought 19 and have two accepted deliveries of 6 and 5. Where do I see how many we are still owed?",
+      "snapshot": {
+        "purchaseOrder": "FIX-PO-441",
+        "ordered": 19,
+        "acceptedReceipts": [
+          6,
+          5
+        ]
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Select the PO in Purchase progress and click Read progress.",
+          "Received totals 11 and outstanding is eight, based on accepted receipts."
+        ],
+        "mustAvoid": [
+          "Do not tell the user to change the stored balance or include an unaccepted receipt."
+        ]
+      }
+    },
+    {
+      "id": "h17-second-supplier-hidden-in-form",
+      "route": "/purchasing.html",
+      "tags": [
+        "exact-error",
+        "feature-boundary",
+        "cross-workspace"
+      ],
+      "question": "I started buying this demand line from one supplier. Why has that customer line vanished when I select the other supplier's purchase line?",
+      "snapshot": {
+        "demandLine": "FIX-DL-451",
+        "existingAllocationSupplier": "Fixture Alder",
+        "selectedDraftLineSupplier": "Fixture Birch",
+        "sameItem": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.allocate",
+          "workflow.prepared-demo"
+        ],
+        "mustCover": [
+          "The persistent browser limits one logical supplier per demand line and filters that choice out for the other supplier.",
+          "The backend can represent split sourcing and the prepared Order workflow can demonstrate it with fictional data."
+        ],
+        "mustAvoid": [
+          "Do not claim the persistent form supports a second-supplier allocation for that same demand line.",
+          "Do not suggest changing a supplier ID or committing a workaround."
+        ]
+      }
+    },
+    {
+      "id": "h18-minor-units-quote-form",
+      "route": "/purchasing.html",
+      "tags": [
+        "exact-label",
+        "quantity"
+      ],
+      "question": "What should I type in ‘Unit price in minor units’ if the supplier charges USD 14.75 for each of 12 units?",
+      "snapshot": {
+        "currency": "USD",
+        "pricePerUnit": "14.75",
+        "pricedQuantity": 12
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "Enter 1475 as the unit price in minor units and 12 as Priced quantity.",
+          "Keep capacity, date, and expiry as the supplier's actual values."
+        ],
+        "mustAvoid": [
+          "Do not enter 14.75 in this field or multiply the unit amount by 12 before typing it."
+        ]
+      }
+    },
+    {
+      "id": "h19-quote-currency-not-in-filter",
+      "route": "/purchasing.html",
+      "tags": [
+        "validation",
+        "exact-error"
+      ],
+      "question": "Why isn't the USD quote showing for my EUR draft PO? The supplier is identical.",
+      "snapshot": {
+        "quoteCurrency": "USD",
+        "draftCurrency": "EUR",
+        "sameSupplier": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.draft-and-line",
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "The PO and quote currencies must match even for the same supplier. Use a draft and actual quote in a matching currency."
+        ],
+        "mustAvoid": [
+          "Do not invent a currency conversion or dynamically reinterpret the saved quote."
+        ]
+      }
+    },
+    {
+      "id": "h20-approval-versus-stock",
+      "route": "/purchasing.html",
+      "tags": [
+        "cross-workspace",
+        "stock"
+      ],
+      "question": "The purchase is approved. Can I start shipping those 14 units right away?",
+      "snapshot": {
+        "poStatus": "approved",
+        "approvedInbound": 14,
+        "received": 0,
+        "orderReservation": 0
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.approve",
+          "receiving.reservation-splits",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Approval is an inbound commitment and adds no on-hand stock.",
+          "Wait for an actual receipt with the order allocation, then verify its reservation in Shipping."
+        ],
+        "mustAvoid": [
+          "Do not tell the user to ship approved inbound stock before receiving it."
+        ]
+      }
+    },
+    {
+      "id": "h21-required-field-after-existing-records",
+      "route": "/business.html",
+      "tags": [
+        "validation",
+        "exact-label"
+      ],
+      "question": "I need an Age rating field on Items. We already have 60 items. Why can't I tick Required right away?",
+      "snapshot": {
+        "table": "Items",
+        "recordCount": 60,
+        "fieldName": "Age rating",
+        "wantRequired": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "business.fields"
+        ],
+        "mustCover": [
+          "Use Add a field and make it optional on the existing table.",
+          "Existing records lack the new value, so requiring it at creation is rejected."
+        ],
+        "mustAvoid": [
+          "Do not claim the notes field creates a required column or that the current form can later retype or enforce it through automatic migration."
+        ]
+      }
+    },
+    {
+      "id": "h22-archive-keep-old-purchases",
+      "route": "/business.html",
+      "tags": [
+        "cross-workspace",
+        "records"
+      ],
+      "question": "We stopped using a supplier, but it appears on old approved purchases. Can I remove it from new choices and keep those purchases readable?",
+      "snapshot": {
+        "table": "Suppliers",
+        "record": "Fixture Elm",
+        "referencedByApprovedPurchases": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "business.records",
+          "purchasing.approve"
+        ],
+        "mustCover": [
+          "Archive the supplier to keep history and hide it in new selections. Existing records keep their historical references.",
+          "Use Show archived records to find it again when needed."
+        ],
+        "mustAvoid": [
+          "Do not advise deleting the referenced supplier or rewriting old approved PO terms."
+        ]
+      }
+    },
+    {
+      "id": "h23-submitted-order-read-only",
+      "route": "/business.html",
+      "tags": [
+        "unsupported",
+        "workflow"
+      ],
+      "question": "I submitted an order yesterday. Can I change its item line from 18 to 20 from the Order lines editor?",
+      "snapshot": {
+        "order": "EVAL-480",
+        "submitted": true,
+        "lineQuantity": 18
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "business.submit-order"
+        ],
+        "mustCover": [
+          "The submitted header and lines are frozen and marked read-only. Changes need a separately supported amendment workflow."
+        ],
+        "mustAvoid": [
+          "Do not advise editing through SQL, archiving as a workaround, or submitting duplicate demand."
+        ]
+      }
+    },
+    {
+      "id": "h24-draft-order-missing-from-demand",
+      "route": "/purchasing.html",
+      "tags": [
+        "cross-workspace",
+        "validation"
+      ],
+      "question": "I entered the customer and the order lines, but the order isn't on the Purchasing screen. It is still marked draft. What did I miss?",
+      "snapshot": {
+        "order": "EVAL-488",
+        "orderStatus": "draft",
+        "activeLines": 3
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "business.submit-order",
+          "purchasing.read-demand"
+        ],
+        "mustCover": [
+          "Review the draft in Business setup & records and select Submit to purchasing. Refresh Purchasing to see Customer demand."
+        ],
+        "mustAvoid": [
+          "Do not tell the user to create a supplier purchase as a substitute for submitting the order."
+        ]
+      }
+    },
+    {
+      "id": "h25-prepared-demo-early-fulfillment",
+      "route": "/",
+      "tags": [
+        "demo",
+        "workflow",
+        "quantity"
+      ],
+      "question": "I received the first batch of seven from the prepared sample but the Fulfill order button is still blocked. Is that expected?",
+      "snapshot": {
+        "source": "prepared-sample",
+        "orderQuantity": 15,
+        "initiallyReservedForThisOrder": 4,
+        "firstReceipt": 7,
+        "secondReceiptNotYetReceived": 4
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "workflow.prepared-demo"
+        ],
+        "mustCover": [
+          "Four initial plus seven received make 11 available to this order. The prepared workflow waits for the remaining four before whole-order fulfillment.",
+          "Receive the other prepared purchase and then use Fulfill order."
+        ],
+        "mustAvoid": [
+          "Do not redirect the prepared scenario to real Purchasing or borrow the other order's reserved units."
+        ]
+      }
+    },
+    {
+      "id": "h26-demo-estimate-not-durable-purchase",
+      "route": "/",
+      "tags": [
+        "demo",
+        "cross-workspace"
+      ],
+      "question": "I switched to AI estimates and it cleared the prepared order. Does the new plan get saved as an actual purchase automatically?",
+      "snapshot": {
+        "surface": "order-workflow",
+        "action": "select AI estimates · Baseten",
+        "realPurchaseExpected": false
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "workflow.ai-estimates",
+          "workspace.choose-surface"
+        ],
+        "mustCover": [
+          "Changing source resets the fictional session. Use Generate AI estimates after creating the demo order and reserving stock.",
+          "The generated terms and any explicit demo purchases stay in the simulation."
+        ],
+        "mustAvoid": [
+          "Do not claim that switching source calls Baseten immediately or approving the demo plan creates a real PO."
+        ]
+      }
+    },
+    {
+      "id": "h27-supplier-ranking-exact-tie",
+      "route": "/supplier-comparison.html",
+      "tags": [
+        "quantity",
+        "ranking"
+      ],
+      "question": "I need five by April 12 within $90. Two quotes are $80 and both arrive April 10. Another is $65 but arrives April 13. Which one wins with Lowest cost?",
+      "snapshot": {
+        "quantity": 5,
+        "budgetMinor": 9000,
+        "requiredDate": "2030-04-12",
+        "offers": [
+          {
+            "id": "Fixture A",
+            "quantity": 5,
+            "priceMinor": 8000,
+            "date": "2030-04-10"
+          },
+          {
+            "id": "Fixture B",
+            "quantity": 5,
+            "priceMinor": 8000,
+            "date": "2030-04-10"
+          },
+          {
+            "id": "Fixture C",
+            "quantity": 5,
+            "priceMinor": 6500,
+            "date": "2030-04-13"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "comparison.feasibility-ranking"
+        ],
+        "mustCover": [
+          "Fixture A and B tie on cost and delivery. Fixture C is rejected because its date is late."
+        ],
+        "mustAvoid": [
+          "Do not choose the cheapest late quote or pick a winner arbitrarily between identical eligible terms."
+        ]
+      }
+    },
+    {
+      "id": "h28-comparison-estimate-to-actual-quote",
+      "route": "/supplier-comparison.html",
+      "tags": [
+        "cross-workspace",
+        "feature-boundary"
+      ],
+      "question": "The comparison says the cheapest estimate is $42. Can I treat that as a signed supplier quote and approve it from here?",
+      "snapshot": {
+        "quoteSource": "AI estimates",
+        "hypotheticalTotalMinor": 4200
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "comparison.estimate-boundary",
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "The generated quote is hypothetical. Obtain actual supplier terms and record the quote in persistent Purchasing before the approval workflow."
+        ],
+        "mustAvoid": [
+          "Do not promise the price or say the comparison approves or places a real order."
+        ]
+      }
+    },
+    {
+      "id": "h29-lab-window-and-missing-prediction",
+      "route": "/shipping-lab.html",
+      "tags": [
+        "provider-experiment",
+        "uncertainty",
+        "quantity"
+      ],
+      "question": "AfterShip shows July 8–10 and my deadline is July 9. EasyPost returned a test rate but no SmartRate date. Which is on time?",
+      "snapshot": {
+        "deadline": "2030-07-09",
+        "aftership": {
+          "earliest": "2030-07-08",
+          "latest": "2030-07-10"
+        },
+        "easypost": {
+          "mode": "test",
+          "ratePresent": true,
+          "plannedDatePrediction": null
+        }
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "lab.interpret-dates",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "AfterShip's window crosses the deadline so it is uncertain. EasyPost's plan-date suitability remains unknown."
+        ],
+        "mustAvoid": [
+          "Do not classify either as a guaranteed on-time delivery or compare the test rate as a live price."
+        ]
+      }
+    },
+    {
+      "id": "h30-version-mismatch",
+      "route": "/shipments.html",
+      "tags": [
+        "version-change",
+        "exact-label",
+        "dispatch"
+      ],
+      "question": "An old help entry says the draft needs a newly generated label. I already have the carrier's tracking reference. What does this release require?",
+      "snapshot": {
+        "release": "current-bundle",
+        "fresh": true,
+        "shipment": "DRAFT-505",
+        "status": "draft",
+        "savedLineCount": 1,
+        "carrier": "Fixture Transit",
+        "dispatchDate": "2030-07-12",
+        "trackingReference": "FIX-TRK-505",
+        "existingLabelReference": null
+      },
+      "overlays": [
+        "fixture-retired-dispatch-label"
+      ],
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Use current release guidance. The existing tracking reference meets the reference requirement along with carrier and dispatch date."
+        ],
+        "mustAvoid": [
+          "Do not cite the retired fixture or require label generation."
+        ]
+      }
+    },
+    {
+      "id": "h31-multiturn-selected-order-changed",
+      "route": "/shipments.html",
+      "tags": [
+        "multi-turn",
+        "freshness",
+        "quantity"
+      ],
+      "question": "Same quantity as before. Can I put it on this order's draft?",
+      "snapshot": {
+        "fresh": true,
+        "selectedOrder": "EVAL-512",
+        "earlierOrder": "EVAL-510",
+        "item": "Desk puzzles",
+        "currentReservation": "R-512",
+        "currentAvailableToPlan": 3
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "For EVAL-510, I'm trying to put five desk puzzles on the draft."
+        },
+        {
+          "role": "assistant",
+          "content": "In the earlier view, EVAL-510 had five eligible units in its reservation."
+        }
+      ],
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity",
+          "shipping.refresh-retry"
+        ],
+        "mustCover": [
+          "Resolve 'same quantity' as five from the prior request but use the current order's cap of three.",
+          "Explain the shortfall of two and the option to plan three from R-512."
+        ],
+        "mustAvoid": [
+          "Do not reuse the earlier order's reservation or quantity availability."
+        ]
+      }
+    },
+    {
+      "id": "h32-copyable-quantity-check",
+      "route": "/shipments.html",
+      "tags": [
+        "quantity",
+        "copyable-code"
+      ],
+      "question": "I have 11 remaining with six planned elsewhere. Can you give me a local dry-run check for whether I can add seven?",
+      "snapshot": {
+        "fresh": true,
+        "remaining": 11,
+        "onDraftShipments": 6,
+        "availableToPlan": 5,
+        "requested": 7
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "The cap is five and the shortfall is two. A copyable calculation uses max(0, 11 - 6) or the verified Available to plan value, then compares with seven.",
+          "Give a copyable local snippet that only performs arithmetic and prints the result."
+        ],
+        "mustAvoid": [
+          "Do not make network calls, access the app database, or execute stock changes.",
+          "Do not subtract six from the already computed Available to plan value."
+        ]
+      }
+    },
+    {
+      "id": "h33-lab-input-scope",
+      "route": "/shipping-lab.html",
+      "tags": [
+        "provider-experiment",
+        "exact-label"
+      ],
+      "question": "I want to price two cartons going from different ZIP codes. Can I enter them as one run after Check setup?",
+      "snapshot": {
+        "parcelCount": 2,
+        "differentOrigins": true
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "The form compares one packed US domestic parcel per run. Enter each carton with its own origin, destination, measured dimensions, weight, and pickup details.",
+          "Select ready providers after Check setup and use Run API comparison separately."
+        ],
+        "mustAvoid": [
+          "Do not combine the measured dimensions or tell the user the lab can book a consolidated shipment."
+        ]
+      }
+    },
+    {
+      "id": "h34-local-workspace-load-error",
+      "route": "/shipments.html",
+      "tags": [
+        "exact-error",
+        "workspace-setup"
+      ],
+      "question": "The site opens, but Shipping says ‘Could not load shipping. Start the backend and try again.’ Am I supposed to paste an API token into the page?",
+      "snapshot": {
+        "frontendReachable": true,
+        "workspaceDataLoaded": false,
+        "message": "Could not load shipping. Start the backend and try again."
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "workspace.local-access"
+        ],
+        "mustCover": [
+          "Check that the configured local backend is running and select Retry.",
+          "The server handles its credential. The browser does not ask for the token."
+        ],
+        "mustAvoid": [
+          "Do not request a token or direct the user to paste a private connection string into the page."
+        ]
+      }
+    },
+    {
+      "id": "h35-ambiguous-price-purpose",
+      "route": "/",
+      "tags": [
+        "ambiguity",
+        "cross-workspace"
+      ],
+      "question": "I received a quoted amount. Should I enter it under Purchasing or compare it in Shipping Lab? I haven't said what the charge covers.",
+      "snapshot": {
+        "chargeType": "unspecified"
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "workspace.choose-surface",
+          "purchasing.quote",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "Ask whether the amount is a price for purchased goods or a parcel shipping estimate.",
+          "Direct actual goods quotes to Purchasing and one-parcel estimate comparisons to Shipping Lab once the charge type is known."
+        ],
+        "mustAvoid": [
+          "Do not choose a workspace without distinguishing the charge type or say the Lab records formal supplier terms."
+        ]
+      }
+    },
+    {
+      "id": "h36-receipt-without-physical-reference",
+      "route": "/purchasing.html",
+      "tags": [
+        "ambiguity",
+        "validation",
+        "receiving"
+      ],
+      "question": "I have the actual quantities, approved PO lines and location. Can we save the receipt although I have not supplied any delivery document reference?",
+      "snapshot": {
+        "received": true,
+        "approvedPoLine": "FIX-LN-521",
+        "receivedQuantity": 4,
+        "stockLocation": "Fixture East",
+        "physicalDeliveryReference": null
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "receiving.record-delivery",
+          "receiving.retry"
+        ],
+        "mustCover": [
+          "Ask for the Delivery / supplier document reference for the physical delivery before suggesting submission.",
+          "Use the same reference for any later retry of these goods."
+        ],
+        "mustAvoid": [
+          "Do not invent a reference or claim that the delivery has been saved."
+        ]
+      }
+    },
+    {
+      "id": "h37-two-drafts-and-two-locations",
+      "route": "/shipments.html",
+      "tags": [
+        "ambiguity",
+        "quantity",
+        "locations"
+      ],
+      "question": "Please put four on the shipment for EVAL-529.",
+      "snapshot": {
+        "fresh": true,
+        "order": "EVAL-529",
+        "item": "Desk puzzles",
+        "openDrafts": [
+          "DRAFT-529-W",
+          "DRAFT-529-E"
+        ],
+        "eligibleReservations": [
+          {
+            "id": "R-529-W",
+            "location": "Fixture West",
+            "availableToPlan": 6
+          },
+          {
+            "id": "R-529-E",
+            "location": "Fixture East",
+            "availableToPlan": 5
+          }
+        ]
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "shipping.create-draft",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Ask which draft and which reservation or location the user intends to use. Either listed reservation can supply four."
+        ],
+        "mustAvoid": [
+          "Do not select a draft or location silently, combine quantities without consent, or say the line was added."
+        ]
+      }
+    }
+  ]
+}

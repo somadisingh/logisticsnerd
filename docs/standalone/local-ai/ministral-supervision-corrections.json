@@ -1,0 +1,408 @@
+{
+  "ex-dock-document-guide": {
+    "answer": "Record this distinct four-unit delivery once against approved line LP-36. The current outstanding quantity is seven.",
+    "steps": [
+      "In Receive a whole delivery, enter DR-112 as the delivery reference and 2036-02-10 as the received date.",
+      "Choose LP-36 and Bay A, enter 4, and review any applicable reservation splits.",
+      "Select Record delivery and reservations once. Check the saved receipt and updated amount outstanding."
+    ],
+    "sourceIds": [
+      "receiving.record-delivery",
+      "purchasing.progress"
+    ]
+  },
+  "ex-dock-document-refresh": {
+    "answer": "First reconcile DR-134 on PX-14. Closing the page loses the original in-memory key. Keep the real delivery reference and original values.",
+    "steps": [
+      "Read Purchase progress for PX-14. Its totals help explain line activity but cannot identify this crate.",
+      "Verify the outcome of the exact DR-134 receipt through the authorized record or workflow. Leave it unsubmitted while unresolved.",
+      "If verification establishes that it needs recording, preserve DR-134 for the same goods and restore the original details."
+    ],
+    "sourceIds": [
+      "receiving.retry",
+      "purchasing.progress"
+    ]
+  },
+  "ex-dock-document-unsupported": {
+    "answer": "Purchasing requires the real physical delivery reference. Keep DR-208 for these goods and use a different real reference only for a distinct delivery.",
+    "steps": [
+      "Reconcile the original DR-208 receipt before any further submission. Purchase progress shows aggregate units."
+    ],
+    "sourceIds": [
+      "receiving.record-delivery",
+      "receiving.retry",
+      "purchasing.progress"
+    ]
+  },
+  "ex-carrier-reference-guide": {
+    "answer": "LBL-905 is sufficient as the label reference for SH-74.",
+    "steps": [
+      "Open SH-74 and review its saved lines and dispatch impact.",
+      "Set Carrier to Harbor Express and Dispatch date to 2036-04-12. Enter LBL-905 in Label reference and leave Tracking reference empty.",
+      "Dispatch once and verify the saved status, stock movement and updated availability."
+    ],
+    "sourceIds": [
+      "shipping.dispatch",
+      "shipping.refresh-retry"
+    ]
+  },
+  "ex-carrier-reference-refresh": {
+    "answer": "SH-120 acknowledged the dispatch before the view failed. Verify the saved result first and preserve LBL-120 and the original form values.",
+    "steps": [
+      "Refresh Shipping and check SH-120's status, movement trace and Available to plan.",
+      "If refresh fails again and a matching retry is needed, use unchanged data only with the original session and retained key.",
+      "Keep a different label out of the original dispatch request."
+    ],
+    "sourceIds": [
+      "shipping.dispatch",
+      "shipping.refresh-retry"
+    ]
+  },
+  "ex-reservation-location-choice-guide": {
+    "answer": "Add two from the Hill store reservation R-536 to SD-89. Available to plan is five.",
+    "steps": [
+      "Open OR-89 and select SD-89. Confirm R-536 is eligible and absent from its saved lines.",
+      "Under Add reserved items, choose R-536 and enter 2. Select Add shipment line.",
+      "Verify the saved line and remaining availability. Draft planning does not move stock."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "shipping.plan-quantity"
+    ]
+  },
+  "ex-reservation-location-choice-refresh": {
+    "answer": "Reselect OR-84. The failed switch restored OR-39, so the six shown cannot establish OR-84's capacity.",
+    "steps": [
+      "Wait for OR-84 to load and confirm its reservations and current Available to plan.",
+      "Use the newly confirmed quantity before advising a draft line."
+    ],
+    "sourceIds": [
+      "shipping.refresh-retry",
+      "shipping.plan-quantity"
+    ]
+  },
+  "ex-copyable-cap-guide": {
+    "answer": "RS-92 can take six of the nine requested units. Three are short. The displayed cap already accounts for the two units committed on drafts.\n```python\ncap = 6\nrequested = 9\nprint(min(cap, requested), max(0, requested - cap))\n```",
+    "steps": [
+      "Use the first output as the eligible quantity and the second as the shortfall. This check does not write to a draft."
+    ],
+    "sourceIds": [
+      "shipping.plan-quantity"
+    ]
+  },
+  "ex-quote-charge-kind-guide": {
+    "answer": "In Record a supplier quote, choose Fieldwell and the jar. Enter 346 minor units for the confirmed USD 3.46 per jar.",
+    "steps": [
+      "Enter 12 priced, 8 available and USD. Keep priced quantity and available capacity separate.",
+      "Enter expected delivery 2036-05-19 and expiry 2036-05-12 14:30 local. Verify the terms and save one quote version.",
+      "If using the quote on a purchase later, verify the quantity fits the eight available; the priced quantity of 12 does not establish purchasing capacity."
+    ],
+    "sourceIds": [
+      "purchasing.quote",
+      "purchasing.draft-and-line"
+    ],
+    "appendGuideIds": [
+      "purchasing.draft-and-line"
+    ]
+  },
+  "ex-quote-charge-kind-clarify": {
+    "answer": "Is GBP 37.50 a supplier price per item, a total for a lot, or a transport charge? Confirm its basis before entering a unit price.",
+    "steps": [],
+    "sourceIds": [
+      "purchasing.quote",
+      "comparison.estimate-boundary"
+    ]
+  },
+  "ex-quote-charge-kind-refresh": {
+    "answer": "Reconcile the uncertain quote save. The old version V-3 cannot establish the latest terms.",
+    "steps": [
+      "Refresh Purchasing and check whether the intended version appears in Available quote versions before saving another.",
+      "Confirm the intended version and expiry against the actual supplier terms before relying on them.",
+      "Keep the original form values while the save outcome remains unresolved."
+    ],
+    "sourceIds": [
+      "purchasing.quote"
+    ]
+  },
+  "ex-two-carrier-planning-guide": {
+    "answer": "Plan ten eligible units from RS-43 under OR-43 for Alder Parcel. The other four are still inbound.",
+    "steps": [
+      "Create the first draft under OR-43, add ten from RS-43 and review its saved line.",
+      "After physical receipt and reservation, check eligibility for those four and create a separate draft under OR-43.",
+      "At dispatch, enter Alder Parcel for the first draft and Kestrel for the second. Review each impact, date and existing tracking or label reference.",
+      "Dispatch each ready draft once and verify its own status and movement."
+    ],
+    "sourceIds": [
+      "shipping.split-and-carriers",
+      "shipping.plan-quantity",
+      "shipping.dispatch"
+    ]
+  },
+  "ex-physical-portion-guide": {
+    "answer": "Record one nine-unit physical portion under DC-801. Reserve four and three inside it, leaving two free.",
+    "steps": [
+      "Enter DC-801, 2036-06-08, approved line PL-601 and Rack H. Enter 9 as the physical quantity.",
+      "Enter split rows 24,91,4 and 25,93,3 on separate lines. Check both allocation limits and the total within nine.",
+      "Submit once, then verify the nine received, seven reserved and two free."
+    ],
+    "sourceIds": [
+      "receiving.record-delivery",
+      "receiving.reservation-splits",
+      "purchasing.progress"
+    ]
+  },
+  "ex-physical-portion-refresh": {
+    "answer": "Preserve DC-914 and the exact original inputs. Reconcile whether the nine-unit receipt saved before any retry.",
+    "steps": [
+      "Record the original form values before reading PX-94 in Purchase progress. The totals cannot identify DC-914.",
+      "Verify the outcome of DC-914 specifically. If it remains uncertain, stop before another submission.",
+      "If a matching retry is appropriate, restore the identical inputs in the original session and confirm the retained request key."
+    ],
+    "sourceIds": [
+      "receiving.retry",
+      "purchasing.progress"
+    ]
+  },
+  "ex-approved-inbound-boundary-guide": {
+    "answer": "Six units are available to plan from R-625 under OR-624. Keep the 19 approved inbound units out of the draft.",
+    "steps": [
+      "Confirm OR-624 and R-625's eligible quantity in Shipping. Create or choose a draft and add six from R-625.",
+      "Verify the saved line. Record the goods when they physically arrive and reserve them before planning any of the inbound quantity."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "purchasing.read-demand",
+      "receiving.record-delivery"
+    ]
+  },
+  "ex-draft-line-handling-refresh": {
+    "answer": "Refresh SD-529 and verify whether the three-unit line from RS-844 was saved before adding another line.",
+    "steps": [
+      "Check the saved lines and current reservation availability. Preserve the original input while the outcome is uncertain.",
+      "Only consider a matching retry after reconciliation, with unchanged inputs and a confirmed retained key in the same session."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "shipping.refresh-retry"
+    ]
+  },
+  "ex-delivery-history-guide": {
+    "answer": "Record the confirmed late Failed delivery scan in Delivery history. Delivered stays final and inventory stays as it was after dispatch.",
+    "steps": [
+      "Open SH-129 and choose Record a carrier update.",
+      "Select Failed delivery, enter 2036-05-01 at 09:15 and save once.",
+      "Verify that the scan appears in Delivery history and the shipment remains Delivered."
+    ],
+    "sourceIds": [
+      "shipping.delivery-events"
+    ]
+  },
+  "ex-delivery-history-refresh": {
+    "answer": "Reconcile the original Exception on SH-152 before submitting another update.",
+    "steps": [
+      "Refresh SH-152 and look for the same event type and actual local time in Delivery history.",
+      "Keep the original event inputs. If the outcome is unresolved, stop before resubmitting. Carrier updates leave inventory unchanged."
+    ],
+    "sourceIds": [
+      "shipping.delivery-events",
+      "shipping.refresh-retry"
+    ]
+  },
+  "ex-terms-verification-guide": {
+    "answer": "Use current quote Q-514 for the matching EUR draft PX-101.",
+    "steps": [
+      "In Add a purchase line, select PX-101 and Q-514. Verify supplier, EUR and expiry at 2036-07-07 17:00 local.",
+      "Review the prefilled nine against the 12 available and confirm the actual quantity before selecting Add line.",
+      "Verify the saved line and allocate it to demand before approval."
+    ],
+    "sourceIds": [
+      "purchasing.draft-and-line",
+      "purchasing.quote",
+      "purchasing.approve"
+    ]
+  },
+  "ex-terms-verification-refresh": {
+    "answer": "Refresh PX-538 before approval and reconcile which quote version the line actually uses.",
+    "steps": [
+      "Review the live draft and verify the quote actually linked to the line before relying on the terms.",
+      "Confirm expiry and the linked version through the authorized workflow. Pause approval if either stays uncertain."
+    ],
+    "sourceIds": [
+      "purchasing.draft-and-line",
+      "purchasing.quote",
+      "purchasing.approve"
+    ]
+  },
+  "ex-draft-allocation-unsupported": {
+    "answer": "The Purchasing browser has no force-add control for DL-810. The existing Amber allocation filters it out when Canopy is selected.",
+    "steps": [
+      "Review the existing allocation under Amber. The backend can represent split sourcing, which the prepared Order workflow demonstrates separately."
+    ],
+    "sourceIds": [
+      "purchasing.allocate"
+    ]
+  },
+  "ex-warehouse-vs-order-clarify": {
+    "answer": "Are you checking free stock at a warehouse or Available to plan for a customer order?",
+    "steps": [],
+    "sourceIds": [
+      "stock.by-location",
+      "shipping.plan-quantity"
+    ]
+  },
+  "ex-partial-delivery-progress-refresh": {
+    "answer": "The receipt using SL-821 was acknowledged. Refresh Purchasing to verify the saved result before making any other receipt.",
+    "steps": [
+      "Read Purchase progress for PX-812 and look for the expected line changes. Aggregate counts cannot establish the identity of a specific delivery.",
+      "Preserve SL-821 and reconcile it against the saved receipt. Keep the same physical receipt unsubmitted because it was acknowledged."
+    ],
+    "sourceIds": [
+      "purchasing.progress",
+      "receiving.retry"
+    ]
+  },
+  "ex-single-reservation-and-commitments-guide": {
+    "answer": "Seven fits RR-6's cap of seven. The displayed cap already accounts for five committed units.\n```python\ncap = 7\nrequested = 7\nprint(min(cap, requested), max(0, requested - cap))\n```",
+    "steps": [
+      "Choose the correct order and a draft where RR-6 has no saved line, then confirm its live cap.",
+      "Select RR-6, enter seven and add the line. Verify the quantity saved on the intended draft."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "shipping.plan-quantity"
+    ],
+    "question": "Reservation RR-6 shows Remaining 12, On draft shipments 5 and Available to plan 7. I want seven. Is it within the cap? Include the supplied Python check.",
+    "code": true
+  },
+  "ex-timing-and-visible-values-guide": {
+    "answer": "Save a new Tern quote version for the revised terms and preserve Q-59 as history.",
+    "steps": [
+      "In Record a supplier quote, choose Tern and confirm the applicable item.",
+      "Enter 15 priced, 15 available, 610 unit minor, USD, 2036-10-20 delivery and 2036-10-14 16:15 local expiry.",
+      "Verify the fields and save once. Check the new version; existing lines keep their own saved linkage."
+    ],
+    "sourceIds": [
+      "purchasing.quote",
+      "purchasing.approve"
+    ]
+  },
+  "ex-timing-and-visible-values-refresh": {
+    "answer": "Refresh PX-660 and verify which quote version is actually linked before approval.",
+    "steps": [
+      "Identify the version used by the draft. Saving a new quote version does not relink an existing purchase line.",
+      "Confirm current supplier terms and expiry through the authorized workflow. Pause approval while the version or expiry is uncertain."
+    ],
+    "sourceIds": [
+      "purchasing.quote",
+      "purchasing.approve"
+    ]
+  },
+  "ex-val-distinct-lines-one-draft-guide": {
+    "answer": "Both reserved items can share one Elk Postal draft for V-011.",
+    "steps": [
+      "Open V-011 and create or select the intended draft. Verify both reservations are eligible.",
+      "Add two from V-R1 and four from V-R2 as distinct lines.",
+      "Review both saved lines before dispatch. Dispatch still requires its date and an existing tracking or label reference."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "shipping.split-and-carriers"
+    ]
+  },
+  "ex-val-remaining-vs-commitment-guide": {
+    "answer": "Zero new units fit. All eight remaining units are already committed on drafts.\n```python\ncap = 0\nrequested = 4\nprint(min(cap, requested), max(0, requested - cap))\n```",
+    "steps": [
+      "Read Available to plan as zero. The code prints zero eligible and four short, so leave the new line unsubmitted."
+    ],
+    "sourceIds": [
+      "shipping.plan-quantity"
+    ],
+    "question": "All eight remaining units are committed on drafts. Do four more units fit? Include the supplied Python check.",
+    "requested": 4,
+    "code": true
+  },
+  "ex-val-report-view-guide": {
+    "answer": "Use Purchase progress to read what arrived on VB-640.",
+    "steps": [
+      "Select VB-640 and choose Read progress.",
+      "Read Ordered, Received, and Outstanding for each line. These are read-only totals."
+    ],
+    "sourceIds": [
+      "purchasing.progress"
+    ]
+  },
+  "ex-val-receive-unallocated-guide": {
+    "answer": "Yes. Receive three units as free inventory with no reservation splits.",
+    "steps": [
+      "In Receive a whole delivery, enter V-DOC8 and 2036-11-04. Select VP-82 and Dry rack, and enter 3 within the four outstanding.",
+      "Leave Reservation splits empty and record the physical receipt once. Check the saved receipt and free stock."
+    ],
+    "sourceIds": [
+      "receiving.record-delivery",
+      "receiving.reservation-splits"
+    ]
+  },
+  "ex-val-why-customer-filtered-guide": {
+    "answer": "The browser filters V-DL9 when Flint is selected because Vista already holds an allocation to that demand line.",
+    "steps": [
+      "Review the existing allocation under Vista. The backend can represent split sourcing, which the prepared Order workflow demonstrates separately."
+    ],
+    "sourceIds": [
+      "purchasing.allocate"
+    ]
+  },
+  "ex-val-carrier-reference-kind-clarify": {
+    "answer": "What did the carrier issue B17 as: a tracking reference, a label reference, or an internal booking number? Shipping needs an existing tracking or label reference.",
+    "steps": [],
+    "sourceIds": [
+      "shipping.dispatch"
+    ]
+  },
+  "ex-val-quote-total-basis-clarify": {
+    "answer": "What confirmed unit price did the vendor quote for the items in the EUR 91 lot? The lot total alone cannot fill the unit-price field.",
+    "steps": [],
+    "sourceIds": [
+      "purchasing.quote"
+    ]
+  },
+  "ex-val-uncertain-new-customer-submit-refresh": {
+    "answer": "Refresh V-O53 and check whether demand already exists before changing or submitting the order again.",
+    "steps": [
+      "Verify its current status and the visible demand. Preserve the original input while the submission remains unresolved."
+    ],
+    "sourceIds": [
+      "business.submit-order",
+      "workspace.local-access"
+    ]
+  },
+  "ex-val-quote-write-known-success-refresh": {
+    "answer": "The quote save was acknowledged. Refresh Purchasing and check its saved result before any other quote entry.",
+    "steps": [
+      "Find the intended version in Available quote versions. Confirm the expiry against the actual supplier terms if it is needed."
+    ],
+    "sourceIds": [
+      "purchasing.quote",
+      "workspace.local-access"
+    ]
+  },
+  "ex-val-previous-shipment-selection-refresh": {
+    "answer": "Reselect V-O81 and wait for its current reservation view. The failed switch restored V-O80.",
+    "steps": [
+      "Confirm V-O81 is the loaded order and read its current Available to plan before using a quantity. The old seven is for the prior view."
+    ],
+    "sourceIds": [
+      "shipping.create-draft",
+      "shipping.refresh-retry"
+    ]
+  },
+  "ex-val-force-reused-delivery-identity-unsupported": {
+    "answer": "Keep V-SL1 for the same pallet. Changing the fields cannot establish a separate delivery or a matching retry.",
+    "steps": [
+      "Reconcile the exact original receipt before submitting again. Use a new real reference only for a distinct physical delivery."
+    ],
+    "sourceIds": [
+      "receiving.retry",
+      "receiving.record-delivery"
+    ]
+  }
+}

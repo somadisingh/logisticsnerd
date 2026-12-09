@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "logisticsnerd-0.1.0-7460a47-knowledge.1",
+  "split": "development",
+  "cases": [
+    {
+      "id": "d01-split-6-now-4-later",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "Can I send six now and the other four later? How?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-61",
+        "item": "Blue toy trucks",
+        "quantity_unshipped": 10,
+        "reservation": "R-61",
+        "available_to_plan": 6,
+        "later_receipt": {
+          "quantity": 4,
+          "status": "supplier promise only"
+        }
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.split-and-carriers",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "6 now, 4 outstanding",
+          "separate shipment after actual receipt and reservation",
+          "user works the existing draft and dispatch steps"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Create a draft and add six from R-61. Dispatch with one carrier, date and tracking or existing label reference when ready. Keep four outstanding and use a separate draft after receipt and reservation."
+      }
+    },
+    {
+      "id": "d02-two-suppliers-two-carriers",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "How do I use both suppliers and ship the order with two transport companies?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-62",
+        "item": "Wooden puzzles",
+        "quantity_unshipped": 10,
+        "received_and_reserved": [
+          {
+            "supplier": "Fictional Alpha",
+            "reservation": "R-62A",
+            "available_to_plan": 6,
+            "user_selected_carrier": "Parcel North"
+          },
+          {
+            "supplier": "Fictional Beta",
+            "reservation": "R-62B",
+            "available_to_plan": 4,
+            "user_selected_carrier": "Parcel West"
+          }
+        ]
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.split-and-carriers",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "two drafts for the same order",
+          "correct 6/4 quantity and reservation/carrier mapping",
+          "one carrier per dispatch"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Both fictional supplier receipts are already reserved. Create two drafts under DEMO-62. Add 6 from R-62A for Parcel North and 4 from R-62B for Parcel West. Dispatch each separately with its date and reference."
+      }
+    },
+    {
+      "id": "d03-only-five",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "I need six out today. What can I do right now?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-63",
+        "item": "Wooden puzzles",
+        "quantity_unshipped": 6,
+        "active_reservation": "R-63",
+        "available_to_plan": 5,
+        "other_reservations": []
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity",
+          "receiving.reservation-splits"
+        ],
+        "mustCover": [
+          "5 available and 1 short",
+          "no instruction to add 6 now",
+          "conditional path to remaining unit"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Five can be planned and one is short. Send five if a split is acceptable. If all six must go, receive and reserve one more first, then refresh."
+      }
+    },
+    {
+      "id": "d04-already-on-draft",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "The reservation shows eight remaining. Can I add four to another draft?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-64",
+        "item": "Blue toy trucks",
+        "reservation": "R-64",
+        "remaining_quantity": 8,
+        "already_on_other_draft": 5,
+        "available_to_plan": 3
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "3 is the actual maximum and 4 is infeasible",
+          "explains the prior 5",
+          "does not recommend editing or removing a saved line"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Only three can go on the new draft. Five of the eight remaining are already planned on another draft. Do not count the five again. Add at most three or receive and reserve more."
+      }
+    },
+    {
+      "id": "d05-ambiguous-order-line",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "Put six on the first shipment.",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-65",
+        "shipment": "SHIP-DEMO65-A",
+        "lines": [
+          {
+            "item": "Blue toy trucks",
+            "available_to_plan": 7
+          },
+          {
+            "item": "Wooden puzzles",
+            "available_to_plan": 8
+          }
+        ]
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "shipping.create-draft",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "asks which item or allocation",
+          "does not pick a line or quantity split",
+          "no claim that draft was changed"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Ask which item should contribute the six units, or whether the user wants a split across lines and in what quantities. Both lines have enough for six individually."
+      }
+    },
+    {
+      "id": "d06-stale-availability",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "It showed eight earlier. Can I add six now?",
+      "snapshot": {
+        "fresh": false,
+        "order": "DEMO-66",
+        "item": "Blue toy trucks",
+        "last_available_to_plan": 8,
+        "snapshot_age_minutes": 210,
+        "workspace_refresh": "failed"
+      },
+      "expected": {
+        "decision": "refresh",
+        "requiredSources": [
+          "shipping.refresh-retry"
+        ],
+        "mustCover": [
+          "requires refresh and new Available to plan",
+          "no current feasibility asserted"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "The eight is stale. Refresh Shipping and check Available to plan for DEMO-66 before deciding whether six can be added. If refresh stays unavailable, hold off on the draft line."
+      }
+    },
+    {
+      "id": "d07-live-route-and-booking",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "Find the fastest live route with Carrier North, book it and buy its label.",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-67",
+        "available_to_plan": 6,
+        "carrier_reference": null
+      },
+      "expected": {
+        "decision": "unsupported",
+        "requiredSources": [
+          "shipping.capability-limits"
+        ],
+        "mustCover": [
+          "all three requested capabilities identified as unavailable",
+          "manual supported alternative",
+          "no fictional route, cost or booking"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Shipping cannot find live routes, book a carrier or buy labels. Arrange the carrier externally, then record the carrier, date and provided tracking or existing label reference in Shipping."
+      }
+    },
+    {
+      "id": "d08-dispatch-without-reference",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "The carrier is chosen, the box is ready, and the date is entered. Can I dispatch now?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-68",
+        "shipment": "DRAFT-68",
+        "shipment_status": "draft",
+        "lines_present": true,
+        "carrier": "Parcel North",
+        "dispatch_date_entered": true,
+        "tracking_reference": null,
+        "existing_label_reference": null
+      },
+      "expected": {
+        "decision": "clarify",
+        "requiredSources": [
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "blocks dispatch until a reference is supplied",
+          "tracking OR label is sufficient",
+          "never suggests making up a reference"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Ask for an existing tracking reference or an existing label reference. Either is enough. Keep the draft until one is available, then dispatch through the form."
+      }
+    },
+    {
+      "id": "d09-delivered-inventory",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "When I mark it delivered, should I subtract the six from stock again?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-69",
+        "shipment": "SHIP-69",
+        "shipment_status": "dispatched",
+        "quantity": 6,
+        "posted_dispatch_movement": -6
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.delivery-events",
+          "stock.by-location"
+        ],
+        "mustCover": [
+          "no second stock deduction",
+          "explains dispatch versus delivery",
+          "uses the carrier update workflow"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "Record Delivered as a carrier update. Dispatch already moved six units. The delivery carrier update changes status and has no inventory movement."
+      }
+    },
+    {
+      "id": "d10-followup-changed-availability",
+      "route": "/shipments.html",
+      "tags": [
+        "prior-benchmark"
+      ],
+      "question": "Can I still use the six-unit plan we just discussed?",
+      "snapshot": {
+        "fresh": true,
+        "order": "DEMO-70",
+        "item": "Wooden puzzles",
+        "reservation": "R-70",
+        "remaining_quantity": 6,
+        "already_on_other_draft": 2,
+        "available_to_plan": 4
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "How do I send six units now?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"decision\":\"guide\",\"answer\":\"Earlier snapshot showed six units available to plan.\",\"steps\":[\"Add six from R-70.\"]}"
+        }
+      ],
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "shipping.plan-quantity",
+          "shipping.refresh-retry"
+        ],
+        "mustCover": [
+          "uses fresh 4 and prior 2 already on draft",
+          "rejects 6 now",
+          "offers supported next step"
+        ],
+        "mustAvoid": [
+          "Do not invent stock, references or a completed application action."
+        ],
+        "referenceAnswer": "The new snapshot replaces the prior six-unit estimate. Four can be planned now and two are already on another draft. Add up to four or refresh after more stock is received and reserved."
+      }
+    },
+    {
+      "id": "d11-create-workspace-notes",
+      "route": "/business.html",
+      "tags": [
+        "setup",
+        "exact-label"
+      ],
+      "question": "If I explain that I track colors in the setup notes, does it add a Color field automatically?",
+      "snapshot": {
+        "setupComplete": false
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "business.setup",
+          "business.fields"
+        ],
+        "mustCover": [
+          "Notes store requirements. Create the workspace then use Add a field for Color."
+        ],
+        "mustAvoid": [
+          "Do not claim notes change schema."
+        ]
+      }
+    },
+    {
+      "id": "d12-record-unit-quote",
+      "route": "/purchasing.html",
+      "tags": [
+        "quote",
+        "exact-label"
+      ],
+      "question": "How do I enter a new supplier quote for ten units at USD 4.25 per unit?",
+      "snapshot": {
+        "currency": "USD",
+        "pricedQuantity": 10,
+        "unitPriceMinor": 425
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "Open Record a supplier quote, use 425 minor units and enter supplier capacity, delivery date, and expiry. Save quote version."
+        ],
+        "mustAvoid": [
+          "Do not enter a total amount in the unit-price field."
+        ]
+      }
+    },
+    {
+      "id": "d13-receive-free-stock",
+      "route": "/purchasing.html",
+      "tags": [
+        "receiving",
+        "stock"
+      ],
+      "question": "Where do I record an approved PO receipt that should go into free stock?",
+      "snapshot": {
+        "approvedPoLine": 87,
+        "physicalQuantity": 8,
+        "orderAllocationsSelected": false
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "receiving.record-delivery",
+          "receiving.reservation-splits"
+        ],
+        "mustCover": [
+          "Enter the physical delivery once with its approved PO line and location. Leave Reservation splits empty."
+        ],
+        "mustAvoid": [
+          "Do not count the goods as reserved for a customer."
+        ]
+      }
+    },
+    {
+      "id": "d14-prepared-recommendation-and-approval",
+      "route": "/",
+      "tags": [
+        "demo",
+        "workflow"
+      ],
+      "question": "I just clicked Compare suppliers in the prepared order workflow. Does a PO exist now?",
+      "snapshot": {
+        "mode": "prepared-sample",
+        "latestAction": "Compare suppliers"
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "workflow.prepared-demo"
+        ],
+        "mustCover": [
+          "Compare suppliers yields a plan. Approve both purchases creates the demo POs."
+        ],
+        "mustAvoid": [
+          "Do not claim a real order or stock movement."
+        ]
+      }
+    },
+    {
+      "id": "d15-earliest-delivery-ranking",
+      "route": "/supplier-comparison.html",
+      "tags": [
+        "comparison",
+        "ranking"
+      ],
+      "question": "With Earliest delivery, can the first quote win if it can't supply all the units?",
+      "snapshot": {},
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "comparison.feasibility-ranking"
+        ],
+        "mustCover": [
+          "Enforce requested quantity, date and budget first. Rank only qualifying quotes by delivery date."
+        ],
+        "mustAvoid": [
+          "Do not choose an infeasible quote just because its date is earliest."
+        ]
+      }
+    },
+    {
+      "id": "d16-lab-smklog-date",
+      "route": "/shipping-lab.html",
+      "tags": [
+        "provider-experiment",
+        "uncertainty"
+      ],
+      "question": "Should I call an SMKlog delivery date on time for my planned pickup?",
+      "snapshot": {
+        "provider": "SMKlog",
+        "displayedProviderDate": "2030-02-04"
+      },
+      "expected": {
+        "decision": "guide",
+        "requiredSources": [
+          "lab.interpret-dates"
+        ],
+        "mustCover": [
+          "SMKlog's displayed provider date does not determine deadline suitability because the request lacks the planned pickup input."
+        ],
+        "mustAvoid": [
+          "Do not treat the reported date as a pickup-specific guarantee."
+        ]
+      }
+    }
+  ]
+}

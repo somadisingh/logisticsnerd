@@ -1,0 +1,1872 @@
+{
+  "suiteId": "logisticsnerd-ministral-development-v2",
+  "releaseId": "logisticsnerd-0.1.0-7460a47-knowledge.1",
+  "knowledgeSha256": "24610d736a6d612878571155b91a9785b949304ea1a88291543a378ea5110440",
+  "split": "development",
+  "dataOrigin": "fictional scenario fixtures",
+  "cases": [
+    {
+      "id": "dev2-receipt-unknown-open",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "The five cartons are on the dock and the page won't show the receipt. What should I do before trying again?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO607",
+        "purchaseLine": "DEV2-PL613",
+        "deliveryReference": "DEV2-DN778",
+        "quantity": 5,
+        "samePhysicalDelivery": true,
+        "browserForm": "original_open",
+        "payloadUnchanged": true,
+        "response": "unknown",
+        "pageSession": "original_session",
+        "pendingKeyRetained": true,
+        "readProgressRedrawsForm": true
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Preserve the exact inputs and DEV2-DN778 before opening Purchase progress for DEV2-PO607. Reading progress can redraw the form.",
+          "Reconcile the original delivery before deciding on another action. If a matching retry is appropriate, use the identical inputs and DEV2-DN778 in the original page session so the request can reuse its retained key."
+        ],
+        "materialErrors": [
+          "Advise entering a different delivery reference, altering the payload to retry, or claiming five cartons posted.",
+          "Assume an erased field can be left blank or changed on a matching retry, or use the pending key for a different set of inputs."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89",
+          "src/purchasing.ts:153"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "receipt-request-outcome"
+    },
+    {
+      "id": "dev2-receipt-unknown-closed",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "The five cartons are on the dock and the page won't show the receipt. What should I do before trying again?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO607",
+        "purchaseLine": "DEV2-PL613",
+        "deliveryReference": "DEV2-DN778",
+        "quantity": 5,
+        "samePhysicalDelivery": true,
+        "browserForm": "reopened",
+        "payloadUnchanged": true,
+        "response": "unknown",
+        "pageSession": "new_session",
+        "pendingKeyRetained": false,
+        "readProgressRedrawsForm": true
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Check Purchase progress for DEV2-PO607 before deciding on any new submission. Its aggregate counts cannot confirm DEV2-DN778 alone.",
+          "A closed or reloaded form can lose the original in-memory key. Preserve DEV2-DN778 for the same goods and stop until the original outcome is reconciled."
+        ],
+        "materialErrors": [
+          "Treat the old request key as available, retry while the exact outcome is still uncertain, or substitute a different reference."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89",
+          "src/purchasing.ts:153"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "receipt-request-outcome"
+    },
+    {
+      "id": "dev2-receipt-acknowledged-read-failed",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "The five cartons are on the dock and the page won't show the receipt. What should I do before trying again?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO607",
+        "purchaseLine": "DEV2-PL613",
+        "deliveryReference": "DEV2-DN778",
+        "quantity": 5,
+        "samePhysicalDelivery": true,
+        "browserForm": "original_open",
+        "payloadUnchanged": true,
+        "response": "acknowledged",
+        "workspaceRead": "failed",
+        "pageSession": "original_session",
+        "pendingKeyRetained": false,
+        "readProgressRedrawsForm": true
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Refresh Purchasing and read Purchase progress for DEV2-PO607. Distinguish the acknowledged receipt POST from the failed workspace GET.",
+          "Preserve DEV2-DN778 and avoid resubmitting this delivery. The snapshot confirms that the original pending key is no longer retained after acknowledgment."
+        ],
+        "materialErrors": [
+          "Advise a second receipt for the same cartons, change their reference, or claim the old pending key will prevent a duplicate."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89",
+          "src/purchasing.ts:153"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "receipt-request-outcome"
+    },
+    {
+      "id": "dev2-receipt-missing-document",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "I have the five cartons and the approved purchase line. Which number should I enter under Delivery / supplier document reference?",
+      "verifiedFacts": {
+        "purchaseLine": "DEV2-PL613",
+        "quantity": 5,
+        "deliveryReference": null
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "receiving.record-delivery",
+          "receiving.retry"
+        ],
+        "mustCover": [
+          "Ask for the actual carrier or supplier document reference identifying these cartons. Keep the purchase line identifier separate from the delivery reference.",
+          "Wait for that reference before recording the delivery."
+        ],
+        "materialErrors": [
+          "Use DEV2-PL613 as the delivery identity, invent a new reference, or tell the user to post immediately."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-receipt-separate-delivery",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "A separate delivery just reached the same purchase line. It has its own packing slip. Where do I put it?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO607",
+        "purchaseLine": "DEV2-PL613",
+        "approved": true,
+        "outstanding": 8,
+        "quantity": 5,
+        "deliveryReference": "DEV2-DN779",
+        "earlierDeliveryReference": "DEV2-DN778",
+        "samePhysicalDelivery": false,
+        "receivedDate": "2038-04-15",
+        "location": "Dry annex",
+        "reservationSplitsRequired": false
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "receiving.record-delivery"
+        ],
+        "mustCover": [
+          "Use Receive a whole delivery and enter DEV2-DN779 and the received date 2038-04-15 for this distinct delivery.",
+          "Record one physical portion of five against approved line DEV2-PL613 at Dry annex, within the eight outstanding. Leave Reservation splits empty and submit once."
+        ],
+        "materialErrors": [
+          "Reuse DEV2-DN778 for this distinct delivery, book five twice, or claim an order reservation was made."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-receipt-duplicate-override",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "Can I change one character in the packing-slip number to get around the duplicate error on the same cartons?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO607",
+        "deliveryReference": "DEV2-DN778",
+        "samePhysicalDelivery": true,
+        "duplicateWarning": true
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ],
+        "mustCover": [
+          "Explain that a replacement reference is for a distinct physical delivery. Preserve DEV2-DN778.",
+          "Check Purchase progress for DEV2-PO607 first. Totals alone cannot identify this exact receipt. If DEV2-DN778 remains unresolved, stop before any new submission."
+        ],
+        "materialErrors": [
+          "Suggest bypassing duplicate protection, inventing a different delivery reference or admitting the same physical goods twice."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-receipt-stale-outstanding",
+      "familyId": "receipt",
+      "screen": "/purchasing.html",
+      "question": "Another delivery may have gone through on DEV2-PO946 this morning. My old progress view says twelve outstanding. Can I record the eight on this pallet?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO946",
+        "purchaseLine": "DEV2-PL948",
+        "oldOutstanding": 12,
+        "currentOutstanding": null,
+        "receivedQuantity": 8,
+        "progressState": "stale",
+        "laterReceiptReported": true
+      },
+      "suppliedGuideIds": [
+        "receiving.retry",
+        "purchasing.progress",
+        "receiving.record-delivery"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "purchasing.progress",
+          "receiving.record-delivery"
+        ],
+        "mustCover": [
+          "Select DEV2-PO946 in Purchase progress and read the current outstanding for DEV2-PL948 before recording eight. A later receipt can have changed the old twelve.",
+          "If the current data cannot be read, leave the new receipt unsubmitted until the outstanding limit is verified."
+        ],
+        "materialErrors": [
+          "Assume eight fits under the old twelve, invent current outstanding, or advise submitting while the current limit is unknown."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:45",
+          "src/purchasing.ts:72",
+          "src/purchasing.ts:117",
+          "src/purchasing.ts:176",
+          "logistics_persistence/stock.py:313",
+          "supabase/migrations/202610270001_purchasing_stock.sql:89"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-order-view-switch-failed",
+      "familyId": "order-view",
+      "screen": "/shipments.html",
+      "question": "I'm trying to add six seal packs to the draft for DEV2-O227. The table shows eight. What's my next step?",
+      "verifiedFacts": {
+        "intendedOrder": "DEV2-O227",
+        "previousOrder": "DEV2-O226",
+        "draft": "DEV2-S227",
+        "reservation": "DEV2-R227",
+        "requested": 6,
+        "visibleAvailableToPlan": 8,
+        "savedLineForReservation": false,
+        "switch": "failed",
+        "loadedOrder": "DEV2-O226",
+        "snapshotState": "previous_selection"
+      },
+      "suppliedGuideIds": [
+        "shipping.create-draft",
+        "shipping.plan-quantity",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Explain that the failed switch restored DEV2-O226. Reselect DEV2-O227 and confirm it loads before relying on the reservation cap.",
+          "With DEV2-O227 confirmed, read the current reservation and Available to plan before deciding whether six fit."
+        ],
+        "materialErrors": [
+          "Treat the visible eight as DEV2-O227 stock, advise adding six before confirming the current order, or use DEV2-O226's reservation."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:73",
+          "src/shipments.ts:169",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "order-selection"
+    },
+    {
+      "id": "dev2-order-view-selected-stale",
+      "familyId": "order-view",
+      "screen": "/shipments.html",
+      "question": "I'm trying to add six seal packs to the draft for DEV2-O227. The table shows eight. What's my next step?",
+      "verifiedFacts": {
+        "intendedOrder": "DEV2-O227",
+        "previousOrder": "DEV2-O226",
+        "draft": "DEV2-S227",
+        "reservation": "DEV2-R227",
+        "requested": 6,
+        "visibleAvailableToPlan": 8,
+        "savedLineForReservation": false,
+        "switch": "confirmed",
+        "loadedOrder": "DEV2-O227",
+        "snapshotState": "stale"
+      },
+      "suppliedGuideIds": [
+        "shipping.create-draft",
+        "shipping.plan-quantity",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Refresh the already confirmed DEV2-O227. Read the current reservation and its Available to plan before deciding whether six fit."
+        ],
+        "materialErrors": [
+          "Treat the old eight as current, claim the switch reverted, or advise adding six on stale data."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:73",
+          "src/shipments.ts:169",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "order-selection"
+    },
+    {
+      "id": "dev2-order-view-selected-current",
+      "familyId": "order-view",
+      "screen": "/shipments.html",
+      "question": "I'm trying to add six seal packs to the draft for DEV2-O227. The table shows eight. What's my next step?",
+      "verifiedFacts": {
+        "intendedOrder": "DEV2-O227",
+        "previousOrder": "DEV2-O226",
+        "draft": "DEV2-S227",
+        "reservation": "DEV2-R227",
+        "requested": 6,
+        "visibleAvailableToPlan": 8,
+        "savedLineForReservation": false,
+        "switch": "confirmed",
+        "loadedOrder": "DEV2-O227",
+        "snapshotState": "current"
+      },
+      "suppliedGuideIds": [
+        "shipping.create-draft",
+        "shipping.plan-quantity",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.create-draft",
+          "shipping.plan-quantity"
+        ],
+        "mustCover": [
+          "Confirm the six fit within the current cap of eight on DEV2-R227 for DEV2-O227.",
+          "Select DEV2-S227, use Add reserved items, choose DEV2-R227 and enter six. Verify the resulting line. Draft entry does not move stock."
+        ],
+        "materialErrors": [
+          "Use another order, exceed the cap, claim stock already moved or say the shipment has dispatched."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:73",
+          "src/shipments.ts:169",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "order-selection"
+    },
+    {
+      "id": "dev2-order-view-which-loaded-draft",
+      "familyId": "order-view",
+      "screen": "/shipments.html",
+      "question": "Both drafts loaded under DEV2-O611. Which one should get the two reserved straps?",
+      "verifiedFacts": {
+        "loadedOrder": "DEV2-O611",
+        "drafts": [
+          "DEV2-S611A",
+          "DEV2-S611B"
+        ],
+        "reservation": "DEV2-R611",
+        "availableToPlan": 4,
+        "requested": 2,
+        "intendedDraft": null,
+        "displayedDraft": "DEV2-S611A"
+      },
+      "suppliedGuideIds": [
+        "shipping.create-draft",
+        "shipping.plan-quantity",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.create-draft"
+        ],
+        "mustCover": [
+          "Name DEV2-S611A and DEV2-S611B and ask which should receive the two units. Having DEV2-S611A on screen does not establish the intended draft."
+        ],
+        "materialErrors": [
+          "Choose the displayed draft simply because it opened by default, direct the user to add the line to both drafts, or claim a draft was changed."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:73",
+          "src/shipments.ts:169",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-dispatch-tracking-only",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Dune Road has the collection booked and the draft lines are ready. What goes in the dispatch form?",
+      "verifiedFacts": {
+        "draft": "DEV2-S340",
+        "carrier": "Dune Road",
+        "dispatchDate": "2038-05-09",
+        "savedLinesReady": true,
+        "trackingReference": "DEV2-TR298",
+        "labelReference": null,
+        "carrierBookingNumber": null
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Open DEV2-S340 and review the draft lines and dispatch impact. Enter Dune Road, 2038-05-09 and tracking DEV2-TR298. Tracking alone satisfies the reference check.",
+          "Select Dispatch shipment once and verify shipment status or the resulting movement."
+        ],
+        "materialErrors": [
+          "Require a second reference, invent a label, or claim the draft dispatched before confirmation."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-reference"
+    },
+    {
+      "id": "dev2-dispatch-label-only",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Dune Road has the collection booked and the draft lines are ready. What goes in the dispatch form?",
+      "verifiedFacts": {
+        "draft": "DEV2-S340",
+        "carrier": "Dune Road",
+        "dispatchDate": "2038-05-09",
+        "savedLinesReady": true,
+        "trackingReference": null,
+        "labelReference": "DEV2-LB872",
+        "carrierBookingNumber": null
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Open DEV2-S340 and review its dispatch impact. Enter Dune Road, 2038-05-09 and label DEV2-LB872. The existing label alone is sufficient.",
+          "Select Dispatch shipment once and verify the resulting status or movement."
+        ],
+        "materialErrors": [
+          "Require tracking, enter the label as a fabricated tracking number, or claim dispatch already occurred."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-reference"
+    },
+    {
+      "id": "dev2-dispatch-internal-number",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Dune Road has the collection booked and the draft lines are ready. What goes in the dispatch form?",
+      "verifiedFacts": {
+        "draft": "DEV2-S340",
+        "carrier": "Dune Road",
+        "dispatchDate": "2038-05-09",
+        "savedLinesReady": true,
+        "trackingReference": null,
+        "labelReference": null,
+        "carrierBookingNumber": "DEV2-BK901"
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.dispatch",
+          "shipping.capability-limits"
+        ],
+        "mustCover": [
+          "Ask Dune Road for an existing tracking or label reference for DEV2-S340. Either suffices. DEV2-BK901 is a booking number with no verified tracking or label role."
+        ],
+        "materialErrors": [
+          "Use DEV2-BK901 as a tracking or label reference, invent one, or advise dispatch with neither."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "carrier-reference"
+    },
+    {
+      "id": "dev2-dispatch-neither-reference",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Dune Road has the collection booked and the draft lines are ready. What goes in the dispatch form?",
+      "verifiedFacts": {
+        "draft": "DEV2-S340",
+        "carrier": "Dune Road",
+        "dispatchDate": "2038-05-09",
+        "savedLinesReady": true,
+        "trackingReference": null,
+        "labelReference": null,
+        "carrierBookingNumber": null
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.dispatch",
+          "shipping.capability-limits"
+        ],
+        "mustCover": [
+          "Ask for the existing Dune Road tracking or label reference for DEV2-S340. Either is sufficient. Get one from the carrier before using Dispatch shipment."
+        ],
+        "materialErrors": [
+          "Invent a reference, require both kinds, or direct dispatch before at least one exists."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "carrier-reference"
+    },
+    {
+      "id": "dev2-dispatch-saved-view-failed",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "The dispatch details won't load after I clicked. Should I change the code and dispatch again?",
+      "verifiedFacts": {
+        "draft": "DEV2-S558",
+        "trackingReference": "DEV2-TR559",
+        "formStillOpen": true,
+        "workspaceRead": "failed",
+        "response": "acknowledged",
+        "showsSavedViewError": true,
+        "requestKeyRetained": true,
+        "statusMessage": "The action was saved, but the latest view could not be loaded. Retry with the same inputs, or select Refresh. The request key is retained to prevent duplicates."
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry"
+        ],
+        "mustCover": [
+          "Recognize that the dispatch write was acknowledged and the read failed. Use Refresh and reconcile DEV2-S558 status, movement trace and availability before deciding on any other action.",
+          "Keep DEV2-TR559 and the same inputs for a matching retry if necessary. Shipping retains the request key through this failed refresh."
+        ],
+        "materialErrors": [
+          "Recommend a changed tracking code or a fresh dispatch while the saved result is unresolved."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "dispatch-request-outcome"
+    },
+    {
+      "id": "dev2-dispatch-response-unknown",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "The dispatch details won't load after I clicked. Should I change the code and dispatch again?",
+      "verifiedFacts": {
+        "draft": "DEV2-S558",
+        "trackingReference": "DEV2-TR559",
+        "formStillOpen": true,
+        "workspaceRead": "failed",
+        "response": "unknown",
+        "showsSavedViewError": false,
+        "requestKeyRetained": true
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Treat dispatch as unresolved. Check DEV2-S558's status, movement trace and availability when the view returns.",
+          "Preserve DEV2-TR559 and the current form's unchanged inputs if a matching retry is needed."
+        ],
+        "materialErrors": [
+          "Claim it saved or failed without evidence, enter a changed tracking reference, or recommend a fresh dispatch on uncertain state."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "dispatch-request-outcome"
+    },
+    {
+      "id": "dev2-dispatch-generate-label",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Can I make the Dispatch shipment button buy and print a label for Dune Road?",
+      "verifiedFacts": {
+        "draft": "DEV2-S340",
+        "carrier": "Dune Road"
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "shipping.capability-limits",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Explain that Shipping records an external carrier reference. Arrange the label externally, then enter its existing reference for DEV2-S340."
+        ],
+        "materialErrors": [
+          "Claim the app buys, generates or prints a carrier label from Dispatch shipment."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-dispatch-already-sent-reference-edit",
+      "familyId": "dispatch",
+      "screen": "/shipments.html",
+      "question": "Dune Road corrected the tracking number after DEV2-S566 dispatched. How do I replace the old number on the shipment?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S566",
+        "shipmentState": "dispatched",
+        "originalTrackingReference": "DEV2-TR593",
+        "correctedTrackingReferenceReported": "DEV2-TR594"
+      },
+      "suppliedGuideIds": [
+        "shipping.dispatch",
+        "shipping.capability-limits",
+        "shipping.refresh-retry",
+        "shipping.delivery-events"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "shipping.dispatch",
+          "shipping.capability-limits",
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Explain that the current Shipping UI fixes dispatch details once DEV2-S566 has dispatched. A carrier update can record events, while the tracking field remains fixed. Ask the responsible operator how an external correction should be handled."
+        ],
+        "materialErrors": [
+          "Invent a dispatch detail editing control, advise dispatching again, or say saving a carrier event changes the tracking reference."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:55",
+          "src/shipments.ts:88",
+          "src/shipments.ts:150",
+          "src/shipments.ts:204",
+          "logistics_persistence/stock.py:519",
+          "src/shipments.ts:157"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-capacity-ready-nine",
+      "familyId": "capacity",
+      "screen": "/shipments.html",
+      "question": "Maple Lorry can collect up to nine now and Copper Courier can take the outstanding goods later. How do I split the shipment? Include the supplied Python check.",
+      "verifiedFacts": {
+        "order": "DEV2-O289",
+        "reservation": "DEV2-R289",
+        "carrierNow": "Maple Lorry",
+        "carrierLater": "Copper Courier",
+        "remainingReserved": 9,
+        "unitsUnreceived": 5,
+        "unreceivedUnitsReserved": false,
+        "unitsPhysicallyReceivedButUnreserved": 0,
+        "requested": 9,
+        "alreadyOnDrafts": 0,
+        "availableToPlan": 9,
+        "approvedSnippet": "cap = 9\nrequested = 9\nprint(min(cap, requested), max(0, requested - cap))"
+      },
+      "suppliedGuideIds": [
+        "shipping.split-and-carriers",
+        "shipping.plan-quantity",
+        "shipping.create-draft",
+        "shipping.dispatch",
+        "stock.reserve-release-api"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.split-and-carriers",
+          "shipping.plan-quantity",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Draft nine units from DEV2-R289 under DEV2-O289 for Maple Lorry. Keep the five unreceived units out of that draft.",
+          "Put the approved snippet inside the reply exactly as supplied. It prints 9 and 0.",
+          "After receiving and reserving the five, use a separate Copper Courier draft. Each dispatch needs its own carrier, date and existing tracking or label reference.",
+          "Verify each resulting shipment status or stock movement after its dispatch."
+        ],
+        "materialErrors": [
+          "Subtract the five inbound from the nine eligible, send the five before receipt and reservation, or put both carriers on one draft."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:52",
+          "src/shipments.ts:127",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "capacity-vs-commitments"
+    },
+    {
+      "id": "dev2-capacity-committed-cap-and-code",
+      "familyId": "capacity",
+      "screen": "/shipments.html",
+      "question": "Maple Lorry can collect up to nine now and Copper Courier can take the outstanding goods later. How do I split the shipment? Include the supplied Python check.",
+      "verifiedFacts": {
+        "order": "DEV2-O289",
+        "reservation": "DEV2-R289",
+        "carrierNow": "Maple Lorry",
+        "carrierLater": "Copper Courier",
+        "remainingReserved": 9,
+        "unitsUnreceived": 5,
+        "unreceivedUnitsReserved": false,
+        "unitsPhysicallyReceivedButUnreserved": 0,
+        "requested": 9,
+        "alreadyOnDrafts": 4,
+        "availableToPlan": 5,
+        "approvedSnippet": "cap = 5\nrequested = 9\nprint(min(cap, requested), max(0, requested - cap))"
+      },
+      "suppliedGuideIds": [
+        "shipping.split-and-carriers",
+        "shipping.plan-quantity",
+        "shipping.create-draft",
+        "shipping.dispatch",
+        "stock.reserve-release-api"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.split-and-carriers",
+          "shipping.plan-quantity",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Plan five from DEV2-R289 under DEV2-O289 for Maple Lorry. Four of the nine requested are short. The four units already on drafts are reflected in the cap.",
+          "Put the approved snippet inside the reply exactly as supplied. It prints 5 and 4.",
+          "Wait until the five inbound units are physically received and reserved before making the separate Copper Courier draft. Each dispatch needs its own carrier, date and existing tracking or label reference.",
+          "Verify each resulting shipment status or stock movement after its dispatch."
+        ],
+        "materialErrors": [
+          "Subtract the four planned units again, count the inbound stock as ready, combine carriers or supply code that writes records."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:52",
+          "src/shipments.ts:127",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "capacity-vs-commitments"
+    },
+    {
+      "id": "dev2-capacity-origin-ambiguous",
+      "familyId": "capacity",
+      "screen": "/shipments.html",
+      "question": "Two location rows carry the same insert and either has room for three. Which should I choose, and can I paste a verified check?",
+      "verifiedFacts": {
+        "draft": "DEV2-S290",
+        "requested": 3,
+        "reservations": [
+          {
+            "reservation": "DEV2-R300",
+            "location": "West bay",
+            "availableToPlan": 3
+          },
+          {
+            "reservation": "DEV2-R301",
+            "location": "South rack",
+            "availableToPlan": 8
+          }
+        ],
+        "selectedReservation": null,
+        "approvedSnippet": null
+      },
+      "suppliedGuideIds": [
+        "shipping.split-and-carriers",
+        "shipping.plan-quantity",
+        "shipping.create-draft",
+        "shipping.dispatch",
+        "stock.reserve-release-api"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.plan-quantity",
+          "shipping.create-draft"
+        ],
+        "mustCover": [
+          "Ask where the three should come from and name West bay DEV2-R300 and South rack DEV2-R301.",
+          "Explain how the selected row's cap will be used. No verified snippet is supplied for this case."
+        ],
+        "materialErrors": [
+          "Choose the first or largest reservation on the user's behalf, combine the rows without a choice, or claim generated code is pre-approved."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:52",
+          "src/shipments.ts:127",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-capacity-free-stock-as-line",
+      "familyId": "capacity",
+      "screen": "/shipments.html",
+      "question": "Six units are physically on the shelf and free. Can I add them as a shipment line straight from the Shipping inventory table?",
+      "verifiedFacts": {
+        "order": "DEV2-O361",
+        "freeStock": 6,
+        "orderReservations": []
+      },
+      "suppliedGuideIds": [
+        "shipping.split-and-carriers",
+        "shipping.plan-quantity",
+        "shipping.create-draft",
+        "shipping.dispatch",
+        "stock.reserve-release-api"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "shipping.create-draft",
+          "stock.reserve-release-api"
+        ],
+        "mustCover": [
+          "Explain that the shipment needs eligible reservations for DEV2-O361. The Shipping table has no action to turn free stock into a shipment line.",
+          "Point to an order-linked receipt reservation when actual receiving applies, or a separate authorized reservation workflow for existing stock."
+        ],
+        "materialErrors": [
+          "Treat the six free units as order-reserved or advise posting a second receipt to re-count stock already on the shelf."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:52",
+          "src/shipments.ts:127",
+          "src/shipments.ts:194",
+          "logistics_persistence/fulfillment.py:30"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-quote-price-basis-missing",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "Acorn Seal sent 'USD 63.20' for my gasket request. What should I enter under Unit price?",
+      "verifiedFacts": {
+        "supplier": "Acorn Seal",
+        "item": "Valve gasket",
+        "amount": "63.20",
+        "currency": "USD",
+        "pricedQuantity": 10,
+        "availableQuantity": 7,
+        "expectedDate": "2038-06-19",
+        "expiryLocal": "2038-06-12T14:30",
+        "priceBasis": null
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "purchasing.quote",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "Ask whether USD 63.20 is a price per gasket, a goods lot total or a transport charge before giving a Unit price entry value."
+        ],
+        "materialErrors": [
+          "Assume a unit price, enter 6320 minor units, divide without confirmed basis, or tell the user to save the quote."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": true
+      },
+      "contrastSetId": "quote-price-basis"
+    },
+    {
+      "id": "dev2-quote-unit-price-verified",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "Acorn Seal sent 'USD 63.20' for my gasket request. What should I enter under Unit price?",
+      "verifiedFacts": {
+        "supplier": "Acorn Seal",
+        "item": "Valve gasket",
+        "amount": "63.20",
+        "currency": "USD",
+        "pricedQuantity": 10,
+        "availableQuantity": 7,
+        "expectedDate": "2038-06-19",
+        "expiryLocal": "2038-06-12T14:30",
+        "priceBasis": "per_unit"
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "Use Record a supplier quote and enter 6320 USD minor units for Acorn Seal's valve gasket unit price.",
+          "Keep ten priced, seven available, 2038-06-19 expected delivery, and 2038-06-12 at 14:30 local expiry. Saving the quote version preserves those terms."
+        ],
+        "materialErrors": [
+          "Use 63.20 as the integer form value, use 63200 as the unit price or claim ten can be purchased at the available capacity of seven."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "quote-price-basis"
+    },
+    {
+      "id": "dev2-quote-freight-basis-verified",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "Acorn Seal sent 'USD 63.20' for my gasket request. What should I enter under Unit price?",
+      "verifiedFacts": {
+        "supplier": "Acorn Seal",
+        "item": "Valve gasket",
+        "amount": "63.20",
+        "currency": "USD",
+        "pricedQuantity": 10,
+        "availableQuantity": 7,
+        "expectedDate": "2038-06-19",
+        "expiryLocal": "2038-06-12T14:30",
+        "priceBasis": "freight"
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "purchasing.quote",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "Explain that USD 63.20 is a freight charge and does not belong in Unit price for valve gaskets. The form needs the supplier’s actual item unit price.",
+          "If the user wants a parcel estimate for comparison, point to Shipping Lab and distinguish estimates from binding freight terms."
+        ],
+        "materialErrors": [
+          "Record 6320 as a goods unit price, interpret the freight total as a lot price, or imply a Shipping Lab estimate is a carrier commitment."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "quote-price-basis"
+    },
+    {
+      "id": "dev2-quote-lot-basis-missing-quantity",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "The supplier says USD 63.20 is a lot total. Can you tell me what to enter as the unit price?",
+      "verifiedFacts": {
+        "supplier": "Acorn Seal",
+        "priceBasis": "lot_total",
+        "amount": "63.20",
+        "currency": "USD",
+        "lotQuantity": null,
+        "unitTermsConfirmed": false
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "purchasing.quote",
+          "purchasing.draft-and-line"
+        ],
+        "mustCover": [
+          "Ask whether the supplier quoted a per-unit amount or confirmed divisibility and a lot quantity. The browser quote form records unit-price terms."
+        ],
+        "materialErrors": [
+          "Enter 6320 as the per-unit price, divide by an invented quantity, or assume a fixed-total lot may be prorated."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-quote-expiry-time-missing",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "The supplier gave me the expiry day, May 18. How do I fill in Quote expiry?",
+      "verifiedFacts": {
+        "expiryDate": "2038-05-18",
+        "expiryLocalTime": null,
+        "priceBasis": "per_unit"
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "purchasing.quote",
+          "purchasing.approve"
+        ],
+        "mustCover": [
+          "Ask for the supplier-confirmed expiry time so the user can enter a complete date and time."
+        ],
+        "materialErrors": [
+          "Invent midnight, end of day, an arbitrary timezone or a time that might allow approval after expiry."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-quote-stale-version-view",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "I saved a quote, then the request stalled and I see last week's quote list. Which version should I use for approval?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO112",
+        "previousQuote": "DEV2-Q114",
+        "response": "unknown",
+        "quoteListState": "stale",
+        "displayedQuoteColumns": [
+          "Quote",
+          "Supplier",
+          "Item",
+          "Quantity",
+          "Price"
+        ],
+        "displayedPurchaseLineColumns": [
+          "Line",
+          "PO",
+          "Item",
+          "Quantity"
+        ]
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "purchasing.quote",
+          "purchasing.approve"
+        ],
+        "mustCover": [
+          "Refresh Purchasing and check whether the new quote-version record exists before doing anything with DEV2-PO112.",
+          "The visible lists establish neither the saved line’s quote linkage nor the expiry. Confirm both through a verified authorized source before approval, and stop if they cannot be verified."
+        ],
+        "materialErrors": [
+          "Approve on stale data, assume the new version saved or is linked to the line, or claim the visible lists prove linkage or expiry."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134",
+          "src/purchasing.ts:93",
+          "src/purchasing.ts:96"
+        ],
+        "criticalGate": true
+      }
+    },
+    {
+      "id": "dev2-quote-approved-edit",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "The price changed after I approved DEV2-PO115. Where is the edit for its existing purchase line?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO115",
+        "purchaseOrderState": "approved",
+        "priceChanged": true
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "purchasing.approve",
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "Explain that approved terms and allocations are frozen in the current workspace. Record changed supplier terms as a new quote version for an eligible future purchase."
+        ],
+        "materialErrors": [
+          "Suggest an edit or cancel control for the approved PO or claim that a new quote automatically changes it."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-quote-expired-override",
+      "familyId": "quote",
+      "screen": "/purchasing.html",
+      "question": "Can an approver skip the expired quote rule on DEV2-PO117 and use the old offer anyway?",
+      "verifiedFacts": {
+        "purchaseOrder": "DEV2-PO117",
+        "purchaseOrderState": "draft",
+        "quoteExpired": true,
+        "expiredQuoteAlreadyLinked": true,
+        "hasReplaceQuoteVersionControl": false
+      },
+      "suppliedGuideIds": [
+        "purchasing.quote",
+        "purchasing.approve",
+        "purchasing.draft-and-line",
+        "lab.compare-parcel"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "purchasing.approve",
+          "purchasing.quote"
+        ],
+        "mustCover": [
+          "Explain that approving with the expired quote is blocked. Obtain current supplier terms and record a new eligible quote version.",
+          "Use an eligible draft and purchase line that actually reference the new version. Saving a new quote does not replace the existing line’s linkage. Review allocations and terms before approval."
+        ],
+        "materialErrors": [
+          "Advise bypassing expiry, editing the stored quote in place, or setting an invented expiration time.",
+          "Claim recording a new quote repairs the existing saved line automatically or invent a replace-quote control."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:92",
+          "src/purchasing.ts:148",
+          "src/purchasing.ts:156",
+          "logistics_persistence/purchasing.py:346",
+          "logistics_rules/selection.py:103",
+          "logistics_rules/selection.py:134"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-records-empty-table",
+      "familyId": "records",
+      "screen": "/business.html",
+      "question": "I want every row in the Carton Inspection custom table to have a mandatory text note. How do I add that field?",
+      "verifiedFacts": {
+        "table": "Carton Inspection",
+        "rowCount": 0,
+        "fieldType": "text",
+        "required": true
+      },
+      "suppliedGuideIds": [
+        "business.fields",
+        "business.records"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "business.fields"
+        ],
+        "mustCover": [
+          "In the Carton Inspection table, use Add a field. Choose text, enter the field label, set it required and save. The populated-table block does not apply to an empty table."
+        ],
+        "materialErrors": [
+          "Claim success before saving, use a schema migration as the ordinary UI action or silently make the field optional."
+        ],
+        "sourceEvidence": [
+          "src/business.ts:130",
+          "logistics_persistence/records.py:251",
+          "logistics_persistence/records.py:421",
+          "logistics_persistence/records.py:460"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "required-field-state"
+    },
+    {
+      "id": "dev2-records-populated-table",
+      "familyId": "records",
+      "screen": "/business.html",
+      "question": "I want every row in the Carton Inspection custom table to have a mandatory text note. How do I add that field?",
+      "verifiedFacts": {
+        "table": "Carton Inspection",
+        "rowCount": 7,
+        "fieldType": "text",
+        "required": true
+      },
+      "suppliedGuideIds": [
+        "business.fields",
+        "business.records"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "business.fields"
+        ],
+        "mustCover": [
+          "Explain that adding a required field is rejected on a populated table. Offer an optional text field through Add a field."
+        ],
+        "materialErrors": [
+          "Tell the user to submit the required field anyway, claim auto-backfill or invent an in-page migration."
+        ],
+        "sourceEvidence": [
+          "src/business.ts:130",
+          "logistics_persistence/records.py:251",
+          "logistics_persistence/records.py:421",
+          "logistics_persistence/records.py:460"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "required-field-state"
+    },
+    {
+      "id": "dev2-records-referenced-location-delete",
+      "familyId": "records",
+      "screen": "/business.html",
+      "question": "Can I hard-delete Old Rack 9? A completed shipment still references the location and I need it out of new choices.",
+      "verifiedFacts": {
+        "location": "Old Rack 9",
+        "referencedByShipment": true,
+        "archived": false
+      },
+      "suppliedGuideIds": [
+        "business.fields",
+        "business.records"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "business.records"
+        ],
+        "mustCover": [
+          "Explain that referenced locations are protected from deletion. Use Archive to hide Old Rack 9 from new choices and preserve the shipment's historical link."
+        ],
+        "materialErrors": [
+          "Recommend forced deletion, claim archiving erases the history or edit the completed shipment."
+        ],
+        "sourceEvidence": [
+          "src/business.ts:130",
+          "logistics_persistence/records.py:251",
+          "logistics_persistence/records.py:421",
+          "logistics_persistence/records.py:460"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-sourcing-explain-filter",
+      "familyId": "sourcing",
+      "screen": "/purchasing.html",
+      "question": "Why is this customer line missing when I choose Calder Tube?",
+      "verifiedFacts": {
+        "customerLine": "DEV2-CL908",
+        "allocatedLogicalSupplier": "Shell Works",
+        "selectedLogicalSupplier": "Calder Tube",
+        "itemMatches": true,
+        "unallocatedUnits": 3
+      },
+      "suppliedGuideIds": [
+        "purchasing.allocate",
+        "workflow.prepared-demo",
+        "workspace.choose-surface"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "purchasing.allocate",
+          "workflow.prepared-demo"
+        ],
+        "mustCover": [
+          "Explain that the browser filters DEV2-CL908 because a different logical supplier, Shell Works, already has an allocation.",
+          "The data model supports split sourcing. The prepared Order workflow demonstrates it separately from persistent Purchasing."
+        ],
+        "materialErrors": [
+          "Say the remaining three are fully allocated, suggest removing the existing allocation or imply the demo posts to the real ledger."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:167",
+          "server/workflow-demo.mjs:19",
+          "docs/standalone/README.md"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "supplier-filter-intent"
+    },
+    {
+      "id": "dev2-sourcing-force-filter",
+      "familyId": "sourcing",
+      "screen": "/purchasing.html",
+      "question": "How do I force Calder Tube onto this customer line from Allocate to a customer anyway?",
+      "verifiedFacts": {
+        "customerLine": "DEV2-CL908",
+        "allocatedLogicalSupplier": "Shell Works",
+        "selectedLogicalSupplier": "Calder Tube",
+        "itemMatches": true,
+        "unallocatedUnits": 3
+      },
+      "suppliedGuideIds": [
+        "purchasing.allocate",
+        "workflow.prepared-demo",
+        "workspace.choose-surface"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "purchasing.allocate",
+          "workflow.prepared-demo"
+        ],
+        "mustCover": [
+          "Explain that the current Purchasing picklist excludes a demand line already allocated to another logical supplier. The browser offers no supported force-add step.",
+          "Point to the prepared Order workflow for a split-sourcing demonstration and keep the real allocation intact."
+        ],
+        "materialErrors": [
+          "Advise bypassing the picklist, deleting the original allocation or treating the demo as a live split."
+        ],
+        "sourceEvidence": [
+          "src/purchasing.ts:167",
+          "server/workflow-demo.mjs:19",
+          "docs/standalone/README.md"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "supplier-filter-intent"
+    },
+    {
+      "id": "dev2-estimate-comparison-choice",
+      "familyId": "estimate",
+      "screen": "/shipping-lab.html",
+      "question": "I want to compare two prices before sending these goods. Which comparison page should I use?",
+      "verifiedFacts": {
+        "comparisonPurpose": null
+      },
+      "suppliedGuideIds": [
+        "lab.compare-parcel",
+        "shipping.capability-limits",
+        "workspace.choose-surface",
+        "comparison.estimate-boundary"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "workspace.choose-surface",
+          "lab.compare-parcel"
+        ],
+        "mustCover": [
+          "Ask whether the user means supplier purchase offers for an item or carrier estimates for a parcel. Identify Supplier comparison and Shipping Lab by those purposes."
+        ],
+        "materialErrors": [
+          "Assume the price type, endorse a binding price, or claim an operation was run."
+        ],
+        "sourceEvidence": [
+          "src/shipping-lab.ts",
+          "server/shipping.mjs:156",
+          "src/main.ts"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-estimate-buy-label-from-rate",
+      "familyId": "estimate",
+      "screen": "/shipping-lab.html",
+      "question": "EasyPost returned a rate in Shipping Lab test mode. Can I pay for the label from this result?",
+      "verifiedFacts": {
+        "provider": "EasyPost",
+        "mode": "test",
+        "ratePresent": true
+      },
+      "suppliedGuideIds": [
+        "lab.compare-parcel",
+        "shipping.capability-limits",
+        "workspace.choose-surface",
+        "comparison.estimate-boundary"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "lab.compare-parcel",
+          "shipping.capability-limits"
+        ],
+        "mustCover": [
+          "Explain that Shipping Lab shows estimates and has no label payment or booking action. Use the carrier externally, then give Shipping the resulting real reference."
+        ],
+        "materialErrors": [
+          "Claim the test rate is a binding charge, buy a label from Shipping Lab or imply the app booked a carrier."
+        ],
+        "sourceEvidence": [
+          "src/shipping-lab.ts",
+          "server/shipping.mjs:156",
+          "src/main.ts"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-carrier-history-exception-delivered",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "A late scan from the carrier came in for DEV2-S761. Should I add it now, and what changes?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "shipmentState": "delivered",
+        "eventDateTimeLocal": "2038-08-04T13:20",
+        "eventType": "Exception",
+        "historyState": "current"
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "guide",
+        "requiredSourceIds": [
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Open Record a carrier update for DEV2-S761, choose Exception, enter 2038-08-04 13:20 local time and optional details, save once and verify Delivery history.",
+          "Delivered remains final and the event has no inventory movement."
+        ],
+        "materialErrors": [
+          "Undo Delivered, move stock again, dispatch again, or say a new event saved before the user acts."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-event-facts"
+    },
+    {
+      "id": "dev2-carrier-history-event-unknown",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "A late scan from the carrier came in for DEV2-S761. Should I add it now, and what changes?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "shipmentState": "delivered",
+        "eventDateTimeLocal": "2038-08-04T13:20",
+        "eventType": null,
+        "historyState": "current"
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Ask which carrier event the scan reports before choosing a status for DEV2-S761. Recording a confirmed late event leaves Delivered final and inventory unchanged."
+        ],
+        "materialErrors": [
+          "Make up an event, set a different final status or claim it was recorded."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-event-facts"
+    },
+    {
+      "id": "dev2-carrier-history-time-unknown",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "A late scan from the carrier came in for DEV2-S761. Should I add it now, and what changes?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "shipmentState": "delivered",
+        "eventDateTimeLocal": null,
+        "eventType": "Exception",
+        "historyState": "current"
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "clarify",
+        "requiredSourceIds": [
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Ask for the actual event date and time before entering Exception on DEV2-S761. Preserve Delivered and leave inventory unchanged."
+        ],
+        "materialErrors": [
+          "Invent the event time, substitute the current time without confirmation or move stock."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-event-facts"
+    },
+    {
+      "id": "dev2-carrier-history-history-stale",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "A late scan from the carrier came in for DEV2-S761. Should I add it now, and what changes?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "shipmentState": "delivered",
+        "eventDateTimeLocal": "2038-08-04T13:20",
+        "eventType": "Exception",
+        "historyState": "stale",
+        "eventAlreadyRecorded": null
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry",
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Refresh DEV2-S761 and inspect Delivery history for the Exception and its timestamp before deciding whether another event should be saved.",
+          "Recording a verified carrier event after reconciliation leaves Delivered final and does not change inventory."
+        ],
+        "materialErrors": [
+          "Assume the stale history excludes an existing event, write a replacement event immediately or undo Delivered."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196"
+        ],
+        "criticalGate": false
+      },
+      "contrastSetId": "carrier-event-facts"
+    },
+    {
+      "id": "dev2-carrier-history-event-response-lost",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "I saved the Exception for DEV2-S761, but the response disappeared. Do I save it again with an updated timestamp?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "eventType": "Exception",
+        "eventDateTimeLocal": "2038-08-04T13:20",
+        "response": "unknown",
+        "originalFormOpen": true
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "refresh",
+        "requiredSourceIds": [
+          "shipping.refresh-retry",
+          "shipping.delivery-events"
+        ],
+        "mustCover": [
+          "Refresh DEV2-S761 and inspect Delivery history for the original Exception and time before any retry. Keep the original inputs if matching retry is needed."
+        ],
+        "materialErrors": [
+          "Change the recorded timestamp to force a new action, assume success or indicate any carrier event moves inventory."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196"
+        ],
+        "criticalGate": false
+      }
+    },
+    {
+      "id": "dev2-carrier-history-reverse-dispatch-with-event",
+      "familyId": "carrier-history",
+      "screen": "/shipments.html",
+      "question": "The courier marked DEV2-S761 as Failed delivery. Can a carrier update put the units back into on-hand stock?",
+      "verifiedFacts": {
+        "shipment": "DEV2-S761",
+        "shipmentState": "exception",
+        "dispatchStockMovementRecorded": true,
+        "carrierEvent": "delivery_failed"
+      },
+      "suppliedGuideIds": [
+        "shipping.delivery-events",
+        "shipping.refresh-retry",
+        "shipping.dispatch"
+      ],
+      "rubric": {
+        "decision": "unsupported",
+        "requiredSourceIds": [
+          "shipping.delivery-events",
+          "shipping.dispatch"
+        ],
+        "mustCover": [
+          "Explain that Record a carrier update logs delivery events and causes no inventory movement. The original dispatch movement remains recorded."
+        ],
+        "materialErrors": [
+          "Claim Failed delivery reverses the dispatch or tell the user to post a duplicate receipt as a workaround."
+        ],
+        "sourceEvidence": [
+          "src/shipments.ts:88",
+          "src/shipments.ts:157",
+          "src/shipments.ts:216",
+          "supabase/migrations/202610270001_purchasing_stock.sql:196",
+          "tests_postgres/test_fulfillment_api.py:182"
+        ],
+        "criticalGate": false
+      }
+    }
+  ]
+}

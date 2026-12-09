@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "logisticsnerd-0.1.0-7460a47-knowledge.1",
+  "appVersion": "0.1.0",
+  "sourceRevision": "7460a47b5f400e62d4adfa263823205b2412c260",
+  "curatedOn": "2026-12-04",
+  "files": [
+    {
+      "role": "knowledge",
+      "path": "knowledge.json",
+      "count": 31,
+      "sha256": "24610d736a6d612878571155b91a9785b949304ea1a88291543a378ea5110440"
+    },
+    {
+      "role": "development",
+      "path": "questions-development.json",
+      "count": 16,
+      "sha256": "41483165a09979eba104b463801d68e6a77a933af468cbfc38aa4b26b080bed2"
+    },
+    {
+      "role": "holdout",
+      "path": "questions-holdout.json",
+      "count": 37,
+      "sha256": "38bb1c302ae72c74e8bd20b79f3366cd8ba3650b697a41bc515c407129ecc9fb"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "sha256": "e563b05c023d78b1032e13dd188a91444ca09e6088dbad8375fec578554a0f59"
+    },
+    {
+      "path": "docs/purchasing/business-workspace.md",
+      "sha256": "70c84f50789755d19dc284d7cf3b6d9e6dc58ffd744cb586c570d9dd90cdb9e2"
+    },
+    {
+      "path": "docs/purchasing/function-map.md",
+      "sha256": "a3c70d095b3116d98b34e3d5608478bf3cc32d6c8500d9204be9f7f3d1d7e351"
+    },
+    {
+      "path": "docs/purchasing/setup.md",
+      "sha256": "854aa32ff38617ef643a5dc31b493c3efc4c3701c93ff6b5acfbf3447c1e8c05"
+    },
+    {
+      "path": "docs/purchasing/shipping-workspace.md",
+      "sha256": "722cad0e64f8a4afa978354c41b915ccd97d2fa3734e7ba2a4313df25bfb6772"
+    },
+    {
+      "path": "docs/standalone/baseten-workflow.md",
+      "sha256": "61d9c3a79da3d56a5a671696820a0b5913eed9ec7f2e8298e7976fdb4fc82c89"
+    },
+    {
+      "path": "docs/standalone/frontend-demo.md",
+      "sha256": "68fd514851246c3724f39494724b5fc406dfb93641450260f48832b50edd73b9"
+    },
+    {
+      "path": "logistics_persistence/fulfillment.py",
+      "sha256": "d8bed55033c2d6661b44676de2b4b1f0b31a111d295350e59d14012352101a8f"
+    },
+    {
+      "path": "logistics_persistence/purchasing.py",
+      "sha256": "5562a82520f2b1f6fcc9f7c63b04b684db4c53251938474687bbf88b525545db"
+    },
+    {
+      "path": "logistics_persistence/stock.py",
+      "sha256": "1ffe96871327e0f84f964e854dd2a2c9434ba47027f682cff80a0ed2b1dbf34b"
+    },
+    {
+      "path": "server/shipping.mjs",
+      "sha256": "d8eb66eb5ca2ea4008868ab240a8f933747dd3448c0054bc2b15c1bf2c25fce8"
+    },
+    {
+      "path": "src/business.ts",
+      "sha256": "6d9b29ec759975501cb54bf69faba815b64a1fcd00e1e16e1f2889fc25c8667c"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "1b8c21b3950a5d8292b36b3ad565dc24b2e1e071ddd84c7d98c74a5f2e46e0b8"
+    },
+    {
+      "path": "src/purchasing.ts",
+      "sha256": "92405432ca6c69b093354f92a48259c96a889b45ec6f20f96502b07a7252a50f"
+    },
+    {
+      "path": "src/shipments.ts",
+      "sha256": "a47cdeb6ea4a7650f0407fbee4b3712df57872b8e795cc1aba54a4e64987b66d"
+    },
+    {
+      "path": "src/shipping-lab.ts",
+      "sha256": "c90e7c6a39a77c21347890515c4e8d068b835d2e7287e0803214052d78d35056"
+    }
+  ]
+}

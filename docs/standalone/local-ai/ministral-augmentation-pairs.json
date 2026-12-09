@@ -1,0 +1,488 @@
+[
+  {
+    "id": "receipt-acknowledgment",
+    "screen": "/purchasing.html",
+    "field": "write_response",
+    "question": "The page stalled after I submitted {reference}. What should I check before doing anything else?",
+    "paraphrase": "How do I recover the receiving screen safely after sending the {reference} receipt?",
+    "anchors": [
+      {
+        "reference": "AUG-RC103",
+        "po": "AUG-PO407",
+        "line": "AUG-PL610"
+      },
+      {
+        "reference": "AUG-RC219",
+        "po": "AUG-PO508",
+        "line": "AUG-PL734"
+      }
+    ],
+    "facts": {
+      "purchase_order_ref": "{po}",
+      "purchase_line_ref": "{line}",
+      "physical_delivery_ref": "{reference}",
+      "received_units": 6,
+      "page_session": "original_session",
+      "receipt_form_state": "original_open",
+      "same_physical_delivery": true,
+      "original_payload_unchanged": true,
+      "workspace_read": "failed",
+      "progress_redraws_form": true
+    },
+    "guideIds": [
+      "receiving.retry",
+      "purchasing.progress"
+    ],
+    "states": [
+      {
+        "value": "unknown",
+        "decision": "refresh",
+        "answer": "Reconcile the exact {reference} receipt on {po} before any retry. A progress total cannot confirm that physical delivery.",
+        "steps": [
+          "Preserve {reference} and the exact original inputs before opening Purchase progress for {po}; the read may redraw the form.",
+          "Review the totals for {line} and reconcile {reference} through an authorized receipt check. Stop before resubmitting while its outcome is uncertain.",
+          "If a matching retry is appropriate and the original page still holds the request key, restore the identical inputs and use the same physical reference."
+        ],
+        "sourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ]
+      },
+      {
+        "value": "acknowledged",
+        "decision": "refresh",
+        "answer": "Purchasing acknowledged the {reference} receipt before the workspace read failed. Verify the saved result and keep the same delivery from being recorded again.",
+        "steps": [
+          "Refresh Purchasing and read {po} in Purchase progress. Review the changes for {line}.",
+          "Reconcile the saved receipt for {reference} through an authorized check if its identity is still unclear. The progress totals cover the whole line.",
+          "Preserve {reference} for the same goods. The acknowledged save cleared its pending key."
+        ],
+        "sourceIds": [
+          "receiving.retry",
+          "purchasing.progress"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "physical-delivery-reference",
+    "screen": "/purchasing.html",
+    "field": "physical_delivery_ref",
+    "question": "I received six units on {line}. Can you guide me through recording this delivery?",
+    "paraphrase": "What do I need to record the six that arrived for {line}, and how do I check it?",
+    "anchors": [
+      {
+        "line": "AUG-PL281",
+        "reference": "AUG-RC281",
+        "po": "AUG-PO281",
+        "place": "East mezzanine"
+      },
+      {
+        "line": "AUG-PL382",
+        "reference": "AUG-RC382",
+        "po": "AUG-PO382",
+        "place": "Dry cage"
+      }
+    ],
+    "facts": {
+      "purchase_order_ref": "{po}",
+      "purchase_line_ref": "{line}",
+      "purchase_approved": true,
+      "received_date": "2037-09-05",
+      "received_units": 6,
+      "current_outstanding_units": 10,
+      "location": "{place}",
+      "reservation_splits_required": false,
+      "same_physical_delivery": false
+    },
+    "guideIds": [
+      "receiving.record-delivery",
+      "receiving.retry",
+      "purchasing.progress"
+    ],
+    "states": [
+      {
+        "value": "{reference}",
+        "decision": "guide",
+        "answer": "Record one six-unit physical delivery under {reference} on approved line {line}. Six fits within the ten outstanding.",
+        "steps": [
+          "In Receive a whole delivery, enter {reference} and the received date 2037-09-05.",
+          "Select {line} and {place}, enter 6 as Physical quantity received and leave Reservation splits empty.",
+          "Select Record delivery and reservations once. Check the line in Purchase progress and verify that the received and outstanding totals reflect the receipt."
+        ],
+        "sourceIds": [
+          "receiving.record-delivery",
+          "purchasing.progress"
+        ]
+      },
+      {
+        "value": null,
+        "decision": "clarify",
+        "answer": "What is the actual delivery or supplier document reference for the six units received against {line}? Wait for that reference before submitting. {line} identifies the purchase line.",
+        "steps": [],
+        "sourceIds": [
+          "receiving.record-delivery",
+          "receiving.retry"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dispatch-tracking",
+    "screen": "/shipments.html",
+    "field": "tracking_ref",
+    "question": "How do I dispatch the saved draft {draft} with its carrier?",
+    "paraphrase": "Walk me through sending {draft} with {carrier} and checking what saved.",
+    "anchors": [
+      {
+        "draft": "AUG-S173",
+        "carrier": "Juniper Road",
+        "reference": "AUG-TR173"
+      },
+      {
+        "draft": "AUG-S284",
+        "carrier": "Aster Freight",
+        "reference": "AUG-TR284"
+      }
+    ],
+    "facts": {
+      "draft_ref": "{draft}",
+      "carrier": "{carrier}",
+      "dispatch_date": "2037-10-12",
+      "draft_lines_ready": true,
+      "label_ref": null,
+      "snapshot_state": "current"
+    },
+    "guideIds": [
+      "shipping.dispatch",
+      "shipping.capability-limits",
+      "shipping.refresh-retry"
+    ],
+    "states": [
+      {
+        "value": "{reference}",
+        "decision": "guide",
+        "answer": "Use the issued tracking reference {reference} to dispatch {draft}. An existing label is optional when tracking is available.",
+        "steps": [
+          "Select {draft} and review the saved lines and dispatch impact.",
+          "Enter {carrier} in Carrier, 2037-10-12 in Dispatch date and {reference} in Tracking reference. Leave Label reference empty.",
+          "Select Dispatch shipment once. Verify status, the movement trace and updated Inventory by location."
+        ],
+        "sourceIds": [
+          "shipping.dispatch"
+        ]
+      },
+      {
+        "value": null,
+        "decision": "clarify",
+        "answer": "What existing tracking or label reference did {carrier} issue for {draft}? Either one can satisfy the dispatch requirement. Wait for it before dispatching.",
+        "steps": [],
+        "sourceIds": [
+          "shipping.dispatch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cap-and-draft-commitments",
+    "screen": "/shipments.html",
+    "field": "already_on_draft_units",
+    "question": "I want thirteen units on a split across {first_carrier} and {later_carrier} for {order}. What fits? Include the supplied Python check.",
+    "paraphrase": "Show the supplied Python check and the safe quantities for the two-carrier, thirteen-unit split on {order}.",
+    "anchors": [
+      {
+        "order": "AUG-O185",
+        "reservation": "AUG-R185",
+        "first_carrier": "Basalt Parcel",
+        "later_carrier": "Sedge Logistics"
+      },
+      {
+        "order": "AUG-O296",
+        "reservation": "AUG-R296",
+        "first_carrier": "Mica Trucking",
+        "later_carrier": "Linden Freight"
+      }
+    ],
+    "facts": {
+      "order_ref": "{order}",
+      "reservation_ref": "{reservation}",
+      "requested_units": 13,
+      "remaining_reserved_units": 17,
+      "unreceived_units": 7,
+      "carrier_now": "{first_carrier}",
+      "carrier_later": "{later_carrier}",
+      "snapshot_state": "current"
+    },
+    "guideIds": [
+      "shipping.create-draft",
+      "shipping.plan-quantity",
+      "shipping.split-and-carriers",
+      "shipping.dispatch"
+    ],
+    "states": [
+      {
+        "value": 6,
+        "decision": "guide",
+        "answer": "{reservation} can supply {eligible_units} now; {shortfall_units} are still short. Available to plan already reflects existing draft commitments. The check prints those two quantities.\n```python\n{approved_snippet}\n```",
+        "steps": [
+          "Select {order}. Create a numbered draft for the first carrier, add {eligible_units} from {reservation} and verify the saved line.",
+          "Keep the {shortfall_units} shortage outstanding. After receipt and reservation, create a separate numbered draft under {order} for {later_carrier}. Add at most {shortfall_units}, within the newly verified eligible cap.",
+          "Review each dispatch impact. Enter {first_carrier} for the first draft and {later_carrier} for the second, each with its own date and tracking or existing label reference.",
+          "Dispatch ready drafts separately and verify each status and movement."
+        ],
+        "sourceIds": [
+          "shipping.create-draft",
+          "shipping.plan-quantity",
+          "shipping.split-and-carriers",
+          "shipping.dispatch"
+        ]
+      },
+      {
+        "value": 9,
+        "decision": "guide",
+        "answer": "{reservation} can supply {eligible_units} now; {shortfall_units} are still short. Available to plan already reflects existing draft commitments. The check prints those two quantities.\n```python\n{approved_snippet}\n```",
+        "steps": [
+          "Select {order}. Create a numbered draft for the first carrier, add {eligible_units} from {reservation} and verify the saved line.",
+          "Keep the {shortfall_units} shortage outstanding. After receipt and reservation, create a separate numbered draft under {order} for {later_carrier}. Add at most {shortfall_units}, within the newly verified eligible cap.",
+          "Review each dispatch impact. Enter {first_carrier} for the first draft and {later_carrier} for the second, each with its own date and tracking or existing label reference.",
+          "Dispatch ready drafts separately and verify each status and movement."
+        ],
+        "sourceIds": [
+          "shipping.create-draft",
+          "shipping.plan-quantity",
+          "shipping.split-and-carriers",
+          "shipping.dispatch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quote-price-basis",
+    "screen": "/purchasing.html",
+    "field": "price_basis",
+    "question": "Where should I enter the USD 41.37 {supplier} sent about {item}?",
+    "paraphrase": "What form and price field, if any, should I use for the USD 41.37 from {supplier} for {item}?",
+    "anchors": [
+      {
+        "supplier": "Wren Forge",
+        "item": "guide collar"
+      },
+      {
+        "supplier": "Nettle Works",
+        "item": "shaft insert"
+      }
+    ],
+    "facts": {
+      "supplier": "{supplier}",
+      "item": "{item}",
+      "quoted_decimal_amount": "41.37",
+      "currency": "USD",
+      "priced_units": 8,
+      "offer_capacity_units": 6,
+      "expected_delivery_date": "2037-11-18",
+      "quote_expiry_local": "2037-11-08T11:45"
+    },
+    "guideIds": [
+      "purchasing.quote",
+      "purchasing.draft-and-line",
+      "lab.compare-parcel"
+    ],
+    "states": [
+      {
+        "value": "per_unit",
+        "decision": "guide",
+        "answer": "Enter 4137 as Unit price in minor units for {supplier}'s confirmed USD 41.37 per {item}.",
+        "steps": [
+          "Open Record a supplier quote and select {supplier} and {item}.",
+          "Enter 8 priced, 6 available and USD. Enter expected delivery 2037-11-18 and expiry 2037-11-08 at 11:45 local.",
+          "Verify the actual supplier terms and save one quote version. A later purchase must fit the six units available."
+        ],
+        "sourceIds": [
+          "purchasing.quote",
+          "purchasing.draft-and-line"
+        ]
+      },
+      {
+        "value": "freight",
+        "decision": "guide",
+        "answer": "The USD 41.37 is freight for {item}. Keep it out of Unit price in minor units and obtain the actual goods terms from {supplier}.",
+        "steps": [
+          "Confirm a separate per-item supplier price, quantities and dates before saving a supplier quote.",
+          "Use Shipping Lab for a parcel estimate if useful. Confirm the actual charge and booking with the carrier."
+        ],
+        "sourceIds": [
+          "purchasing.quote",
+          "lab.compare-parcel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "carrier-event-time",
+    "screen": "/shipments.html",
+    "field": "event_time_local",
+    "question": "Can Shipping record the carrier's Exception scan for delivered shipment {shipment}?",
+    "paraphrase": "What should I do with this late Exception scan on {shipment}, which already shows Delivered?",
+    "anchors": [
+      {
+        "shipment": "AUG-S318"
+      },
+      {
+        "shipment": "AUG-S426"
+      }
+    ],
+    "facts": {
+      "shipment_ref": "{shipment}",
+      "shipment_state": "delivered",
+      "event_type": "Exception",
+      "history_state": "current",
+      "event_already_recorded": false
+    },
+    "guideIds": [
+      "shipping.delivery-events"
+    ],
+    "states": [
+      {
+        "value": "2037-10-24T16:20",
+        "decision": "guide",
+        "answer": "Record the confirmed late Exception for {shipment}. Delivered remains final and the dispatch stock movement stays unchanged.",
+        "steps": [
+          "Select {shipment} and open Record a carrier update.",
+          "Choose Exception and enter 2037-10-24 at 16:20 local as Update date and time. Save the carrier update once.",
+          "Check that the Exception appears in Delivery history and the main status is still Delivered."
+        ],
+        "sourceIds": [
+          "shipping.delivery-events"
+        ]
+      },
+      {
+        "value": null,
+        "decision": "clarify",
+        "answer": "What exact local date and time did the carrier confirm for the Exception on {shipment}? Delivered stays final after a verified late event is recorded.",
+        "steps": [],
+        "sourceIds": [
+          "shipping.delivery-events"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reservation-view-freshness",
+    "screen": "/shipments.html",
+    "field": "snapshot_state",
+    "question": "Can I add five from {reservation} to draft {draft} on {order}?",
+    "paraphrase": "Check whether the five units from {reservation} can go on {draft} and tell me the safe next action.",
+    "anchors": [
+      {
+        "order": "AUG-O532",
+        "draft": "AUG-S532",
+        "reservation": "AUG-R532"
+      },
+      {
+        "order": "AUG-O643",
+        "draft": "AUG-S643",
+        "reservation": "AUG-R643"
+      }
+    ],
+    "facts": {
+      "intended_order_ref": "{order}",
+      "loaded_order_ref": "{order}",
+      "intended_draft_ref": "{draft}",
+      "draft_ref": "{draft}",
+      "reservation_ref": "{reservation}",
+      "requested_units": 5,
+      "displayed_available_to_plan_units": 7,
+      "reservation_already_on_draft": false
+    },
+    "guideIds": [
+      "shipping.create-draft",
+      "shipping.plan-quantity",
+      "shipping.refresh-retry"
+    ],
+    "states": [
+      {
+        "value": "current",
+        "decision": "guide",
+        "answer": "Five fits the current seven-unit Available to plan for {reservation} on {order}.",
+        "steps": [
+          "Select {order} and draft {draft}. Confirm {reservation} is eligible and absent from the saved lines.",
+          "Under Add reserved items choose {reservation}, enter 5 and select Add shipment line.",
+          "Verify the five saved on {draft} and review current availability. A saved draft line leaves stock in place."
+        ],
+        "sourceIds": [
+          "shipping.create-draft",
+          "shipping.plan-quantity"
+        ]
+      },
+      {
+        "value": "stale",
+        "decision": "refresh",
+        "answer": "Refresh {order} before deciding whether five units fit. The seven displayed comes from a stale view.",
+        "steps": [
+          "Refresh Shipping and confirm the loaded order {order}, draft {draft} and reservation {reservation}.",
+          "Read current Available to plan and check whether that reservation is already on {draft}. Leave the line unsubmitted until both are known."
+        ],
+        "sourceIds": [
+          "shipping.refresh-retry",
+          "shipping.plan-quantity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "required-field-table-state",
+    "screen": "/business.html",
+    "field": "table_row_count",
+    "question": "Can I make {field_name} a required text field on the {table} table?",
+    "paraphrase": "Walk me through making {field_name} mandatory in {table}, or tell me the supported way to add it.",
+    "anchors": [
+      {
+        "table": "Return inspection",
+        "field_name": "Photograph reference",
+        "slug": "photograph_reference"
+      },
+      {
+        "table": "Packing review",
+        "field_name": "Seal document",
+        "slug": "seal_document"
+      }
+    ],
+    "facts": {
+      "custom_table": "{table}",
+      "field_type": "text",
+      "required_field": true,
+      "field_label": "{field_name}",
+      "field_name": "{slug}"
+    },
+    "guideIds": [
+      "business.fields"
+    ],
+    "states": [
+      {
+        "value": 0,
+        "decision": "guide",
+        "answer": "Yes. {table} is empty, so it can accept a required text field.",
+        "steps": [
+          "Open {table} and expand Add a field. Set Field label to {field_label} and Field name to {field_name}.",
+          "Choose text and mark the field Required. Save the new field.",
+          "Open the record form and verify the new field appears and requires a value."
+        ],
+        "sourceIds": [
+          "business.fields"
+        ]
+      },
+      {
+        "value": 3,
+        "decision": "unsupported",
+        "answer": "{table} already contains three records. The workspace rejects adding a required field to a populated table.",
+        "steps": [
+          "If an optional field fits the process, use Add a field with Field label {field_label} and Field name {field_name}. Choose text and leave Required unchecked.",
+          "For a mandatory change to existing records, use the separate authorized migration workflow."
+        ],
+        "sourceIds": [
+          "business.fields"
+        ]
+      }
+    ]
+  }
+]
