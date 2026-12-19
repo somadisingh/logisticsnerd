@@ -159,6 +159,33 @@ Use `LOGISTICS_GUIDE_BACKEND=ollama npm run dev:guide` to force the [Ollama fall
 
 Without the model, [start the API and Vite separately](docs/purchasing/setup.md#local-runtime). Built-in help remains available. To use a separately managed local Ollama, set `LOGISTICS_GUIDE_OLLAMA_PORT` to its port before starting Vite. The Ollama selector expects `ministral-3:8b-instruct-2512-q4_K_M`. Vite development and preview support local inference and record checks. Hosted pages run built-in help and the topic library inside the browser. Hosted chat has no access to Ministral, the saved receipt lookup or the record review tools. [Hosted installations](documentation/hosting-standalone.md) require an owner password.
 
+### Shared shipment-history fixture for team testing
+
+Every tester can load the same fictional shipment history (30 shipments and
+39 warehouse movements, 1–30 November 2026) so the five team scenarios have
+one set of expected answers. After PostgreSQL is configured and migrations
+have run (`.venv/bin/python -m logistics_persistence.migrate`):
+
+```sh
+.venv/bin/python -m logistics_persistence.seed --shipment-history
+```
+
+The seed is explicit and replay-safe: rerunning it changes nothing. It loads
+through the existing stock/shipment commands (no raw movement writes) and
+prints row counts plus received/dispatched totals per warehouse
+(W1 Northgate DC 1210/442, W2 Riverside DC 1090/282). Rows and expected
+answers live in `logistics_persistence/fixtures/shipment_history/`; the five
+scenarios are delay by customer, delay by carrier, goods in/out by
+warehouse, shipping cost (lane base fee + 0.85 USD/kg + 45 USD/m³), and
+carrier reliability by lane. Synthetic data only.
+
+"More than 10% below normal" is not one of the five scenarios and is
+undefined in the shared answers. As a stated assumption for Somaditya/Dennis
+to confirm, normal is mean daily on-hand over 1–30 Nov and an item flags
+when current on-hand is below 0.9 × that mean (configurable threshold in
+`logistics_persistence.shipment_history.below_normal`); on this fixture
+nothing flags.
+
 ## Verify a change
 
 ```sh

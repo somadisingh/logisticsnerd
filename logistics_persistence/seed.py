@@ -40,13 +40,31 @@ def main():
     from dotenv import load_dotenv
     load_dotenv('.env.local',override=False)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--demo',action='store_true',required=True,help='Explicitly seed synthetic development records')
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--demo',action='store_true',help='Explicitly seed synthetic development records')
+    group.add_argument('--shipment-history',action='store_true',
+                       help='Seed the shared fictional shipment history (1-30 Nov 2026) for team local-AI testing')
     args=parser.parse_args()
     try:
         with connect(os.getenv('LOGISTICS_DATABASE_URL',''),os.getenv('LOGISTICS_BUSINESS_KEY','')) as conn:
-            result=seed_demo(conn,os.getenv('LOGISTICS_ACTOR_REF','soma'))
+            if args.shipment_history:
+                from .shipment_history import seed_shipment_history
+                result=seed_shipment_history(conn,os.getenv('LOGISTICS_ACTOR_REF','soma'))
+            else:
+                result=seed_demo(conn,os.getenv('LOGISTICS_ACTOR_REF','soma'))
     except Exception:
-        raise SystemExit('Demo seed failed. Verify migration, identity, and fixture state. No credentials displayed.')
+        raise SystemExit('Seed failed. Verify migration, identity, and fixture state. No credentials displayed.')
+    if args.shipment_history:
+        print('Shared shipment-history fixture ready (synthetic, 1-30 Nov 2026); rerunning changes nothing.')
+        print(f"{result['shipments']} shipments, {result['movements']} movements "
+              f"({result['receipts']} receipts); {result['units_received']} units received, "
+              f"{result['units_dispatched']} dispatched.")
+        for warehouse,goods in result['goods_by_warehouse'].items():
+            print(f"{warehouse}: {goods['units_received']} received / {goods['units_dispatched']} dispatched.")
+        flagged=[row for row in result['below_normal'] if row['below_normal']]
+        print('Below normal (assumption: on-hand < 0.9 x mean daily on-hand, 1-30 Nov; '
+              f"confirm with Somaditya/Dennis): {flagged or 'none'}.")
+        return
     print('Synthetic development fixtures ready; OperationsNerd mapping remains pending.')
     print(f"Item {result['item_id']}, demand {result['demand_line_id']}, location {result['location_id']}; 4 reserved chairs, shortage 11.")
 
