@@ -17,9 +17,10 @@ from local_ai_qlora import (MINISTRAL, MINISTRAL_SHARDS, constrained_logits,
 from ministral_conversation import MODEL, sha
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=3)
 def topic_cache(prefix):
-    # Cache the static lesson catalog only. Each request gets its own working copy.
+    # Only static system instructions are shared. Questions, catalogs of names,
+    # previous turns, plans and results stay outside the cached prefix.
     cache = make_prompt_cache(model)
     model(mx.array([prefix]), cache=cache)
     mx.eval([layer.state for layer in cache])
@@ -52,18 +53,20 @@ class Selector(BaseHTTPRequestHandler):
                 return self.send_error(400)
             start = perf_counter_ns()
             tokens = generation_prompt(tokenizer, request['messages'])
-            if len(tokens) + 96 > 8192:
+            budget = min(384, int(request.get('options', {}).get('num_predict', 96)))
+            if len(tokens) + budget > 8192:
                 return self.send_error(400)
             cache = None
             messages = request['messages']
-            if messages[0]['content'].startswith('Select the logistics concept'):
+            if messages[0]['role']=='system' and messages[0]['content'].startswith((
+                    'Select the logistics concept', 'You are the semantic planner', 'Audit a proposed analytics')):
                 prefix = generation_prompt(tokenizer, messages[:1])
                 if tokens[:len(prefix)] == prefix and len(tokens) > len(prefix):
                     cache = deepcopy(topic_cache(tuple(prefix)))
                     tokens = tokens[len(prefix):]
             grammar = LLMatcher.grammar_from_json_schema(request['format'])
             output = []
-            for part in stream_generate(model, tokenizer, tokens, max_tokens=96, sampler=make_sampler(temp=0), prompt_cache=cache,
+            for part in stream_generate(model, tokenizer, tokens, max_tokens=budget, sampler=make_sampler(temp=0), prompt_cache=cache,
                                         logits_processors=[constrained_logits(vocab, grammar)]):
                 output.append(part.text)
             self.reply({'model': MINISTRAL, 'done_reason': part.finish_reason,

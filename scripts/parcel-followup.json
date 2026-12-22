@@ -1,0 +1,14 @@
+[
+["H1","Count parcels dispatched yesterday by warehouse."],
+["H2","How many packages did SP01 ship last month?"],
+["H3","Which warehouse shipped the most parcels in the last 9 days?"],
+["H4","How many parcels did each warehouse receive over the last 10 days?"],
+["H5","Count deliveries by warehouse last month."],
+["H6","Median parcel weight in kg per city?"],
+["H7","Give me the average volume of deliveries from IB01 in the last 6 weeks."],
+["H8","How many on-time deliveries to São Paulo were there in the last 7 days?"],
+["I1","How many packages were dispatched to Madrid last month?"],
+["I2","Which warehouse shipped the fewest fragile packages yesterday?"],
+["I3","What was the median insurance payment per delivery?"],
+["I4","Count parcels shipped yesterday by carrier."]
+]

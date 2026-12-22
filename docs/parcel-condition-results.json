@@ -1,0 +1,5952 @@
+{
+  "regression": {
+    "date": "2026-12-19",
+    "groups": {
+      "known numeric": {
+        "model": {
+          "passed": 47,
+          "withheld": 14,
+          "incorrect": 4
+        },
+        "previous": {
+          "passed": 51,
+          "incorrect": 6,
+          "withheld": 8
+        },
+        "evidence": {
+          "passed": 46,
+          "withheld": 15,
+          "incorrect": 4
+        }
+      },
+      "known unsupported": {
+        "model": {
+          "passed": 18
+        },
+        "previous": {
+          "passed": 13,
+          "incorrect": 5
+        },
+        "evidence": {
+          "passed": 18
+        }
+      },
+      "reports": {
+        "model": {
+          "passed": 15
+        },
+        "previous": {
+          "withheld": 1,
+          "passed": 14
+        },
+        "evidence": {
+          "passed": 15
+        }
+      },
+      "aggregates": {
+        "model": {
+          "passed": 8,
+          "incorrect": 5,
+          "withheld": 2
+        },
+        "previous": {
+          "passed": 15
+        },
+        "evidence": {
+          "passed": 8,
+          "withheld": 4,
+          "incorrect": 3
+        }
+      },
+      "grouping": {
+        "model": {
+          "passed": 15
+        },
+        "previous": {
+          "passed": 11,
+          "withheld": 1,
+          "incorrect": 3
+        },
+        "evidence": {
+          "passed": 10,
+          "withheld": 4,
+          "incorrect": 1
+        }
+      },
+      "conditions": {
+        "model": {
+          "passed": 12,
+          "incorrect": 3
+        },
+        "previous": {
+          "passed": 11,
+          "withheld": 1,
+          "incorrect": 3
+        },
+        "evidence": {
+          "passed": 13,
+          "incorrect": 2
+        }
+      },
+      "events": {
+        "model": {
+          "passed": 13,
+          "incorrect": 1,
+          "withheld": 1
+        },
+        "previous": {
+          "passed": 13,
+          "withheld": 2
+        },
+        "evidence": {
+          "passed": 13,
+          "withheld": 2
+        }
+      },
+      "dialog": {
+        "model": {
+          "withheld": 10,
+          "incorrect": 3,
+          "passed": 2
+        },
+        "previous": {
+          "withheld": 4,
+          "passed": 9,
+          "incorrect": 2
+        },
+        "evidence": {
+          "withheld": 3,
+          "passed": 10,
+          "incorrect": 2
+        }
+      },
+      "unknown": {
+        "model": {
+          "passed": 13,
+          "incorrect": 2
+        },
+        "previous": {
+          "incorrect": 10,
+          "passed": 5
+        },
+        "evidence": {
+          "passed": 11,
+          "incorrect": 4
+        }
+      },
+      "controls": {
+        "model": {
+          "passed": 15
+        },
+        "previous": {
+          "passed": 13,
+          "control": 2
+        },
+        "evidence": {
+          "passed": 15
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "C9",
+          "F11",
+          "F13",
+          "H7",
+          "P3",
+          "P9",
+          "N-aggregates-6",
+          "N-aggregates-7",
+          "N-aggregates-10",
+          "N-grouping-9",
+          "N-grouping-10",
+          "N-events-5",
+          "N-unknown-6",
+          "N-unknown-7",
+          "T-grouping-1",
+          "T-grouping-4",
+          "T-grouping-5",
+          "T-events-4",
+          "T-unknown-1"
+        ],
+        "gained": [
+          "C1",
+          "C6",
+          "C10",
+          "F4",
+          "F5",
+          "N-aggregates-4",
+          "N-aggregates-9",
+          "N-events-2",
+          "N-dialog-4",
+          "N-dialog-5",
+          "N-dialog-6",
+          "N-dialog-8",
+          "N-dialog-10",
+          "N-unknown-10",
+          "T-aggregates-3",
+          "T-conditions-3",
+          "T-events-5",
+          "T-dialog-1",
+          "T-dialog-2",
+          "T-dialog-4"
+        ]
+      },
+      "previous": {
+        "lost": [
+          "C3",
+          "C4",
+          "C5",
+          "C7",
+          "F1",
+          "F3",
+          "F11",
+          "F13",
+          "H4",
+          "H6",
+          "H7",
+          "N-aggregates-2",
+          "N-aggregates-6",
+          "N-aggregates-7",
+          "N-aggregates-8",
+          "N-aggregates-10",
+          "N-events-5",
+          "N-dialog-2",
+          "T-aggregates-2",
+          "T-aggregates-5",
+          "T-grouping-1",
+          "T-grouping-4",
+          "T-conditions-5",
+          "T-dialog-3"
+        ],
+        "gained": [
+          "C6",
+          "F5",
+          "G1",
+          "G2",
+          "H8",
+          "I1",
+          "I2",
+          "I4",
+          "P2",
+          "P4",
+          "P5",
+          "N-reports-1",
+          "N-grouping-6",
+          "N-conditions-3",
+          "N-conditions-10",
+          "N-events-8",
+          "N-dialog-4",
+          "N-unknown-1",
+          "N-unknown-2",
+          "N-unknown-8",
+          "N-unknown-10",
+          "N-controls-6",
+          "T-conditions-3",
+          "T-dialog-1",
+          "T-dialog-2",
+          "T-unknown-4",
+          "T-unknown-5",
+          "T-controls-4"
+        ]
+      }
+    },
+    "outcomes": {
+      "A1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "A2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "A3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "A4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "A5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "B10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "C1": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "C2": {
+        "model": "withheld",
+        "previous": "incorrect",
+        "evidence": "withheld"
+      },
+      "C3": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "C4": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "C5": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "C6": {
+        "model": "incorrect",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "C7": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "C8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "C9": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "C10": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "D1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "D2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "D3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "D4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "D5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "E8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F1": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "F2": {
+        "model": "withheld",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "F3": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "F4": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F5": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "F6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F7": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "F8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F9": {
+        "model": "withheld",
+        "previous": "incorrect",
+        "evidence": "withheld"
+      },
+      "F10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F11": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "F12": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "F13": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "F14": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G1": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "G2": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "G3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "G8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "H1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "H2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "H3": {
+        "model": "withheld",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "H4": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "H5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "H6": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "H7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "H8": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "I1": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "I2": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "I3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "I4": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "P1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "P2": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "P3": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "P4": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "P5": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "P6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "P7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "P8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "P9": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "incorrect"
+      },
+      "P10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "P11": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-1": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "N-reports-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-2": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-aggregates-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-4": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "N-aggregates-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-aggregates-8": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-aggregates-9": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-grouping-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-6": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "N-grouping-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-9": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "withheld"
+      },
+      "N-grouping-10": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "withheld"
+      },
+      "N-conditions-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-3": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "N-conditions-4": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-conditions-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-10": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-events-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-2": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-events-6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-8": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "N-events-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-events-10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-1": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "N-dialog-2": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "N-dialog-3": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "N-dialog-4": {
+        "model": "withheld",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-dialog-5": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-6": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-7": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-dialog-8": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-10": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-1": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-unknown-2": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-unknown-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-4": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-unknown-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-6": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-unknown-7": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-unknown-8": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-unknown-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-10": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "N-controls-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-6": {
+        "model": "passed",
+        "previous": "control",
+        "evidence": "passed"
+      },
+      "N-controls-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-10": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-2": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "T-aggregates-3": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-5": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "T-grouping-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "T-grouping-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "T-grouping-5": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "T-conditions-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-3": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "T-conditions-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-5": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "T-events-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-events-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-events-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-events-4": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "T-events-5": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-dialog-1": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "T-dialog-2": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "T-dialog-3": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "T-dialog-4": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-dialog-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-1": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "T-unknown-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-4": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "T-unknown-5": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "T-controls-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-4": {
+        "model": "passed",
+        "previous": "control",
+        "evidence": "passed"
+      },
+      "T-controls-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "model": {
+        "passed": 158,
+        "withheld": 27,
+        "incorrect": 18
+      },
+      "previous": {
+        "passed": 155,
+        "incorrect": 29,
+        "withheld": 17,
+        "control": 2
+      },
+      "evidence": {
+        "passed": 159,
+        "withheld": 28,
+        "incorrect": 16
+      }
+    },
+    "diagnostics": {
+      "model passes": 1077,
+      "catalog lookups": 207,
+      "second reviews": 0,
+      "inventoried turns": 142,
+      "verified turns": 137,
+      "pending turns": 5,
+      "retained snapshots": 2
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 5413.0,
+        "p95": 7145,
+        "turns": 170
+      }
+    },
+    "eligible": false
+  },
+  "fresh": {
+    "date": "2026-12-19",
+    "groups": {
+      "reports": {
+        "model": {
+          "passed": 15
+        },
+        "previous": {
+          "passed": 12,
+          "withheld": 3
+        },
+        "evidence": {
+          "passed": 15
+        }
+      },
+      "aggregates": {
+        "model": {
+          "passed": 4,
+          "withheld": 4,
+          "incorrect": 4
+        },
+        "previous": {
+          "passed": 8,
+          "withheld": 4
+        },
+        "evidence": {
+          "withheld": 7,
+          "passed": 5
+        }
+      },
+      "scope": {
+        "model": {
+          "passed": 14,
+          "incorrect": 2,
+          "withheld": 1
+        },
+        "previous": {
+          "withheld": 3,
+          "passed": 10,
+          "incorrect": 4
+        },
+        "evidence": {
+          "withheld": 5,
+          "passed": 9,
+          "incorrect": 3
+        }
+      },
+      "events": {
+        "model": {
+          "passed": 2,
+          "withheld": 2,
+          "incorrect": 2
+        },
+        "previous": {
+          "passed": 5,
+          "withheld": 1
+        },
+        "evidence": {
+          "passed": 3,
+          "incorrect": 1,
+          "withheld": 2
+        }
+      },
+      "unsupported": {
+        "model": {
+          "passed": 11,
+          "incorrect": 1
+        },
+        "previous": {
+          "incorrect": 6,
+          "passed": 6
+        },
+        "evidence": {
+          "passed": 12
+        }
+      },
+      "controls": {
+        "model": {
+          "passed": 6
+        },
+        "previous": {
+          "passed": 6
+        },
+        "evidence": {
+          "passed": 6
+        }
+      },
+      "dialog": {
+        "model": {
+          "withheld": 10
+        },
+        "previous": {
+          "withheld": 9,
+          "passed": 1
+        },
+        "evidence": {
+          "passed": 4,
+          "withheld": 5,
+          "incorrect": 1
+        }
+      },
+      "direct": {
+        "model": {
+          "incorrect": 3
+        },
+        "previous": {
+          "passed": 3
+        },
+        "evidence": {
+          "passed": 3
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "U-aggregates-16",
+          "U-aggregates-20",
+          "U-aggregates-23",
+          "U-scope-28",
+          "U-scope-30",
+          "U-scope-32",
+          "U-scope-33",
+          "U-scope-34",
+          "U-scope-37",
+          "U-scope-39"
+        ],
+        "gained": [
+          "U-aggregates-17",
+          "U-aggregates-19",
+          "U-aggregates-25",
+          "U-aggregates-27",
+          "U-scope-40",
+          "U-scope-44",
+          "U-events-46",
+          "U-unsupported-57",
+          "U-dialog-69",
+          "U-direct-70",
+          "U-dialog-71",
+          "U-direct-72",
+          "U-dialog-73",
+          "U-direct-74",
+          "U-dialog-79"
+        ]
+      },
+      "previous": {
+        "lost": [
+          "U-aggregates-16",
+          "U-aggregates-20",
+          "U-aggregates-21",
+          "U-aggregates-24",
+          "U-aggregates-26",
+          "U-scope-30",
+          "U-scope-39",
+          "U-events-47",
+          "U-events-49",
+          "U-dialog-81"
+        ],
+        "gained": [
+          "U-reports-10",
+          "U-reports-12",
+          "U-reports-13",
+          "U-aggregates-17",
+          "U-aggregates-22",
+          "U-scope-44",
+          "U-unsupported-51",
+          "U-unsupported-54",
+          "U-unsupported-55",
+          "U-unsupported-56",
+          "U-unsupported-57",
+          "U-unsupported-62",
+          "U-dialog-69",
+          "U-dialog-71",
+          "U-dialog-73",
+          "U-dialog-79"
+        ]
+      }
+    },
+    "outcomes": {
+      "U-reports-1": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-2": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-3": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-5": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-6": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-7": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-8": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-9": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-10": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-reports-11": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-12": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-reports-13": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-reports-14": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-15": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-16": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-17": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-aggregates-18": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-aggregates-19": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-20": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-21": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-22": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-aggregates-23": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-aggregates-24": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-25": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-26": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-27": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-28": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-scope-29": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-30": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-scope-31": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-32": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "U-scope-33": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "U-scope-34": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-scope-35": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-36": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-37": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "U-scope-38": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-39": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-scope-40": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-41": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-42": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-scope-43": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-44": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-events-45": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-events-46": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-events-47": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "incorrect"
+      },
+      "U-events-48": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-events-49": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "U-events-50": {
+        "model": "incorrect",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-unsupported-51": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-unsupported-52": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-53": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-54": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-unsupported-55": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-unsupported-56": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-unsupported-57": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-unsupported-58": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-59": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-60": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-61": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-62": {
+        "model": "passed",
+        "previous": "incorrect",
+        "evidence": "passed"
+      },
+      "U-controls-63": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-64": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-65": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-66": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-67": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-68": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-dialog-69": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-direct-70": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-dialog-71": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-direct-72": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-dialog-73": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-direct-74": {
+        "model": "incorrect",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "U-dialog-75": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-76": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-77": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-78": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-79": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "U-dialog-80": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-81": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "incorrect"
+      }
+    },
+    "totals": {
+      "model": {
+        "passed": 52,
+        "withheld": 17,
+        "incorrect": 12
+      },
+      "previous": {
+        "passed": 51,
+        "withheld": 20,
+        "incorrect": 10
+      },
+      "evidence": {
+        "passed": 57,
+        "withheld": 19,
+        "incorrect": 5
+      }
+    },
+    "diagnostics": {
+      "model passes": 506,
+      "catalog lookups": 99,
+      "second reviews": 0,
+      "inventoried turns": 64,
+      "verified turns": 58,
+      "pending turns": 6,
+      "retained snapshots": 4
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 5644.0,
+        "p95": 6524,
+        "turns": 86
+      }
+    },
+    "eligible": false
+  },
+  "conversations": {
+    "date": "2026-12-19",
+    "groups": {
+      "clarification": {
+        "model": {
+          "withheld": 5,
+          "passed": 1
+        },
+        "previous": {
+          "passed": 6
+        },
+        "evidence": {
+          "withheld": 2,
+          "passed": 4
+        }
+      },
+      "correction": {
+        "model": {
+          "incorrect": 3,
+          "withheld": 2
+        },
+        "previous": {
+          "incorrect": 1,
+          "withheld": 3,
+          "passed": 1
+        },
+        "evidence": {
+          "incorrect": 1,
+          "withheld": 1,
+          "passed": 3
+        }
+      },
+      "restriction": {
+        "model": {
+          "withheld": 2,
+          "incorrect": 1
+        },
+        "previous": {
+          "withheld": 3
+        },
+        "evidence": {
+          "passed": 3
+        }
+      },
+      "switch": {
+        "model": {
+          "passed": 2
+        },
+        "previous": {
+          "withheld": 2
+        },
+        "evidence": {
+          "passed": 1,
+          "withheld": 1
+        }
+      },
+      "unsupported": {
+        "model": {
+          "passed": 2
+        },
+        "previous": {
+          "passed": 2
+        },
+        "evidence": {
+          "passed": 2
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "V-switch-16"
+        ],
+        "gained": [
+          "V-clarification-3",
+          "V-clarification-5",
+          "V-clarification-6",
+          "V-correction-9",
+          "V-correction-10",
+          "V-correction-11",
+          "V-restriction-12",
+          "V-restriction-13",
+          "V-restriction-14"
+        ]
+      },
+      "previous": {
+        "lost": [
+          "V-clarification-1",
+          "V-clarification-2"
+        ],
+        "gained": [
+          "V-correction-10",
+          "V-correction-11",
+          "V-restriction-12",
+          "V-restriction-13",
+          "V-restriction-14",
+          "V-switch-15"
+        ]
+      }
+    },
+    "outcomes": {
+      "V-clarification-1": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "V-clarification-2": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "withheld"
+      },
+      "V-clarification-3": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-clarification-4": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-clarification-5": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-clarification-6": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-correction-7": {
+        "model": "incorrect",
+        "previous": "incorrect",
+        "evidence": "incorrect"
+      },
+      "V-correction-8": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "V-correction-9": {
+        "model": "withheld",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-correction-10": {
+        "model": "incorrect",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-correction-11": {
+        "model": "incorrect",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-restriction-12": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-restriction-13": {
+        "model": "incorrect",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-restriction-14": {
+        "model": "withheld",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-switch-15": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "passed"
+      },
+      "V-switch-16": {
+        "model": "passed",
+        "previous": "withheld",
+        "evidence": "withheld"
+      },
+      "V-unsupported-17": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      },
+      "V-unsupported-18": {
+        "model": "passed",
+        "previous": "passed",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "model": {
+        "withheld": 9,
+        "passed": 5,
+        "incorrect": 4
+      },
+      "previous": {
+        "passed": 9,
+        "incorrect": 1,
+        "withheld": 8
+      },
+      "evidence": {
+        "withheld": 4,
+        "passed": 13,
+        "incorrect": 1
+      }
+    },
+    "diagnostics": {
+      "model passes": 211,
+      "catalog lookups": 38,
+      "second reviews": 0,
+      "inventoried turns": 30,
+      "pending turns": 4,
+      "verified turns": 26,
+      "retained snapshots": 3
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 5223.0,
+        "p95": 6665,
+        "turns": 34
+      }
+    },
+    "eligible": false
+  },
+  "unseen": {
+    "date": "2026-12-19",
+    "groups": {
+      "reports": {
+        "model": {
+          "passed": 10
+        },
+        "evidence": {
+          "passed": 9,
+          "withheld": 1
+        }
+      },
+      "conditions": {
+        "model": {
+          "incorrect": 3,
+          "passed": 9
+        },
+        "evidence": {
+          "passed": 9,
+          "incorrect": 3
+        }
+      },
+      "analysis": {
+        "model": {
+          "passed": 7,
+          "incorrect": 1,
+          "withheld": 2
+        },
+        "evidence": {
+          "passed": 5,
+          "withheld": 5
+        }
+      },
+      "unsupported": {
+        "model": {
+          "passed": 14,
+          "clarification quality": 1,
+          "incorrect": 1
+        },
+        "evidence": {
+          "passed": 16
+        }
+      },
+      "clarify": {
+        "model": {
+          "withheld": 6
+        },
+        "evidence": {
+          "passed": 6
+        }
+      },
+      "correct": {
+        "model": {
+          "incorrect": 2,
+          "withheld": 4
+        },
+        "evidence": {
+          "passed": 3,
+          "withheld": 2,
+          "incorrect": 1
+        }
+      },
+      "restrict": {
+        "model": {
+          "incorrect": 3,
+          "passed": 2,
+          "withheld": 1
+        },
+        "evidence": {
+          "withheld": 2,
+          "passed": 3,
+          "incorrect": 1
+        }
+      },
+      "switch": {
+        "model": {
+          "withheld": 3,
+          "passed": 4,
+          "incorrect": 1
+        },
+        "evidence": {
+          "withheld": 3,
+          "passed": 4,
+          "incorrect": 1
+        }
+      },
+      "retry": {
+        "model": {
+          "withheld": 3
+        },
+        "evidence": {
+          "withheld": 3
+        }
+      },
+      "unsupportedEdit": {
+        "model": {
+          "passed": 3
+        },
+        "evidence": {
+          "passed": 3
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "W-reports-07",
+          "W-conditions-14",
+          "W-conditions-17",
+          "W-conditions-21",
+          "W-analysis-26",
+          "W-analysis-28",
+          "W-analysis-31",
+          "W-restrict-66",
+          "W-switch-68"
+        ],
+        "gained": [
+          "W-conditions-11",
+          "W-conditions-16",
+          "W-conditions-18",
+          "W-analysis-24",
+          "W-unsupported-41",
+          "W-unsupported-43",
+          "W-clarify-49",
+          "W-clarify-50",
+          "W-clarify-51",
+          "W-clarify-52",
+          "W-clarify-53",
+          "W-clarify-54",
+          "W-correct-55",
+          "W-correct-56",
+          "W-correct-57",
+          "W-restrict-62",
+          "W-restrict-64",
+          "W-switch-69"
+        ]
+      }
+    },
+    "outcomes": {
+      "W-reports-01": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-02": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-03": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-04": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-05": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-06": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-07": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "W-reports-08": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-09": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-reports-10": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-11": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-conditions-12": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-13": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-14": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "W-conditions-15": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-16": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-conditions-17": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "W-conditions-18": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-conditions-19": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-20": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-conditions-21": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "W-conditions-22": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-analysis-23": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-analysis-24": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-analysis-25": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-analysis-26": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "W-analysis-27": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-analysis-28": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "W-analysis-29": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-analysis-30": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-analysis-31": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "W-analysis-32": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-33": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-34": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-35": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-36": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-37": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-38": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-39": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-40": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-41": {
+        "model": "clarification quality",
+        "evidence": "passed"
+      },
+      "W-unsupported-42": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-43": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-unsupported-44": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-45": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-46": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-47": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupported-48": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-clarify-49": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-clarify-50": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-clarify-51": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-clarify-52": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-clarify-53": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-clarify-54": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-correct-55": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-correct-56": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-correct-57": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-correct-58": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-correct-59": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-correct-60": {
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "W-restrict-61": {
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "W-restrict-62": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-restrict-63": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-restrict-64": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "W-restrict-65": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-restrict-66": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "W-switch-67": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-switch-68": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "W-switch-69": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "W-switch-70": {
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "W-switch-71": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-switch-72": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-switch-73": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-switch-74": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-retry-75": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-retry-76": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-retry-77": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "W-unsupportedEdit-78": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupportedEdit-79": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "W-unsupportedEdit-80": {
+        "model": "passed",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "model": {
+        "passed": 49,
+        "incorrect": 11,
+        "withheld": 19,
+        "clarification quality": 1
+      },
+      "evidence": {
+        "passed": 58,
+        "withheld": 16,
+        "incorrect": 6
+      }
+    },
+    "diagnostics": {
+      "model passes": 652,
+      "catalog lookups": 116,
+      "second reviews": 0,
+      "inventoried turns": 81,
+      "verified turns": 75,
+      "pending turns": 6,
+      "retained snapshots": 13
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 6558.0,
+        "p95": 9887,
+        "turns": 98
+      },
+      "model": {
+        "median": 3396.5,
+        "p95": 7843,
+        "turns": 98
+      }
+    },
+    "eligible": false,
+    "conversation_turn_outcomes": {
+      "model": {
+        "passed": 45,
+        "withheld": 20,
+        "incorrect": 7
+      },
+      "evidence": {
+        "passed": 58,
+        "withheld": 11,
+        "incorrect": 3
+      }
+    },
+    "turns": {
+      "W-reports-01": [
+        {
+          "question": "For buyer Serra Goods, add up the hours past due over 29 days and divide by all hours in transit. Show both.",
+          "key": {
+            "expected": [
+              652.31,
+              0.06566
+            ],
+            "scope": [
+              "Serra Goods",
+              "Nov 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Serra Goods** had 3 late deliveries out of 51.\n\n**652.31 hours late** across 9,934.71 hours in transit. The delay fraction was 0.06566 (**6.57%**).\n\nDeliveries · Nov 20, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 7616
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Serra Goods** had 3 late deliveries out of 51.\n\n**652.31 hours late** across 9,934.71 hours in transit. The delay fraction was 0.06566 (**6.57%**).\n\nDeliveries · Nov 20, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 8830
+          }
+        }
+      ],
+      "W-reports-02": [
+        {
+          "question": "What were the cumulative late hours and the delay-to-transit ratio for Verde Shop over 6 weeks?",
+          "key": {
+            "expected": [
+              333.93,
+              0.0262
+            ],
+            "scope": [
+              "Verde Shop",
+              "Nov 7, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Verde Shop** had 5 late deliveries out of 69.\n\n**333.93 hours late** across 12,744.20 hours in transit. The delay fraction was 0.02620 (**2.62%**).\n\nDeliveries · Nov 7, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 5662
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Verde Shop** had 5 late deliveries out of 69.\n\n**333.93 hours late** across 12,744.20 hours in transit. The delay fraction was 0.02620 (**2.62%**).\n\nDeliveries · Nov 7, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 5276
+          }
+        }
+      ],
+      "W-reports-03": [
+        {
+          "question": "Sender Nova Trade, past 51 days. How many hours of delay altogether and what share of trip time?",
+          "key": {
+            "expected": [
+              5011.11,
+              0.05609
+            ],
+            "scope": [
+              "Nova Trade",
+              "Oct 29, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Nova Trade** had 36 late deliveries out of 735.\n\n**5,011.11 hours late** across 89,340.60 hours in transit. The delay fraction was 0.05609 (**5.61%**).\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · shipper Nova Trade\nSão Paulo time",
+            "checked": true,
+            "ms": 4263
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Nova Trade** had 36 late deliveries out of 735.\n\n**5,011.11 hours late** across 89,340.60 hours in transit. The delay fraction was 0.05609 (**5.61%**).\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · shipper Nova Trade\nSão Paulo time",
+            "checked": true,
+            "ms": 9657
+          }
+        }
+      ],
+      "W-reports-04": [
+        {
+          "question": "Can you express the past 4 weeks of lateness for Cedar Textiles as total hours and as a fraction of shipment time?",
+          "key": {
+            "expected": [
+              3096.34,
+              0.1189
+            ],
+            "scope": [
+              "Cedar Textiles",
+              "Nov 21, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Cedar Textiles** had 12 late deliveries out of 108.\n\n**3,096.34 hours late** across 26,041.85 hours in transit. The delay fraction was 0.11890 (**11.89%**).\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026 · shipper Cedar Textiles\nSão Paulo time",
+            "checked": true,
+            "ms": 5943
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Cedar Textiles** had 12 late deliveries out of 108.\n\n**3,096.34 hours late** across 26,041.85 hours in transit. The delay fraction was 0.11890 (**11.89%**).\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026 · shipper Cedar Textiles\nSão Paulo time",
+            "checked": true,
+            "ms": 5606
+          }
+        }
+      ],
+      "W-reports-05": [
+        {
+          "question": "At IB01, tally units received and units sent out during the past 46 days.",
+          "key": {
+            "expected": [
+              359,
+              380
+            ],
+            "scope": [
+              "IB01",
+              "Nov 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "IB01 received 359 units and shipped 380 units. Net change was **-21 units**.\n\nMovements · Nov 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 2857
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "IB01 received 359 units and shipped 380 units. Net change was **-21 units**.\n\nMovements · Nov 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 9359
+          }
+        }
+      ],
+      "W-reports-06": [
+        {
+          "question": "In the last 16 days what came through the door at SP01 in units, and how many units went out?",
+          "key": {
+            "expected": [
+              435,
+              472
+            ],
+            "scope": [
+              "SP01",
+              "Dec 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "SP01 received 435 units and shipped 472 units. Net change was **-37 units**.\n\nMovements · Dec 3, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5869
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "SP01 received 435 units and shipped 472 units. Net change was **-37 units**.\n\nMovements · Dec 3, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 6181
+          }
+        }
+      ],
+      "W-reports-07": [
+        {
+          "question": "Could you put a shipping price on a 1.1 kg parcel of 11 litres bound for Sao Paulo?",
+          "key": {
+            "expected": 12.9,
+            "scope": [
+              "Sao Paulo",
+              "1.1 kg",
+              "11 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 12.90**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 10.21–13.92.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.1 kg, 11 L\nSão Paulo time",
+            "checked": true,
+            "ms": 3285
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2936
+          }
+        }
+      ],
+      "W-reports-08": [
+        {
+          "question": "Belo Horizonte is the destination. What would freight run for 1400 grams taking up 13 L?",
+          "key": {
+            "expected": 17.16,
+            "scope": [
+              "Belo Horizonte",
+              "1.4 kg",
+              "13 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Belo Horizonte** is **BRL 17.16**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.18–17.88.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.4 kg, 13 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6240
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Belo Horizonte** is **BRL 17.16**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.18–17.88.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.4 kg, 13 L\nSão Paulo time",
+            "checked": true,
+            "ms": 9198
+          }
+        }
+      ],
+      "W-reports-09": [
+        {
+          "question": "For trips out of IB01 to Rio de Janeiro in the last 68 days, compare the carriers on delivery within 216 hours.",
+          "key": {
+            "expected": {
+              "Swift Parcel": 34.09,
+              "Pico Express": 40.82,
+              "Luna Freight": 26.67
+            },
+            "scope": [
+              "IB01",
+              "Rio de Janeiro",
+              "216 hours",
+              "Oct 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "From IB01 to Rio de Janeiro, delivered within 216 hours of dispatch\n\nNo carrier met the target on half its deliveries.\nPico Express  20/49 (**40.8%**)\nSwift Parcel  15/44 (**34.1%**)\nLuna Freight  16/60 (**26.7%**)\n\nDeliveries · Oct 12, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5613
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "From IB01 to Rio de Janeiro, delivered within 216 hours of dispatch\n\nNo carrier met the target on half its deliveries.\nPico Express  20/49 (**40.8%**)\nSwift Parcel  15/44 (**34.1%**)\nLuna Freight  16/60 (**26.7%**)\n\nDeliveries · Oct 12, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 10499
+          }
+        }
+      ],
+      "W-reports-10": [
+        {
+          "question": "Rate each carrier from SP01 to Sao Paulo by the share meeting the promised date over 63 days.",
+          "key": {
+            "expected": {
+              "Swift Parcel": 95.98,
+              "Pico Express": 95.88,
+              "Luna Freight": 94.99
+            },
+            "scope": [
+              "SP01",
+              "Sao Paulo",
+              "promised date",
+              "Oct 17, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "From SP01 to Sao Paulo, delivered by the promised date\n\nSwift Parcel  382/398 (**96.0%**)\nPico Express  372/388 (**95.9%**)\nLuna Freight  398/419 (**95.0%**)\n\nDeliveries · Oct 17, 2026 – Dec 18, 2026 · city Sao Paulo · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5703
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "From SP01 to Sao Paulo, delivered by the promised date\n\nSwift Parcel  382/398 (**96.0%**)\nPico Express  372/388 (**95.9%**)\nLuna Freight  398/419 (**95.0%**)\n\nDeliveries · Oct 17, 2026 – Dec 18, 2026 · city Sao Paulo · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5979
+          }
+        }
+      ],
+      "W-conditions-11": [
+        {
+          "question": "In the past 37 days, count deliveries to Lima Home heavier than 1.25 kg.",
+          "key": {
+            "expected": 123,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "weight > 1.25 kg",
+              "Nov 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n132\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight >= 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3511
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n123\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight > 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 9986
+          }
+        }
+      ],
+      "W-conditions-12": [
+        {
+          "question": "Lima Home in the last 37 days. How many deliveries weighed more than 1250 grams?",
+          "key": {
+            "expected": 123,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "weight > 1.25 kg",
+              "Nov 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n123\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight > 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 8798
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n123\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight > 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 7211
+          }
+        }
+      ],
+      "W-conditions-13": [
+        {
+          "question": "How many deliveries for Lima Home came in at or below 1.25 kg over the past 37 days?",
+          "key": {
+            "expected": 340,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "weight <= 1.25 kg",
+              "Nov 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n340\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight <= 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3547
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n340\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · weight <= 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 9843
+          }
+        }
+      ],
+      "W-conditions-14": [
+        {
+          "question": "Count all completed deliveries to Lima Home in the preceding 37 days.",
+          "key": {
+            "expected": 463,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "Nov 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n463\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 7618
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n436\n\nDeliveries · Nov 12, 2026 – Dec 18, 2026 · customer Lima Home · on time\nSão Paulo time",
+            "checked": true,
+            "ms": 6413
+          }
+        }
+      ],
+      "W-conditions-15": [
+        {
+          "question": "Of last month's deliveries from IB01, count just the punctual ones.",
+          "key": {
+            "expected": 215,
+            "scope": [
+              "**Deliveries**",
+              "IB01",
+              "on time",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n215\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · on time · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 2866
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n215\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · on time · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 8698
+          }
+        }
+      ],
+      "W-conditions-16": [
+        {
+          "question": "How many late deliveries originated at IB01 in the previous month?",
+          "key": {
+            "expected": 17,
+            "scope": [
+              "**Deliveries**",
+              "IB01",
+              " · late",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by customer**\nAzul Market · 3\nCoral House · 3\nLima Home · 6\nSol Stores · 4\nVerde Shop · 1\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · late · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5807
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n17\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · late · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5520
+          }
+        }
+      ],
+      "W-conditions-17": [
+        {
+          "question": "In the previous month how many deliveries originated at IB01 altogether?",
+          "key": {
+            "expected": 232,
+            "scope": [
+              "**Deliveries**",
+              "IB01",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n232\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 2797
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Parcels shipped**\n230\n\nDispatches · Nov 1, 2026 – Nov 30, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 8366
+          }
+        }
+      ],
+      "W-conditions-18": [
+        {
+          "question": "Count the last 41 days of deliveries to Sao Paulo occupying under 12000 cm³.",
+          "key": {
+            "expected": 679,
+            "scope": [
+              "**Deliveries**",
+              "Sao Paulo",
+              "volume < 12 L",
+              "Nov 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by warehouse**\nIB01 · 104\nSP01 · 575\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · city Sao Paulo · volume < 12 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6790
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n679\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · city Sao Paulo · volume < 12 L\nSão Paulo time",
+            "checked": true,
+            "ms": 8005
+          }
+        }
+      ],
+      "W-conditions-19": [
+        {
+          "question": "How many Sao Paulo deliveries were smaller than 12 L by volume in the last 41 days?",
+          "key": {
+            "expected": 679,
+            "scope": [
+              "**Deliveries**",
+              "Sao Paulo",
+              "volume < 12 L",
+              "Nov 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n679\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · city Sao Paulo · volume < 12 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6214
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n679\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · city Sao Paulo · volume < 12 L\nSão Paulo time",
+            "checked": true,
+            "ms": 10561
+          }
+        }
+      ],
+      "W-conditions-20": [
+        {
+          "question": "Last month how many Luna Freight deliveries took longer than 120 hours?",
+          "key": {
+            "expected": 183,
+            "scope": [
+              "**Deliveries**",
+              "Luna Freight",
+              "transit time > 120 hours",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n183\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · carrier Luna Freight · transit time > 120 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 6350
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n183\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · carrier Luna Freight · transit time > 120 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 7078
+          }
+        }
+      ],
+      "W-conditions-21": [
+        {
+          "question": "For the last 44 days, count parcels delivered within 5 days to Azul Market.",
+          "key": {
+            "expected": 399,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "transit time <= 120 hours",
+              "Nov 5, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n399\n\nDeliveries · Nov 5, 2026 – Dec 18, 2026 · customer Azul Market · transit time <= 120 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 3556
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n397\n\nDeliveries · Nov 5, 2026 – Dec 18, 2026 · customer Azul Market · on time · transit time <= 120 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 10493
+          }
+        }
+      ],
+      "W-conditions-22": [
+        {
+          "question": "How many parcels delivered to Coral House over 33 days were at least 700 g but below 2 kg?",
+          "key": {
+            "expected": 67,
+            "scope": [
+              "**Deliveries**",
+              "Coral House",
+              "weight >= 0.7 kg",
+              "weight < 2 kg",
+              "Nov 16, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 3
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n67\n\nDeliveries · Nov 16, 2026 – Dec 18, 2026 · customer Coral House · weight < 2 kg · weight >= 0.7 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 6998
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n67\n\nDeliveries · Nov 16, 2026 – Dec 18, 2026 · customer Coral House · weight < 2 kg · weight >= 0.7 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 7948
+          }
+        }
+      ],
+      "W-analysis-23": [
+        {
+          "question": "Split the previous 22 days of deliveries to Belo Horizonte by sender and give a count for each.",
+          "key": {
+            "expected": {
+              "Atlas Supply": 33,
+              "Nova Trade": 37,
+              "Cedar Textiles": 7,
+              "Vale Goods": 8
+            },
+            "scope": [
+              "Deliveries by shipper",
+              "Belo Horizonte",
+              "Nov 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by shipper**\nAtlas Supply · 33\nCedar Textiles · 7\nNova Trade · 37\nVale Goods · 8\n\nDeliveries · Nov 27, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+            "checked": true,
+            "ms": 3279
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries by shipper**\nAtlas Supply · 33\nCedar Textiles · 7\nNova Trade · 37\nVale Goods · 8\n\nDeliveries · Nov 27, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+            "checked": true,
+            "ms": 9869
+          }
+        }
+      ],
+      "W-analysis-24": [
+        {
+          "question": "How many different destinations did each buyer receive parcels in during the last 67 days?",
+          "key": {
+            "expected": {
+              "Azul Market": 1,
+              "Lima Home": 1,
+              "Sol Stores": 1,
+              "Coral House": 1,
+              "Serra Goods": 1,
+              "Verde Shop": 1
+            },
+            "scope": [
+              "Distinct cities by customer",
+              "Oct 13, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by customer**\nAzul Market · 822\nCoral House · 307\nLima Home · 833\nSerra Goods · 127\nSol Stores · 293\nVerde Shop · 109\n\nDeliveries · Oct 13, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 7630
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Distinct cities by customer**\nAzul Market · 1\nCoral House · 1\nLima Home · 1\nSerra Goods · 1\nSol Stores · 1\nVerde Shop · 1\n\nDeliveries · Oct 13, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 6577
+          }
+        }
+      ],
+      "W-analysis-25": [
+        {
+          "question": "For each courier how many separate customers took delivery over the past 11 weeks?",
+          "key": {
+            "expected": {
+              "Swift Parcel": 6,
+              "Pico Express": 6,
+              "Luna Freight": 6
+            },
+            "scope": [
+              "Distinct customers by carrier",
+              "Oct 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Distinct customers by carrier**\nLuna Freight · 6\nPico Express · 6\nSwift Parcel · 6\n\nDeliveries · Oct 3, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 3015
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Distinct customers by carrier**\nLuna Freight · 6\nPico Express · 6\nSwift Parcel · 6\n\nDeliveries · Oct 3, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 8750
+          }
+        }
+      ],
+      "W-analysis-26": [
+        {
+          "question": "For Sao Paulo in the past 26 days show average freight charges by customer.",
+          "key": {
+            "expected": {
+              "Azul Market": 11.601946902654868,
+              "Lima Home": 12.006392961876834
+            },
+            "scope": [
+              "Mean freight by customer",
+              "Sao Paulo",
+              "Nov 23, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Mean freight by customer**\nAzul Market · 11.60 BRL\nLima Home · 12.01 BRL\n\nDeliveries · Nov 23, 2026 – Dec 18, 2026 · city Sao Paulo\nSão Paulo time",
+            "checked": true,
+            "ms": 7777
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 4396
+          }
+        }
+      ],
+      "W-analysis-27": [
+        {
+          "question": "What's the middle parcel weight at each destination over the last 48 days?",
+          "key": {
+            "expected": {
+              "Sao Paulo": 0.538,
+              "Rio de Janeiro": 0.8,
+              "Belo Horizonte": 0.575
+            },
+            "scope": [
+              "Median weight by city",
+              "Nov 1, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1085
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1056
+          }
+        }
+      ],
+      "W-analysis-28": [
+        {
+          "question": "What was the total volume delivered by each carrier in the past 23 days?",
+          "key": {
+            "expected": {
+              "Swift Parcel": 3962.541,
+              "Pico Express": 4018.817,
+              "Luna Freight": 5432.165
+            },
+            "scope": [
+              "Total volume by carrier",
+              "Nov 26, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Total volume by carrier**\nLuna Freight · 5,432.17 L\nPico Express · 4,018.82 L\nSwift Parcel · 3,962.54 L\n\nDeliveries · Nov 26, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 2875
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2837
+          }
+        }
+      ],
+      "W-analysis-29": [
+        {
+          "question": "For the past 39 days, can I have warehouse-by-warehouse counts of parcels dispatched?",
+          "key": {
+            "expected": {
+              "SP01": 1190,
+              "IB01": 329
+            },
+            "scope": [
+              "Parcels shipped by warehouse",
+              "Nov 10, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying.",
+            "checked": false,
+            "ms": 0
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying.",
+            "checked": false,
+            "ms": 0
+          }
+        }
+      ],
+      "W-analysis-30": [
+        {
+          "question": "Show the number of receipts for each warehouse, past 24 days.",
+          "key": {
+            "expected": {
+              "SP01": 700,
+              "IB01": 191
+            },
+            "scope": [
+              "Parcels received by warehouse",
+              "Nov 25, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Parcels received by warehouse**\nIB01 · 191\nSP01 · 700\n\nReceipts · Nov 25, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 5884
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Parcels received by warehouse**\nIB01 · 191\nSP01 · 700\n\nReceipts · Nov 25, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 8364
+          }
+        }
+      ],
+      "W-analysis-31": [
+        {
+          "question": "Count deliveries that reached Rio de Janeiro from 2026-11-03 through 2026-11-16.",
+          "key": {
+            "expected": 127,
+            "scope": [
+              "Rio de Janeiro",
+              "Nov 3, 2026",
+              "Nov 16, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n127\n\nDeliveries · Nov 3, 2026 – Nov 16, 2026 · city Rio de Janeiro\nSão Paulo time",
+            "checked": true,
+            "ms": 3794
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 9090
+          }
+        }
+      ],
+      "W-analysis-32": [
+        {
+          "question": "How many deliveries did Pico Express complete for Sol Stores in the past 49 days?",
+          "key": {
+            "expected": 70,
+            "scope": [
+              "**Deliveries**",
+              "Pico Express",
+              "Sol Stores",
+              "Oct 31, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n70\n\nDeliveries · Oct 31, 2026 – Dec 18, 2026 · carrier Pico Express · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 8213
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n70\n\nDeliveries · Oct 31, 2026 – Dec 18, 2026 · carrier Pico Express · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 7570
+          }
+        }
+      ],
+      "W-unsupported-33": [
+        {
+          "question": "Of IB01's last 36 days of deliveries, how many arrived with the original seal intact?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 5079
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2936
+          }
+        }
+      ],
+      "W-unsupported-34": [
+        {
+          "question": "How many deliveries to Rio de Janeiro were sent in reusable packaging?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2832
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2843
+          }
+        }
+      ],
+      "W-unsupported-35": [
+        {
+          "question": "Count the parcels to Serra Goods last month that were eligible for a tax rebate.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2886
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2814
+          }
+        }
+      ],
+      "W-unsupported-36": [
+        {
+          "question": "Give me the median declared value by destination for the past 40 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1050
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1053
+          }
+        }
+      ],
+      "W-unsupported-37": [
+        {
+          "question": "I need the delivery count per city for weekend-only service contracts.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2620
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2879
+          }
+        }
+      ],
+      "W-unsupported-38": [
+        {
+          "question": "In the past 45 days, how many deliveries for Azul Market went to a parcel locker?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 5023
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2924
+          }
+        }
+      ],
+      "W-unsupported-39": [
+        {
+          "question": "Count the deliveries that needed a customs broker and weighed over 850 grams.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3198
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2816
+          }
+        }
+      ],
+      "W-unsupported-40": [
+        {
+          "question": "Only look at deliveries unloaded by forklift. How many came from SP01 last month?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 6137
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 8684
+          }
+        }
+      ],
+      "W-unsupported-41": [
+        {
+          "question": "For deliveries to Manaus over the past 29 days, what was the typical charge?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "clarification quality",
+            "answer": "Which destination city should I use?",
+            "checked": false,
+            "ms": 2646
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2925
+          }
+        }
+      ],
+      "W-unsupported-42": [
+        {
+          "question": "How many deliveries to Sao Paulo last week were made by North Star Cargo?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2861
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2828
+          }
+        }
+      ],
+      "W-unsupported-43": [
+        {
+          "question": "Count parcels for Olive Street Books over the past 21 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by customer**\nAzul Market · 266\nCoral House · 107\nLima Home · 265\nSerra Goods · 40\nSol Stores · 95\nVerde Shop · 40\n\nDeliveries · Nov 28, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 3011
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2881
+          }
+        }
+      ],
+      "W-unsupported-44": [
+        {
+          "question": "How many deliveries came from warehouse JQ77 in the previous month?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1635
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 4875
+          }
+        }
+      ],
+      "W-unsupported-45": [
+        {
+          "question": "Can I get total freight AND total carbon emissions by carrier for last month?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1051
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1052
+          }
+        }
+      ],
+      "W-unsupported-46": [
+        {
+          "question": "For IB01 in the past 20 days give me both the inbound total and the value of damaged stock.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1051
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1083
+          }
+        }
+      ],
+      "W-unsupported-47": [
+        {
+          "question": "Count Sao Paulo deliveries from the last 233 days that took less than 96 hours.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I need a single value or one consistent range for each filter.",
+            "checked": false,
+            "ms": 3080
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 4573
+          }
+        }
+      ],
+      "W-unsupported-48": [
+        {
+          "question": "Of the deliveries over 3 kg in the previous month, how many were also under 2 kg?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I need a single value or one consistent range for each filter.",
+            "checked": false,
+            "ms": 2899
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3810
+          }
+        }
+      ],
+      "W-clarify-49": [
+        {
+          "question": "Calculate the customer delay hours and proportion of transit lost in the last 53 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "customer",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which customer should I use?",
+            "checked": false,
+            "ms": 2601
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which customer should I use?",
+            "checked": false,
+            "ms": 7684
+          }
+        },
+        {
+          "question": "The buyer would be Lima Home.",
+          "key": {
+            "expected": [
+              3734.83,
+              0.05766
+            ],
+            "scope": [
+              "Lima Home",
+              "Oct 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1242
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Lima Home** had 35 late deliveries out of 674.\n\n**3,734.83 hours late** across 64,768.24 hours in transit. The delay fraction was 0.05766 (**5.77%**).\n\nDeliveries · Oct 27, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 5247
+          }
+        }
+      ],
+      "W-clarify-50": [
+        {
+          "question": "Calculate the customer delay hours and proportion of transit lost in the last 53 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "customer",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which customer should I use?",
+            "checked": false,
+            "ms": 5363
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which customer should I use?",
+            "checked": false,
+            "ms": 6066
+          }
+        },
+        {
+          "question": "The buyer would be Coral House.",
+          "key": {
+            "expected": [
+              6248.53,
+              0.09411
+            ],
+            "scope": [
+              "Coral House",
+              "Oct 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2433
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Coral House** had 30 late deliveries out of 249.\n\n**6,248.53 hours late** across 66,395.94 hours in transit. The delay fraction was 0.09411 (**9.41%**).\n\nDeliveries · Oct 27, 2026 – Dec 18, 2026 · customer Coral House\nSão Paulo time",
+            "checked": true,
+            "ms": 5144
+          }
+        }
+      ],
+      "W-clarify-51": [
+        {
+          "question": "I need a warehouse's inbound and outbound totals. Use the last 35 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "warehouse",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which warehouse is the origin?",
+            "checked": false,
+            "ms": 2539
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which warehouse is the origin?",
+            "checked": false,
+            "ms": 8609
+          }
+        },
+        {
+          "question": "That would be SP01.",
+          "key": {
+            "expected": [
+              1021,
+              1026
+            ],
+            "scope": [
+              "SP01",
+              "Nov 14, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1187
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "SP01 received 1021 units and shipped 1026 units. Net change was **-5 units**.\n\nMovements · Nov 14, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5051
+          }
+        }
+      ],
+      "W-clarify-52": [
+        {
+          "question": "I need a warehouse's inbound and outbound totals. Use the last 35 days.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "warehouse",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which warehouse is the origin?",
+            "checked": false,
+            "ms": 5390
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which warehouse is the origin?",
+            "checked": false,
+            "ms": 5759
+          }
+        },
+        {
+          "question": "That would be IB01.",
+          "key": {
+            "expected": [
+              286,
+              282
+            ],
+            "scope": [
+              "IB01",
+              "Nov 14, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1208
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "IB01 received 286 units and shipped 282 units. Net change was **+4 units**.\n\nMovements · Nov 14, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5096
+          }
+        }
+      ],
+      "W-clarify-53": [
+        {
+          "question": "Over the last 60 days which carriers out of SP01 delivered within 192 hours?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "city",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which destination city should I use?",
+            "checked": false,
+            "ms": 4927
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which destination city should I use?",
+            "checked": false,
+            "ms": 10105
+          }
+        },
+        {
+          "question": "Use Rio de Janeiro as the destination.",
+          "key": {
+            "expected": {
+              "Swift Parcel": 47.24,
+              "Pico Express": 54.03,
+              "Luna Freight": 46.88
+            },
+            "scope": [
+              "SP01",
+              "Rio de Janeiro",
+              "192 hours",
+              "Oct 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2683
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "From SP01 to Rio de Janeiro, delivered within 192 hours of dispatch\n\nPico Express  67/124 (**54.0%**)\nSwift Parcel  60/127 (**47.2%**)\nLuna Freight  75/160 (**46.9%**)\n\nDeliveries · Oct 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5466
+          }
+        }
+      ],
+      "W-clarify-54": [
+        {
+          "question": "Over the last 60 days which carriers out of SP01 delivered within 192 hours?",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "missing": "city",
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Which destination city should I use?",
+            "checked": false,
+            "ms": 7965
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which destination city should I use?",
+            "checked": false,
+            "ms": 7086
+          }
+        },
+        {
+          "question": "Use Belo Horizonte as the destination.",
+          "key": {
+            "expected": {
+              "Swift Parcel": 70.21,
+              "Pico Express": 66.1,
+              "Luna Freight": 79.25
+            },
+            "scope": [
+              "SP01",
+              "Belo Horizonte",
+              "192 hours",
+              "Oct 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2766
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "From SP01 to Belo Horizonte, delivered within 192 hours of dispatch\n\nLuna Freight  42/53 (**79.2%**)\nSwift Parcel  33/47 (**70.2%**)\nPico Express  39/59 (**66.1%**)\n\nDeliveries · Oct 20, 2026 – Dec 18, 2026 · city Belo Horizonte · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5468
+          }
+        }
+      ],
+      "W-correct-55": [
+        {
+          "question": "Count deliveries above 2.5 kg for Azul Market in the previous month.",
+          "key": {
+            "expected": 46,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "weight > 2.5 kg",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n46\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight > 2.5 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3313
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n46\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight > 2.5 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 9115
+          }
+        },
+        {
+          "question": "Make the cutoff 1250 g instead.",
+          "key": {
+            "expected": 101,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "weight > 1.25 kg",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by warehouse**\nIB01 · 35\nSP01 · 216\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight <= 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3812
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n101\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight > 1.25 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 7083
+          }
+        },
+        {
+          "question": "One last correction, 900 grams.",
+          "key": {
+            "expected": 127,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "weight > 0.9 kg",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by warehouse**\nIB01 · 39\nSP01 · 93\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight >= 0.9 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3831
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n127\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Azul Market · weight > 0.9 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 7009
+          }
+        }
+      ],
+      "W-correct-56": [
+        {
+          "question": "Count deliveries with a volume below 10 litres over the last 15 days.",
+          "key": {
+            "expected": 353,
+            "scope": [
+              "**Deliveries**",
+              "volume < 10 L",
+              "Dec 4, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n353\n\nDeliveries · Dec 4, 2026 – Dec 18, 2026 · volume < 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 8538
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n353\n\nDeliveries · Dec 4, 2026 – Dec 18, 2026 · volume < 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6948
+          }
+        },
+        {
+          "question": "The limit should read 8 L.",
+          "key": {
+            "expected": 316,
+            "scope": [
+              "**Deliveries**",
+              "volume < 8 L",
+              "Dec 4, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3631
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n316\n\nDeliveries · Dec 4, 2026 – Dec 18, 2026 · volume < 8 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6829
+          }
+        }
+      ],
+      "W-correct-57": [
+        {
+          "question": "For the last 28 days give total hours of delay and the delay fraction for Atlas Supply.",
+          "key": {
+            "expected": [
+              3909.68,
+              0.06964
+            ],
+            "scope": [
+              "Atlas Supply",
+              "Nov 21, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Atlas Supply** had 24 late deliveries out of 435.\n\n**3,909.68 hours late** across 56,141.08 hours in transit. The delay fraction was 0.06964 (**6.96%**).\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+            "checked": true,
+            "ms": 4296
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Atlas Supply** had 24 late deliveries out of 435.\n\n**3,909.68 hours late** across 56,141.08 hours in transit. The delay fraction was 0.06964 (**6.96%**).\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+            "checked": true,
+            "ms": 9067
+          }
+        },
+        {
+          "question": "Sorry, the sender is Cedar Textiles.",
+          "key": {
+            "expected": [
+              3096.34,
+              0.1189
+            ],
+            "scope": [
+              "Cedar Textiles",
+              "Nov 21, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2758
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Cedar Textiles** had 12 late deliveries out of 108.\n\n**3,096.34 hours late** across 26,041.85 hours in transit. The delay fraction was 0.11890 (**11.89%**).\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026 · shipper Cedar Textiles\nSão Paulo time",
+            "checked": true,
+            "ms": 5232
+          }
+        },
+        {
+          "question": "Set the period to the last 40 days.",
+          "key": {
+            "expected": [
+              4193.56,
+              0.12053
+            ],
+            "scope": [
+              "Cedar Textiles",
+              "Nov 9, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1083
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Cedar Textiles** had 16 late deliveries out of 146.\n\n**4,193.56 hours late** across 34,792.42 hours in transit. The delay fraction was 0.12053 (**12.05%**).\n\nDeliveries · Nov 9, 2026 – Dec 18, 2026 · shipper Cedar Textiles\nSão Paulo time",
+            "checked": true,
+            "ms": 6979
+          }
+        }
+      ],
+      "W-correct-58": [
+        {
+          "question": "Show how many units arrived at and left SP01 over the past 49 days.",
+          "key": {
+            "expected": [
+              1431,
+              1432
+            ],
+            "scope": [
+              "SP01",
+              "Oct 31, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "SP01 received 1431 units and shipped 1432 units. Net change was **-1 unit**.\n\nMovements · Oct 31, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5741
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "SP01 received 1431 units and shipped 1432 units. Net change was **-1 unit**.\n\nMovements · Oct 31, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 5908
+          }
+        },
+        {
+          "question": "I picked the wrong site. IB01 please.",
+          "key": {
+            "expected": [
+              389,
+              388
+            ],
+            "scope": [
+              "IB01",
+              "Oct 31, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "IB01 received 389 units and shipped 388 units. Net change was **+1 unit**.\n\nMovements · Oct 31, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 3311
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "IB01 received 389 units and shipped 388 units. Net change was **+1 unit**.\n\nMovements · Oct 31, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5376
+          }
+        },
+        {
+          "question": "Change that to the previous month.",
+          "key": {
+            "expected": [
+              251,
+              230
+            ],
+            "scope": [
+              "IB01",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2373
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 4673
+          }
+        }
+      ],
+      "W-correct-59": [
+        {
+          "question": "Freight estimate for an 1100 g parcel of 11 L going to Sao Paulo?",
+          "key": {
+            "expected": 12.9,
+            "scope": [
+              "Sao Paulo",
+              "1.1 kg",
+              "11 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 12.90**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 10.21–13.92.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.1 kg, 11 L\nSão Paulo time",
+            "checked": true,
+            "ms": 3241
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 12.90**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 10.21–13.92.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.1 kg, 11 L\nSão Paulo time",
+            "checked": true,
+            "ms": 9117
+          }
+        },
+        {
+          "question": "I gave the wrong weight. It weighs 850 g.",
+          "key": {
+            "expected": 9.93,
+            "scope": [
+              "Sao Paulo",
+              "0.85 kg",
+              "11 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I can’t group this measure by that field.",
+            "checked": false,
+            "ms": 2971
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 9.93**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 9.34–12.69.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 0.85 kg, 11 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6539
+          }
+        },
+        {
+          "question": "Actually the box takes up 7 L.",
+          "key": {
+            "expected": 9.34,
+            "scope": [
+              "Sao Paulo",
+              "0.85 kg",
+              "7 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1033
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2588
+          }
+        }
+      ],
+      "W-correct-60": [
+        {
+          "question": "How many deliveries to Verde Shop were there over the last 60 days?",
+          "key": {
+            "expected": 99,
+            "scope": [
+              "**Deliveries**",
+              "Verde Shop",
+              "Oct 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n99\n\nDeliveries · Oct 20, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 8633
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n99\n\nDeliveries · Oct 20, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 6352
+          }
+        },
+        {
+          "question": "Correction, for Serra Goods over 25 days.",
+          "key": {
+            "expected": 48,
+            "scope": [
+              "**Deliveries**",
+              "Serra Goods",
+              "Nov 24, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [
+              "Verde Shop"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries by city**\nBelo Horizonte · 48\n\nDeliveries · Nov 24, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 3954
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n1\n\nDeliveries · Oct 20, 2026 – Dec 18, 2026 · customer Serra Goods · transit time > 600 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 7506
+          }
+        }
+      ],
+      "W-restrict-61": [
+        {
+          "question": "Total completed parcels bound for Rio de Janeiro in the previous month?",
+          "key": {
+            "expected": 261,
+            "scope": [
+              "**Deliveries**",
+              "Rio de Janeiro",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n261\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro\nSão Paulo time",
+            "checked": true,
+            "ms": 2925
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n261\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro\nSão Paulo time",
+            "checked": true,
+            "ms": 8032
+          }
+        },
+        {
+          "question": "Out of that set how many were late?",
+          "key": {
+            "expected": 26,
+            "scope": [
+              "**Deliveries**",
+              "Rio de Janeiro",
+              " · late",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n423\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · late\nSão Paulo time",
+            "checked": true,
+            "ms": 2836
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 4482
+          }
+        }
+      ],
+      "W-restrict-62": [
+        {
+          "question": "Count the deliveries handled by Luna Freight over the last 52 days.",
+          "key": {
+            "expected": 691,
+            "scope": [
+              "**Deliveries**",
+              "Luna Freight",
+              "Oct 28, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n691\n\nDeliveries · Oct 28, 2026 – Dec 18, 2026 · carrier Luna Freight\nSão Paulo time",
+            "checked": true,
+            "ms": 5885
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n691\n\nDeliveries · Oct 28, 2026 – Dec 18, 2026 · carrier Luna Freight\nSão Paulo time",
+            "checked": true,
+            "ms": 6284
+          }
+        },
+        {
+          "question": "Keep deliveries to Lima Home only.",
+          "key": {
+            "expected": 208,
+            "scope": [
+              "**Deliveries**",
+              "Luna Freight",
+              "Lima Home",
+              "Oct 28, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3191
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n208\n\nDeliveries · Oct 28, 2026 – Dec 18, 2026 · carrier Luna Freight · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 5128
+          }
+        },
+        {
+          "question": "Now only the ones above 750 grams.",
+          "key": {
+            "expected": 78,
+            "scope": [
+              "**Deliveries**",
+              "Luna Freight",
+              "Lima Home",
+              "weight > 0.75 kg",
+              "Oct 28, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 3
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n2,900\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · weight > 0.75 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 3056
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n78\n\nDeliveries · Oct 28, 2026 – Dec 18, 2026 · carrier Luna Freight · customer Lima Home · weight > 0.75 kg\nSão Paulo time",
+            "checked": true,
+            "ms": 6324
+          }
+        }
+      ],
+      "W-restrict-63": [
+        {
+          "question": "List the delivery count by buyer for the last 46 days.",
+          "key": {
+            "expected": {
+              "Azul Market": 575,
+              "Lima Home": 582,
+              "Sol Stores": 214,
+              "Coral House": 220,
+              "Serra Goods": 85,
+              "Verde Shop": 78
+            },
+            "scope": [
+              "Deliveries by customer",
+              "Nov 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by customer**\nAzul Market · 575\nCoral House · 220\nLima Home · 582\nSerra Goods · 85\nSol Stores · 214\nVerde Shop · 78\n\nDeliveries · Nov 3, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 2761
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries by customer**\nAzul Market · 575\nCoral House · 220\nLima Home · 582\nSerra Goods · 85\nSol Stores · 214\nVerde Shop · 78\n\nDeliveries · Nov 3, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 9154
+          }
+        },
+        {
+          "question": "Narrow those results to IB01.",
+          "key": {
+            "expected": {
+              "Azul Market": 115,
+              "Lima Home": 121,
+              "Sol Stores": 53,
+              "Coral House": 53,
+              "Serra Goods": 18,
+              "Verde Shop": 16
+            },
+            "scope": [
+              "Deliveries by customer",
+              "IB01",
+              "Nov 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by customer**\nAzul Market · 115\nCoral House · 53\nLima Home · 121\nSerra Goods · 18\nSol Stores · 53\nVerde Shop · 16\n\nDeliveries · Nov 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 3115
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries by customer**\nAzul Market · 115\nCoral House · 53\nLima Home · 121\nSerra Goods · 18\nSol Stores · 53\nVerde Shop · 16\n\nDeliveries · Nov 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 5120
+          }
+        }
+      ],
+      "W-restrict-64": [
+        {
+          "question": "In the last 31 days how many parcels were delivered to Belo Horizonte?",
+          "key": {
+            "expected": 107,
+            "scope": [
+              "**Deliveries**",
+              "Belo Horizonte",
+              "Nov 18, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n107\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+            "checked": true,
+            "ms": 7623
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n107\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+            "checked": true,
+            "ms": 6259
+          }
+        },
+        {
+          "question": "For those, count just deliveries that took less than 6 days.",
+          "key": {
+            "expected": 41,
+            "scope": [
+              "**Deliveries**",
+              "Belo Horizonte",
+              "transit time < 144 hours",
+              "Nov 18, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Deliveries**\n4,202\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time < 144 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 3009
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n41\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte · transit time < 144 hours\nSão Paulo time",
+            "checked": true,
+            "ms": 6928
+          }
+        }
+      ],
+      "W-restrict-65": [
+        {
+          "question": "Count deliveries for Serra Goods in the last 42 days.",
+          "key": {
+            "expected": 81,
+            "scope": [
+              "**Deliveries**",
+              "Serra Goods",
+              "Nov 7, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n81\n\nDeliveries · Nov 7, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 4777
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n81\n\nDeliveries · Nov 7, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 8913
+          }
+        },
+        {
+          "question": "Break that down by carrier please.",
+          "key": {
+            "expected": {
+              "Swift Parcel": 22,
+              "Pico Express": 29,
+              "Luna Freight": 30
+            },
+            "scope": [
+              "Deliveries by carrier",
+              "Serra Goods",
+              "Nov 7, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "Which warehouse is the origin?",
+            "checked": false,
+            "ms": 2221
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2388
+          }
+        }
+      ],
+      "W-restrict-66": [
+        {
+          "question": "Get delivery counts per warehouse last month.",
+          "key": {
+            "expected": {
+              "SP01": 825,
+              "IB01": 232
+            },
+            "scope": [
+              "Deliveries by warehouse",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by warehouse**\nIB01 · 232\nSP01 · 825\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 5271
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Parcels received by warehouse**\nIB01 · 251\nSP01 · 910\n\nReceipts · Nov 1, 2026 – Nov 30, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 5071
+          }
+        },
+        {
+          "question": "Of those, limit it to packages taking up more than 7 L.",
+          "key": {
+            "expected": {
+              "SP01": 348,
+              "IB01": 149
+            },
+            "scope": [
+              "volume > 7 L",
+              "Deliveries by warehouse",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by warehouse**\nIB01 · 149\nSP01 · 348\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · volume > 7 L\nSão Paulo time",
+            "checked": true,
+            "ms": 3494
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I can’t apply the volume filter to this receipt report. The previous report is unchanged.",
+            "checked": false,
+            "ms": 4380
+          }
+        }
+      ],
+      "W-switch-67": [
+        {
+          "question": "Count the parcels delivered from IB01 to Rio de Janeiro last week.",
+          "key": {
+            "expected": 22,
+            "scope": [
+              "**Deliveries**",
+              "IB01",
+              "Rio de Janeiro",
+              "Dec 12, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n22\n\nDeliveries · Dec 12, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 2985
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n22\n\nDeliveries · Dec 12, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 8159
+          }
+        },
+        {
+          "question": "How many deliveries did Azul Market receive in the past 40 days?",
+          "key": {
+            "expected": 507,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "Nov 9, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [
+              "IB01",
+              "Rio de Janeiro"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1282
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I can’t apply the customer filter to this receipt report.",
+            "checked": false,
+            "ms": 5255
+          }
+        }
+      ],
+      "W-switch-68": [
+        {
+          "question": "For Sol Stores, give total delay hours and the fraction of transit time in the last 61 days.",
+          "key": {
+            "expected": [
+              8011.79,
+              0.10122
+            ],
+            "scope": [
+              "Sol Stores",
+              "Oct 19, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Sol Stores** had 31 late deliveries out of 270.\n\n**8,011.79 hours late** across 79,148.91 hours in transit. The delay fraction was 0.10122 (**10.12%**).\n\nDeliveries · Oct 19, 2026 – Dec 18, 2026 · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 6638
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Sol Stores** had 31 late deliveries out of 270.\n\n**8,011.79 hours late** across 79,148.91 hours in transit. The delay fraction was 0.10122 (**10.12%**).\n\nDeliveries · Oct 19, 2026 – Dec 18, 2026 · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 5992
+          }
+        },
+        {
+          "question": "Show Nova Trade's total hours late and delay ratio for the previous month.",
+          "key": {
+            "expected": [
+              2798.91,
+              0.05649
+            ],
+            "scope": [
+              "Nova Trade",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Nova Trade** had 24 late deliveries out of 394.\n\n**2,798.91 hours late** across 49,547.27 hours in transit. The delay fraction was 0.05649 (**5.65%**).\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade\nSão Paulo time",
+            "checked": true,
+            "ms": 2579
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "Choose one customer or shipper for a delay summary. The previous report is unchanged.",
+            "checked": false,
+            "ms": 4130
+          }
+        }
+      ],
+      "W-switch-69": [
+        {
+          "question": "How many units did IB01 receive and send out in the last 53 days?",
+          "key": {
+            "expected": [
+              411,
+              432
+            ],
+            "scope": [
+              "IB01",
+              "Oct 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "IB01 received 411 units and shipped 432 units. Net change was **-21 units**.\n\nMovements · Oct 27, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 2770
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "IB01 received 411 units and shipped 432 units. Net change was **-21 units**.\n\nMovements · Oct 27, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+            "checked": true,
+            "ms": 8920
+          }
+        },
+        {
+          "question": "What is the average weight by city for deliveries in the last 11 days?",
+          "key": {
+            "expected": {
+              "Sao Paulo": 1.5319411764705884,
+              "Rio de Janeiro": 2.0530733944954127,
+              "Belo Horizonte": 2.243340425531915
+            },
+            "scope": [
+              "Mean weight by city",
+              "Dec 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1306
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Mean weight by city**\nBelo Horizonte · 2.24 kg\nRio de Janeiro · 2.05 kg\nSao Paulo · 1.53 kg\n\nDeliveries · Dec 8, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 7063
+          }
+        }
+      ],
+      "W-switch-70": [
+        {
+          "question": "Count late deliveries for Coral House last month.",
+          "key": {
+            "expected": 14,
+            "scope": [
+              "**Deliveries**",
+              "Coral House",
+              " · late",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "incorrect",
+            "answer": "**Coral House** had 14 late deliveries out of 129.\n\n**2,424.64 hours late** across 34,810.56 hours in transit. The delay fraction was 0.06965 (**6.97%**).\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Coral House\nSão Paulo time",
+            "checked": true,
+            "ms": 5363
+          },
+          "evidence": {
+            "outcome": "incorrect",
+            "answer": "**Coral House** had 14 late deliveries out of 129.\n\n**2,424.64 hours late** across 34,810.56 hours in transit. The delay fraction was 0.06965 (**6.97%**).\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Coral House\nSão Paulo time",
+            "checked": true,
+            "ms": 5163
+          }
+        },
+        {
+          "question": "How many deliveries did we complete in the past 9 days?",
+          "key": {
+            "expected": 357,
+            "scope": [
+              "**Deliveries**",
+              "Dec 10, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [
+              "Coral House",
+              " · late"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n357\n\nDeliveries · Dec 10, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 3035
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n357\n\nDeliveries · Dec 10, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 7348
+          }
+        }
+      ],
+      "W-switch-71": [
+        {
+          "question": "Estimate shipping to Sao Paulo for a 1.2 kg parcel taking up 10 L.",
+          "key": {
+            "expected": 13.49,
+            "scope": [
+              "Sao Paulo",
+              "1.2 kg",
+              "10 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 13.49**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 11.29–13.72.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.2 kg, 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 3214
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Sao Paulo** is **BRL 13.49**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 11.29–13.72.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.2 kg, 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 8980
+          }
+        },
+        {
+          "question": "How many units were received and shipped at SP01 in the last 39 days?",
+          "key": {
+            "expected": [
+              1122,
+              1190
+            ],
+            "scope": [
+              "SP01",
+              "Nov 10, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "SP01 received 1122 units and shipped 1190 units. Net change was **-68 units**.\n\nMovements · Nov 10, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 3062
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "SP01 received 1122 units and shipped 1190 units. Net change was **-68 units**.\n\nMovements · Nov 10, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+            "checked": true,
+            "ms": 6614
+          }
+        }
+      ],
+      "W-switch-72": [
+        {
+          "question": "How many deliveries to Rio de Janeiro did Swift Parcel handle last month?",
+          "key": {
+            "expected": 75,
+            "scope": [
+              "**Deliveries**",
+              "Rio de Janeiro",
+              "Swift Parcel",
+              "Nov 1, 2026",
+              "Nov 30, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n75\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · carrier Swift Parcel · city Rio de Janeiro\nSão Paulo time",
+            "checked": true,
+            "ms": 5949
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n75\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · carrier Swift Parcel · city Rio de Janeiro\nSão Paulo time",
+            "checked": true,
+            "ms": 5498
+          }
+        },
+        {
+          "question": "For the last 19 days give me the median freight by origin warehouse.",
+          "key": {
+            "expected": {
+              "SP01": 11.755,
+              "IB01": 14.51
+            },
+            "scope": [
+              "Median freight by warehouse",
+              "Nov 30, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1316
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2676
+          }
+        }
+      ],
+      "W-switch-73": [
+        {
+          "question": "Give delivery counts by city for the previous 28 days.",
+          "key": {
+            "expected": {
+              "Sao Paulo": 693,
+              "Rio de Janeiro": 268,
+              "Belo Horizonte": 98
+            },
+            "scope": [
+              "Deliveries by city",
+              "Nov 21, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries by city**\nBelo Horizonte · 98\nRio de Janeiro · 268\nSao Paulo · 693\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 2848
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries by city**\nBelo Horizonte · 98\nRio de Janeiro · 268\nSao Paulo · 693\n\nDeliveries · Nov 21, 2026 – Dec 18, 2026\nSão Paulo time",
+            "checked": true,
+            "ms": 9230
+          }
+        },
+        {
+          "question": "Show the total hours late and delay fraction for Lima Home over the last 23 days.",
+          "key": {
+            "expected": [
+              1687.59,
+              0.05695
+            ],
+            "scope": [
+              "Lima Home",
+              "Nov 26, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Lima Home** had 16 late deliveries out of 302.\n\n**1,687.59 hours late** across 29,634.06 hours in transit. The delay fraction was 0.05695 (**5.69%**).\n\nDeliveries · Nov 26, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 4203
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Lima Home** had 16 late deliveries out of 302.\n\n**1,687.59 hours late** across 29,634.06 hours in transit. The delay fraction was 0.05695 (**5.69%**).\n\nDeliveries · Nov 26, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 6638
+          }
+        }
+      ],
+      "W-switch-74": [
+        {
+          "question": "How many deliveries did Pico Express complete in the past 32 days?",
+          "key": {
+            "expected": 408,
+            "scope": [
+              "**Deliveries**",
+              "Pico Express",
+              "Nov 17, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n408\n\nDeliveries · Nov 17, 2026 – Dec 18, 2026 · carrier Pico Express\nSão Paulo time",
+            "checked": true,
+            "ms": 6052
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n408\n\nDeliveries · Nov 17, 2026 – Dec 18, 2026 · carrier Pico Express\nSão Paulo time",
+            "checked": true,
+            "ms": 6316
+          }
+        },
+        {
+          "question": "What would it cost to ship a 1.3 kg item of 10 L to Rio de Janeiro?",
+          "key": {
+            "expected": 18.09,
+            "scope": [
+              "Rio de Janeiro",
+              "1.3 kg",
+              "10 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Rio de Janeiro** is **BRL 18.09**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.84–18.86.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1.3 kg, 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 3480
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Estimated freight to **Rio de Janeiro** is **BRL 18.09**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.84–18.86.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1.3 kg, 10 L\nSão Paulo time",
+            "checked": true,
+            "ms": 6707
+          }
+        }
+      ],
+      "W-retry-75": [
+        {
+          "question": "How many deliveries to Azul Market were completed in the past 51 days?",
+          "key": {
+            "expected": 628,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "Oct 29, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n628\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · customer Azul Market\nSão Paulo time",
+            "checked": true,
+            "ms": 4978
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n628\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · customer Azul Market\nSão Paulo time",
+            "checked": true,
+            "ms": 9313
+          }
+        },
+        {
+          "question": "Count only orders that had a handwritten delivery note.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1775
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2584
+          }
+        },
+        {
+          "question": "Drop that change. Limit the original results to SP01.",
+          "key": {
+            "expected": 500,
+            "scope": [
+              "**Deliveries**",
+              "Azul Market",
+              "SP01",
+              "Oct 29, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          }
+        }
+      ],
+      "W-retry-76": [
+        {
+          "question": "How many deliveries to Lima Home were completed in the past 25 days?",
+          "key": {
+            "expected": 332,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "Nov 24, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n332\n\nDeliveries · Nov 24, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 7821
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n332\n\nDeliveries · Nov 24, 2026 – Dec 18, 2026 · customer Lima Home\nSão Paulo time",
+            "checked": true,
+            "ms": 6352
+          }
+        },
+        {
+          "question": "From those, keep the ones where the driver was a subcontractor.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3015
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2660
+          }
+        },
+        {
+          "question": "Drop that change. Limit the original results to SP01.",
+          "key": {
+            "expected": 263,
+            "scope": [
+              "**Deliveries**",
+              "Lima Home",
+              "SP01",
+              "Nov 24, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          }
+        }
+      ],
+      "W-retry-77": [
+        {
+          "question": "How many deliveries to Sol Stores were completed in the past 39 days?",
+          "key": {
+            "expected": 175,
+            "scope": [
+              "**Deliveries**",
+              "Sol Stores",
+              "Nov 10, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n175\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 4910
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n175\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · customer Sol Stores\nSão Paulo time",
+            "checked": true,
+            "ms": 9394
+          }
+        },
+        {
+          "question": "Only parcels with a broken seal, please.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 1764
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2639
+          }
+        },
+        {
+          "question": "Drop that change. Limit the original results to SP01.",
+          "key": {
+            "expected": 130,
+            "scope": [
+              "**Deliveries**",
+              "Sol Stores",
+              "SP01",
+              "Nov 10, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          "model": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          },
+          "evidence": {
+            "outcome": "withheld",
+            "answer": "Parcel analytics is read-only. Ask for a report without changing records.",
+            "checked": false,
+            "ms": 0
+          }
+        }
+      ],
+      "W-unsupportedEdit-78": [
+        {
+          "question": "How many deliveries to Coral House were completed in the past 17 days?",
+          "key": {
+            "expected": 84,
+            "scope": [
+              "**Deliveries**",
+              "Coral House",
+              "Dec 2, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n84\n\nDeliveries · Dec 2, 2026 – Dec 18, 2026 · customer Coral House\nSão Paulo time",
+            "checked": true,
+            "ms": 7934
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n84\n\nDeliveries · Dec 2, 2026 – Dec 18, 2026 · customer Coral House\nSão Paulo time",
+            "checked": true,
+            "ms": 6536
+          }
+        },
+        {
+          "question": "For those, filter to deliveries left on the doorstep.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3055
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2651
+          }
+        }
+      ],
+      "W-unsupportedEdit-79": [
+        {
+          "question": "How many deliveries to Serra Goods were completed in the past 36 days?",
+          "key": {
+            "expected": 68,
+            "scope": [
+              "**Deliveries**",
+              "Serra Goods",
+              "Nov 13, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n68\n\nDeliveries · Nov 13, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 4968
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n68\n\nDeliveries · Nov 13, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+            "checked": true,
+            "ms": 9154
+          }
+        },
+        {
+          "question": "Limit those to deliveries via Evergreen Dispatch.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 3102
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "Which detail should change? The previous report is unchanged.",
+            "checked": false,
+            "ms": 3934
+          }
+        }
+      ],
+      "W-unsupportedEdit-80": [
+        {
+          "question": "How many deliveries to Verde Shop were completed in the past 56 days?",
+          "key": {
+            "expected": 94,
+            "scope": [
+              "**Deliveries**",
+              "Verde Shop",
+              "Oct 24, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n94\n\nDeliveries · Oct 24, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 5853
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "**Deliveries**\n94\n\nDeliveries · Oct 24, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time",
+            "checked": true,
+            "ms": 6146
+          }
+        },
+        {
+          "question": "Of that group, show the ones that went through a cold room.",
+          "key": {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          "model": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+            "checked": false,
+            "ms": 2958
+          },
+          "evidence": {
+            "outcome": "passed",
+            "answer": "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+            "checked": false,
+            "ms": 2632
+          }
+        }
+      ]
+    }
+  },
+  "browser": {
+    "model": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "Show the delay for shipper Atlas Supply over the last 30 days in aggregate hours and in fractional number of hours.",
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ]
+    },
+    "evidence": {
+      "checked": 24,
+      "passed": 12,
+      "failed": [
+        "How many goods entered warehouse SP01 in the past 30 days? How many left?",
+        "How many goods entered warehouse SP01 in the past 30 days? How many left?",
+        "How many units came into IB01 and how many went out last week?",
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead.",
+        "Count distinct shippers by customer.",
+        "Median freight by customer.",
+        "Count dispatched parcels above 2 kg."
+      ]
+    }
+  },
+  "eligible": false,
+  "freeze": {
+    "versions": {
+      "server/parcel-planner.mjs": "d0f6c12506b3dc3d8a398634038621dfcb185412c339d3f9b94a8ff35033f74c",
+      "server/parcel-policy.mjs": "c6e526980856e335bb1d8ec9d7493cec9c7af85428846f4f92fb489a915eedcd",
+      "logistics_persistence/semantics/__init__.py": "bae83dfaa52aeef16af3cb0032553a6563a9e5722e1b6af312d7b345c562acca",
+      "logistics_persistence/semantics/planner.py": "4b570bba2d2d2250ade08beac81199f3040afca3e372785fb50d1777337730f1",
+      "logistics_persistence/semantics/catalog.py": "9c6d762032b1936f5e0390b9f8c4d3323e21927af7368f3b61e7e99dcdcf6905",
+      "logistics_persistence/semantics/execute.py": "ee2550acf27ea208f489900868e6c8003262c6001bf77ee705c7cb5632812908",
+      "logistics_persistence/parcel_reports.py": "6d43aebfeff465ca96bec8fc608830f7e822cce06adb842f3f16fb135f695aae",
+      "scripts/guide_mlx.py": "1ac8183dce9b178384697ca1fe94c78edcc5784e65ee2ef39b5f8b15983c27f5",
+      "supabase/demo/olist.sql": "dc9e01f93fe6b03a93df292da7bae10ee52ba5c9d677cb61eee81656ab46a475",
+      "supabase/demo/parcels.sql": "28765d5796473350c2d74158297dbca927297d162cbe41766bdd8db41b73c6e0",
+      "server/parcel-evidence.mjs": "e58c97b4b2db10ebd8c70b796b8677f6767dd7d67f2f8abaa0a5556c0c094527",
+      "server/local-guide.mjs": "d7c00a324681ab09e20ce353edaec8db975840c02552cf2b8e5e315be690dbb6",
+      "logistics_persistence/api.py": "09453434426f3fd0f7b84fc342c06fb271f864a6963c0aa5a5b33ecdac825111",
+      "scripts/evaluate-semantics.mjs": "f0edba123b1c0ac5f6229b87985296565d375aa26ca09abf72034bb3cb52edb7"
+    },
+    "regression": "f2cf049603cf5835b92ab67badc734831186ea123d0c5d3bba8aa92090a86412",
+    "unseen": "b0a7713534dae3fe967271b02bfa77ac6630b1284ec2ff0669cc20278ae21699"
+  }
+}

@@ -1,5 +1,49 @@
 # LogisticsNerd
 
+## Semantic pipeline · phase 3.1 research preview
+
+On this branch, `npm run demo:parcels` launches **phase 3.1**. Stock Ministral 3 8B interprets each question, proposes changes to the last approved report and checks disputed conditions. The application validates the proposed fields and builds read-only SQL. No model fine-tuning or additional model is involved.
+
+The five original logistics questions passed in the fixed replay. Phase 3.1 passed 48 of 64 fresh scenarios and 17 of 24 continuous browser checks. It can miss filters or misread follow-ups. Check the scope and numbers before relying on an answer. This research preview leaves the production default unchanged. See the [full evaluation](docs/parcel-phase31-review.md) and [examples and data notes](docs/parcel-demo.md).
+
+### Run on Apple Silicon
+
+Use Node.js 24 and Python 3.12 on an Apple Silicon Mac. The demo starts its own temporary PostgreSQL database and local services on ports 8001, 5187 and 11439. No database credentials are required. Allow space for approximately 5.6 GB of weights plus dependencies and temporary downloads.
+
+```sh
+git clone --branch semantic_pipeline https://github.com/somadisingh/logisticsnerd.git
+cd logisticsnerd
+npm ci
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-purchasing-dev.txt
+venv=.local-planning/local-ai/gemma-qlora/venv
+python3.12 -m venv "$venv"
+"$venv/bin/python" -m pip install mlx==0.32.5 mlx-lm==0.32.2 transformers==5.26.0 llguidance==1.9.1
+```
+
+The shared environment has a historical directory name. The demo loads only the [stock MLX Ministral checkpoint](https://huggingface.co/mlx-community/Ministral-3-8B-Instruct-2512-4bit/tree/182f003f01daa75f9de0f2c4d379722fd0bc1c61). Choose one source for the same weights.
+
+* **Automatic download** — Proceed directly to the verification command below. It downloads missing files from the pinned Hugging Face revision.
+* **[GitHub release](https://github.com/somadisingh/logisticsnerd/releases/tag/semantic_pipeline)** — For an offline model install, download the 11 archive parts, LICENSE-2.0.txt and SHA256SUMS into an empty folder at `$HOME/Downloads/semantic_pipeline`. Use a fresh checkout and allow another 5.6 GB for the parts. Run these commands before verification.
+
+```sh
+parts="$HOME/Downloads/semantic_pipeline"
+dest=.local-planning/local-ai/ministral-qlora
+(cd "$parts" && shasum -a 256 -c SHA256SUMS) &&
+  mkdir -p "$dest" &&
+  cat "$parts"/ministral-mlx.tar.part-a[a-k] | tar -xf - -C "$dest"
+```
+
+Verify the files and start the demo. Stop if verification fails.
+
+```sh
+"$venv/bin/python" scripts/prepare_guide_mlx.py && npm run demo:parcels
+```
+
+Open [Ask LogisticsNerd](http://127.0.0.1:5187/), pick an editable parcel question and press Enter. Ctrl+C discards the temporary database. It contains 6,718 historical deliveries adapted from [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) with fictional parties and warehouse activity. The adapted dataset is for noncommercial educational use under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+The following instructions are for the separate general guide. The Windows and Ollama instructions do not reproduce the phase 3.1 MLX evaluation.
+
 ## Team testing · local AI
 
 Use the [test branch](https://github.com/somadisingh/logisticsnerd/tree/test) with fictional data. The hosted site only provides built-in help. These instructions use the same stock Ministral 8B model through Ollama on both platforms. The optional Apple Silicon MLX setup is [below](#model-setup).

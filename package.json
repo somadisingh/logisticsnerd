@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "demo:parcels": "npm run demo:phase31",
+    "demo:phase31": "LOGISTICS_PARCEL_PHASE31=1 npm run demo:planner",
+    "demo:planner": ".venv/bin/python scripts/test-guide-browser.py --parcels --serve",
+    "demo:evidence": "LOGISTICS_PARCEL_PHASE31=0 LOGISTICS_PARCEL_EVIDENCE=1 npm run demo:planner",
+    "eval:parcels": ".venv/bin/python scripts/test-guide-browser.py --parcels --semantic-eval",
+    "test:parcels": ".venv/bin/python scripts/test-guide-browser.py --parcels",
     "dev:guide": ".venv/bin/python scripts/guide_services.py",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
