@@ -7,6 +7,7 @@ import { escapeHtml as escape } from './escape-html';
 import { mountShippingChat } from './shipping-chat';
 import { parseReceiptSplits, ReceiptFormError, receiptIssues, type ReceiptHelp, type ReceiptIssueCode, type ReceiptOutcome, type ReceiptStage } from './domain/receiving-guide';
 import type { WorkspaceHelp, WorkspaceStage } from './domain/workspace-guide';
+import { allocationColumns, allocationRow, progressReport } from './domain/progress-report';
 
 type Row = Record<string, unknown>;
 interface Binding extends Row { id: number; kind: string; external_key: string; snapshot: Row; valid_to: string | null; }
@@ -86,13 +87,12 @@ function table(headers: string[], rows: unknown[][]) {
   return `<div class="purchasing-table-wrap"><table class="purchasing-table"><thead><tr>${headers.map(h => `<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
-function progressReport() {
-  if (!progress || !Array.isArray(progress.lines)) return '<p>Choose a purchase to read its current received and outstanding quantities.</p>';
-  const lines = progress.lines as Row[];
-  return `<h3>Purchase #${escape(progress.id)} · ${escape(progress.status)}</h3>${table(['Line','Ordered','Received','Outstanding'], lines.map(line => [line.id,line.quantity,line.received_quantity,line.outstanding_quantity]))}${lines.map(line => {
-    const allocations = Array.isArray(line.allocations) ? line.allocations as Row[] : [];
-    return allocations.length ? `<h3>Customer allocations for line #${escape(line.id)}</h3>${table(['Customer line','Allocated','Received','Outstanding'],allocations.map(a=>[a.demand_line_id,a.quantity,a.received_quantity,a.outstanding_quantity]))}` : '';
-  }).join('')}`;
+function progressTable() {
+  const report = progressReport(progress);
+  if (report.empty) return '<p>Choose a purchase to read its current received and outstanding quantities.</p>';
+  return `<h3>Purchase #${escape(report.id)} · ${escape(report.status)}</h3>${table(['Line','Ordered','Received','Outstanding'], report.lines.map(line => [line.id,line.quantity,line.received,line.outstanding]))}${report.lines.map(line => line.allocations.length
+    ? `<h3>Customer allocations for line #${escape(line.id)}</h3>${table(allocationColumns(), line.allocations.map(allocationRow))}`
+    : '').join('')}`;
 }
 
 function render() {
@@ -112,7 +112,7 @@ function render() {
       <section class="purchasing-panel"><h2>4. Allocate to a customer</h2><p>A purchase line can supply several customer lines. This interface keeps each customer shortage with one supplier; the data model also supports split sourcing.</p><form id="allocation"><div class="purchasing-fields">${select('po_line_id','Draft purchase line',draftLines,r=>`Line #${r.id} · PO #${r.purchase_order_id} · ${referenceName(r.item_id)}`)}${select('demand_line_id','Customer line',data!.demands,r=>`#${r.id} · ${demandLabel(r)} · ${referenceName(r.item_id)}`)}${field('quantity','Allocated quantity','number','min="1" step="1"')}<label>Cost share in minor units (if required)<input name="cost_share_minor" type="number" min="0" step="1" data-guide-format="minor-money"></label></div>${button('Save allocation')}</form></section>
       <section class="purchasing-panel purchasing-wide"><h2>5. Review and approve</h2><p>Approval freezes the purchase terms and allocations. It adds no stock. Approved amendments and cancellation need a separate policy.</p>${table(['PO', 'Supplier', 'Currency', 'Status'], data!.purchase_orders.map(po => [po.id, referenceName(po.supplier_id), po.currency, po.status]))}<h3>Purchase lines</h3>${table(['Line','PO','Quote','Item','Quantity'],data!.purchase_lines.map(l=>[l.id,l.purchase_order_id,l.quote_version_id,referenceName(l.item_id),l.quantity]))}<h3>Customer allocations</h3>${table(['Allocation','Purchase line','Customer line','Quantity'],data!.allocations.map(a=>[a.id,a.po_line_id,a.demand_line_id,a.quantity]))}<form id="approve"><div class="purchasing-fields">${select('purchase_order_id','Draft purchase to approve',draft,r=>`PO #${r.id} · ${referenceName(r.supplier_id)}`)}</div>${button('Approve purchase')}</form></section>
       <section class="purchasing-panel purchasing-wide"><h2>6. Receive a whole delivery</h2><p>Enter the actual received portions. Each portion can reserve stock for several waiting customer lines. All portions and reservations save together. Reuse the same delivery reference for the same physical delivery.</p><form id="delivery"><div class="purchasing-fields">${field('delivery_ref','Delivery / supplier document reference')}${field('received_on','Received date','date',`value="${dateNow()}"`)}</div><div id="receipt-portions"></div><button type="button" class="purchasing-button secondary" id="add-portion">Add received portion</button><p>Each row is physical stock received once. Allocations divide that quantity; they do not create additional stock.</p>${button('Record delivery and reservations')}</form></section>
-      <section class="purchasing-panel"><h2>Purchase progress</h2><form id="progress"><div class="purchasing-fields">${select('purchase_order_id','Purchase order',data!.purchase_orders,r=>`PO #${r.id} · ${r.status}`)}</div>${button('Read progress')}</form>${progressReport()}${browserOnly ? '' : `<label>Receipt number for chat<input id="saved-receipt" type="number" min="1" step="1" value="${lastReceipt || ''}"></label><p>To check a saved delivery, enter its receipt number. In chat, choose Saved receipt and ask which purchase order it belongs to.</p>`}</section>
+      <section class="purchasing-panel"><h2>Purchase progress</h2><form id="progress"><div class="purchasing-fields">${select('purchase_order_id','Purchase order',data!.purchase_orders,r=>`PO #${r.id} · ${r.status}`)}</div>${button('Read progress')}</form>${progressTable()}${browserOnly ? '' : `<label>Receipt number for chat<input id="saved-receipt" type="number" min="1" step="1" value="${lastReceipt || ''}"></label><p>To check a saved delivery, enter its receipt number. In chat, choose Saved receipt and ask which purchase order it belongs to.</p>`}</section>
       <section class="purchasing-panel"><h2>Stock by location</h2>${table(['Item','Location','On hand','Reserved','Available'],data!.stock.map(s=>[referenceName(s.item_id),referenceName(s.location_id),s.on_hand,s.reserved,s.available]))}</section>
     </div><p class="purchasing-note">Missing an item, supplier or stock location? Add it in <a href="/business.html">Business setup & records</a>, then refresh this page.</p>`}
   </main>`;

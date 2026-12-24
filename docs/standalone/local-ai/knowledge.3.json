@@ -713,7 +713,7 @@
         "/purchasing.html"
       ],
       "scope": "persistent-ui",
-      "summary": "Read progress shows the totals from accepted receipts by purchase line and customer line. It cannot identify a specific delivery or supply an Allocation ID.",
+      "summary": "Read progress shows the totals from accepted receipts by purchase line and customer line, with the Allocation ID on each customer allocation row.",
       "aliases": [
         "purchase progress",
         "read progress",
@@ -727,7 +727,7 @@
       "steps": [
         "Select the exact Purchase order in Purchase progress and choose Read progress.",
         "Check Ordered, Received and Outstanding for each purchase line, and the customer-line totals beneath it. Use those totals to check remaining quantities.",
-        "For an Allocation ID, match the Purchase line and Customer line in Review and approve → Customer allocations. To confirm a specific physical delivery, use its exact reference and an authorized receipt source. Aggregate progress alone cannot prove that delivery was posted."
+        "For an Allocation ID, read it from the customer allocation row under its purchase line, or match the Purchase line and Customer line in Review and approve → Customer allocations. To confirm a specific physical delivery, use its exact reference and an authorized receipt source. Aggregate progress alone cannot prove that delivery was posted."
       ],
       "constraints": [
         "Outstanding quantities are computed from receipt records. The progress screen is a read view.",
@@ -751,8 +751,8 @@
           "contains": "Outstanding quantities are computed from accepted receipts."
         },
         {
-          "path": "src/purchasing.ts",
-          "contains": "['Customer line','Allocated','Received','Outstanding']"
+          "path": "src/domain/progress-report.ts",
+          "contains": "['Allocation', 'Customer line', 'Allocated', 'Received', 'Outstanding']"
         },
         {
           "path": "src/purchasing.ts",
@@ -852,7 +852,7 @@
         "Verify the approved purchase line, its Allocation ID and linked Customer line. Check current outstanding quantities for the purchase and customer allocation."
       ],
       "steps": [
-        "In Review and approve → Customer allocations, match the Purchase line and Customer line to the verified order and read the Allocation number from the same row. Read progress shows aggregate outstanding totals, but does not show the Allocation ID.",
+        "In Review and approve → Customer allocations, match the Purchase line and Customer line to the verified order and read the Allocation number from the same row. Read progress shows the same Allocation ID on each customer allocation row, with its totals.",
         "In Reservation splits on the matching received portion, enter one row per split in this order: Allocation ID, Customer line ID, quantity. Use positive whole quantities. Across portions, stay within the physical quantity of each row and the outstanding caps for the purchase line and each allocation.",
         "Leave Reservation splits empty only when receiving into free stock. After a saved order-linked receipt, confirm the intended order in Shipping and check its reservation and Available to plan."
       ],
