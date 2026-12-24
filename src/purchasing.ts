@@ -6,6 +6,7 @@ import { navigation } from './navigation';
 import { escapeHtml as escape } from './escape-html';
 import { mountShippingChat } from './shipping-chat';
 import { parseReceiptSplits, ReceiptFormError, receiptIssues, type ReceiptHelp, type ReceiptIssueCode, type ReceiptOutcome, type ReceiptStage } from './domain/receiving-guide';
+import { PendingKeys } from './pending-keys';
 import type { WorkspaceHelp, WorkspaceStage } from './domain/workspace-guide';
 
 type Row = Record<string, unknown>;
@@ -29,7 +30,10 @@ let lastReceipt: number | undefined;
 let receiptAttempt: { outcome: ReceiptOutcome; issue?: ReceiptIssueCode } | undefined;
 // Pending request identities survive network failures while this page remains open.
 // Refreshing the page clears them. A delivery_ref also identifies physical goods.
-const pending = new Map<string, string>();
+// A key is kept until a refresh after the command succeeds: if the refresh fails,
+// the write may still have landed, and a retry must reuse this key rather than
+// become a second command.
+const pendingKeys = new PendingKeys();
 const field = (name: string, label: string, type = 'text', extra = '') => `<label>${label}<input name="${name}" type="${type}" required ${extra}></label>`;
 const options = <T extends Row>(rows: T[], label: (row: T) => string) => rows.map(row => `<option value="${escape(row.id)}">${escape(label(row))}</option>`).join('');
 const select = (name: string, label: string, rows: Row[], format: (row: Row) => string) => `<label>${label}<select name="${name}" required><option value="">Select…</option>${options(rows, format)}</select></label>`;
@@ -63,8 +67,7 @@ async function request(path: string, body?: Row): Promise<unknown> {
   const identity = `${path}:${JSON.stringify(body)}`;
   let key: string | undefined;
   if (body) {
-    key = pending.get(identity) ?? crypto.randomUUID();
-    pending.set(identity, key);
+    key = pendingKeys.keyFor(identity);
   }
   const response = await fetch(`${endpoint}${path}`, {
     method: body ? 'POST' : 'GET', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}) },
@@ -75,11 +78,14 @@ async function request(path: string, body?: Row): Promise<unknown> {
     const fields = value.error?.fields?.map(issue => `${issue.location.slice(1).join('.')}: ${issue.message}`).join('; ');
     throw new PurchasingRequestError(fields || value.error?.message || value.detail || 'The request failed.', value.error?.code, value.error?.issue);
   }
-  if (body) pending.delete(identity);
+  if (body) pendingKeys.remember(identity);
   return value;
 }
 
-async function refresh() { data = await request('/workspace') as Workspace; }
+async function refresh() {
+  data = await request('/workspace') as Workspace;
+  pendingKeys.settle();          // everything sent before this refresh is now confirmed
+}
 
 function table(headers: string[], rows: unknown[][]) {
   if (!rows.length) return '<p class="purchasing-empty">No records yet.</p>';

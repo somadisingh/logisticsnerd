@@ -942,7 +942,7 @@
         },
         {
           "path": "src/purchasing.ts",
-          "contains": "if (body) pending.delete(identity)"
+          "contains": "if (body) pendingKeys.remember(identity)"
         },
         {
           "path": "src/purchasing.ts",
