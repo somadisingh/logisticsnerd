@@ -51,6 +51,14 @@ describe('shipping integration contracts (simulated, no live calls)', () => {
     expect(rate.deadlineAssessment).toBe('unknown');
   });
 
+  it('rounds provider amounts with extra decimals half up to cents, without float error', () => {
+    // 1.005 * 100 is 100.49999... in binary, so float rounding gave 100.
+    const rates = normalizeSmklog({ rates: [{ amount: '1.005' }, { amount: '1.0049' }, { amount: '2.675' }] }, parcel);
+    expect(rates.map((r) => r.costCents)).toEqual([101, 100, 268]);
+    const [easy] = normalizeEasyPost({ rates: [{ ...sampleRate, rate: '1.005' }] }, null, parcel);
+    expect(easy.costCents).toBe(101);
+  });
+
   it('distinguishes null and invalid prices from genuine zero shipping cost', () => {
     const rates = normalizeSmklog({ rates: [{ amount: null }, { amount: '' }, { amount: 'bad' }, { amount: 0 }] }, parcel);
     expect(rates.map((r) => r.costCents)).toEqual([null, null, null, 0]);

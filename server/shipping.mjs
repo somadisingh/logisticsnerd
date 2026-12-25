@@ -72,9 +72,15 @@ function isoDate(value) {
 
 function cents(value) {
   if (typeof value !== 'string' && typeof value !== 'number') return null;
-  if (!/^\d+(\.\d+)?$/.test(String(value)) || !Number.isFinite(Number(value)) || Number(value) < 0) return null;
-  const result = Math.round(Number(value) * 100);
-  return Number.isSafeInteger(result) ? result : null;
+  const text = String(value);
+  if (!/^\d+(\.\d+)?$/.test(text)) return null;
+  // Round half up on the decimal digits as written. Float multiplication
+  // misrounds amounts such as 1.005 (100.49999... in binary) down to 100.
+  const [whole, fraction = ''] = text.split('.');
+  let result = BigInt(whole) * 100n + BigInt(fraction.slice(0, 2).padEnd(2, '0'));
+  const remainder = fraction.slice(2);
+  if (remainder && remainder[0] >= '5') result += 1n;
+  return result <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(result) : null;
 }
 
 function rate(value, deadline) {
