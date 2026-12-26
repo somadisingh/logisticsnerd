@@ -71,3 +71,53 @@ class EditTests(TestCase):
             edit(["group"], ranked)
         self.assertEqual(edit(["rank"], ranked).group, "shipper")
         self.assertEqual(edit(["rank", "group"], ranked).group, "")
+
+    def test_optional_capabilities_follow_the_same_definition_as_the_compiler(self):
+        from logistics_persistence.semantics.edits import removable
+        from logistics_persistence.semantics.planner import describe
+
+        for p, expected in [
+            (BASE, {"warehouse", "city", "period"}),
+            (Plan("flow", BASE.start, THROUGH, BASE.filters[:1], event="flow"), {"period"}),
+            (Plan("flow", BASE.start, THROUGH, (), event="flow"), set()),
+            (
+                Plan("reliability", BASE.start, THROUGH, BASE.filters, seconds=120),
+                {"period", "deadline"},
+            ),
+        ]:
+            snapshot = offer("opaque", NAMES, AREA, THROUGH, p)
+            self.assertEqual(snapshot.message("opaque", describe(p))["removable"], sorted(expected))
+            self.assertEqual(removable(p), expected)
+            for field in expected:
+                edit([field], p)
+
+    def test_refinements_preserve_the_metric_input_contract(self):
+        def roles(p, text):
+            spec = offer(text, NAMES, AREA, THROUGH, p)
+            branch = next(
+                (
+                    v["properties"]
+                    for v in spec.variants()
+                    if "refine" in v["properties"]["measure"]["enum"]
+                ),
+                None,
+            )
+            return {} if not branch else branch["bindings"]["properties"]
+
+        for measurement, role in [
+            ("1.75 kg", "weight_equal"),
+            ("405 g", "weight_equal"),
+            ("4.6 l", "volume_equal"),
+            ("6250 cm³", "volume_equal"),
+        ]:
+            pending = Plan("cost", BASE.start, THROUGH, BASE.filters)
+            self.assertEqual(roles(pending, measurement)[measurement]["enum"], [role])
+            self.assertEqual(len(roles(BASE, measurement)[measurement]["enum"]), 5)
+        rate = Plan("reliability", BASE.start, THROUGH, BASE.filters)
+        self.assertCountEqual(
+            roles(rate, "3 days")["3 days"]["enum"], ["lookback", "transit_less_than", "transit_at_most"]
+        )
+        flow = Plan("flow", BASE.start, THROUGH, BASE.filters[:1], event="flow")
+        self.assertEqual(roles(flow, "6 kg"), {})
+        self.assertEqual(roles(flow, "4 days")["4 days"]["enum"], ["lookback"])
+        self.assertEqual(roles(flow, "17 hours"), {})

@@ -49,6 +49,7 @@ function fixture(outputs, resolved = plan) {
         input: {
           question: body.question,
           previous: prior ? plan : null,
+          removable: prior ? ['city', 'period'] : [],
           bindings: {},
           calendar: ['default'],
           groups: ['none', 'city'],
@@ -77,6 +78,7 @@ function fixture(outputs, resolved = plan) {
   });
   return {
     rpc,
+    request,
     select,
     messages,
     run: (extra = {}) =>
@@ -168,6 +170,88 @@ it('refuses invalid state and non-stock runtimes before inference', async () => 
     { env: { ...env, LOGISTICS_GUIDE_BACKEND: 'ollama' } },
   ])
     expect((await m.run(overrides)).checked).toBe(false);
+  expect(m.select).not.toHaveBeenCalled();
+  expect(m.rpc).toEqual([]);
+});
+
+const disputed = [{ action: 'report' }, { reference: 'dependent' }, { scope: 'reset' }, { focus: 'opaque' }];
+it('requires an authorized prior and current evidence before resolving conflicting scope', async () => {
+  const context = token();
+  for (const relation of ['continuation', 'independent', 'ambiguous']) {
+    const resultPlan = relation === 'continuation' ? { ...plan, group: 'city' } : flat;
+    const answers =
+      relation === 'continuation'
+        ? [...inspect, { ...patch, group_by: 'city' }, keep, { group_by: 'opaque' }, approved]
+        : begin;
+    const m = fixture([...disputed, { relation }, ...answers], resultPlan);
+    const reply = await m.run({ context });
+    expect(m.messages[3]).toEqual({ previousRequest: 'old', question: 'opaque' });
+    expect(m.messages[4].focus).toBe('opaque');
+    expect(m.rpc[0].previous).toHaveLength(1);
+    if (relation === 'ambiguous') {
+      expect(m.executions()).toEqual([]);
+      expect(reply.parcelContext).toBe(context);
+      continue;
+    }
+    expect(reply.checked).toBe(true);
+    expect(m.executions()[0].previous).toHaveLength(relation === 'continuation' ? 1 : 0);
+    expect(store.read(reply.parcelContext).orders[0].proofs.at(-1).contextEvidence).toEqual({
+      focus: 'opaque',
+      relation,
+    });
+  }
+});
+it('does not expose a revoked snapshot or accept invented linkage', async () => {
+  const m = fixture(disputed);
+  m.request.mockResolvedValueOnce(
+    Response.json({ schema: {}, input: { previous: flat, question: 'opaque' } }),
+  );
+  expect((await m.run()).checked).toBe(false);
+  expect(m.select).toHaveBeenCalledTimes(3);
+  expect(JSON.stringify(m.messages)).not.toContain('old');
+  expect(m.executions()).toEqual([]);
+  const f = fixture([...disputed.slice(0, 3), { focus: 'invented' }]);
+  expect((await f.run()).checked).toBe(false);
+  expect(f.executions()).toEqual([]);
+});
+it('offers only catalog-authorized fields for removal', async () => {
+  const m = fixture(
+    [
+      ...edit,
+      patch,
+      { clearEvidence: 'opaque' },
+      { prior_period: 'retain', prior_city: 'discard' },
+      approved,
+    ],
+    flat,
+  );
+  const original = m.request.getMockImplementation();
+  m.request.mockImplementationOnce(async (...args) => {
+    const offer = await (await original(...args)).json();
+    offer.input.removable = ['period'];
+    return Response.json(offer);
+  });
+  expect((await m.run()).checked).toBe(false);
+  expect(m.messages.find((x) => x.fields).fields).toEqual(['period']);
+  expect(m.executions()).toEqual([]);
+});
+it('never executes a plan rejected by the final review', async () => {
+  for (const verdict of ['unsupported', 'measure', 'context', 'evidence', 'event']) {
+    const m = fixture([{ action: 'report' }, ...begin.slice(0, -1), { missing: 'none', verdict }], flat);
+    expect((await m.run({ context: null })).checked).toBe(false);
+    expect(m.executions()).toEqual([]);
+  }
+});
+it('does not accept edited, cross-page, or cross-actor tokens', async () => {
+  const m = fixture([]);
+  const issued = token();
+  for (const extra of [
+    { context: issued.slice(2) },
+    { page: '/different', context: issued },
+    { identity: 'other', context: issued },
+  ]) {
+    expect((await m.run(extra)).checked).toBe(false);
+  }
   expect(m.select).not.toHaveBeenCalled();
   expect(m.rpc).toEqual([]);
 });

@@ -1,0 +1,10 @@
+{
+  "N-controls-6": "Each purchase draft belongs to one supplier and currency. An eligible version of a supplier quote supplies the line terms.",
+  "N-controls-7": "Open **Purchasing → Receive a whole delivery**. Copy the supplier’s delivery document number. Choose the **Approved PO line**. In **Stock location**, pick the place where you put the goods. Count the units that arrived. If you stored them in two places, use **Add received portion** for the second place.",
+  "N-controls-8": "Create separate drafts for partial deliveries or different carriers. Each dispatch records one carrier for its shipment.",
+  "N-controls-9": "Reserved stock is set aside for a customer. It stays on hand until dispatch, but you cannot promise it to another order.",
+  "N-controls-10": "**Goods receipt** — A goods receipt records what actually arrived, when it arrived and where you put it.\n\n**Shipment** — A shipment is a group of goods that travel together to a destination.",
+  "T-controls-4": "Read progress shows the totals from accepted receipts by purchase line and customer line. It cannot identify a specific delivery or supply an Allocation ID.",
+  "T-controls-5": "**Delivery note** — A delivery note identifies goods sent to a recipient. It can carry a reference number for receiving.",
+  "U-controls-68": "**Lead time** — Lead time is the time from the start of a task to its finish. For purchases, measure from placing the order until the goods are ready to use."
+}

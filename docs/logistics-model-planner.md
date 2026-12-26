@@ -1,8 +1,9 @@
 # First stock Ministral evaluation for logistics
 
+> Historical results. This planner is retired. [Phase 3.3](parcel-pre5-review.md) is now the only active pipeline. The original code and reproduction commands are in the local Git tag `parcel-phase33-baseline`.
+
 **Historical evaluation.** The [latest condition and conversation evaluation](parcel-condition-review.md) supersedes these results for the experimental planner. The earlier candidate is identified by its digest in the [archived results](parcel-phase-results.json). The phases 1–3 candidate improves some numerical questions and clarification branches. It still drops unsupported conditions, loses prior successes and confuses topic changes with follow-ups. The [nine-phase plan](logistics-planner-roadmap.md) requires these failures to block promotion.
 
-Use `npm run demo:parcels` for the frozen planner. The opt-in command `npm run demo:evidence` now runs the newer experiment. Both run locally. Check the displayed measure, dates and filters before relying on a result. The default also makes errors.
 
 ## Results
 
@@ -52,7 +53,7 @@ The next experiment should independently inventory the user's requested conditio
 
 ## What changed
 
-The normal [planner](../server/parcel-planner.mjs) uses stock Ministral to select an output category, construct a catalog request and review it. The [candidate](../server/parcel-evidence.mjs) also uses stock Ministral. Both use the [same application compiler](../logistics_persistence/semantics/planner.py) and [read-only calculations](../logistics_persistence/semantics/execute.py).
+The normal planner (archived) uses stock Ministral to select an output category, construct a catalog request and review it. The candidate (archived) also uses stock Ministral. Both use the [same application compiler](../logistics_persistence/semantics/planner.py) and [read-only calculations](../logistics_persistence/semantics/execute.py).
 
 1. **Decisions and evidence.** The model chooses a measure, event, grouping, order, dates and comparison roles from the authorized schema. The application inventories typed literals and known names and checks quotation membership. A fixed quantitative role must cite the corresponding literal. The catalog separates a lookback from a travel deadline. Unsupported inputs and unverified claims can stop execution.
 2. **Conversation state.** The model decides whether the latest message starts a request, amends the current one or needs clarification. One amendment changes only selected fields. Its operation inherits the original evidence. A new request clears that state. The application replays the structured selections under current access and compares them with the saved plan. Snapshots are encrypted, bound to the identity and page, limited to five accepted turns and expire after ten minutes. This is a single active report. Some operations, including removal of an earlier condition and editing one side of a range, still require a restatement.
@@ -77,7 +78,3 @@ A wrong value, unit, grouping or required condition can fail a numeric case. The
 The production build, 629 JavaScript tests, 133 Python unit tests, 28 API tests, 132 PostgreSQL tests and eight hosting checks passed. These checks are distinct from model quality. The PostgreSQL suite independently verifies delay denominators, freight comparisons, warehouse documents, permission changes, corrections and 1,000 weight-boundary and time-window queries. The freight reference originally included open shipments. Restricting the independent comparison to delivered events in the replay window brought it into line with the metric definition, without changing the calculation.
 
 The fixture rebuilt byte for byte from the cached Olist archive. See the [data source and limitations](parcel-demo.md). Ruff reports one pre-existing unused import in the frozen SQL compiler. Its checksum is unchanged.
-
-## Reproduction
-
-The original per-case classifications remain in [the archived results](parcel-phase-results.json). The experimental code has changed. See the [latest instructions](parcel-condition-review.md#reproduction) for running the same regression questions on the new implementation.

@@ -1,6 +1,9 @@
 # Phase 3.2 evaluation with stock Ministral
 
-**Completed. Phase 3.2 failed the release criteria.** The frozen default stays in place. Use `npm run demo:phase32` for the candidate when the benchmark is idle. The [previous phase](parcel-phase31-review.md) provides the starting point. The [new planner](../server/parcel-phase32.mjs) reuses its model prompts, inventory, proposal, dispute resolution, evidence and final review. Only named exports were appended to the 3.1 source. The queue checks the original source against its recorded digest. All comparison arms use the same stock Ministral 3 8B Instruct 2512 MLX 4-bit weights, temperature zero and seed 41.
+> Historical results. This planner is retired. [Phase 3.3](parcel-pre5-review.md) is now the only active pipeline. The original code and reproduction commands are in the local Git tag `parcel-phase33-baseline`.
+
+**Phase 3.2 failed the release criteria.** The comparison used stock Ministral 3 8B Instruct 2512 MLX 4-bit weights, temperature zero and seed 41.
+
 
 ## Results
 
@@ -42,9 +45,9 @@ The interrupted logs remain in `.local-planning/phase32/queue`. Questions inspec
 
 ## Revised checks
 
-1. [Condition coverage](../server/parcel-coverage.mjs) divides the question into balanced sections of at most eight words. The model sees each section alongside the complete request and the selected report. The catalog describes the outputs of bundled calculations. The model must confirm every section. A missing section blocks execution. Evidence and final review remain separate. Inputs over 54 words still require clarification.
-2. [Numerical verification](../server/parcel-quantities.mjs) keeps the independent time classification. A reporting window needs a valid calendar conversion. The application restricts fixed dimensions to the exact inputs permitted by the catalog. A separate model reading checks inequalities without seeing proposed comparisons. For inequalities, a further reading checks whether equality counts. Disputed directions stop execution. Exact decimal scaling, unit checks and final dates are checked against the preview.
-3. [Conversation handling](../server/parcel-phase32.mjs) compares the current message with the last authorized report and any missing input. A separate model decision checks disputed references to prior results. A new calculation starts without inherited filters. Rejected amendments can retain the previous report. The application checks the scope and expiration of every edit. Read-only database permissions apply throughout.
+1. Condition coverage (archived) divides the question into balanced sections of at most eight words. The model sees each section alongside the complete request and the selected report. The catalog describes the outputs of bundled calculations. The model must confirm every section. A missing section blocks execution. Evidence and final review remain separate. Inputs over 54 words still require clarification.
+2. Numerical verification (archived) keeps the independent time classification. A reporting window needs a valid calendar conversion. The application restricts fixed dimensions to the exact inputs permitted by the catalog. A separate model reading checks inequalities without seeing proposed comparisons. For inequalities, a further reading checks whether equality counts. Disputed directions stop execution. Exact decimal scaling, unit checks and final dates are checked against the preview.
+3. Conversation handling (archived) compares the current message with the last authorized report and any missing input. A separate model decision checks disputed references to prior results. A new calculation starts without inherited filters. Rejected amendments can retain the previous report. The application checks the scope and expiration of every edit. Read-only database permissions apply throughout.
 
 ## Development checks
 
@@ -52,24 +55,6 @@ The first end-to-end repair passed 9 of 16 selected scenarios. After the changes
 
 ## Evaluation
 
-The [revised planner](parcel-phase32.sha256) is pinned. The [reserved set](../scripts/parcel-phase32-reserved.py) contains 48 previously unrun scenarios with 70 distinct messages. These include 30 single questions and 18 conversations. All 56 numerical expectations matched explicit PostgreSQL catalog requests. The remaining messages cover eight unsupported requirements, four missing inputs and two write controls. In one population, 1,107 parcels exceeded 200 grams, 125 weighed exactly 200 grams and 1,232 met or exceeded that threshold. The final window balancing change used only earlier development cases. The reserved questions and keys stayed unchanged during that change.
+The revised planner (archived) is pinned. The [reserved set](../scripts/parcel-phase32-reserved.py) contains 48 previously unrun scenarios with 70 distinct messages. These include 30 single questions and 18 conversations. All 56 numerical expectations matched explicit PostgreSQL catalog requests. The remaining messages cover eight unsupported requirements, four missing inputs and two write controls. In one population, 1,107 parcels exceeded 200 grams, 125 weighed exactly 200 grams and 1,232 met or exceeded that threshold. The final window balancing change used only earlier development cases. The reserved questions and keys stayed unchanged during that change.
 
-The [runner](../scripts/benchmark-parcel-phase32.py) performs eight stages sequentially. It rotates all four stock versions through the reserved set (280 turns) and separately through the [96 previously exposed scenarios](../scripts/parcel-phase32-cases.py) (572 turns). All 106 numerical keys for that set were verified in the first preparation and are unchanged. Next it runs eight guide controls and replays 446 earlier scenarios comprising 572 turns for phase 3.2. It uses [recorded results](parcel-phase31-results.json) for the three previous versions on that replay. Four separate browser stages check 24 prompts each. A complete browser run can still have failures. Score only after all stages finish. Do not promote the candidate if it loses earlier successes.
-
-## Reproduction
-
-Use an empty output folder on a provisioned Mac with the stock model cache. The database is disposable. The fixed replay uses deliveries through December 18, 2026 in São Paulo time. The browser checks use the rolling demo.
-
-```sh
-out=$(mktemp -d)
-.venv/bin/python scripts/benchmark-parcel-phase32.py prepare "$out"
-.venv/bin/python scripts/check-parcel-phase31-keys.py "$out" --expected-total 56
-.venv/bin/python scripts/benchmark-parcel-phase32.py run "$out"
-```
-
-The local evaluation directory for this experiment is `.local-planning/phase32b/queue`. The status command only counts progress. Score after completion. The scoring command saves results before returning a nonzero status when release criteria fail.
-
-```sh
-.venv/bin/python scripts/benchmark-parcel-phase32.py status "$out"
-.venv/bin/python scripts/benchmark-parcel-phase32.py score "$out" --output "$out/results.json"
-```
+The runner (archived) performs eight stages sequentially. It rotates all four stock versions through the reserved set (280 turns) and separately through the [96 previously exposed scenarios](../scripts/parcel-phase32-cases.py) (572 turns). All 106 numerical keys for that set were verified in the first preparation and are unchanged. Next it runs eight guide controls and replays 446 earlier scenarios comprising 572 turns for phase 3.2. It uses [recorded results](parcel-phase31-results.json) for the three previous versions on that replay. Four separate browser stages check 24 prompts each. A complete browser run can still have failures. Score only after all stages finish. Do not promote the candidate if it loses earlier successes.

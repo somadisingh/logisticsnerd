@@ -76,7 +76,7 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--expected-total", type=int, default=72)
     args = parser.parse_args()
-    score = runpy.run_path(str(HERE / "benchmark-parcel-planner.py"))["trajectory"]
+    score = runpy.run_path(str(HERE / "benchmark-parcel-phase33.py"))["trajectory"]
     steps = json.loads((args.folder / "unseen-keys.json").read_text())
     with tempfile.TemporaryDirectory(prefix="condition-check-", dir="/tmp") as tmp:
         PostgresServer._lock = fasteners.InterProcessLock(str(Path(tmp) / "pg.lock"))

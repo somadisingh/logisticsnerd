@@ -8,16 +8,10 @@ const variable = process.env;
 if (variable.LOGISTICS_BUSINESS_KEY !== 'parcel-demo' || !variable.SEMANTIC_CASES)
   throw Error('Use --semantic-eval');
 const cases = JSON.parse(readFileSync(variable.SEMANTIC_CASES));
-const modes = (variable.SEMANTIC_MODES || 'model').split(',');
-async function run(test, mode) {
-  if (!['model', 'evidence', 'phase31', 'phase32', 'phase30', 'phase33'].includes(mode)) throw Error('Invalid comparison arm');
-  const env = {
-    ...variable,
-    LOGISTICS_PARCEL_PHASE33: mode === 'phase33' ? '1' : '0',
-    LOGISTICS_PARCEL_PHASE32: mode === 'phase32' ? '1' : '0',
-    LOGISTICS_PARCEL_PHASE31: mode === 'phase31' ? '1' : '0',
-    LOGISTICS_PARCEL_EVIDENCE: ['evidence','phase30'].includes(mode) ? '1' : '0',
-  };
+if (variable.SEMANTIC_MODES && variable.SEMANTIC_MODES !== 'phase33')
+  throw Error('Only the Phase 3.3 planner is available.');
+async function run(test) {
+  const env = { ...variable };
   if (test.control === 'disabled') env.LOGISTICS_BUSINESS_KEY = 'other';
   let analytics, decision, prepared, proposals, validation, execution;
   const handler = localGuideMiddleware(
@@ -48,8 +42,7 @@ async function run(test, mode) {
         }
       } else if (url.includes('/internal/parcel-')) analytics = true;
       const response = await fetch(url, opts);
-      if (url.endsWith('/parcel-plan') && response.ok)
-        decision = (await response.clone().json()).decision;
+      if (url.endsWith('/parcel-plan') && response.ok) decision = (await response.clone().json()).decision;
       return response;
     },
   );
@@ -89,8 +82,10 @@ async function run(test, mode) {
     });
     replies.push({
       status,
-      prepared, proposals,
-      ...(['phase31', 'phase32', 'phase30', 'phase33'].includes(mode) ? { validation, execution } : {}),
+      prepared,
+      proposals,
+      validation,
+      execution,
       analytics,
       decision,
       answer: result.answer || result.error,
@@ -109,17 +104,14 @@ async function run(test, mode) {
 let candidateTurns = 0;
 let executed = false;
 for (let pass = 1; pass <= Number(variable.SEMANTIC_PASSES || 1); pass++) {
-  for (const [index, test] of cases.entries()) {
+  for (const test of cases) {
     if (variable.SEMANTIC_FILTER && !new RegExp(variable.SEMANTIC_FILTER).test(test.id)) continue;
-    const offset = (index + pass - 1) % modes.length;
-    for (const mode of [...modes.slice(offset), ...modes.slice(0, offset)]) {
-      const replies = await run(test, mode);
-      console.log(JSON.stringify({ id: test.id, pass, mode, replies }));
-      if (['phase32','phase33'].includes(mode) && variable.SEMANTIC_REQUIRE_ACTIVITY === '1') {
-        candidateTurns += replies.length;
-        executed ||= replies.some((r) => r.execution && r.checked);
-        if (candidateTurns >= 12 && !executed) throw Error('No verified calculation in the opening batch');
-      }
+    const replies = await run(test);
+    console.log(JSON.stringify({ id: test.id, pass, mode: 'phase33', replies }));
+    if (variable.SEMANTIC_REQUIRE_ACTIVITY === '1') {
+      candidateTurns += replies.length;
+      executed ||= replies.some((r) => r.execution && r.checked);
+      if (candidateTurns >= 12 && !executed) throw Error('No verified calculation in the opening batch');
     }
   }
 }

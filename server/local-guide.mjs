@@ -1,8 +1,4 @@
-import { phase33Answer } from './parcel-phase33.mjs';
-import { phase32Answer } from './parcel-phase32.mjs';
-import { phase31Answer } from './parcel-phase31.mjs';
-import { evidenceAnswer } from './parcel-evidence.mjs';
-import { modelPlanAnswer } from './parcel-planner.mjs';
+import { phase33Answer, confirmAnalytics } from './parcel-phase33.mjs';
 import { calculationGuides, calculationReply } from './guide-calculations.mjs';
 import { safeReply } from './guide-safety.mjs';
 import { memoryScope, memoryStore } from './guide-memory.mjs';
@@ -138,20 +134,25 @@ export function localGuideMiddleware(getEnv, requestModel = fetch, requestRecord
         } catch { return null; }
       }
 
-      const safety = !action && safeReply(page, messages, help, articles);
-      if (safety) return respond(res, 200, safety);
       const persistent = !action && body.memoryScope !== undefined;
       if (persistent && (!identity || body.memoryScope !== identity)) {
         return respond(res, 409, { error: 'The local workspace changed. Reload before continuing.' });
       }
-      if (parcelDemo && !action && !recordSelection && !help?.focus) {
-        const planner = env.LOGISTICS_PARCEL_PHASE33 === '1' ? phase33Answer
-          : env.LOGISTICS_PARCEL_PHASE32 === '1' ? phase32Answer
-          : env.LOGISTICS_PARCEL_PHASE31 === '1' ? phase31Answer
-          : env.LOGISTICS_PARCEL_EVIDENCE === '1' ? evidenceAnswer : modelPlanAnswer;
-        const result = await planner({env, identity, page, question, context:body.parcelContext,
+      const parcelQuestion = parcelDemo && !action && !recordSelection && !help?.focus;
+      const safety = !action && safeReply(page, messages, help, articles);
+      if (safety) {
+        // The general guide's broad operation-status check can also match a
+        // historical report. Keep every explicit safety warning in force.
+        if (!parcelQuestion || !identity || env.LOGISTICS_GUIDE_BACKEND !== 'mlx' ||
+            safeReply(page, messages, help, articles, true) ||
+            !await confirmAnalytics(select, question, disconnected.signal))
+          return respond(res, 200, safety);
+      }
+      if (parcelQuestion) {
+        const result = await phase33Answer({env, identity, page, question, context:body.parcelContext,
           select, signal:disconnected.signal, request:requestRecords});
         if (result) return respond(res, 200, { ...clarification, ...result, recordBound:true });
+        if (safety) return respond(res, 200, safety);
       }
       const direct = !action && calculationReply(question);
       if (direct) return respond(res, 200, direct);

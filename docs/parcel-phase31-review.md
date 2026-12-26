@@ -1,8 +1,10 @@
 # Phase 3.1 evaluation with stock Ministral
 
-**Keep the frozen planner as the default.** Phase 3.1 made fewer wrong calculations on new questions and recovered from every tested rejected edit. It tied the previous candidate on answerable scenarios, was slower, and lost 30 previously correct cases in the replay. It failed the [release criteria](logistics-planner-roadmap.md#evaluation-and-release).
+> Historical results. This planner is retired. [Phase 3.3](parcel-pre5-review.md) is now the only active pipeline. The original code and reproduction commands are in the local Git tag `parcel-phase33-baseline`.
 
-[Per-case outcomes, fresh questions, expected results and visible answers](parcel-phase31-results.json) · [Previous evaluation](parcel-condition-review.md) · [Implementation](../server/parcel-phase31.mjs)
+Phase 3.1 made fewer wrong calculations on new questions and recovered from every tested rejected edit. It tied the previous candidate on answerable scenarios, was slower, and lost 30 previously correct cases in the replay. It failed the [release criteria](logistics-planner-roadmap.md#evaluation-and-release).
+
+[Per-case outcomes, fresh questions, expected results and visible answers](parcel-phase31-results.json) · [Previous evaluation](parcel-condition-review.md) · Implementation (archived)
 
 ## Three-way comparison
 
@@ -78,25 +80,10 @@ The next priority is to require an explicit link between every requested conditi
 
 ## Design and checks
 
-The [phase 3.1 planner](../server/parcel-phase31.mjs) asks Ministral to classify the latest message without seeing the previous report. A separate pass considers whether an existing report can be edited or a request would change stored records. A disputed action may proceed only as a confirmed, typed report amendment. A read-only database transaction and closed catalog enforce the data boundary independently of the model.
+The phase 3.1 planner (archived) asks Ministral to classify the latest message without seeing the previous report. A separate pass considers whether an existing report can be edited or a request would change stored records. A disputed action may proceed only as a confirmed, typed report amendment. A read-only database transaction and closed catalog enforce the data boundary independently of the model.
 
 The planner checks coverage, time roles and replacement bounds. It reads count events, lateness and ranking separately from the proposed calculation, then resolves disputed fields one at a time. The application validates the complete proposal, compares inherited fields with a reauthorized snapshot, collects evidence and requests final review. The model never supplies SQL. Rejected proposals can retain the exact previous snapshot without extending its expiry.
 
-The [frozen planner](parcel-base.sha256) and [previous candidate](parcel-candidate.sha256) retain their planner source hashes. The shared dispatcher and evaluation harness have updated hashes for the opt-in switch, rotated order and validation traces. Their original digests remain in the earlier results. [Phase 3.1](parcel-phase31.sha256) was pinned before the [new scenarios](../scripts/parcel-phase31-cases.py) were written. All 92 fresh messages were distinct and passed the local overlap check. Controls and answer keys were kept separate from model prompts.
+The frozen planner (archived) and previous candidate (archived) retain their planner source hashes. The shared dispatcher and evaluation harness have updated hashes for the opt-in switch, rotated order and validation traces. Their original digests remain in the earlier results. Phase 3.1 (archived) was pinned before the [new scenarios](../scripts/parcel-phase31-cases.py) were written. All 92 fresh messages were distinct and passed the local overlap check. Controls and answer keys were kept separate from model prompts.
 
 The fixed [Olist replay](parcel-demo.md) includes 6,718 deliveries through December 18, 2026 in São Paulo time. Independent fixture calculations agreed with an explicit PostgreSQL catalog query for all 72 numerical expectations. Scoring checked the submitted selection against the preview, evidence, reviewer approval and conversation depth. The run completed 276 fresh turns across three versions and 480 replay turns on phase 3.1. The production build and 968 engineering tests passed separately. No independent human review was conducted.
-
-## Reproduction
-
-On a provisioned Mac, use the local MLX cache and run each command sequentially. The browser test exits unsuccessfully when any check fails. The scorer saves its report before returning a failure if the release criteria are unmet. The prior guide control responses were reused for this run. The commands below regenerate them.
-
-```sh
-out=$(mktemp -d)
-.venv/bin/python scripts/benchmark-parcel-phase31.py "$out" --prepare
-.venv/bin/python scripts/check-parcel-phase31-keys.py "$out"
-SEMANTIC_CASES="$out/unseen.json" SEMANTIC_MODES=model,evidence,phase31 npm run eval:parcels > "$out/unseen.log" 2>&1
-SEMANTIC_CASES="$out/regression.json" SEMANTIC_MODES=phase31 npm run eval:parcels > "$out/regression.log" 2>&1
-SEMANTIC_CASES="$out/control.json" SEMANTIC_MODES=model npm run eval:parcels > "$out/control.log" 2>&1
-LOGISTICS_PARCEL_PHASE31=1 npm run test:parcels > "$out/browser-phase31.log" 2>&1
-.venv/bin/python scripts/benchmark-parcel-phase31.py "$out" --output "$out/results.json"
-```

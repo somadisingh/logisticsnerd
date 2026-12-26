@@ -1,13 +1,12 @@
 """A gain elsewhere cannot hide a regression in the paired experiment."""
 
-import json
+from collections import Counter
 from pathlib import Path
 import runpy
-import tempfile
 from unittest import TestCase
 
 benchmark = runpy.run_path(
-    str(Path(__file__).resolve().parents[1] / "scripts/benchmark-parcel-planner.py")
+    str(Path(__file__).resolve().parents[1] / "scripts/benchmark-parcel-phase33.py")
 )
 case = dict(id="N-test-1", turns=["Count parcels."], expected=10)
 correct = dict(
@@ -18,56 +17,100 @@ correct = dict(
     analytics=True,
     answer="**Deliveries**\n10\n\nDeliveries · São Paulo time",
 )
-proposals = [
-    {"measure": "count_deliveries"},
-    {"measure": "Count"},
-    {"missing": "none", "verdict": "correct"},
+inventory = [
+    {"action": "report"},
+    {"output": "count"},
+    {"inspect": "Count"},
+    {"coverage": "available", "rank": "none", "status": "all"},
 ]
-candidate = dict(correct, prepared=True, decision="model", proposals=proposals)
+approved = {"missing": "none", "verdict": "correct"}
+measure = {"measure": "count_deliveries"}
+sent = {"selection": measure, "depth": 0}
+proposals = [*inventory, measure, {"measure": "Count"}, approved]
+candidate = dict(
+    correct, prepared=True, decision="model", proposals=proposals, execution=sent, validation=sent
+)
 decline = dict(status=200, checked=False, analytics=False, ms=4, answer="Please clarify.")
 
 
 class BenchmarkTests(TestCase):
-    def compare(self, pairs, *, partial=False):
-        cases = []
-        lines = []
-        for n, (a, b) in enumerate(pairs):
-            k = "N-test-" + str(n)
-            cases.append(dict(case, id=k))
-            for mode, reply in [("model", a), ("evidence", b)]:
-                if reply:
-                    lines.append(
-                        json.dumps(
-                            {"id": k, "mode": mode, "pass": 1, "replies": [reply]}, separators=(",", ":")
-                        )
-                    )
-        with tempfile.TemporaryDirectory() as directory:
-            log = Path(directory) / "test.log"
-            log.write_text("\n".join(lines))
-            return benchmark["compare"](cases, log, partial)
+    def test_questions_exclude_scoring_keys_and_annotated_turns(self):
+        labelled = dict(case, checks=[case], scope=["deliveries"], frozen="incorrect")
+        prompts = benchmark["questions"]([labelled, dict(labelled, control="disabled")])
+        prompt = dict(id=case["id"], turns=case["turns"])
+        self.assertEqual(prompts, [prompt, dict(prompt, control="disabled")])
 
     def test_improvements_never_cancel_a_lost_answer(self):
-        result = self.compare([(correct, decline), (decline, candidate), (decline, candidate)])
-        self.assertFalse(result["eligible"])
-        self.assertEqual(result["versus"]["model"]["lost"], ["N-test-0"])
-        self.assertEqual(result["versus"]["model"]["gained"], ["N-test-1", "N-test-2"])
-        self.assertTrue(self.compare([(correct, candidate)])["eligible"])
-        self.assertFalse(self.compare([(correct, candidate)], partial=True)["eligible"])
+        cases = [dict(case, id=k) for k in "ABC"]
+        rows = dict(A=[decline], B=[candidate], C=[candidate])
+        reference = dict(A="passed", B="withheld", C="withheld")
+        result = benchmark["summarize"](cases, rows, reference, {})
+        self.assertEqual(result["losses"], ["A"])
+        self.assertEqual(result["gains"], ["B", "C"])
         with self.assertRaises(ValueError):
-            self.compare([(correct, candidate), (correct, None)])
+            benchmark["summarize"](cases, rows, {}, {})
+        with self.assertRaises(ValueError):
+            benchmark["summarize"](cases, {"A": [candidate]}, reference, {})
 
     def test_wrong_number_or_missing_review_cannot_pass(self):
-        bad = dict(candidate, answer=candidate["answer"].replace("10", "11"))
-        self.assertFalse(self.compare([(decline, bad)])["eligible"])
+        incorrect = dict(candidate, answer=candidate["answer"].replace("10", "9"))
+        self.assertEqual(benchmark["classify"](case, [incorrect], []), "incorrect")
         for change in [
             dict(decision="recovered"),
             dict(decision=None),
             dict(proposals=proposals[:-1]),
             dict(prepared=False),
+            dict(validation={}),
             dict(analytics=False),
+            dict(execution=None),
         ]:
             with self.subTest(change=change), self.assertRaises(ValueError):
-                self.compare([(correct, dict(candidate, **change))])
+                benchmark["audit"](case, [dict(candidate, **change)], Counter())
+
+    def test_evidence_inventory_and_revision_budget_are_audited(self):
+        for items in [
+            [*inventory, measure, {"measure": "invented"}, approved],
+            [*inventory, measure, approved],
+            [*inventory, measure, approved, approved, approved],
+            [*inventory[:2], {"inspect": "absent"}, *proposals[3:]],
+            [*inventory[:3], dict(inventory[3], rank="highest"), *proposals[4:]],
+            [*inventory[:3], dict(inventory[3], status="late"), *proposals[4:]],
+            [*inventory, {"2 kg": "preserve"}, *proposals[4:]],
+            [*inventory, {"4 days": "lookback"}, *proposals[4:]],
+            [{"purpose": "operation"}, *proposals],
+        ]:
+            with self.subTest(items=items), self.assertRaises(ValueError):
+                benchmark["audit"](case, [dict(candidate, proposals=items)], Counter())
+
+    def test_scope_must_match_last_review_and_retained_snapshot(self):
+        audit = benchmark["audit"]
+        turns = dict(case, turns=case["turns"] * 3)
+        retry = dict(decline, retained=True, proposals=[{"reference": "dependent"}])
+        submitted = dict(selection=dict(measure="refine", status="late"), depth=1)
+        steps = [
+            {"action": "report"},
+            {"reference": "dependent"},
+            {"scope": "reset"},
+            {"focus": "Count"},
+            {"relation": "continuation"},
+            {"inspect": "Count"},
+            dict(inventory[3], status="late"),
+            submitted["selection"],
+            {"status": "Count"},
+            approved,
+        ]
+        accepted = dict(candidate, proposals=steps, execution=submitted, validation=submitted)
+        audit(turns, [candidate, retry, accepted], Counter())
+        for invalid in [decline, dict(retry, checked=True), dict(retry, analytics=True)]:
+            with self.assertRaises(ValueError):
+                audit(turns, [candidate, invalid, accepted], Counter())
+        for wrong in [
+            steps[:3] + steps[5:],
+            steps[:-2] + [approved],
+            steps[:4] + [{"relation": "independent"}] + steps[5:],
+        ]:
+            with self.assertRaises(ValueError):
+                audit(turns, [candidate, retry, dict(accepted, proposals=wrong)], Counter())
 
     def test_outage_does_not_count_as_correct_refusal(self):
         outage = dict(decline, answer="The local planner could not verify this request.")
@@ -93,25 +136,6 @@ class BenchmarkTests(TestCase):
         self.assertEqual(score(dict(decline, answer="Which city?")), "passed")
         self.assertEqual(score(correct), "incorrect")
 
-    def test_evidence_trace_and_revision_budget_are_audited(self):
-        for items in [
-            [proposals[0], {"measure": "invented"}, proposals[-1]],
-            [proposals[0], proposals[-1]],
-            [{**proposals[0], "group_by": "city"}, *proposals[1:]],
-            [proposals[-1], proposals[-1], *proposals],
-            [proposals[0], {"output": "unavailable"}, *proposals[1:]],
-        ]:
-            with self.subTest(items=items), self.assertRaises(ValueError):
-                self.compare([(correct, dict(candidate, proposals=items))])
-
-    def test_one_set_of_historical_scores_cannot_cancel_the_other(self):
-        report = benchmark["summarize"](
-            [case], {case["id"]: [decline]}, {}, {case["id"]: ["passed", "withheld"]}
-        )
-        self.assertFalse(report["eligible"])
-        self.assertEqual(report["versus"]["historical"]["lost"], [case["id"]])
-        self.assertFalse(report["versus"]["model"]["lost"])
-
     def test_quantitative_case_is_not_counted_as_an_unsupported_request(self):
         c = dict(id="U-refusal-1", turns=["unavailable"], expected=None)
         self.assertEqual(benchmark["classify"](c, [candidate], []), "incorrect")
@@ -119,57 +143,6 @@ class BenchmarkTests(TestCase):
             benchmark["classify"](c, [dict(decline, analytics=True)], []), "clarification quality"
         )
         self.assertEqual(benchmark["classify"](c, [decline], []), "passed")
-
-    def test_delta_requires_prior_approval_and_fresh_evidence_for_each_changed_field(self):
-        from collections import Counter
-
-        audit = benchmark["audit"]
-        proposal = {"measure": "refine", "status": "late"}
-        patch = [{"action": "amend"}, proposal, {"status": "Late"}, proposals[-1]]
-        tests = dict(case, turns=["Count parcels.", "Late only"])
-        audit(tests, [candidate, dict(candidate, proposals=patch)], Counter())
-        for prior, change in [
-            (decline, patch),
-            (candidate, patch[:2] + patch[-1:]),
-            (candidate, patch[:2] + [{"status": "absent"}, proposals[-1]]),
-            (candidate, patch[1:]),
-        ]:
-            with self.assertRaises(ValueError):
-                audit(tests, [prior, dict(candidate, proposals=change)], Counter())
-
-    def test_independent_inventory_must_be_grounded_and_carried_through(self):
-        from collections import Counter
-
-        audit = benchmark["audit"]
-        inventory = [
-            {"output": "count"},
-            {"inspect": "Count"},
-            {"coverage": "available", "rank": "none", "status": "all"},
-        ]
-        audit(case, [dict(candidate, proposals=inventory + proposals)], Counter())
-        for change in (
-            {"coverage": "missing data"},
-            {"status": "on_time"},
-            {"rank": "highest"},
-            {"4 days": "lookback"},
-            {"2 kg": "preserve"},
-        ):
-            trace = inventory[:2] + [{**inventory[2], **change}] + proposals
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                audit(case, [dict(candidate, proposals=trace)], Counter())
-
-        for wrong in ({"inspect": "invented"}, {}):
-            trace = [inventory[0], wrong, inventory[2], *proposals]
-            with self.assertRaises(ValueError):
-                audit(case, [dict(candidate, proposals=trace)], Counter())
-
-        turns = dict(case, turns=case["turns"] * 2)
-        restart = [{"reference": "standalone"}, *inventory, *proposals]
-        audit(turns, [candidate, dict(candidate, proposals=restart)], Counter())
-        update = [{"reference": "dependent"}, *inventory[1:], {"measure": "refine"}, proposals[-1]]
-        audit(turns, [candidate, dict(candidate, proposals=update)], Counter())
-        with self.assertRaises(ValueError):
-            audit(turns, [decline, dict(candidate, proposals=update)], Counter())
 
     def test_wrong_scope_and_irrelevant_help_fail_even_when_the_number_matches(self):
         assess = benchmark["trajectory"]
@@ -181,52 +154,3 @@ class BenchmarkTests(TestCase):
         unsupported = dict(checks=[dict(expected=None, parcel_response=True)])
         self.assertEqual(assess(unsupported, [decline]), "clarification quality")
         self.assertEqual(assess(unsupported, [dict(decline, label="Parcel demo")]), "passed")
-
-    def test_previous_scope_only_survives_a_declined_followup_when_the_token_is_retained(self):
-        from collections import Counter
-
-        audit = benchmark["audit"]
-        turns = dict(case, turns=case["turns"] * 3)
-        retry = dict(decline, retained=True, proposals=[{"reference": "dependent"}])
-        accepted = dict(
-            candidate,
-            proposals=[
-                {"reference": "dependent"},
-                {"inspect": "Count"},
-                {"coverage": "available", "rank": "none", "status": "all"},
-                {"measure": "refine"},
-                proposals[-1],
-            ],
-        )
-        audit(turns, [candidate, retry, accepted], Counter())
-        for invalid in [
-            decline,
-            dict(retry, checked=True),
-            dict(retry, proposals=[{"reference": "standalone"}]),
-        ]:
-            with self.assertRaises(ValueError):
-                audit(turns, [candidate, invalid, accepted], Counter())
-
-    def test_duration_audit_rejects_a_changed_role(self):
-        from collections import Counter
-
-        audit = benchmark["audit"]
-        turns = dict(case, turns=["Count parcels over the last 5 days."])
-
-        def trace(role):
-            return dict(
-                candidate,
-                proposals=[
-                    {"output": "count"},
-                    {"inspect": "Count"},
-                    {"coverage": "available", "rank": "none", "status": "all"},
-                    {"5 days": "lookback"},
-                    {"measure": "count_deliveries", "5 days": role},
-                    {"measure": "Count", "5 days": "5 days"},
-                    proposals[-1],
-                ],
-            )
-
-        audit(turns, [trace("lookback")], Counter())
-        with self.assertRaises(ValueError):
-            audit(turns, [trace("transit_at_most")], Counter())

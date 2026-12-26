@@ -6,6 +6,10 @@ LogisticsNerd · December 13, 2026 · Saved December 14, 2026
 
 [Audited conversation benchmark](ministral-conversations-2026-12-13.md) · [Adapter experiment and reproduction instructions](../local-ai/conversations/tuning/README.md) · [Paired review](../local-ai/conversations/tuning/review.json)
 
+## Integration with the logistics semantic planner
+
+The [nine-phase execution plan](../../logistics-planner-roadmap.md) governs the logistics implementation. Its first three phases use stock Ministral alone for structured decisions with evidence, conversational changes and bounded self-verification. Original Phase 7 becomes execution Phase 6. Original Phase 8 remains research in Phase 8. Original Phase 9 contributes state processing to Phase 2 and iterative inference to Phase 3. Its custom architecture experiment remains in Phase 9. The source experiment specifications below remain intact. Execution [phase 3.3](../../parcel-pre5-review.md) is the stock Ministral reference for the next experiments. Execution phase 4 is skipped. This numbering is separate from the earlier experiments in this document.
+
 ## 1. What we're trying to achieve
 
 The goal is a conversational logistics assistant that can independently do the following.
@@ -476,6 +480,16 @@ Use staged comparisons to avoid an unnecessarily large parameter sweep. Track va
 #### Important distinction
 
 Supervised fine-tuning is the training objective. QLoRA is an efficient method of performing that training using adapters over frozen quantized weights. We can use both together.
+
+### Phase 6.1 — Compare training data with real logistics work
+
+The [December 19 alignment audit](ministral-phase-6-1-alignment-2026-12-19.md) compares the Phase 5 pool and the examples used in the [larger Phase 6 runs](ministral-phase-6-large-2026-12-18.md) with transaction records, public questions and operating procedures. It includes [30 question reviews](../local-ai/conversations/phase-6-1/cases.md) and [ten worked checks](../local-ai/conversations/phase-6-1/field-checks.md).
+
+The [48-conversation rebuild and experiment](ministral-phase-6-1-experiment-2026-12-19.md) is complete. On 60 authored development cases it improved fully specified answers to 18/20, but resolved only 1/20 cases with missing evidence. It lost a previously correct legacy explanation. Keep stock Ministral. Independent operator evaluation remains outstanding.
+
+The [matched clarification refinement](ministral-phase-6-1-refinement-2026-12-19.md) raised the number of question-first openings from 16 to 32 with the same supervised token budget. It scored 34/60 overall, 4/20 on clarification and failed to answer both versions correctly on any of the eight new pairs. It did not meet the criteria for replication.
+
+The [targeted training follow-up](ministral-phase-6-1-targeted-2026-12-20.md) improved the previous refinement from 4/20 to 5/20 clarification decisions and from 2/12 to 3/12 complete live scenarios. The narrow selection rule preserved all previously correct answers in these checks. Replacing the full model lost ten earlier successes. The follow-up remains experimental and stock stays in the application.
 
 ### Phase 7 — Preference optimization
 

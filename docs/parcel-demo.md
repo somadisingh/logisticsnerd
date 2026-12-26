@@ -57,9 +57,9 @@ The builder's holdout check excludes entire products using the original product 
 
 ## Run or reproduce
 
-The SQL is self-contained. No download or cloud database is needed to run the demo. The temporary launcher uses the project's development dependencies, ports 5187 and 8001, and the provisioned Mac stock Ministral MLX cache on port 11439. The launcher starts inference automatically. See [validation and known limits](parcel-condition-review.md).
+The SQL is self-contained. No download or cloud database is needed to run the demo. The temporary launcher uses the project's development dependencies, ports 5187 and 8001, and the provisioned Mac stock Ministral MLX cache on port 11439. The launcher starts inference automatically. See [validation and known limits](parcel-pre5-review.md).
 
-For a persistent test, configure a **separate empty local PostgreSQL database** with the usual local settings and `LOGISTICS_BUSINESS_KEY=parcel-demo`. Set the same business key for Vite and the API. Run the following command before starting the normal local API and Vite. With desktop Ollama use the README setup and port 11434.
+For a persistent test, configure a **separate empty local PostgreSQL database** with the usual local settings and `LOGISTICS_BUSINESS_KEY=parcel-demo`. Set the same business key for Vite and the API. Run the following command before starting the normal local API and Vite. The parcel planner requires the stock MLX backend. Use `LOGISTICS_GUIDE_BACKEND=mlx` for local parcel testing.
 
 ```sh
 .venv/bin/python -m logistics_persistence.migrate --parcel-demo

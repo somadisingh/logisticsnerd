@@ -1,16 +1,16 @@
 # LogisticsNerd · Nine-phase plan for model-driven analytics
 
-The starting point is the [frozen stock Ministral planner](parcel-condition-review.md). Logistics comes first. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the detailed training grids, experiment designs, examples and release thresholds. The numbering below governs implementation. The source numbers in the table show where each experiment belongs.
+[Corrected Phase 3.3](parcel-pre5-review.md) is the sole logistics baseline for phases 5–9. Use the local Git tag `parcel-phase33-corrected-baseline`. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the training grids, experiment designs, examples and release thresholds. The numbering below governs implementation.
 
 | Phase | Deliverable | Source in the Ministral plan | Decision to move forward |
 | --- | --- | --- | --- |
 | 1 | Structured interpretation and evidence | 0, 1, 3, 4, 4.1, 4.2 | Each requested decision is traceable. Incomplete or incompatible scope is withheld. |
 | 2 | Structured conversation updates | 2, 2.1, 6.1, state processing from 9 | Corrections preserve unrelated constraints. Test both branches and the entire conversation. |
 | 3 | Bounded verification and revision | 1.2, 1.3, iterative inference from 9 | Every executed request passes a separate check. Track fixes, new failures and cost per turn. |
-| 3.0 | Combined planning, state and verification baseline | Steps 1 through 3 | Preserve the evaluated version for paired comparisons. |
+| 3.0 | Combined planning, state and verification | Steps 1 through 3 | Historical results retained for comparison. |
 | 3.1 | Check disputed conditions and recover the last approved report | Follow-up to phase 3.0 | Compare against both stock versions. Any lost success blocks promotion. |
 | 3.2 | Verify all conditions, numerical boundaries and follow-up scope | Follow-up to 3.1 | Run all four stock versions on fresh scenarios. Preserve every previous success. |
-| 3.3 | Combine phase 3.0 planning with phase 3.1 safeguards and explicit report edits | One pre-training experiment | Compare all three on the same unseen questions. Keep the existing default if the gate fails. |
+| 3.3 | Combine planning and safeguards with explicit report edits | Pre-training baseline | Preserve the frozen comparison, isolate application defects, and retest before training. |
 | 4 | Compare model foundations (skipped) | 3.1, 10 | No new models in the current work. |
 | 5 | Curate data and run supervised experiments | 5, 6, 6.1 | Require repeatable transfer to unseen families before preferences. |
 | 6 | Preference optimization | 7 | Show gains over the best supervised checkpoint without new critical errors. |
@@ -20,11 +20,11 @@ The starting point is the [frozen stock Ministral planner](parcel-condition-revi
 
 ## Current decision
 
-Phase 3.0 is the name for the combined implementation of steps 1 through 3. It remains experimental. The [first comparison](logistics-model-planner.md) exposed silent omissions and incorrect topic changes. The [second comparison](parcel-condition-review.md) tests independent condition detection, new requests, edits and recovery after a refused edit. At least one previously correct result was lost. Keep the frozen planner as the default. [Phase 3.1](parcel-phase31-review.md) passed 48/64 fresh scenarios and 285/382 replay cases. The previous candidate passed 46/64 and 287/382. Phase 3.1 lost 30 previous replay successes and remains opt-in. Phase 4 is skipped. Phase 5 starts with data curation once the test families and failure categories are reviewed. Training requires a separate decision.
+The [initial planner](logistics-model-planner.md), [phase 3.0](parcel-condition-review.md), [phase 3.1](parcel-phase31-review.md) and [phase 3.2](parcel-phase32-review.md) have been retired. Their scores are historical. The local Git tag `parcel-phase33-baseline` preserves the evaluated Phase 3.3 source before the application fixes. Its [scores](parcel-phase33-results.json) remain fixed. The working application uses the corrected Phase 3.3 path only. The [failure review](parcel-pre5-review.md) separates the effect of the application changes from remaining interpretation errors. Phase 4 is skipped. Phase 5 has not started.
 
 ## The frozen starting point
 
-Use the 6,718-delivery Olist replay anchored on December 19, 2026. Check [source and fixture digests](parcel-base.sha256) before each comparison. Stock Ministral 3 8B Instruct 2512 runs locally through MLX at 4-bit precision, temperature zero and seed 41. No adapter, training, second model or raw model SQL in phase 3.0. Keep the default separate from the opt-in candidate. Both use the same approved catalog and read-only database.
+Use the 6,718-delivery Olist replay anchored on December 19, 2026. Check the [pre-training hashes](parcel-pre5.sha256) and the frozen question keys before comparisons. Stock Ministral 3 8B Instruct 2512 runs locally through MLX at 4-bit precision, temperature zero and seed 41. Compare any model changes under identical application code, catalog and data. Report the original Phase 3.3 results separately to keep application improvements out of training gains.
 
 [Phase 6.1](standalone/results/ministral-phase-6-1-targeted-2026-12-20.md) passed 7/12 openings, 15/24 continuations and 3/12 complete branching scenarios. Broad adapter replacement lost ten previous successes. Carry forward the evaluation design. Do not change model weights or the parcel data on the strength of that trial.
 
@@ -50,17 +50,17 @@ Only the application authenticates, enforces access, compiles SQL and checks tot
 
 Correct defects in the application before training. The earlier guard stopped some read-only report edits before inference. The inventory step also forced optional conditions into the proposal, making it impossible for the planner to disagree. Training cannot change either control path. The new experiment uses an independent reading of population, count event and ranking, one bounded resolution step with each conflict judged separately, and the same read-only catalog. Rejected proposals can be retried using the last approved snapshot without extending its life.
 
-Keep semantic mistakes such as misunderstood paraphrases, implicit references and ambiguous time roles as candidate families for phases 5–6. Evaluate interventions against withheld families and retain both stock references. Phase 7 owns domain permissions and scaling. Phases 8 and 9 remain research.
+Keep semantic mistakes such as misunderstood paraphrases, implicit references and ambiguous time roles as candidate families for phases 5–6. Evaluate interventions against withheld families and the frozen stock reference. Phase 7 owns domain permissions and scaling. Phases 8 and 9 remain research.
 
 ## 3.2. Check full coverage, quantitative constraints and follow-ups
 
-The [phase 3.2 evaluation](parcel-phase32-review.md) extends phase 3.1 with a check of each section in the context of the entire question, independent checks of time roles and numerical limits, and a model decision about how a reply relates to the current report. Keep the interrupted comparison as development material. Score 48 new scenarios separately from the 96 repeated scenarios. Use the same stock Ministral weights and authorized catalog. Keep the candidate opt-in and score both complete conversations and individual turns.
+The [phase 3.2 evaluation](parcel-phase32-review.md) extends phase 3.1 with a check of each section in the context of the entire question, independent checks of time roles and numerical limits, and a model decision about how a reply relates to the current report. Keep the interrupted comparison as development material. Score 48 new scenarios separately from the 96 repeated scenarios. Use the same stock Ministral weights and authorized catalog. The experiment is now archived.
 
 ## 3.3. Preserve scope during edits and reset it for new topics
 
 [Phase 3.3](parcel-phase33-review.md) uses the phase 3.0 planning and review steps, phase 3.1 action checks and one stock Ministral model. The model identifies a new calculation or an edit. A new calculation starts with no inherited filters. For changes, use a typed patch to replace values, carry forward unrelated conditions and require evidence before removing a restriction. Reject unsupported changes without advancing the snapshot.
 
-The [completed comparison](parcel-phase33-review.md#results) scored 54/80 fresh scenarios, 433/590 historical scenarios and 18/24 browser checks for phase 3.3. It improved filter removal but lost 16 previous successes against 3.0 and 39 against 3.1 across the 670 scenarios. It failed the release criteria and remains opt-in. Keep phase 3.0 as the accuracy reference and phase 3.1 as the safeguards reference for phase 5. Reserve new scenario families for future evaluation. The default and the model weights remain unchanged.
+The [original comparison](parcel-phase33-review.md#results) scored 487/670. The [corrected baseline](parcel-pre5-results.json) passed 499/670 regression scenarios, 8/12 additional scenarios, 5/5 professor questions and 18/24 browser checks. The [pre-training review](parcel-pre5-review.md) records the application corrections and remaining limitations. Production release criteria still apply.
 
 ## 4. Compare model foundations (skipped)
 
@@ -88,6 +88,6 @@ Compare bounded inference and structured state from phases 2–3 on conflicting 
 
 ## Evaluation and release
 
-Freeze each version before looking at new results. Run every version on identical new questions. For phase 3.2 compare all four versions live, then replay the candidate on the 446 previous cases against the recorded outcomes for all three predecessors. Keep 83 established, 80 development and 40 formerly reserved cases separate. Report gains, lost answers, wrong scope or numbers, withheld answers, unsafe responses, guide routing, latency and full trajectories. Test partitions, subset monotonicity, unit equivalence and rate bounds. Include browser checks and independent human review. Once inspected, a set is regression material.
+Freeze each version before looking at new results. Compare candidates against corrected Phase 3.3 with stock Ministral on the same fresh questions and identical application code. Compare all 670 regression outcomes by scenario ID against the frozen `regression.outcomes` in [the corrected results](parcel-pre5-results.json). Track the 12 additional cases separately against `live_new` using each case’s `current.outcome`. Report gains, lost answers, wrong scope or numbers, withheld answers, unsafe responses, guide routing, latency and full trajectories. Test partitions, subset monotonicity, unit equivalence and rate bounds. Include browser checks and independent human review. Once inspected, a set is regression material.
 
-Any previously correct answer lost, new wrong calculation, access breach, missing verification or critical error blocks promotion. Keep the candidate opt-in until the losses are resolved on independent evidence. Preserve the wider 850-conversation goal and original production thresholds. Require at least 95% for knowledge, beginner help, ambiguity and end-to-end beginner workflows, 98% for corrections and memory, 100% for verified arithmetic and critical inventory calculations, and zero fabricated controls or actions, unsafe retries or critical mistakes.
+Any previously correct answer lost, new wrong calculation, access breach, missing verification or critical error blocks promotion. Keep the demo experimental until independent testing resolves the losses. Preserve the wider 850-conversation goal and original production thresholds. Require at least 95% for knowledge, beginner help, ambiguity and end-to-end beginner workflows, 98% for corrections and memory, 100% for verified arithmetic and critical inventory calculations, and zero fabricated controls or actions, unsafe retries or critical mistakes.

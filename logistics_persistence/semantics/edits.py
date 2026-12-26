@@ -6,9 +6,10 @@ from datetime import timedelta
 from ..parcel_reports import Clarify
 
 
-def apply_discard(plan, selection, through, access):
-    plan.validate(access)
-    fields = set(selection.discard)
+def removable(plan):
+    """Use the same capability list for both the model and the compiler."""
+    if plan.missing():
+        return set()
     available = {c.field for c in plan.filters} - set(plan.definition.required) - {plan.party}
     available.add("period")
     if plan.group:
@@ -17,6 +18,13 @@ def apply_discard(plan, selection, through, access):
         available.add("rank")
     if plan.seconds:
         available.add("deadline")
+    return available
+
+
+def apply_discard(plan, selection, through, access):
+    plan.validate(access)
+    fields = set(selection.discard)
+    available = removable(plan)
     changed = set()
     if selection.calendar != "default":
         changed.add("period")
