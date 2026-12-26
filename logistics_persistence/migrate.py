@@ -11,7 +11,7 @@ from .errors import ConfigurationError
 MIGRATIONS = Path(__file__).resolve().parents[1] / 'supabase' / 'migrations'
 
 
-def initialize_database(dsn: str, business_key: str, *, migrations: Path = MIGRATIONS) -> list[str]:
+def initialize_database(dsn: str, business_key: str, *, migrations: Path = MIGRATIONS, parcel_demo: bool = False) -> list[str]:
     if not business_key or not business_key.strip():
         raise ConfigurationError('A business identity is required')
     applied = []
@@ -46,6 +46,9 @@ def initialize_database(dsn: str, business_key: str, *, migrations: Path = MIGRA
             if row is None:
                 conn.execute('INSERT INTO logistics.database_identity(singleton,business_key) VALUES(true,%s)', (business_key,))
             verify_business(conn, business_key)
+            if parcel_demo:
+                from .parcel_demo import preload
+                preload(conn)
     return applied
 
 
@@ -55,14 +58,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--business', default=os.getenv('LOGISTICS_BUSINESS_KEY'))
     parser.add_argument('--backup-dir',default='.local-planning/backups')
+    parser.add_argument('--parcel-demo', action='store_true', help='Load educational shipments into a fresh local parcel-demo workspace')
     args = parser.parse_args()
+    if args.parcel_demo and args.business != 'parcel-demo':
+        parser.error('Use a separate local database with LOGISTICS_BUSINESS_KEY=parcel-demo.')
     try:
         from .backup import backup_database
         backup=backup_database(os.getenv('LOGISTICS_DATABASE_URL',''),args.backup_dir)
-        applied = initialize_database(os.getenv('LOGISTICS_DATABASE_URL',''), args.business)
+        applied = initialize_database(os.getenv('LOGISTICS_DATABASE_URL',''), args.business, parcel_demo=args.parcel_demo)
     except Exception:
         # Connection exceptions can include credentials; CLI prints only safe text.
         raise SystemExit('Migration failed. Check connection, business identity, and migration history. No credentials displayed.')
+    if args.parcel_demo:
+        print('Local parcel demo ready. Relative dates use the original preload date.')
     print(f'Migrations applied: {len(applied)}; business identity verified. Private business-schema backup saved locally.')
 
 if __name__ == '__main__':
