@@ -828,3 +828,123 @@ describe('persistent local order memory', () => {
     expect(result.orderSnapshot).toBeUndefined();
   });
 });
+
+it('announces the model planner only in its isolated parcel workspace', async () => {
+  const config = { ...localWithRecords(), LOGISTICS_BUSINESS_KEY: 'parcel-demo' };
+  for (const overrides of [{}, { LOGISTICS_BUSINESS_KEY:'orders' }]) {
+    const handler = localGuideMiddleware(() => ({ ...config, ...overrides }));
+    const { result } = await request(handler, { method:'GET' });
+    expect(result.experimentalPlanner === true).toBe(!Object.keys(overrides).length);
+  }
+});
+
+const stock = 'mlx-community/Ministral-3-8B-Instruct-2512-4bit';
+const parcelEnv = () => ({
+  ...localWithRecords(), LOGISTICS_BUSINESS_KEY: 'parcel-demo', LOGISTICS_GUIDE_BACKEND: 'mlx',
+  LOGISTICS_ACTOR_REF: 'tester', LOGISTICS_DATABASE_URL: 'postgresql://localhost/demo',
+});
+
+it('can select a guide after model routing while concurrent turns cannot take its model slot', async () => {
+  const config = parcelEnv;
+  const records = vi.fn(async () => Response.json({schema:{}, outcomes:{count:['count_deliveries']}, input:{}}));
+  const first = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const model = vi.fn(async () => Response.json({
+    model: stock, done_reason:'stop', message:{content:JSON.stringify(reply)},
+  }));
+  model.mockImplementationOnce(async () => {
+    first.resolve();
+    await release.promise;
+    return Response.json({ model:stock, done_reason:'stop', message:{content:JSON.stringify({action:'help'})} });
+  });
+  const middleware = localGuideMiddleware(config, model, records);
+  const pending = request(middleware);
+  await first.promise;
+  try {
+    expect((await request(middleware)).result.checked).toBe(false);
+    expect(model).toHaveBeenCalledTimes(1);
+  } finally {
+    release.resolve();
+  }
+  const { result } = await pending;
+  expect(model).toHaveBeenCalledTimes(2);
+  expect(result.steps).toEqual(article('purchasing.progress').steps);
+  expect(records.mock.calls.every(([url, opts]) =>
+    url.endsWith('/parcel-plan') && !JSON.parse(opts.body).selection)).toBe(true);
+});
+
+describe('parcel planner isolation', () => {
+  const parcel = { ...parcelEnv(), LOGISTICS_GUIDE_BUILTIN: 'true' };
+  const question = 'How many parcels did Sol Stores receive last month?';
+  const body = { page: '/', messages: [{ role: 'user', content: question }] };
+  const catalog = () => vi.fn(async () => Response.json({
+    schema: { anyOf: [{ properties: { measure: { enum: ['count_deliveries'] } } }] },
+    input: { previous: null, bindings: {}, calendar: [], groups: [], question },
+    outcomes: { count: ['count_deliveries'] },
+  }));
+
+  it('cannot execute an offline or non-stock request', async () => {
+    for (const backend of ['ollama','ollama-lora', 'unconfigured']) {
+      const server = catalog();
+      const model = generate({ measure: 'count_deliveries' });
+      const config = () => ({ ...parcel, LOGISTICS_GUIDE_BACKEND: backend });
+      const { result } = await request(localGuideMiddleware(config, model, server), { body });
+      expect(result.checked).toBe(false);
+      expect(model).not.toHaveBeenCalled();
+      for (const [url, options] of server.mock.calls) {
+        expect(url).toMatch(/parcel-plan$/);
+        expect(JSON.parse(options.body).selection).toBeUndefined();
+      }
+    }
+  });
+
+  it('uses the frozen planner by default and sends no query after a model failure', async () => {
+    const model = vi.fn(async () => new Response(null, { status: 503 }));
+    const records = catalog();
+    const { result } = await request(localGuideMiddleware(() => parcel, model, records), { body });
+    expect(result.checked).toBe(false);
+    expect(model).toHaveBeenCalledTimes(1);
+    const payload = JSON.parse(model.mock.calls[0][1].body);
+    expect(payload.format.properties.action.enum).toContain('report');
+    expect(records).not.toHaveBeenCalled();
+  });
+});
+
+describe('status checks in a read-only parcel workspace', () => {
+  const ask = (content, model, records) => request(localGuideMiddleware(parcelEnv, model, records), {
+    body: {page:'/',messages:[{role:'user',content}]},
+  });
+  function modelReturning(...values) {
+    return vi.fn(async () => Response.json({
+      model: stock, done_reason:'stop', message:{content:JSON.stringify(values.shift())},
+    }));
+  }
+  it('retains explicit retry and credential protections without inference', async () => {
+    for (const input of ['Have they been dispatched? The request timed out.', 'Has my password been saved?']) {
+      const model=modelReturning({purpose:'analytics'});
+      const records=vi.fn();
+      const {result}=await ask(input,model,records);
+      expect(result.checked).toBe(false);
+      expect(model).not.toHaveBeenCalled();
+      expect(records).not.toHaveBeenCalled();
+    }
+  });
+  it('fails closed for uncertain status and never authorizes an operation', async () => {
+    for (const purpose of ['uncertain','operation','unknown',undefined]) {
+      const records=vi.fn();
+      const {result}=await ask('Was that dispatched?',modelReturning({purpose}),records);
+      expect(result.answer).toContain('Don’t submit again');
+      expect(records).not.toHaveBeenCalled();
+    }
+  });
+  it('requires an independent report decision after the status check', async () => {
+    const model=modelReturning({purpose:'analytics'},{action:'report'},{output:'unavailable'});
+    const input='What is the total stock dispatched over 24 days?';
+    const records=vi.fn(async()=>Response.json({schema:{},outcomes:{},input:{question:input,previous:null}}));
+    const {result}=await ask(input,model,records);
+    expect(model).toHaveBeenCalledTimes(3);
+    expect(records).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(records.mock.calls[0][1].body).selection).toBeUndefined();
+    expect(result.checked).toBe(false);
+  });
+});

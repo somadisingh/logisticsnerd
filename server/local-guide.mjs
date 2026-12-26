@@ -1,3 +1,4 @@
+import { phase33Answer, confirmAnalytics } from './parcel-phase33.mjs';
 import { calculationGuides, calculationReply } from './guide-calculations.mjs';
 import { safeReply } from './guide-safety.mjs';
 import { memoryScope, memoryStore } from './guide-memory.mjs';
@@ -61,10 +62,15 @@ export function localGuideMiddleware(getEnv, requestModel = fetch, requestRecord
     const env = getEnv();
     const port = Number(env.LOGISTICS_GUIDE_OLLAMA_PORT);
     const model = models[env.LOGISTICS_GUIDE_BACKEND || 'ollama'];
-    const useModel = typeof model === 'string' && Number.isInteger(port) && port > 0 && port <= 65535;
+    const useModel = typeof model === 'string' && Number.isInteger(port) && port > 0 && port <= 65535
+      && !(env.LOGISTICS_BUSINESS_KEY === 'parcel-demo' && env.LOGISTICS_GUIDE_BACKEND === 'ollama-lora');
     const enabled = useModel || env.LOGISTICS_GUIDE_BUILTIN === 'true';
     const identity = enabled ? memoryScope(env) : undefined;
-    if (req.method === 'GET') return respond(res, 200, { enabled, memoryScope: identity });
+    const parcelDemo = env.LOGISTICS_BUSINESS_KEY === 'parcel-demo';
+    if (req.method === 'GET') {
+      return respond(res, 200, { enabled, memoryScope: identity, parcelDemo: parcelDemo || undefined,
+        experimentalPlanner: parcelDemo || undefined });
+    }
     if (req.method !== 'POST') return respond(res, 405, { error: 'Use the chat composer.' });
     if (!enabled) return respond(res, 503, { error: 'Ministral is disabled in this local workspace.' });
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) {
@@ -105,14 +111,53 @@ export function localGuideMiddleware(getEnv, requestModel = fetch, requestRecord
       const { articles } = corpus;
       const { scope, label } = workspaces[page];
       const answer = picked => builtInAnswer(page, messages, help, articles, formsOnScreen, picked);
-      const direct = !action && (safeReply(page, messages, help, articles) ?? calculationReply(question));
-      if (direct) return respond(res, 200, direct);
-      const quick = !action && answer();
-      if (quick?.checkedLabel === 'Logistics basics') return respond(res, 200, quick);
+      // A turn can call the model again after routing. Only a different turn
+      // has to wait for the current one to release the shared model slot.
+      const canSelect = () => useModel && (!busy || generating);
+      async function select(format, input, budget = 96, signal = disconnected.signal) {
+        if (!canSelect()) return null;
+        generating = busy = true;
+        try {
+          const response = await requestModel('http://127.0.0.1:' + port + '/api/chat', {
+            method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
+            body: JSON.stringify({
+              model, stream: false, think: false, keep_alive: '5m', format,
+              options: { temperature: 0, seed: 41, num_ctx: 8192, num_predict: budget },
+              messages: input,
+            }),
+          });
+          if (!response.ok) return null;
+          const reply = await response.json();
+          if (reply.model !== model || reply.done_reason !== 'stop') return null;
+          return { result: JSON.parse(reply.message.content), elapsed: Math.round(Number(reply.total_duration) / 1e6) || null };
+        } catch { return null; }
+      }
+
       const persistent = !action && body.memoryScope !== undefined;
       if (persistent && (!identity || body.memoryScope !== identity)) {
         return respond(res, 409, { error: 'The local workspace changed. Reload before continuing.' });
       }
+      const parcelQuestion = parcelDemo && !action && !recordSelection && !help?.focus;
+      const safety = !action && safeReply(page, messages, help, articles);
+      if (safety) {
+        // The general guide's broad operation-status check can also match a
+        // historical report. Keep every explicit safety warning in force.
+        if (!parcelQuestion || !identity || env.LOGISTICS_GUIDE_BACKEND !== 'mlx' ||
+            safeReply(page, messages, help, articles, true) ||
+            !await confirmAnalytics(select, question, disconnected.signal))
+          return respond(res, 200, safety);
+      }
+      if (parcelQuestion) {
+        const result = await phase33Answer({env, identity, page, question, context:body.parcelContext,
+          select, signal:disconnected.signal, request:requestRecords});
+        if (result) return respond(res, 200, { ...clarification, ...result, recordBound:true });
+        if (safety) return respond(res, 200, safety);
+      }
+      const direct = !action && calculationReply(question);
+      if (direct) return respond(res, 200, direct);
+      const quick = !action && answer();
+      if (quick?.checkedLabel === 'Logistics basics') return respond(res, 200, quick);
       const store = persistent && memoryStore(env, identity, page);
       let ledger;
       try { if (store) ledger = store.read(body.orderSnapshot); }
@@ -188,10 +233,9 @@ export function localGuideMiddleware(getEnv, requestModel = fetch, requestRecord
       const suggestion = studying ? relatedTopic : null;
       const fallback = () => finish(suggestion ?? { ...clarification,
         answer: calculating ? 'Which calculation do you need? Include the amounts and their units.' : 'I can still help with this screen. Try “What next?”, “Which fields are required?” or “Where is my inventory?”' });
-      if (!useModel || busy) return fallback();
+      if (!canSelect()) return fallback();
 
       // Only the model request is serial. Local checks and other tabs remain usable.
-      generating = busy = true;
       const context = studying ? {topics:topics.map(({id,summary}) => [id,summary])} : {
         orderMemory: !selection && memory?.tasks ? orderContext(memory.tasks) : undefined,
         screen: label, guides: guides.map(({id, title}) => [id, title]),
@@ -205,26 +249,12 @@ export function localGuideMiddleware(getEnv, requestModel = fetch, requestRecord
         && !/\b(order|shipment|price|stock|customer|supplier|quote|delivery|purchase|item|carrier|receipt|draft)\b/i.test(question);
       const recent = messages.slice(followUp ? -3 : -1).map((message, i, list) =>
         i === list.length - 1 ? message : { role: message.role, content: message.content.slice(0, 300) });
-      let result, elapsed;
-      try {
-        const response = await requestModel('http://127.0.0.1:' + port + '/api/chat', {
-          method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.any([disconnected.signal, AbortSignal.timeout(30_000)]),
-          body: JSON.stringify({
-            model, stream: false, think: false, keep_alive: '5m', format: guideFormat(guides),
-            options: { temperature: 0, seed: 41, num_ctx: 8192, num_predict: 96 },
-            messages: [{ role: 'system', content: (studying
-              ? 'Select the logistics concept that directly answers the question. Use explain and its exact ID. For unrelated, ambiguous or unsupported questions use clarify with empty ID. Leave workspace and form empty.'
-              : calculating ? 'Select the calculation needed. Use guide and its exact ID, or clarify with empty ID if unsure. Leave workspace and form empty. No prose or numbers.'
-              : instruction) + '\n' + JSON.stringify({ capabilities: capabilities(page, studying, records), ...context }) }, ...recent],
-          }),
-        });
-        if (!response.ok) return fallback();
-        const reply = await response.json();
-        if (reply.model !== model || reply.done_reason !== 'stop') return fallback();
-        elapsed = Math.round(Number(reply.total_duration) / 1e6) || null;
-        result = JSON.parse(reply.message.content);
-      } catch { return fallback(); }
+      const selectionResult = await select(guideFormat(guides), [{ role: 'system', content: (studying
+        ? 'Select the logistics concept that directly answers the question. Use explain and its exact ID. For unrelated, ambiguous or unsupported questions use clarify with empty ID. Leave workspace and form empty.'
+        : calculating ? 'Select the calculation needed. Use guide and its exact ID, or clarify with empty ID if unsure. Leave workspace and form empty. No prose or numbers.'
+        : instruction) + '\n' + JSON.stringify({ capabilities: capabilities(page, studying, records), ...context }) }, ...recent]);
+      if (!selectionResult) return fallback();
+      const { result, elapsed } = selectionResult;
       if (records && !sameGuideRecords(records, (await readRecords()).records)) return recordReply(staleRecords);
       const rendered = groundModelReply(result, guides, formsOnScreen, page, scope, records, question);
       // Split planning is available at every shipping stage, including after delivery.

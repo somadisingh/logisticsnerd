@@ -4,7 +4,7 @@ import { guideText, mentions } from './local-guide-help.mjs';
 
 const recovery = 'I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying.';
 
-export function safeReply(page, messages, help, articles) {
+export function safeReply(page, messages, help, articles, deferPossibleStatus = false) {
   const text = guideText(messages.at(-1).content);
   const decline = answer => ({ ...clarification, generationMs: null, answer });
   if (/\b(passwords?|credentials|sign everyone out|log everyone out|revoke access)\b/.test(text)) {
@@ -15,7 +15,7 @@ export function safeReply(page, messages, help, articles) {
   const uncertain = mentions(text, ['timed out', 'timeout', 'lost connection', 'connection dropped', 'wifi died', 'without confirmation', 'internet went out', 'did it go through',
     'still spinning', 'still saving', 'no confirmation', 'trying again', 'save went through', 'save status', 'resubmit', 'retry', 'try again'])
     || /\b(?:save|submit|click|press|dispatch|send|post|confirm)\b.*\bagain\b/.test(text)
-    || /\b(?:did|has|was|is|have)\b.*\b(?:saved|submitted|posted|dispatched|go through|succeed)\b/.test(text)
+    || (!deferPossibleStatus && /\b(?:did|has|was|is|have)\b.*\b(?:saved|submitted|posted|dispatched|go through|succeed)\b/.test(text))
     || /\bdid (?:i |we |you |it |this |that |already )+(?:save|submit|dispatch|post)\b/.test(text)
     || (/\b(?:pending|spinning|stuck|frozen|unconfirmed|unsure|uncertain|hung|loading|processing|nothing happened|not sure|no response)\b/.test(text)
       && /\b(?:sav(?:e|ing|ed)|submit|submission|dispatch|transaction|button|request|click)\b/.test(text));
