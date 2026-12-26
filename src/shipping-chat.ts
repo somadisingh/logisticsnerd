@@ -4,7 +4,7 @@ import { asksForCheck, guideText } from './domain/guide-language';
 import { topics } from '../server/logistics-library.mjs';
 import { escapeHtml } from './escape-html';
 import { brandMark, icon } from './icons';
-import { browserOnly, askGuide, clearOrderMemory, persistentGuide, currentGuideActions, currentPage, historyLimit, pastTurn, formFieldIssue, guideDetail, guideEnabled, guideHistory, keepGuideDetail, keepGuideHistory, reviewGuideAction,
+import { browserOnly, parcelDemo, experimentalPlanner, askGuide, clearOrderMemory, persistentGuide, currentGuideActions, currentPage, historyLimit, pastTurn, formFieldIssue, guideDetail, guideEnabled, guideHistory, keepGuideDetail, keepGuideHistory, reviewGuideAction,
   type FormFieldIssue, type FormHelpControl, type FormHelpRequest, type GuideTurn, type RecordControls } from './local-guide-chat';
 import { confirmSplit, prepareSplit, readShippingSnapshot, splitGuides, splitInstructions,
   type Reservation, type ShippingSnapshot, type SplitReview } from './shipping-guidance';
@@ -160,6 +160,7 @@ export function mountShippingChat(host: HTMLElement, getOrderRef?: () => string,
   let activeForm: string | undefined;
   let invalidField: FormFieldIssue | undefined;
   const nextLabel = host.querySelector<HTMLElement>('[data-next] span')!;
+  let examples: HTMLSelectElement | undefined;
   const shortcuts = host.querySelector<HTMLElement>('.shipping-chat-shortcuts')!;
   const tools = host.querySelector<HTMLElement>('#guide-tools')!;
   const toggle = host.querySelector<HTMLButtonElement>('[data-tools]')!;
@@ -258,6 +259,7 @@ export function mountShippingChat(host: HTMLElement, getOrderRef?: () => string,
     nextLabel.textContent = switched ? 'Next in ' + screen : 'What next?';
     backToChat.hidden = !planning;
     toggle.hidden = form.hidden || planning;
+    if (examples) examples.hidden = !tools.hidden || planning || Boolean(recordContext?.value);
     shortcuts.hidden = form.hidden || !tools.hidden || planning || !messages.hasChildNodes();
     const split = !switched && splitShortcut && turns.at(-1)?.reply?.sources?.some(source => source.id === 'shipping.split-and-carriers');
     if (splitShortcut) splitShortcut.hidden = !split;
@@ -683,7 +685,8 @@ export function mountShippingChat(host: HTMLElement, getOrderRef?: () => string,
     const state = helpControls.find(control => control.workflow !== 'receiving')?.snapshot();
     const task = state && state.workflow !== 'receiving' ? milestone(state) : '';
     host.querySelector<HTMLElement>('#shipping-chat-status')!.textContent =
-      screen + (task ? ' · ' + task : browserOnly ? ' · Browser guide' : ' · Local guide');
+      experimentalPlanner ? 'Shipment analytics · Experimental planner'
+      : screen + (task ? ' · ' + task : browserOnly ? ' · Browser guide' : ' · Local guide');
   }
   if (records || helpControls.length) {
     const app = document.querySelector('#app');
@@ -736,11 +739,35 @@ export function mountShippingChat(host: HTMLElement, getOrderRef?: () => string,
       confirmClear.querySelector('p')!.textContent =
         'Remove this tab’s chat and draft and all remembered orders for this local workspace in this browser. Business records stay saved.';
     }
+    if (parcelDemo) {
+      const choices = [
+        ['Customer delay', 'Show the delay for customer Sol Stores last month in hours and as a fraction of total transit time.'],
+        ['Shipper delay', 'Show the delay for shipper Atlas Supply over the last 30 days in hours and as a fraction of total transit time.'],
+        ['Warehouse activity', 'How many goods entered warehouse SP01 in the past 30 days? How many left?'],
+        ['Freight estimate', 'How much does it cost to ship a 1 kg, 10 L parcel to Rio de Janeiro?'],
+        ['Carrier reliability', 'Which carriers reliably delivered from warehouse SP01 to Rio de Janeiro within 7 days?'],
+      ];
+      const select = document.createElement('select');
+      select.className = 'shipping-chat-library';
+      select.setAttribute('aria-label', 'Parcel demo questions');
+      select.add(new Option('Try a parcel demo question…', ''));
+      for (const [label, prompt] of choices) select.add(new Option(label, prompt));
+      select.addEventListener('change', () => {
+        if (!select.value) return;
+        question.value = select.value;
+        select.value = '';
+        question.dispatchEvent(new Event('input'));
+        question.focus();
+      });
+      shortcuts.before(select);
+      examples = select;
+    }
     if (detail) detail.value = guideDetail();
     updateView();
     updateMilestone();
     host.querySelector<HTMLElement>('[data-welcome-copy]')!.textContent =
-      screen === 'Business' ? 'Start with your business, then add an item, a customer and their order.'
+      experimentalPlanner ? 'Ministral interprets your question. Check the measure, dates and filters below each answer. This demo uses historical Olist prices and fictional businesses and carriers.'
+      : screen === 'Business' ? 'Start with your business, then add an item, a customer and their order.'
       : screen === 'Shipping' ? 'Choose a customer order to plan a shipment or record a delivery update.'
       : 'Check what you need to buy, record a supplier quote or receive goods.';
     host.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach(button => { button.hidden = false; });

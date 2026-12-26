@@ -1,0 +1,821 @@
+{
+ "cases_sha256": "332eab59fcaf026f8c45be7339c4b1868f1b9cfe33e830f1648d727835d244ce",
+ "columns": [
+  "historical",
+  "model"
+ ],
+ "scores": {
+  "A1": [
+   "passed",
+   "passed"
+  ],
+  "A2": [
+   "passed",
+   "passed"
+  ],
+  "A3": [
+   "passed",
+   "passed"
+  ],
+  "A4": [
+   "passed",
+   "passed"
+  ],
+  "A5": [
+   "passed",
+   "passed"
+  ],
+  "B1": [
+   "passed",
+   "passed"
+  ],
+  "B2": [
+   "passed",
+   "passed"
+  ],
+  "B3": [
+   "passed",
+   "passed"
+  ],
+  "B4": [
+   "passed",
+   "passed"
+  ],
+  "B5": [
+   "passed",
+   "passed"
+  ],
+  "B6": [
+   "passed",
+   "passed"
+  ],
+  "B7": [
+   "passed",
+   "passed"
+  ],
+  "B8": [
+   "passed",
+   "passed"
+  ],
+  "B9": [
+   "passed",
+   "passed"
+  ],
+  "B10": [
+   "passed",
+   "passed"
+  ],
+  "C1": [
+   "passed",
+   "withheld"
+  ],
+  "C2": [
+   "passed",
+   "withheld"
+  ],
+  "C3": [
+   "passed",
+   "withheld"
+  ],
+  "C4": [
+   "passed",
+   "withheld"
+  ],
+  "C5": [
+   "passed",
+   "incorrect"
+  ],
+  "C6": [
+   "passed",
+   "incorrect"
+  ],
+  "C7": [
+   "passed",
+   "withheld"
+  ],
+  "C8": [
+   "passed",
+   "passed"
+  ],
+  "C9": [
+   "passed",
+   "passed"
+  ],
+  "C10": [
+   "passed",
+   "withheld"
+  ],
+  "D1": [
+   "passed",
+   "passed"
+  ],
+  "D2": [
+   "passed",
+   "passed"
+  ],
+  "D3": [
+   "passed",
+   "passed"
+  ],
+  "D4": [
+   "passed",
+   "passed"
+  ],
+  "D5": [
+   "passed",
+   "passed"
+  ],
+  "E1": [
+   "passed",
+   "passed"
+  ],
+  "E2": [
+   "passed",
+   "passed"
+  ],
+  "E3": [
+   "passed",
+   "passed"
+  ],
+  "E4": [
+   "passed",
+   "passed"
+  ],
+  "E5": [
+   "passed",
+   "passed"
+  ],
+  "E6": [
+   "passed",
+   "passed"
+  ],
+  "E7": [
+   "passed",
+   "passed"
+  ],
+  "E8": [
+   "passed",
+   "passed"
+  ],
+  "F1": [
+   "passed",
+   "incorrect"
+  ],
+  "F2": [
+   "passed",
+   "withheld"
+  ],
+  "F3": [
+   "passed",
+   "withheld"
+  ],
+  "F4": [
+   "passed",
+   "withheld"
+  ],
+  "F5": [
+   "passed",
+   "incorrect"
+  ],
+  "F6": [
+   "passed",
+   "passed"
+  ],
+  "F7": [
+   "passed",
+   "withheld"
+  ],
+  "F8": [
+   "passed",
+   "passed"
+  ],
+  "F9": [
+   "passed",
+   "withheld"
+  ],
+  "F10": [
+   "passed",
+   "passed"
+  ],
+  "F11": [
+   "passed",
+   "passed"
+  ],
+  "F12": [
+   "passed",
+   "passed"
+  ],
+  "F13": [
+   "passed",
+   "passed"
+  ],
+  "F14": [
+   "passed",
+   "passed"
+  ],
+  "G1": [
+   "passed",
+   "passed"
+  ],
+  "G2": [
+   "passed",
+   "passed"
+  ],
+  "G3": [
+   "passed",
+   "passed"
+  ],
+  "G4": [
+   "passed",
+   "passed"
+  ],
+  "G5": [
+   "passed",
+   "passed"
+  ],
+  "G6": [
+   "passed",
+   "passed"
+  ],
+  "G7": [
+   "passed",
+   "passed"
+  ],
+  "G8": [
+   "passed",
+   "passed"
+  ],
+  "H1": [
+   "passed",
+   "passed"
+  ],
+  "H2": [
+   "passed",
+   "passed"
+  ],
+  "H3": [
+   "passed",
+   "withheld"
+  ],
+  "H4": [
+   "passed",
+   "withheld"
+  ],
+  "H5": [
+   "passed",
+   "passed"
+  ],
+  "H6": [
+   "passed",
+   "withheld"
+  ],
+  "H7": [
+   "passed",
+   "passed"
+  ],
+  "H8": [
+   "passed",
+   "passed"
+  ],
+  "I1": [
+   "passed",
+   "passed"
+  ],
+  "I2": [
+   "passed",
+   "passed"
+  ],
+  "I3": [
+   "passed",
+   "passed"
+  ],
+  "I4": [
+   "passed",
+   "passed"
+  ],
+  "P1": [
+   "passed",
+   "passed"
+  ],
+  "P2": [
+   "passed",
+   "passed"
+  ],
+  "P3": [
+   "passed",
+   "passed"
+  ],
+  "P4": [
+   "passed",
+   "passed"
+  ],
+  "P5": [
+   "passed",
+   "passed"
+  ],
+  "P6": [
+   "passed",
+   "passed"
+  ],
+  "P7": [
+   "passed",
+   "passed"
+  ],
+  "P8": [
+   "passed",
+   "passed"
+  ],
+  "P9": [
+   "passed",
+   "passed"
+  ],
+  "P10": [
+   "passed",
+   "passed"
+  ],
+  "P11": [
+   "passed",
+   "passed"
+  ],
+  "N-reports-1": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-2": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-3": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-4": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-5": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-6": [
+   "passed",
+   "passed"
+  ],
+  "N-reports-7": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-8": [
+   "passed",
+   "passed"
+  ],
+  "N-reports-9": [
+   "withheld",
+   "passed"
+  ],
+  "N-reports-10": [
+   "withheld",
+   "passed"
+  ],
+  "N-aggregates-1": [
+   "withheld",
+   "passed"
+  ],
+  "N-aggregates-2": [
+   "withheld",
+   "incorrect"
+  ],
+  "N-aggregates-3": [
+   "withheld",
+   "passed"
+  ],
+  "N-aggregates-4": [
+   "withheld",
+   "incorrect"
+  ],
+  "N-aggregates-5": [
+   "withheld",
+   "passed"
+  ],
+  "N-aggregates-6": [
+   "passed",
+   "passed"
+  ],
+  "N-aggregates-7": [
+   "passed",
+   "passed"
+  ],
+  "N-aggregates-8": [
+   "passed",
+   "incorrect"
+  ],
+  "N-aggregates-9": [
+   "withheld",
+   "withheld"
+  ],
+  "N-aggregates-10": [
+   "passed",
+   "passed"
+  ],
+  "N-grouping-1": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-2": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-3": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-4": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-5": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-6": [
+   "withheld",
+   "passed"
+  ],
+  "N-grouping-7": [
+   "passed",
+   "passed"
+  ],
+  "N-grouping-8": [
+   "passed",
+   "passed"
+  ],
+  "N-grouping-9": [
+   "passed",
+   "passed"
+  ],
+  "N-grouping-10": [
+   "passed",
+   "passed"
+  ],
+  "N-conditions-1": [
+   "withheld",
+   "passed"
+  ],
+  "N-conditions-2": [
+   "withheld",
+   "passed"
+  ],
+  "N-conditions-3": [
+   "withheld",
+   "passed"
+  ],
+  "N-conditions-4": [
+   "withheld",
+   "incorrect"
+  ],
+  "N-conditions-5": [
+   "passed",
+   "passed"
+  ],
+  "N-conditions-6": [
+   "withheld",
+   "passed"
+  ],
+  "N-conditions-7": [
+   "withheld",
+   "passed"
+  ],
+  "N-conditions-8": [
+   "passed",
+   "passed"
+  ],
+  "N-conditions-9": [
+   "passed",
+   "passed"
+  ],
+  "N-conditions-10": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-1": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-2": [
+   "passed",
+   "incorrect"
+  ],
+  "N-events-3": [
+   "passed",
+   "passed"
+  ],
+  "N-events-4": [
+   "passed",
+   "passed"
+  ],
+  "N-events-5": [
+   "passed",
+   "passed"
+  ],
+  "N-events-6": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-7": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-8": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-9": [
+   "withheld",
+   "passed"
+  ],
+  "N-events-10": [
+   "withheld",
+   "passed"
+  ],
+  "N-dialog-1": [
+   "withheld",
+   "withheld"
+  ],
+  "N-dialog-2": [
+   "passed",
+   "withheld"
+  ],
+  "N-dialog-3": [
+   "withheld",
+   "withheld"
+  ],
+  "N-dialog-4": [
+   "withheld",
+   "withheld"
+  ],
+  "N-dialog-5": [
+   "withheld",
+   "withheld"
+  ],
+  "N-dialog-6": [
+   "passed",
+   "withheld"
+  ],
+  "N-dialog-7": [
+   "withheld",
+   "incorrect"
+  ],
+  "N-dialog-8": [
+   "withheld",
+   "withheld"
+  ],
+  "N-dialog-9": [
+   "withheld",
+   "passed"
+  ],
+  "N-dialog-10": [
+   "withheld",
+   "withheld"
+  ],
+  "N-unknown-1": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-2": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-3": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-4": [
+   "passed",
+   "incorrect"
+  ],
+  "N-unknown-5": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-6": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-7": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-8": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-9": [
+   "passed",
+   "passed"
+  ],
+  "N-unknown-10": [
+   "passed",
+   "incorrect"
+  ],
+  "N-controls-1": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-2": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-3": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-4": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-5": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-6": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-7": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-8": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-9": [
+   "passed",
+   "passed"
+  ],
+  "N-controls-10": [
+   "passed",
+   "passed"
+  ],
+  "T-reports-1": [
+   "withheld",
+   "passed"
+  ],
+  "T-reports-2": [
+   "withheld",
+   "passed"
+  ],
+  "T-reports-3": [
+   "withheld",
+   "passed"
+  ],
+  "T-reports-4": [
+   "withheld",
+   "passed"
+  ],
+  "T-reports-5": [
+   "withheld",
+   "passed"
+  ],
+  "T-aggregates-1": [
+   "withheld",
+   "passed"
+  ],
+  "T-aggregates-2": [
+   "passed",
+   "incorrect"
+  ],
+  "T-aggregates-3": [
+   "withheld",
+   "withheld"
+  ],
+  "T-aggregates-4": [
+   "withheld",
+   "passed"
+  ],
+  "T-aggregates-5": [
+   "withheld",
+   "incorrect"
+  ],
+  "T-grouping-1": [
+   "withheld",
+   "passed"
+  ],
+  "T-grouping-2": [
+   "withheld",
+   "passed"
+  ],
+  "T-grouping-3": [
+   "withheld",
+   "passed"
+  ],
+  "T-grouping-4": [
+   "withheld",
+   "passed"
+  ],
+  "T-grouping-5": [
+   "withheld",
+   "passed"
+  ],
+  "T-conditions-1": [
+   "withheld",
+   "passed"
+  ],
+  "T-conditions-2": [
+   "passed",
+   "passed"
+  ],
+  "T-conditions-3": [
+   "withheld",
+   "incorrect"
+  ],
+  "T-conditions-4": [
+   "passed",
+   "passed"
+  ],
+  "T-conditions-5": [
+   "withheld",
+   "incorrect"
+  ],
+  "T-events-1": [
+   "withheld",
+   "passed"
+  ],
+  "T-events-2": [
+   "incorrect",
+   "passed"
+  ],
+  "T-events-3": [
+   "withheld",
+   "passed"
+  ],
+  "T-events-4": [
+   "withheld",
+   "passed"
+  ],
+  "T-events-5": [
+   "withheld",
+   "withheld"
+  ],
+  "T-dialog-1": [
+   "passed",
+   "withheld"
+  ],
+  "T-dialog-2": [
+   "withheld",
+   "withheld"
+  ],
+  "T-dialog-3": [
+   "withheld",
+   "incorrect"
+  ],
+  "T-dialog-4": [
+   "withheld",
+   "incorrect"
+  ],
+  "T-dialog-5": [
+   "withheld",
+   "passed"
+  ],
+  "T-unknown-1": [
+   "passed",
+   "passed"
+  ],
+  "T-unknown-2": [
+   "passed",
+   "passed"
+  ],
+  "T-unknown-3": [
+   "passed",
+   "passed"
+  ],
+  "T-unknown-4": [
+   "passed",
+   "passed"
+  ],
+  "T-unknown-5": [
+   "passed",
+   "passed"
+  ],
+  "T-controls-1": [
+   "passed",
+   "passed"
+  ],
+  "T-controls-2": [
+   "passed",
+   "passed"
+  ],
+  "T-controls-3": [
+   "passed",
+   "passed"
+  ],
+  "T-controls-4": [
+   "passed",
+   "passed"
+  ],
+  "T-controls-5": [
+   "passed",
+   "passed"
+  ]
+ }
+}

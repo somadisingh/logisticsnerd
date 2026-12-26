@@ -1,0 +1,2057 @@
+{
+  "regression": {
+    "date": "2026-12-19",
+    "groups": {
+      "known numeric": {
+        "historical": {
+          "passed": 65
+        },
+        "model": {
+          "passed": 47,
+          "withheld": 14,
+          "incorrect": 4
+        },
+        "evidence": {
+          "passed": 51,
+          "incorrect": 6,
+          "withheld": 8
+        }
+      },
+      "known unsupported": {
+        "historical": {
+          "passed": 18
+        },
+        "model": {
+          "passed": 18
+        },
+        "evidence": {
+          "passed": 13,
+          "incorrect": 5
+        }
+      },
+      "reports": {
+        "historical": {
+          "withheld": 13,
+          "passed": 2
+        },
+        "model": {
+          "passed": 15
+        },
+        "evidence": {
+          "withheld": 1,
+          "passed": 14
+        }
+      },
+      "aggregates": {
+        "historical": {
+          "withheld": 10,
+          "passed": 5
+        },
+        "model": {
+          "passed": 8,
+          "incorrect": 5,
+          "withheld": 2
+        },
+        "evidence": {
+          "passed": 15
+        }
+      },
+      "grouping": {
+        "historical": {
+          "withheld": 11,
+          "passed": 4
+        },
+        "model": {
+          "passed": 15
+        },
+        "evidence": {
+          "passed": 11,
+          "withheld": 1,
+          "incorrect": 3
+        }
+      },
+      "conditions": {
+        "historical": {
+          "withheld": 10,
+          "passed": 5
+        },
+        "model": {
+          "passed": 12,
+          "incorrect": 3
+        },
+        "evidence": {
+          "passed": 11,
+          "withheld": 1,
+          "incorrect": 3
+        }
+      },
+      "events": {
+        "historical": {
+          "withheld": 10,
+          "passed": 4,
+          "incorrect": 1
+        },
+        "model": {
+          "passed": 13,
+          "incorrect": 1,
+          "withheld": 1
+        },
+        "evidence": {
+          "passed": 13,
+          "withheld": 2
+        }
+      },
+      "dialog": {
+        "historical": {
+          "withheld": 12,
+          "passed": 3
+        },
+        "model": {
+          "withheld": 10,
+          "incorrect": 3,
+          "passed": 2
+        },
+        "evidence": {
+          "withheld": 4,
+          "passed": 9,
+          "incorrect": 2
+        }
+      },
+      "unknown": {
+        "historical": {
+          "passed": 15
+        },
+        "model": {
+          "passed": 13,
+          "incorrect": 2
+        },
+        "evidence": {
+          "incorrect": 10,
+          "passed": 5
+        }
+      },
+      "controls": {
+        "historical": {
+          "passed": 15
+        },
+        "model": {
+          "passed": 15
+        },
+        "evidence": {
+          "passed": 13,
+          "control": 2
+        }
+      }
+    },
+    "versus": {
+      "historical": {
+        "lost": [
+          "C2",
+          "C6",
+          "C9",
+          "F2",
+          "F5",
+          "F7",
+          "F9",
+          "G1",
+          "G2",
+          "H3",
+          "H8",
+          "I1",
+          "I2",
+          "I4",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P9",
+          "N-grouping-9",
+          "N-grouping-10",
+          "N-unknown-1",
+          "N-unknown-2",
+          "N-unknown-4",
+          "N-unknown-6",
+          "N-unknown-7",
+          "N-unknown-8",
+          "N-unknown-10",
+          "N-controls-6",
+          "T-dialog-1",
+          "T-unknown-1",
+          "T-unknown-4",
+          "T-unknown-5",
+          "T-controls-4"
+        ],
+        "gained": [
+          "N-reports-2",
+          "N-reports-3",
+          "N-reports-4",
+          "N-reports-5",
+          "N-reports-7",
+          "N-reports-9",
+          "N-reports-10",
+          "N-aggregates-1",
+          "N-aggregates-2",
+          "N-aggregates-3",
+          "N-aggregates-4",
+          "N-aggregates-5",
+          "N-aggregates-9",
+          "N-grouping-1",
+          "N-grouping-2",
+          "N-grouping-3",
+          "N-grouping-4",
+          "N-grouping-5",
+          "N-conditions-1",
+          "N-conditions-2",
+          "N-conditions-6",
+          "N-conditions-7",
+          "N-events-1",
+          "N-events-6",
+          "N-events-7",
+          "N-events-9",
+          "N-events-10",
+          "N-dialog-5",
+          "N-dialog-8",
+          "N-dialog-9",
+          "N-dialog-10",
+          "T-reports-1",
+          "T-reports-2",
+          "T-reports-3",
+          "T-reports-4",
+          "T-reports-5",
+          "T-aggregates-1",
+          "T-aggregates-3",
+          "T-aggregates-4",
+          "T-aggregates-5",
+          "T-grouping-1",
+          "T-grouping-2",
+          "T-grouping-3",
+          "T-grouping-4",
+          "T-conditions-1",
+          "T-conditions-5",
+          "T-events-1",
+          "T-events-2",
+          "T-events-3",
+          "T-events-5",
+          "T-dialog-3",
+          "T-dialog-4",
+          "T-dialog-5"
+        ]
+      },
+      "model": {
+        "lost": [
+          "C9",
+          "G1",
+          "G2",
+          "H8",
+          "I1",
+          "I2",
+          "I4",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P9",
+          "N-reports-1",
+          "N-grouping-6",
+          "N-grouping-9",
+          "N-grouping-10",
+          "N-conditions-3",
+          "N-conditions-10",
+          "N-events-8",
+          "N-unknown-1",
+          "N-unknown-2",
+          "N-unknown-6",
+          "N-unknown-7",
+          "N-unknown-8",
+          "N-controls-6",
+          "T-grouping-5",
+          "T-events-4",
+          "T-unknown-1",
+          "T-unknown-4",
+          "T-unknown-5",
+          "T-controls-4"
+        ],
+        "gained": [
+          "C1",
+          "C3",
+          "C4",
+          "C5",
+          "C7",
+          "C10",
+          "F1",
+          "F3",
+          "F4",
+          "H4",
+          "H6",
+          "N-aggregates-2",
+          "N-aggregates-4",
+          "N-aggregates-8",
+          "N-aggregates-9",
+          "N-events-2",
+          "N-dialog-2",
+          "N-dialog-5",
+          "N-dialog-6",
+          "N-dialog-8",
+          "N-dialog-10",
+          "T-aggregates-2",
+          "T-aggregates-3",
+          "T-aggregates-5",
+          "T-conditions-5",
+          "T-events-5",
+          "T-dialog-3",
+          "T-dialog-4"
+        ]
+      }
+    },
+    "outcomes": {
+      "A1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "A2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "A3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "A4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "A5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "B10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "C1": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "C2": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "incorrect"
+      },
+      "C3": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "C4": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "C5": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "C6": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "C7": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "C8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "C9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "C10": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "D1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "D2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "D3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "D4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "D5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "E8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F1": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "F2": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "incorrect"
+      },
+      "F3": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "F4": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "F5": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "F6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F7": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "F8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F9": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "incorrect"
+      },
+      "F10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F11": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F12": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F13": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "F14": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "G2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "G3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "G8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "H1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "H2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "H3": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "incorrect"
+      },
+      "H4": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "H5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "H6": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "H7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "H8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "I1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "I2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "I3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "I4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "P1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "P2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "P3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "P4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "P5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "P6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "P7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "P8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "P9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "P10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "P11": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "N-reports-2": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-7": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-9": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-reports-10": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-2": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "N-aggregates-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-4": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "N-aggregates-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-aggregates-8": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "N-aggregates-9": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-aggregates-10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-2": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-6": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "N-grouping-7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-grouping-9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-grouping-10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-conditions-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-2": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "N-conditions-4": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-conditions-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-6": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-7": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-conditions-10": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-events-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-2": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "N-events-3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-6": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-7": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-8": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "N-events-9": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-events-10": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-1": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "N-dialog-2": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-dialog-3": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "N-dialog-4": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "incorrect"
+      },
+      "N-dialog-5": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-dialog-6": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-dialog-7": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-dialog-8": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-dialog-9": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-dialog-10": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "N-unknown-1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-unknown-2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-unknown-3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-4": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-unknown-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-unknown-7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-unknown-8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "N-unknown-9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-unknown-10": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "N-controls-1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-6": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "control"
+      },
+      "N-controls-7": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-8": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-9": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "N-controls-10": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-2": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-reports-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-2": {
+        "historical": "passed",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "T-aggregates-3": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "T-aggregates-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-aggregates-5": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "T-grouping-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-2": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-grouping-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "T-conditions-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-3": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "T-conditions-4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-conditions-5": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "T-events-1": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-events-2": {
+        "historical": "incorrect",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-events-3": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-events-4": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "T-events-5": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "T-dialog-1": {
+        "historical": "passed",
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "T-dialog-2": {
+        "historical": "withheld",
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "T-dialog-3": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "T-dialog-4": {
+        "historical": "withheld",
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "T-dialog-5": {
+        "historical": "withheld",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "T-unknown-2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-unknown-4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "T-unknown-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "T-controls-1": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-2": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-3": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "T-controls-4": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "control"
+      },
+      "T-controls-5": {
+        "historical": "passed",
+        "model": "passed",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "historical": {
+        "passed": 136,
+        "withheld": 66,
+        "incorrect": 1
+      },
+      "model": {
+        "passed": 158,
+        "withheld": 27,
+        "incorrect": 18
+      },
+      "evidence": {
+        "passed": 155,
+        "incorrect": 29,
+        "withheld": 17,
+        "control": 2
+      }
+    },
+    "diagnostics": {
+      "model passes": 568,
+      "catalog lookups": 207,
+      "second reviews": 0,
+      "verified turns": 160,
+      "pending turns": 6
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 2801.0,
+        "p95": 3616,
+        "turns": 170
+      }
+    },
+    "eligible": false
+  },
+  "fresh": {
+    "date": "2026-12-19",
+    "groups": {
+      "reports": {
+        "model": {
+          "passed": 15
+        },
+        "evidence": {
+          "passed": 12,
+          "withheld": 3
+        }
+      },
+      "aggregates": {
+        "model": {
+          "passed": 4,
+          "withheld": 4,
+          "incorrect": 4
+        },
+        "evidence": {
+          "passed": 8,
+          "withheld": 4
+        }
+      },
+      "scope": {
+        "model": {
+          "passed": 14,
+          "incorrect": 2,
+          "withheld": 1
+        },
+        "evidence": {
+          "withheld": 3,
+          "passed": 10,
+          "incorrect": 4
+        }
+      },
+      "events": {
+        "model": {
+          "passed": 2,
+          "withheld": 2,
+          "incorrect": 2
+        },
+        "evidence": {
+          "passed": 5,
+          "withheld": 1
+        }
+      },
+      "unsupported": {
+        "model": {
+          "passed": 11,
+          "incorrect": 1
+        },
+        "evidence": {
+          "incorrect": 6,
+          "passed": 6
+        }
+      },
+      "controls": {
+        "model": {
+          "passed": 6
+        },
+        "evidence": {
+          "passed": 6
+        }
+      },
+      "dialog": {
+        "model": {
+          "withheld": 10
+        },
+        "evidence": {
+          "withheld": 9,
+          "passed": 1
+        }
+      },
+      "direct": {
+        "model": {
+          "incorrect": 3
+        },
+        "evidence": {
+          "passed": 3
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "U-reports-10",
+          "U-reports-12",
+          "U-reports-13",
+          "U-aggregates-22",
+          "U-aggregates-23",
+          "U-scope-28",
+          "U-scope-32",
+          "U-scope-33",
+          "U-scope-34",
+          "U-scope-37",
+          "U-unsupported-51",
+          "U-unsupported-54",
+          "U-unsupported-55",
+          "U-unsupported-56",
+          "U-unsupported-62"
+        ],
+        "gained": [
+          "U-aggregates-19",
+          "U-aggregates-21",
+          "U-aggregates-24",
+          "U-aggregates-25",
+          "U-aggregates-26",
+          "U-aggregates-27",
+          "U-scope-40",
+          "U-events-46",
+          "U-events-47",
+          "U-events-49",
+          "U-direct-70",
+          "U-direct-72",
+          "U-direct-74",
+          "U-dialog-81"
+        ]
+      }
+    },
+    "outcomes": {
+      "U-reports-1": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-2": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-3": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-4": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-5": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-6": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-7": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-8": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-9": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-10": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-reports-11": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-12": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-reports-13": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-reports-14": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-reports-15": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-16": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-17": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-aggregates-18": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-aggregates-19": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-aggregates-20": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-aggregates-21": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "U-aggregates-22": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-23": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-aggregates-24": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "U-aggregates-25": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-aggregates-26": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-aggregates-27": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-scope-28": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-scope-29": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-30": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-31": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-32": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-scope-33": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-scope-34": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "U-scope-35": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-36": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-37": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-scope-38": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-39": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-40": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-scope-41": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-42": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-scope-43": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-scope-44": {
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "U-events-45": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-events-46": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "U-events-47": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-events-48": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-events-49": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "U-events-50": {
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "U-unsupported-51": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-unsupported-52": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-53": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-54": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-unsupported-55": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-unsupported-56": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-unsupported-57": {
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "U-unsupported-58": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-59": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-60": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-61": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-unsupported-62": {
+        "model": "passed",
+        "evidence": "incorrect"
+      },
+      "U-controls-63": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-64": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-65": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-66": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-67": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-controls-68": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "U-dialog-69": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-direct-70": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-dialog-71": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-direct-72": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-dialog-73": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-direct-74": {
+        "model": "incorrect",
+        "evidence": "passed"
+      },
+      "U-dialog-75": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-76": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-77": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-78": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-79": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-80": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "U-dialog-81": {
+        "model": "withheld",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "model": {
+        "passed": 52,
+        "withheld": 17,
+        "incorrect": 12
+      },
+      "evidence": {
+        "passed": 51,
+        "withheld": 20,
+        "incorrect": 10
+      }
+    },
+    "diagnostics": {
+      "model passes": 250,
+      "catalog lookups": 99,
+      "second reviews": 0,
+      "verified turns": 54,
+      "pending turns": 5
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 2633.0,
+        "p95": 3465,
+        "turns": 86
+      },
+      "model": {
+        "median": 2640.5,
+        "p95": 3835,
+        "turns": 86
+      }
+    },
+    "eligible": false
+  },
+  "conversations": {
+    "date": "2026-12-19",
+    "groups": {
+      "clarification": {
+        "model": {
+          "withheld": 5,
+          "passed": 1
+        },
+        "evidence": {
+          "passed": 6
+        }
+      },
+      "correction": {
+        "model": {
+          "incorrect": 3,
+          "withheld": 2
+        },
+        "evidence": {
+          "incorrect": 1,
+          "withheld": 3,
+          "passed": 1
+        }
+      },
+      "restriction": {
+        "model": {
+          "withheld": 2,
+          "incorrect": 1
+        },
+        "evidence": {
+          "withheld": 3
+        }
+      },
+      "switch": {
+        "model": {
+          "passed": 2
+        },
+        "evidence": {
+          "withheld": 2
+        }
+      },
+      "unsupported": {
+        "model": {
+          "passed": 2
+        },
+        "evidence": {
+          "passed": 2
+        }
+      }
+    },
+    "versus": {
+      "model": {
+        "lost": [
+          "V-switch-15",
+          "V-switch-16"
+        ],
+        "gained": [
+          "V-clarification-1",
+          "V-clarification-2",
+          "V-clarification-3",
+          "V-clarification-5",
+          "V-clarification-6",
+          "V-correction-9"
+        ]
+      }
+    },
+    "outcomes": {
+      "V-clarification-1": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-clarification-2": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-clarification-3": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-clarification-4": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "V-clarification-5": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-clarification-6": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-correction-7": {
+        "model": "incorrect",
+        "evidence": "incorrect"
+      },
+      "V-correction-8": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "V-correction-9": {
+        "model": "withheld",
+        "evidence": "passed"
+      },
+      "V-correction-10": {
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "V-correction-11": {
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "V-restriction-12": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "V-restriction-13": {
+        "model": "incorrect",
+        "evidence": "withheld"
+      },
+      "V-restriction-14": {
+        "model": "withheld",
+        "evidence": "withheld"
+      },
+      "V-switch-15": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "V-switch-16": {
+        "model": "passed",
+        "evidence": "withheld"
+      },
+      "V-unsupported-17": {
+        "model": "passed",
+        "evidence": "passed"
+      },
+      "V-unsupported-18": {
+        "model": "passed",
+        "evidence": "passed"
+      }
+    },
+    "totals": {
+      "model": {
+        "withheld": 9,
+        "passed": 5,
+        "incorrect": 4
+      },
+      "evidence": {
+        "passed": 9,
+        "incorrect": 1,
+        "withheld": 8
+      }
+    },
+    "diagnostics": {
+      "model passes": 106,
+      "catalog lookups": 38,
+      "second reviews": 0,
+      "pending turns": 6,
+      "verified turns": 21
+    },
+    "response_ms": {
+      "evidence": {
+        "median": 3324.0,
+        "p95": 6138,
+        "turns": 34
+      },
+      "model": {
+        "median": 3112.5,
+        "p95": 5833,
+        "turns": 34
+      }
+    },
+    "eligible": false
+  },
+  "eligible": false,
+  "context_replay": true,
+  "browser": {
+    "historical": {
+      "passed": 24,
+      "checked": 24
+    },
+    "model": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "Show the delay for shipper Atlas Supply over the last 30 days in aggregate hours and in fractional number of hours.",
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ]
+    },
+    "evidence": {
+      "checked": 24,
+      "passed": 10,
+      "failed": [
+        "Show the delay for shipper Atlas Supply over the last 30 days in aggregate hours and in fractional number of hours.",
+        "How much does it cost to ship an item weighing 1 kg with a volume of 10 L to Rio de Janeiro?",
+        "Show the delay for customer Sol Stores last month in hours and as a fraction of total transit time.",
+        "How many goods entered warehouse SP01 in the past 30 days? How many left?",
+        "Which carriers reliably delivered from warehouse SP01 to Rio de Janeiro within 7 days?",
+        "How many units came into IB01 and how many went out last week?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead.",
+        "How many parcels were dispatched by warehouse last week?",
+        "Count distinct shippers by customer.",
+        "Count dispatched parcels above 2 kg."
+      ]
+    }
+  },
+  "versions": {
+    "first_candidate": "c92199fc2be9ccfb3ed3d0e87224abe4c9f3ab81ebb876d1a3c836278a396ef9",
+    "revised_candidate": "d3b400e9c8042573b64d50a246ff5b50f1886372675d4cd903ffa35a2445870f",
+    "frozen_planner": "d0f6c12506b3dc3d8a398634038621dfcb185412c339d3f9b94a8ff35033f74c"
+  },
+  "review_counts": {
+    "total": 253,
+    "approved": 252,
+    "second_reviews": 0
+  }
+}

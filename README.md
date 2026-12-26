@@ -1,5 +1,11 @@
 # LogisticsNerd
 
+## Shipment analytics demo
+
+On the provisioned Mac, run `npm run demo:parcels` and open [Ask LogisticsNerd](http://127.0.0.1:5187/). Choose an editable example for customer or shipper delay, warehouse flow, freight cost or carrier performance. The temporary database contains 6,718 historical Olist deliveries with fictional parties and warehouse activity. [Questions, dataset checks and optional persistent migration](docs/parcel-demo.md).
+
+The default parcel planner uses stock Ministral to interpret the question. The application checks the request and builds read-only SQL. For the opt-in [phase 3.3 experiment](docs/parcel-phase33-review.md), run `npm run demo:phase33` when the benchmark is idle. Compare it with [phase 3.0](docs/parcel-condition-review.md) using `npm run demo:phase30` or [phase 3.1](docs/parcel-phase31-review.md) using `npm run demo:phase31`. The older command `npm run demo:evidence` still selects phase 3.0. [Phase 3.2](docs/parcel-phase32-review.md) failed the release criteria. See the [nine-phase plan](docs/logistics-planner-roadmap.md). Check the measure, dates and filters before using an answer.
+
 ## Team testing · local AI
 
 Use the [test branch](https://github.com/somadisingh/logisticsnerd/tree/test) with fictional data. The hosted site only provides built-in help. These instructions use the same stock Ministral 8B model through Ollama on both platforms. The optional Apple Silicon MLX setup is [below](#model-setup).

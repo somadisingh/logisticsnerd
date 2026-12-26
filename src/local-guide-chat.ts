@@ -15,6 +15,7 @@ export interface GuideReply {
   calculation?: boolean;
   generationMs: number | null;
   recordBound?: boolean;
+  parcelContext?: string;
   expired?: boolean;
   verifiedRecords?: Record<string, string | number>;
   actionReview?: { ticket: string; label: string };
@@ -61,6 +62,8 @@ export interface FormFieldIssue {
 export const browserOnly = Boolean(document.querySelector('script[src="/hosting-session.js"]'));
 const endpoint = '/internal/local-guide';
 let memoryScope: string | undefined;
+export let parcelDemo = false;
+export let experimentalPlanner = false;
 const historyKey = () => 'logisticsnerd.local-guide.v4' + (memoryScope ? '.' + memoryScope : '');
 const orderKey = (page: string) => 'logisticsnerd.orders.v1.' + memoryScope + page;
 export const persistentGuide = () => Boolean(memoryScope);
@@ -91,6 +94,8 @@ export async function guideEnabled(signal: AbortSignal) {
         if (!response.ok) return false;
         const info = await response.json();
         if (signal.aborted) return false;
+        parcelDemo = info.parcelDemo === true;
+        experimentalPlanner = parcelDemo && info.experimentalPlanner === true;
         memoryScope = undefined;
         if (typeof info.memoryScope === 'string') {
           try {
@@ -201,6 +206,7 @@ export async function askGuide(turns: GuideTurn[], question: string, signal: Abo
     const orderSnapshot = localStorage.getItem(key);
     const { orderSnapshot: next, ...reply } = await requestGuide({
       page, messages, forms: visibleForms(), recordSelection, help, memoryScope, orderSnapshot,
+      parcelContext: parcelDemo && turns.at(-1)?.page === page ? turns.at(-1)?.reply?.parcelContext : undefined,
     }, signal);
     if (next && !signal.aborted && !recordSelection && !reply.recordBound) {
       if (localStorage.getItem(key) !== orderSnapshot) {
