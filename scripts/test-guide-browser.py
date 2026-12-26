@@ -4,9 +4,11 @@ import atexit
 import os
 from pathlib import Path
 import secrets
+import signal
 import subprocess
 import sys
 import tempfile
+from time import sleep
 from urllib.request import Request, urlopen
 
 import fasteners
@@ -30,17 +32,29 @@ def main():
         stack.callback(atexit.unregister, database._cleanup)
         stack.callback(database._cleanup)
         url = database.get_uri()
-        initialize_database(url, 'guide-test')
-        with connect(url, 'guide-test') as conn:
+        parcels = '--parcels' in sys.argv
+        business = 'parcel-demo' if parcels else 'guide-test'
+        evaluation = '--semantic-eval' in sys.argv
+        if evaluation and (not parcels or '--serve' in sys.argv):
+            raise SystemExit('Use --parcels --semantic-eval in isolation.')
+        initialize_database(url, business, parcel_demo=parcels and not evaluation)
+        if evaluation:
+            from datetime import date
+            from logistics_persistence.parcel_demo import preload
+            with connect(url, business) as conn, conn.transaction():
+                preload(conn, replay=date.fromisoformat(os.getenv('PARCEL_REPLAY', '2026-12-19')))
+        with connect(url, business) as conn:
             core.bind_reference(conn, 'actor', 'tester', {'name': 'Tester', 'can_approve_purchases': True},
                                 'test-approver')
         token = secrets.token_hex(32)
         env = dict(os.environ, LOGISTICS_DATABASE_URL=url, LOGISTICS_API_TOKEN=token,
-                   LOGISTICS_ACTOR_REF='tester', LOGISTICS_BUSINESS_KEY='guide-test',
+                   LOGISTICS_ACTOR_REF='tester', LOGISTICS_BUSINESS_KEY=business,
                    LOGISTICS_GUIDE_OLLAMA_PORT=os.environ.get('LOGISTICS_GUIDE_OLLAMA_PORT', ''),
                    LOGISTICS_GUIDE_BUILTIN='true')
         model = None
-        if '--with-model' in sys.argv:
+        if parcels:
+            env['LOGISTICS_GUIDE_BACKEND'] = 'mlx'
+        if parcels or '--with-model' in sys.argv:
             configure_backend(env, {})
             model = int(env['LOGISTICS_GUIDE_OLLAMA_PORT'] or 11439)
             env['LOGISTICS_GUIDE_OLLAMA_PORT'] = str(model)
@@ -55,6 +69,20 @@ def main():
         script = 'test-hosted-guide' if '--hosted' in sys.argv else 'test-guide-browser'
         if '--audit' in sys.argv:
             script = 'audit-ministral-browser'
+        if parcels:
+            if '--serve' in sys.argv:
+                print('Temporary parcel demo at http://127.0.0.1:5187/ · Ctrl+C to close and discard changes', flush=True)
+                try:
+                    while all(child.poll() is None for child in children):
+                        sleep(1)
+                except KeyboardInterrupt:
+                    # npm can forward a second interrupt while children are stopping.
+                    signal.signal(signal.SIGINT, signal.SIG_IGN)
+                    return
+                raise RuntimeError('A demo service stopped.')
+            script = 'test-parcel-chat'
+        if evaluation:
+            script = 'evaluate-semantics'
         subprocess.run(['node', f'scripts/{script}.mjs'], check=True, env=env)
 
 

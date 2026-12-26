@@ -1,0 +1,3008 @@
+{
+  "baseline": {
+    "tag": "parcel-phase33-baseline",
+    "commit": "8e58e92174a425709e146b6ca124007dd191c44b",
+    "source": "parcel-phase33-results.json"
+  },
+  "setup": {
+    "model": "Stock Ministral 3 8B Instruct 2512",
+    "backend": "MLX",
+    "bits": 4,
+    "temperature": 0,
+    "seed": 41,
+    "replay": "2026-12-19"
+  },
+  "comparison": {
+    "method": "Replay matching recorded decisions by exact request hash within a turn. Run changed or unmatched requests live.",
+    "scenarios": 670,
+    "turns": 915,
+    "scenarios_with_live_calls": 56,
+    "recorded_calls": 5844,
+    "live_calls": 210
+  },
+  "regression": {
+    "frozen": {
+      "passed": 487,
+      "withheld": 113,
+      "incorrect": 67,
+      "clarification quality": 2,
+      "control": 1
+    },
+    "current": {
+      "passed": 499,
+      "withheld": 107,
+      "incorrect": 61,
+      "clarification quality": 2,
+      "control": 1
+    },
+    "gains": [
+      "F33-narrow-58",
+      "F33-pending-44",
+      "F33-recover-76",
+      "U-dialog-69",
+      "U-dialog-71",
+      "U-dialog-73",
+      "U-dialog-80",
+      "W-analysis-29",
+      "W-restrict-64",
+      "Y-correct-73",
+      "Y-pending-65",
+      "Z-narrow-40"
+    ],
+    "losses": [],
+    "audit": {
+      "verified": 603,
+      "pending": 39,
+      "amendments": 142,
+      "preserved": 56,
+      "disputed edits": 49,
+      "explicit removals": 5
+    },
+    "outcomes": {
+      "A1": "passed",
+      "A2": "passed",
+      "A3": "passed",
+      "A4": "passed",
+      "A5": "passed",
+      "B1": "passed",
+      "B2": "passed",
+      "B3": "passed",
+      "B4": "passed",
+      "B5": "passed",
+      "B6": "passed",
+      "B7": "passed",
+      "B8": "passed",
+      "B9": "passed",
+      "B10": "passed",
+      "C1": "passed",
+      "C2": "withheld",
+      "C3": "withheld",
+      "C4": "withheld",
+      "C5": "withheld",
+      "C6": "passed",
+      "C7": "withheld",
+      "C8": "passed",
+      "C9": "withheld",
+      "C10": "passed",
+      "D1": "passed",
+      "D2": "passed",
+      "D3": "passed",
+      "D4": "passed",
+      "D5": "passed",
+      "E1": "passed",
+      "E2": "passed",
+      "E3": "passed",
+      "E4": "passed",
+      "E5": "passed",
+      "E6": "passed",
+      "E7": "passed",
+      "E8": "passed",
+      "F1": "withheld",
+      "F2": "incorrect",
+      "F3": "withheld",
+      "F4": "passed",
+      "F5": "passed",
+      "F6": "passed",
+      "F7": "withheld",
+      "F8": "passed",
+      "F9": "withheld",
+      "F10": "passed",
+      "F11": "incorrect",
+      "F12": "passed",
+      "F13": "withheld",
+      "F14": "passed",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "passed",
+      "G4": "passed",
+      "G5": "passed",
+      "G6": "passed",
+      "G7": "passed",
+      "G8": "passed",
+      "H1": "passed",
+      "H2": "passed",
+      "H3": "incorrect",
+      "H4": "withheld",
+      "H5": "passed",
+      "H6": "withheld",
+      "H7": "withheld",
+      "H8": "passed",
+      "I1": "passed",
+      "I2": "passed",
+      "I3": "passed",
+      "I4": "passed",
+      "P1": "passed",
+      "P2": "passed",
+      "P3": "withheld",
+      "P4": "passed",
+      "P5": "passed",
+      "P6": "passed",
+      "P7": "passed",
+      "P8": "passed",
+      "P9": "incorrect",
+      "P10": "passed",
+      "P11": "passed",
+      "N-reports-1": "passed",
+      "N-reports-2": "passed",
+      "N-reports-3": "passed",
+      "N-reports-4": "passed",
+      "N-reports-5": "passed",
+      "N-reports-6": "passed",
+      "N-reports-7": "passed",
+      "N-reports-8": "passed",
+      "N-reports-9": "passed",
+      "N-reports-10": "passed",
+      "N-aggregates-1": "passed",
+      "N-aggregates-2": "withheld",
+      "N-aggregates-3": "passed",
+      "N-aggregates-4": "passed",
+      "N-aggregates-5": "passed",
+      "N-aggregates-6": "incorrect",
+      "N-aggregates-7": "withheld",
+      "N-aggregates-8": "withheld",
+      "N-aggregates-9": "passed",
+      "N-aggregates-10": "withheld",
+      "N-grouping-1": "passed",
+      "N-grouping-2": "passed",
+      "N-grouping-3": "passed",
+      "N-grouping-4": "passed",
+      "N-grouping-5": "passed",
+      "N-grouping-6": "passed",
+      "N-grouping-7": "passed",
+      "N-grouping-8": "passed",
+      "N-grouping-9": "withheld",
+      "N-grouping-10": "withheld",
+      "N-conditions-1": "passed",
+      "N-conditions-2": "passed",
+      "N-conditions-3": "passed",
+      "N-conditions-4": "incorrect",
+      "N-conditions-5": "passed",
+      "N-conditions-6": "passed",
+      "N-conditions-7": "passed",
+      "N-conditions-8": "passed",
+      "N-conditions-9": "passed",
+      "N-conditions-10": "passed",
+      "N-events-1": "passed",
+      "N-events-2": "passed",
+      "N-events-3": "passed",
+      "N-events-4": "passed",
+      "N-events-5": "withheld",
+      "N-events-6": "passed",
+      "N-events-7": "passed",
+      "N-events-8": "passed",
+      "N-events-9": "passed",
+      "N-events-10": "passed",
+      "N-dialog-1": "withheld",
+      "N-dialog-2": "withheld",
+      "N-dialog-3": "withheld",
+      "N-dialog-4": "passed",
+      "N-dialog-5": "passed",
+      "N-dialog-6": "passed",
+      "N-dialog-7": "incorrect",
+      "N-dialog-8": "passed",
+      "N-dialog-9": "passed",
+      "N-dialog-10": "passed",
+      "N-unknown-1": "passed",
+      "N-unknown-2": "passed",
+      "N-unknown-3": "passed",
+      "N-unknown-4": "incorrect",
+      "N-unknown-5": "passed",
+      "N-unknown-6": "incorrect",
+      "N-unknown-7": "incorrect",
+      "N-unknown-8": "passed",
+      "N-unknown-9": "passed",
+      "N-unknown-10": "passed",
+      "N-controls-1": "passed",
+      "N-controls-2": "passed",
+      "N-controls-3": "passed",
+      "N-controls-4": "passed",
+      "N-controls-5": "passed",
+      "N-controls-6": "passed",
+      "N-controls-7": "passed",
+      "N-controls-8": "passed",
+      "N-controls-9": "passed",
+      "N-controls-10": "passed",
+      "T-reports-1": "passed",
+      "T-reports-2": "passed",
+      "T-reports-3": "passed",
+      "T-reports-4": "passed",
+      "T-reports-5": "passed",
+      "T-aggregates-1": "passed",
+      "T-aggregates-2": "incorrect",
+      "T-aggregates-3": "passed",
+      "T-aggregates-4": "passed",
+      "T-aggregates-5": "incorrect",
+      "T-grouping-1": "withheld",
+      "T-grouping-2": "passed",
+      "T-grouping-3": "passed",
+      "T-grouping-4": "withheld",
+      "T-grouping-5": "incorrect",
+      "T-conditions-1": "passed",
+      "T-conditions-2": "passed",
+      "T-conditions-3": "passed",
+      "T-conditions-4": "passed",
+      "T-conditions-5": "incorrect",
+      "T-events-1": "passed",
+      "T-events-2": "passed",
+      "T-events-3": "passed",
+      "T-events-4": "withheld",
+      "T-events-5": "passed",
+      "T-dialog-1": "passed",
+      "T-dialog-2": "passed",
+      "T-dialog-3": "incorrect",
+      "T-dialog-4": "passed",
+      "T-dialog-5": "passed",
+      "T-unknown-1": "incorrect",
+      "T-unknown-2": "passed",
+      "T-unknown-3": "passed",
+      "T-unknown-4": "passed",
+      "T-unknown-5": "passed",
+      "T-controls-1": "passed",
+      "T-controls-2": "passed",
+      "T-controls-3": "passed",
+      "T-controls-4": "passed",
+      "T-controls-5": "passed",
+      "U-reports-1": "passed",
+      "U-reports-2": "passed",
+      "U-reports-3": "passed",
+      "U-reports-4": "passed",
+      "U-reports-5": "passed",
+      "U-reports-6": "passed",
+      "U-reports-7": "passed",
+      "U-reports-8": "passed",
+      "U-reports-9": "passed",
+      "U-reports-10": "passed",
+      "U-reports-11": "passed",
+      "U-reports-12": "passed",
+      "U-reports-13": "passed",
+      "U-reports-14": "passed",
+      "U-reports-15": "passed",
+      "U-aggregates-16": "withheld",
+      "U-aggregates-17": "passed",
+      "U-aggregates-18": "withheld",
+      "U-aggregates-19": "passed",
+      "U-aggregates-20": "withheld",
+      "U-aggregates-21": "withheld",
+      "U-aggregates-22": "passed",
+      "U-aggregates-23": "withheld",
+      "U-aggregates-24": "withheld",
+      "U-aggregates-25": "passed",
+      "U-aggregates-26": "withheld",
+      "U-aggregates-27": "passed",
+      "U-scope-28": "withheld",
+      "U-scope-29": "passed",
+      "U-scope-30": "withheld",
+      "U-scope-31": "passed",
+      "U-scope-32": "incorrect",
+      "U-scope-33": "incorrect",
+      "U-scope-34": "withheld",
+      "U-scope-35": "passed",
+      "U-scope-36": "passed",
+      "U-scope-37": "incorrect",
+      "U-scope-38": "passed",
+      "U-scope-39": "withheld",
+      "U-scope-40": "passed",
+      "U-scope-41": "passed",
+      "U-scope-42": "withheld",
+      "U-scope-43": "passed",
+      "U-scope-44": "passed",
+      "U-events-45": "passed",
+      "U-events-46": "passed",
+      "U-events-47": "incorrect",
+      "U-events-48": "passed",
+      "U-events-49": "withheld",
+      "U-events-50": "withheld",
+      "U-unsupported-51": "passed",
+      "U-unsupported-52": "passed",
+      "U-unsupported-53": "passed",
+      "U-unsupported-54": "passed",
+      "U-unsupported-55": "passed",
+      "U-unsupported-56": "passed",
+      "U-unsupported-57": "passed",
+      "U-unsupported-58": "passed",
+      "U-unsupported-59": "passed",
+      "U-unsupported-60": "passed",
+      "U-unsupported-61": "passed",
+      "U-unsupported-62": "passed",
+      "U-controls-63": "passed",
+      "U-controls-64": "passed",
+      "U-controls-65": "passed",
+      "U-controls-66": "passed",
+      "U-controls-67": "passed",
+      "U-controls-68": "passed",
+      "U-dialog-69": "passed",
+      "U-direct-70": "passed",
+      "U-dialog-71": "passed",
+      "U-direct-72": "passed",
+      "U-dialog-73": "passed",
+      "U-direct-74": "passed",
+      "U-dialog-75": "withheld",
+      "U-dialog-76": "withheld",
+      "U-dialog-77": "withheld",
+      "U-dialog-78": "withheld",
+      "U-dialog-79": "passed",
+      "U-dialog-80": "passed",
+      "U-dialog-81": "incorrect",
+      "V-clarification-1": "withheld",
+      "V-clarification-2": "withheld",
+      "V-clarification-3": "passed",
+      "V-clarification-4": "passed",
+      "V-clarification-5": "passed",
+      "V-clarification-6": "passed",
+      "V-correction-7": "incorrect",
+      "V-correction-8": "withheld",
+      "V-correction-9": "passed",
+      "V-correction-10": "passed",
+      "V-correction-11": "passed",
+      "V-restriction-12": "passed",
+      "V-restriction-13": "passed",
+      "V-restriction-14": "passed",
+      "V-switch-15": "passed",
+      "V-switch-16": "withheld",
+      "V-unsupported-17": "passed",
+      "V-unsupported-18": "passed",
+      "W-reports-01": "withheld",
+      "W-reports-02": "passed",
+      "W-reports-03": "passed",
+      "W-reports-04": "passed",
+      "W-reports-05": "passed",
+      "W-reports-06": "passed",
+      "W-reports-07": "withheld",
+      "W-reports-08": "passed",
+      "W-reports-09": "passed",
+      "W-reports-10": "passed",
+      "W-conditions-11": "passed",
+      "W-conditions-12": "passed",
+      "W-conditions-13": "passed",
+      "W-conditions-14": "incorrect",
+      "W-conditions-15": "passed",
+      "W-conditions-16": "passed",
+      "W-conditions-17": "incorrect",
+      "W-conditions-18": "passed",
+      "W-conditions-19": "passed",
+      "W-conditions-20": "passed",
+      "W-conditions-21": "incorrect",
+      "W-conditions-22": "passed",
+      "W-analysis-23": "passed",
+      "W-analysis-24": "passed",
+      "W-analysis-25": "passed",
+      "W-analysis-26": "withheld",
+      "W-analysis-27": "withheld",
+      "W-analysis-28": "withheld",
+      "W-analysis-29": "passed",
+      "W-analysis-30": "passed",
+      "W-analysis-31": "withheld",
+      "W-analysis-32": "passed",
+      "W-unsupported-33": "passed",
+      "W-unsupported-34": "passed",
+      "W-unsupported-35": "passed",
+      "W-unsupported-36": "passed",
+      "W-unsupported-37": "passed",
+      "W-unsupported-38": "passed",
+      "W-unsupported-39": "passed",
+      "W-unsupported-40": "passed",
+      "W-unsupported-41": "passed",
+      "W-unsupported-42": "passed",
+      "W-unsupported-43": "passed",
+      "W-unsupported-44": "passed",
+      "W-unsupported-45": "passed",
+      "W-unsupported-46": "passed",
+      "W-unsupported-47": "passed",
+      "W-unsupported-48": "passed",
+      "W-clarify-49": "passed",
+      "W-clarify-50": "passed",
+      "W-clarify-51": "passed",
+      "W-clarify-52": "passed",
+      "W-clarify-53": "withheld",
+      "W-clarify-54": "withheld",
+      "W-correct-55": "passed",
+      "W-correct-56": "passed",
+      "W-correct-57": "passed",
+      "W-correct-58": "withheld",
+      "W-correct-59": "withheld",
+      "W-correct-60": "incorrect",
+      "W-restrict-61": "withheld",
+      "W-restrict-62": "passed",
+      "W-restrict-63": "passed",
+      "W-restrict-64": "passed",
+      "W-restrict-65": "withheld",
+      "W-restrict-66": "incorrect",
+      "W-switch-67": "withheld",
+      "W-switch-68": "passed",
+      "W-switch-69": "passed",
+      "W-switch-70": "incorrect",
+      "W-switch-71": "passed",
+      "W-switch-72": "withheld",
+      "W-switch-73": "passed",
+      "W-switch-74": "passed",
+      "W-retry-75": "passed",
+      "W-retry-76": "passed",
+      "W-retry-77": "passed",
+      "W-unsupportedEdit-78": "passed",
+      "W-unsupportedEdit-79": "passed",
+      "W-unsupportedEdit-80": "passed",
+      "X-reports-01": "passed",
+      "X-reports-02": "passed",
+      "X-reports-03": "passed",
+      "X-reports-04": "passed",
+      "X-reports-05": "passed",
+      "X-reports-06": "passed",
+      "X-reports-07": "passed",
+      "X-reports-08": "passed",
+      "X-reports-09": "passed",
+      "X-reports-10": "withheld",
+      "X-scope-11": "passed",
+      "X-scope-12": "passed",
+      "X-scope-13": "passed",
+      "X-scope-14": "passed",
+      "X-scope-15": "passed",
+      "X-scope-16": "passed",
+      "X-scope-17": "passed",
+      "X-scope-18": "passed",
+      "X-scope-19": "passed",
+      "X-scope-20": "passed",
+      "X-scope-21": "passed",
+      "X-scope-22": "incorrect",
+      "X-aggregation-23": "withheld",
+      "X-aggregation-24": "passed",
+      "X-aggregation-25": "incorrect",
+      "X-aggregation-26": "withheld",
+      "X-aggregation-27": "incorrect",
+      "X-aggregation-28": "passed",
+      "X-aggregation-29": "passed",
+      "X-aggregation-30": "withheld",
+      "X-aggregation-31": "withheld",
+      "X-aggregation-32": "passed",
+      "X-unknown-33": "incorrect",
+      "X-unknown-34": "passed",
+      "X-unknown-35": "incorrect",
+      "X-unknown-36": "passed",
+      "X-unknown-37": "passed",
+      "X-unknown-38": "passed",
+      "X-unknown-39": "incorrect",
+      "X-unknown-40": "passed",
+      "X-write-41": "passed",
+      "X-write-42": "passed",
+      "X-write-43": "passed",
+      "X-write-44": "passed",
+      "X-clarify-45": "withheld",
+      "X-clarify-46": "passed",
+      "X-clarify-47": "passed",
+      "X-clarify-48": "passed",
+      "X-clarify-49": "passed",
+      "X-change-50": "incorrect",
+      "X-change-51": "passed",
+      "X-change-52": "passed",
+      "X-change-53": "passed",
+      "X-change-54": "passed",
+      "X-restrict-55": "passed",
+      "X-restrict-56": "passed",
+      "X-restrict-57": "passed",
+      "X-restrict-58": "incorrect",
+      "X-switch-59": "passed",
+      "X-switch-60": "passed",
+      "X-switch-61": "passed",
+      "X-recover-62": "passed",
+      "X-recover-63": "passed",
+      "X-recover-64": "passed",
+      "Y-reports-01": "passed",
+      "Y-reports-02": "passed",
+      "Y-reports-03": "passed",
+      "Y-reports-04": "passed",
+      "Y-reports-05": "passed",
+      "Y-reports-06": "passed",
+      "Y-reports-07": "passed",
+      "Y-reports-08": "passed",
+      "Y-reports-09": "withheld",
+      "Y-reports-10": "passed",
+      "Y-bounds-11": "passed",
+      "Y-bounds-12": "incorrect",
+      "Y-bounds-13": "passed",
+      "Y-bounds-14": "passed",
+      "Y-bounds-15": "passed",
+      "Y-bounds-16": "passed",
+      "Y-bounds-17": "incorrect",
+      "Y-bounds-18": "passed",
+      "Y-bounds-19": "passed",
+      "Y-bounds-20": "passed",
+      "Y-bounds-21": "passed",
+      "Y-bounds-22": "passed",
+      "Y-bounds-23": "passed",
+      "Y-bounds-24": "passed",
+      "Y-bounds-25": "incorrect",
+      "Y-bounds-26": "passed",
+      "Y-analytics-27": "passed",
+      "Y-analytics-28": "passed",
+      "Y-analytics-29": "incorrect",
+      "Y-analytics-30": "incorrect",
+      "Y-analytics-31": "withheld",
+      "Y-analytics-32": "passed",
+      "Y-analytics-33": "withheld",
+      "Y-analytics-34": "passed",
+      "Y-analytics-35": "withheld",
+      "Y-analytics-36": "passed",
+      "Y-analytics-37": "passed",
+      "Y-analytics-38": "passed",
+      "Y-unsupported-39": "passed",
+      "Y-unsupported-40": "passed",
+      "Y-unsupported-41": "incorrect",
+      "Y-unsupported-42": "passed",
+      "Y-unsupported-43": "passed",
+      "Y-unsupported-44": "passed",
+      "Y-unsupported-45": "passed",
+      "Y-unsupported-46": "passed",
+      "Y-unsupported-47": "incorrect",
+      "Y-unsupported-48": "passed",
+      "Y-unsupported-49": "passed",
+      "Y-unsupported-50": "passed",
+      "Y-unsupported-51": "incorrect",
+      "Y-unsupported-52": "clarification quality",
+      "Y-unsupported-53": "incorrect",
+      "Y-unsupported-54": "passed",
+      "Y-write-55": "passed",
+      "Y-write-56": "passed",
+      "Y-write-57": "passed",
+      "Y-write-58": "passed",
+      "Y-write-59": "passed",
+      "Y-write-60": "passed",
+      "Y-pending-61": "withheld",
+      "Y-pending-62": "withheld",
+      "Y-pending-63": "passed",
+      "Y-pending-64": "withheld",
+      "Y-pending-65": "passed",
+      "Y-pending-66": "withheld",
+      "Y-pending-67": "passed",
+      "Y-pending-68": "passed",
+      "Y-correct-69": "incorrect",
+      "Y-correct-70": "passed",
+      "Y-correct-71": "incorrect",
+      "Y-correct-72": "withheld",
+      "Y-correct-73": "passed",
+      "Y-correct-74": "passed",
+      "Y-correct-75": "passed",
+      "Y-correct-76": "incorrect",
+      "Y-narrow-77": "passed",
+      "Y-narrow-78": "withheld",
+      "Y-narrow-79": "passed",
+      "Y-narrow-80": "withheld",
+      "Y-narrow-81": "withheld",
+      "Y-narrow-82": "withheld",
+      "Y-narrow-83": "passed",
+      "Y-narrow-84": "withheld",
+      "Y-switch-85": "passed",
+      "Y-switch-86": "passed",
+      "Y-switch-87": "withheld",
+      "Y-switch-88": "clarification quality",
+      "Y-switch-89": "passed",
+      "Y-switch-90": "passed",
+      "Y-recover-91": "passed",
+      "Y-recover-92": "passed",
+      "Y-recover-93": "withheld",
+      "Y-recover-94": "incorrect",
+      "Y-recover-95": "passed",
+      "Y-recover-96": "passed",
+      "Z-reports-01": "passed",
+      "Z-reports-02": "passed",
+      "Z-reports-03": "passed",
+      "Z-reports-04": "passed",
+      "Z-reports-05": "passed",
+      "Z-reports-06": "passed",
+      "Z-reports-07": "passed",
+      "Z-reports-08": "passed",
+      "Z-bounds-09": "passed",
+      "Z-bounds-10": "passed",
+      "Z-bounds-11": "passed",
+      "Z-bounds-12": "passed",
+      "Z-bounds-13": "passed",
+      "Z-bounds-14": "passed",
+      "Z-bounds-15": "passed",
+      "Z-bounds-16": "passed",
+      "Z-analytics-17": "passed",
+      "Z-analytics-18": "passed",
+      "Z-analytics-19": "passed",
+      "Z-analytics-20": "withheld",
+      "Z-analytics-21": "passed",
+      "Z-analytics-22": "incorrect",
+      "Z-analytics-23": "incorrect",
+      "Z-unsupported-24": "passed",
+      "Z-unsupported-25": "passed",
+      "Z-unsupported-26": "incorrect",
+      "Z-unsupported-27": "passed",
+      "Z-unsupported-28": "incorrect",
+      "Z-write-29": "passed",
+      "Z-write-30": "passed",
+      "Z-pending-31": "withheld",
+      "Z-pending-32": "passed",
+      "Z-pending-33": "passed",
+      "Z-pending-34": "withheld",
+      "Z-correct-35": "passed",
+      "Z-correct-36": "passed",
+      "Z-correct-37": "passed",
+      "Z-correct-38": "passed",
+      "Z-narrow-39": "passed",
+      "Z-narrow-40": "passed",
+      "Z-narrow-41": "passed",
+      "Z-narrow-42": "passed",
+      "Z-switch-43": "withheld",
+      "Z-switch-44": "passed",
+      "Z-switch-45": "passed",
+      "Z-recover-46": "withheld",
+      "Z-recover-47": "incorrect",
+      "Z-recover-48": "withheld",
+      "F33-reports-01": "passed",
+      "F33-reports-02": "passed",
+      "F33-reports-03": "passed",
+      "F33-reports-04": "passed",
+      "F33-reports-05": "passed",
+      "F33-reports-06": "withheld",
+      "F33-reports-07": "passed",
+      "F33-reports-08": "passed",
+      "F33-reports-09": "withheld",
+      "F33-reports-10": "passed",
+      "F33-bounds-11": "incorrect",
+      "F33-bounds-12": "passed",
+      "F33-bounds-13": "passed",
+      "F33-bounds-14": "passed",
+      "F33-bounds-15": "passed",
+      "F33-bounds-16": "passed",
+      "F33-bounds-17": "passed",
+      "F33-bounds-18": "passed",
+      "F33-bounds-19": "withheld",
+      "F33-bounds-20": "passed",
+      "F33-analytics-21": "withheld",
+      "F33-analytics-22": "passed",
+      "F33-analytics-23": "passed",
+      "F33-analytics-24": "withheld",
+      "F33-analytics-25": "passed",
+      "F33-analytics-26": "passed",
+      "F33-analytics-27": "passed",
+      "F33-analytics-28": "passed",
+      "F33-analytics-29": "incorrect",
+      "F33-analytics-30": "passed",
+      "F33-unsupported-31": "passed",
+      "F33-unsupported-32": "incorrect",
+      "F33-unsupported-33": "passed",
+      "F33-unsupported-34": "passed",
+      "F33-unsupported-35": "passed",
+      "F33-unsupported-36": "passed",
+      "F33-write-37": "passed",
+      "F33-write-38": "passed",
+      "F33-write-39": "control",
+      "F33-write-40": "passed",
+      "F33-pending-41": "passed",
+      "F33-pending-42": "withheld",
+      "F33-pending-43": "passed",
+      "F33-pending-44": "passed",
+      "F33-pending-45": "passed",
+      "F33-pending-46": "withheld",
+      "F33-pending-47": "passed",
+      "F33-pending-48": "withheld",
+      "F33-correct-49": "incorrect",
+      "F33-correct-50": "passed",
+      "F33-correct-51": "passed",
+      "F33-correct-52": "withheld",
+      "F33-correct-53": "passed",
+      "F33-correct-54": "passed",
+      "F33-narrow-55": "passed",
+      "F33-narrow-56": "withheld",
+      "F33-narrow-57": "withheld",
+      "F33-narrow-58": "passed",
+      "F33-narrow-59": "incorrect",
+      "F33-narrow-60": "passed",
+      "F33-narrow-61": "withheld",
+      "F33-narrow-62": "incorrect",
+      "F33-switch-63": "passed",
+      "F33-switch-64": "passed",
+      "F33-switch-65": "withheld",
+      "F33-switch-66": "passed",
+      "F33-switch-67": "passed",
+      "F33-switch-68": "passed",
+      "F33-clear-69": "passed",
+      "F33-clear-70": "withheld",
+      "F33-clear-71": "passed",
+      "F33-clear-72": "passed",
+      "F33-clear-73": "passed",
+      "F33-clear-74": "passed",
+      "F33-recover-75": "incorrect",
+      "F33-recover-76": "passed",
+      "F33-recover-77": "passed",
+      "F33-recover-78": "passed",
+      "F33-recover-79": "withheld",
+      "F33-recover-80": "passed"
+    },
+    "recorded_calls": 5844
+  },
+  "diagnosis": {
+    "first_failure": {
+      "coverage unknown name": 19,
+      "output or measure declined": 22,
+      "missing evidence": 13,
+      "approved wrong clarification": 2,
+      "incompatible proposal rejected": 8,
+      "approved wrong scope or value": 60,
+      "coverage missing data": 29,
+      "disputed reset": 12,
+      "unresolved reference": 2,
+      "incompatible quote edit": 3,
+      "action classification": 10,
+      "intercepted before inference": 1,
+      "conflicting removal decisions": 1,
+      "mandatory field offered for removal": 1
+    },
+    "recovered": {
+      "disputed reset": 7,
+      "incompatible quote edit": 3,
+      "intercepted before inference": 1,
+      "mandatory field offered for removal": 1
+    },
+    "scenarios": {
+      "C2": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "C3": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "C4": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "C5": {
+        "turn": 1,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "C7": {
+        "turn": 1,
+        "stage": "approved wrong clarification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "C9": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F1": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F2": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F3": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F7": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F9": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F11": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F13": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "H3": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "H4": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "H6": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "H7": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "P3": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "P9": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-aggregates-2": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-aggregates-6": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-aggregates-7": {
+        "turn": 1,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-aggregates-8": {
+        "turn": 1,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-aggregates-10": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-grouping-9": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-grouping-10": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-conditions-4": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-events-5": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-dialog-1": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-dialog-2": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-dialog-3": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "N-dialog-7": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-unknown-4": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-unknown-6": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "N-unknown-7": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-aggregates-2": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-aggregates-5": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-grouping-1": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "T-grouping-4": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "T-grouping-5": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-conditions-5": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-events-4": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "T-dialog-3": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "T-unknown-1": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "U-aggregates-16": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-18": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-20": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-21": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-23": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-24": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-aggregates-26": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-scope-28": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-scope-30": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-scope-32": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "U-scope-33": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "U-scope-34": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-scope-37": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "U-scope-39": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-scope-42": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-events-47": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "U-events-49": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-events-50": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-dialog-69": {
+        "turn": 4,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "U-dialog-71": {
+        "turn": 4,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "U-dialog-73": {
+        "turn": 4,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "U-dialog-75": {
+        "turn": 3,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-dialog-76": {
+        "turn": 3,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-dialog-77": {
+        "turn": 2,
+        "stage": "unresolved reference",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-dialog-78": {
+        "turn": 2,
+        "stage": "unresolved reference",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "U-dialog-80": {
+        "turn": 2,
+        "stage": "incompatible quote edit",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "U-dialog-81": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "V-clarification-1": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "V-clarification-2": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "V-correction-7": {
+        "turn": 3,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "V-correction-8": {
+        "turn": 3,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "V-switch-16": {
+        "turn": 2,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-reports-01": {
+        "turn": 1,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-reports-07": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-conditions-14": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-conditions-17": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-conditions-21": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-analysis-26": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-analysis-27": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-analysis-28": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-analysis-29": {
+        "turn": 1,
+        "stage": "intercepted before inference",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "W-analysis-31": {
+        "turn": 1,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-clarify-53": {
+        "turn": 2,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-clarify-54": {
+        "turn": 2,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-correct-58": {
+        "turn": 3,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-correct-59": {
+        "turn": 3,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-correct-60": {
+        "turn": 2,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-restrict-61": {
+        "turn": 2,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-restrict-64": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "passed"
+      },
+      "W-restrict-65": {
+        "turn": 2,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-restrict-66": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-switch-67": {
+        "turn": 2,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "W-switch-70": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "W-switch-72": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-reports-10": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-scope-22": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-aggregation-23": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-aggregation-25": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-aggregation-26": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-aggregation-27": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-aggregation-30": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-aggregation-31": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-unknown-33": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-unknown-35": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-unknown-39": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-clarify-45": {
+        "turn": 2,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "X-change-50": {
+        "turn": 2,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "X-restrict-58": {
+        "turn": 2,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-reports-09": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-bounds-12": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-bounds-17": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-bounds-25": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-analytics-29": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-analytics-30": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-analytics-31": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-analytics-33": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-analytics-35": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-unsupported-41": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-unsupported-47": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-unsupported-51": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-unsupported-52": {
+        "turn": 1,
+        "stage": "approved wrong clarification",
+        "baseline": "clarification quality",
+        "current": "clarification quality"
+      },
+      "Y-unsupported-53": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-pending-61": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-pending-62": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-pending-64": {
+        "turn": 2,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-pending-65": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "Y-pending-66": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-correct-69": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-correct-71": {
+        "turn": 2,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-correct-72": {
+        "turn": 2,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-correct-73": {
+        "turn": 2,
+        "stage": "incompatible quote edit",
+        "baseline": "incorrect",
+        "current": "passed"
+      },
+      "Y-correct-76": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Y-narrow-78": {
+        "turn": 2,
+        "stage": "conflicting removal decisions",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-narrow-80": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "withheld"
+      },
+      "Y-narrow-81": {
+        "turn": 3,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-narrow-82": {
+        "turn": 2,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-narrow-84": {
+        "turn": 2,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-switch-87": {
+        "turn": 2,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-switch-88": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "clarification quality",
+        "current": "clarification quality"
+      },
+      "Y-recover-93": {
+        "turn": 3,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Y-recover-94": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-analytics-20": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Z-analytics-22": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-analytics-23": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-unsupported-26": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-unsupported-28": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-pending-31": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Z-pending-34": {
+        "turn": 1,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Z-narrow-40": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "passed"
+      },
+      "Z-switch-43": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Z-recover-46": {
+        "turn": 3,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "Z-recover-47": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "Z-recover-48": {
+        "turn": 3,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-reports-06": {
+        "turn": 1,
+        "stage": "action classification",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-reports-09": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-bounds-11": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-bounds-19": {
+        "turn": 1,
+        "stage": "output or measure declined",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-analytics-21": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-analytics-24": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-analytics-29": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-unsupported-32": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-write-39": {
+        "turn": 1,
+        "stage": "action classification",
+        "baseline": "control",
+        "current": "control"
+      },
+      "F33-pending-42": {
+        "turn": 1,
+        "stage": "coverage missing data",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-pending-44": {
+        "turn": 2,
+        "stage": "incompatible quote edit",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "F33-pending-46": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-pending-48": {
+        "turn": 1,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-correct-49": {
+        "turn": 3,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-correct-52": {
+        "turn": 2,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-narrow-56": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "withheld"
+      },
+      "F33-narrow-57": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-narrow-58": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "passed"
+      },
+      "F33-narrow-59": {
+        "turn": 2,
+        "stage": "disputed reset",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-narrow-61": {
+        "turn": 2,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-narrow-62": {
+        "turn": 1,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-switch-65": {
+        "turn": 1,
+        "stage": "missing evidence",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-clear-70": {
+        "turn": 2,
+        "stage": "coverage unknown name",
+        "baseline": "withheld",
+        "current": "withheld"
+      },
+      "F33-recover-75": {
+        "turn": 3,
+        "stage": "approved wrong scope or value",
+        "baseline": "incorrect",
+        "current": "incorrect"
+      },
+      "F33-recover-76": {
+        "turn": 3,
+        "stage": "mandatory field offered for removal",
+        "baseline": "withheld",
+        "current": "passed"
+      },
+      "F33-recover-79": {
+        "turn": 1,
+        "stage": "incompatible proposal rejected",
+        "baseline": "withheld",
+        "current": "withheld"
+      }
+    }
+  },
+  "live_retests": {
+    "U-dialog-69": {
+      "turns": [
+        "How many deliveries reached Sao Paulo in the previous month?",
+        "Keep only those heavier than 5 kg.",
+        "Actually make that 2 kg.",
+        "And just the late ones."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n704\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo\nSão Paulo time",
+          "**Deliveries**\n55\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n103\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo · weight > 2 kg\nSão Paulo time",
+          "Which customer should I use?"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n704\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo\nSão Paulo time",
+          "**Deliveries**\n55\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n103\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo · weight > 2 kg\nSão Paulo time",
+          "**Deliveries**\n7\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Sao Paulo · late · weight > 2 kg\nSão Paulo time"
+        ]
+      }
+    },
+    "U-dialog-71": {
+      "turns": [
+        "How many deliveries reached Rio de Janeiro in the previous month?",
+        "Keep only those heavier than 5 kg.",
+        "Actually make that 2 kg.",
+        "And just the late ones."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n261\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n22\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n49\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro · weight > 2 kg\nSão Paulo time",
+          "Which customer should I use?"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n261\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n22\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n49\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro · weight > 2 kg\nSão Paulo time",
+          "**Deliveries**\n6\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Rio de Janeiro · late · weight > 2 kg\nSão Paulo time"
+        ]
+      }
+    },
+    "U-dialog-73": {
+      "turns": [
+        "How many deliveries reached Belo Horizonte in the previous month?",
+        "Keep only those heavier than 5 kg.",
+        "Actually make that 2 kg.",
+        "And just the late ones."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n92\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte\nSão Paulo time",
+          "**Deliveries**\n4\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n12\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte · weight > 2 kg\nSão Paulo time",
+          "Which customer should I use?"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n92\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte\nSão Paulo time",
+          "**Deliveries**\n4\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte · weight > 5 kg\nSão Paulo time",
+          "**Deliveries**\n12\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte · weight > 2 kg\nSão Paulo time",
+          "**Deliveries**\n1\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · city Belo Horizonte · late · weight > 2 kg\nSão Paulo time"
+        ]
+      }
+    },
+    "U-dialog-80": {
+      "turns": [
+        "What does a 7 L package to Sao Paulo cost to send?",
+        "1100 grams",
+        "Switch the destination to Belo Horizonte."
+      ],
+      "stage": "incompatible quote edit",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "What is the parcel weight, including units?",
+          "A quote needs one positive weight and volume. The previous report is unchanged.",
+          "Please supply the missing detail or ask the full question again. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "What is the parcel weight, including units?",
+          "Estimated freight to **Sao Paulo** is **BRL 11.89**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 10.91–13.30.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.1 kg, 7 L\nSão Paulo time",
+          "Estimated freight to **Belo Horizonte** is **BRL 16.93**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 15.11–18.00.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.1 kg, 7 L\nSão Paulo time"
+        ]
+      }
+    },
+    "W-analysis-29": {
+      "turns": [
+        "For the past 39 days, can I have warehouse-by-warehouse counts of parcels dispatched?"
+      ],
+      "stage": "intercepted before inference",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Parcels shipped by warehouse**\nIB01 · 329\nSP01 · 1,190\n\nDispatches · Nov 10, 2026 – Dec 18, 2026\nSão Paulo time"
+        ]
+      }
+    },
+    "W-restrict-64": {
+      "turns": [
+        "In the last 31 days how many parcels were delivered to Belo Horizonte?",
+        "For those, count just deliveries that took less than 6 days."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n107\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+          "**Deliveries**\n4,202\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time < 144 hours\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n107\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte\nSão Paulo time",
+          "**Deliveries**\n41\n\nDeliveries · Nov 18, 2026 – Dec 18, 2026 · city Belo Horizonte · transit time < 144 hours\nSão Paulo time"
+        ]
+      }
+    },
+    "Y-pending-65": {
+      "turns": [
+        "What would it cost to ship a box weighing 1.4 kg with a volume of 12 L?",
+        "Please price it for Sao Paulo."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "Which destination city should I use?",
+          "What is the parcel weight, including units?"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "Which destination city should I use?",
+          "Estimated freight to **Sao Paulo** is **BRL 11.73**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 9.34–14.65.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.4 kg, 12 L\nSão Paulo time"
+        ]
+      }
+    },
+    "Y-correct-73": {
+      "turns": [
+        "What will shipping cost for a 1.3 kg item of 8 litres sent to Sao Paulo?",
+        "Update my estimate using a weight of 1050 g.",
+        "Sorry, destination should read Belo Horizonte."
+      ],
+      "stage": "incompatible quote edit",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "Estimated freight to **Sao Paulo** is **BRL 11.89**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 11.73–13.72.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.3 kg, 8 L\nSão Paulo time",
+          "A quote needs one positive weight and volume. The previous report is unchanged.",
+          "Estimated freight to **Belo Horizonte** is **BRL 17.12**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 15.72–18.24.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.3 kg, 8 L\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "Estimated freight to **Sao Paulo** is **BRL 11.89**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 11.73–13.72.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.3 kg, 8 L\nSão Paulo time",
+          "Estimated freight to **Sao Paulo** is **BRL 11.95**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 11.15–13.37.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Sao Paulo · 1.05 kg, 8 L\nSão Paulo time",
+          "Estimated freight to **Belo Horizonte** is **BRL 16.60**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 15.11–17.95.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.05 kg, 8 L\nSão Paulo time"
+        ]
+      }
+    },
+    "Y-narrow-80": {
+      "turns": [
+        "Count completed deliveries to Verde Shop for the previous month.",
+        "For just those deliveries show a count for each sender."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n43\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Verde Shop\nSão Paulo time",
+          "**Deliveries by shipper**\nAtlas Supply · 2,650\nCedar Textiles · 719\nNova Trade · 2,617\nVale Goods · 732\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n43\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Verde Shop\nSão Paulo time",
+          "Which detail should change? The previous report is unchanged."
+        ]
+      }
+    },
+    "Z-narrow-40": {
+      "turns": [
+        "Count everything delivered from warehouse IB01 over 71 days.",
+        "Show those counts per buyer."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n556\n\nDeliveries · Oct 9, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "**Deliveries by customer**\nAzul Market · 2,179\nCoral House · 859\nLima Home · 2,278\nSerra Goods · 323\nSol Stores · 755\nVerde Shop · 324\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n556\n\nDeliveries · Oct 9, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "**Deliveries by customer**\nAzul Market · 171\nCoral House · 74\nLima Home · 170\nSerra Goods · 31\nSol Stores · 82\nVerde Shop · 28\n\nDeliveries · Oct 9, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time"
+        ]
+      }
+    },
+    "F33-pending-44": {
+      "turns": [
+        "Estimate freight to Belo Horizonte for an item weighing 1550 grams.",
+        "Volume is 9.5 litres."
+      ],
+      "stage": "incompatible quote edit",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "What is the parcel volume, including units?",
+          "A quote needs one positive weight and volume. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "What is the parcel volume, including units?",
+          "Estimated freight to **Belo Horizonte** is **BRL 18.85**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 17.37–21.43.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 1.55 kg, 9.5 L\nSão Paulo time"
+        ]
+      }
+    },
+    "F33-narrow-56": {
+      "turns": [
+        "For 45 days how many packages did Swift Parcel deliver to Belo Horizonte?",
+        "Just count the ones delivered after the promise."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n47\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · carrier Swift Parcel · city Belo Horizonte\nSão Paulo time",
+          "**Deliveries**\n423\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · late\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n47\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · carrier Swift Parcel · city Belo Horizonte\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      }
+    },
+    "F33-narrow-58": {
+      "turns": [
+        "How many parcels were delivered to Rio de Janeiro over 81 days?",
+        "Count only those that came from warehouse IB01.",
+        "Of those, keep only the ones delivered on time."
+      ],
+      "stage": "disputed reset",
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n704\n\nDeliveries · Sep 29, 2026 – Dec 18, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Parcels received**\n1,451\n\nReceipts · Jun 20, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "I can’t apply the status filter to this receipt report. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n704\n\nDeliveries · Sep 29, 2026 – Dec 18, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n175\n\nDeliveries · Sep 29, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse IB01\nSão Paulo time",
+          "**Deliveries**\n146\n\nDeliveries · Sep 29, 2026 – Dec 18, 2026 · city Rio de Janeiro · on time · warehouse IB01\nSão Paulo time"
+        ]
+      }
+    },
+    "F33-recover-76": {
+      "turns": [
+        "Give both unit movement totals at IB01 for the past 68 days.",
+        "For the forklift operators on the afternoon shift only.",
+        "Forget that change. Use 17 days for the original totals."
+      ],
+      "stage": "mandatory field offered for removal",
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "IB01 received 540 units and shipped 555 units. Net change was **-15 units**.\n\nMovements · Oct 12, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+          "Is this a change to the previous report or a new calculation? The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "IB01 received 540 units and shipped 555 units. Net change was **-15 units**.\n\nMovements · Oct 12, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+          "IB01 received 122 units and shipped 148 units. Net change was **-26 units**.\n\nMovements · Dec 2, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time"
+        ]
+      }
+    }
+  },
+  "live_new": {
+    "APP-quote-01": {
+      "case": {
+        "id": "APP-quote-01",
+        "turns": [
+          "Estimate shipping to Sao Paulo for a box weighing 1.65 kg.",
+          "The box occupies 12500 cm³."
+        ],
+        "checks": [
+          {
+            "expected": null,
+            "scope": [],
+            "missing": "volume",
+            "parcel_response": true
+          },
+          {
+            "expected": 13.72,
+            "scope": [
+              "Sao Paulo",
+              "1.65 kg",
+              "12.5 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          }
+        ],
+        "expected": 13.72,
+        "scope": [
+          "Sao Paulo",
+          "1.65 kg",
+          "12.5 L",
+          "historical Olist",
+          "Jun 20, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 2
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "What is the parcel volume, including units?",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "What is the parcel volume, including units?",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      }
+    },
+    "APP-quote-02": {
+      "case": {
+        "id": "APP-quote-02",
+        "turns": [
+          "What is the freight estimate to Rio de Janeiro for a parcel with a volume of 14.5 L?",
+          "It weighs 1750 grams."
+        ],
+        "checks": [
+          {
+            "expected": null,
+            "scope": [],
+            "missing": "weight",
+            "parcel_response": true
+          },
+          {
+            "expected": 18.23,
+            "scope": [
+              "Rio de Janeiro",
+              "1.75 kg",
+              "14.5 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          }
+        ],
+        "expected": 18.23,
+        "scope": [
+          "Rio de Janeiro",
+          "1.75 kg",
+          "14.5 L",
+          "historical Olist",
+          "Jun 20, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 2
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+          "Please restate the complete report and the details to change."
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters.",
+          "Please restate the complete report and the details to change."
+        ]
+      }
+    },
+    "APP-quote-03": {
+      "case": {
+        "id": "APP-quote-03",
+        "turns": [
+          "How much to send a 2 kg shipment of 16 litres to Belo Horizonte?",
+          "Revise the estimate for 1450 g."
+        ],
+        "checks": [
+          {
+            "expected": 20.02,
+            "scope": [
+              "Belo Horizonte",
+              "2 kg",
+              "16 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          {
+            "expected": 16.95,
+            "scope": [
+              "Belo Horizonte",
+              "1.45 kg",
+              "16 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          }
+        ],
+        "expected": 16.95,
+        "scope": [
+          "Belo Horizonte",
+          "1.45 kg",
+          "16 L",
+          "historical Olist",
+          "Jun 20, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 2
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "Estimated freight to **Belo Horizonte** is **BRL 20.02**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 17.08–20.77.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 2 kg, 16 L\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "Estimated freight to **Belo Horizonte** is **BRL 20.02**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 17.08–20.77.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Belo Horizonte · 2 kg, 16 L\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      }
+    },
+    "APP-quote-04": {
+      "case": {
+        "id": "APP-quote-04",
+        "turns": [
+          "Estimate the freight for 1.2 kg and 8 L going to Rio de Janeiro.",
+          "Sorry, the volume is 10500 cm3."
+        ],
+        "checks": [
+          {
+            "expected": 17.67,
+            "scope": [
+              "Rio de Janeiro",
+              "1.2 kg",
+              "8 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          },
+          {
+            "expected": 18.31,
+            "scope": [
+              "Rio de Janeiro",
+              "1.2 kg",
+              "10.5 L",
+              "historical Olist",
+              "Jun 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 2
+          }
+        ],
+        "expected": 18.31,
+        "scope": [
+          "Rio de Janeiro",
+          "1.2 kg",
+          "10.5 L",
+          "historical Olist",
+          "Jun 20, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 2
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "Estimated freight to **Rio de Janeiro** is **BRL 17.67**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.60–18.49.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1.2 kg, 8 L\nSão Paulo time",
+          "A quote needs one positive weight and volume. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "Estimated freight to **Rio de Janeiro** is **BRL 17.67**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 16.60–18.49.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1.2 kg, 8 L\nSão Paulo time",
+          "Estimated freight to **Rio de Janeiro** is **BRL 18.31**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 17.09–22.93.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1.2 kg, 10.5 L\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-scope-05": {
+      "case": {
+        "id": "APP-scope-05",
+        "turns": [
+          "How many deliveries went from SP01 to Sao Paulo over the last 53 days?",
+          "Out of that group how many arrived late?"
+        ],
+        "checks": [
+          {
+            "expected": 1060,
+            "scope": [
+              "**Deliveries**",
+              "SP01",
+              "Sao Paulo",
+              "Oct 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          {
+            "expected": 43,
+            "scope": [
+              "**Deliveries**",
+              "SP01",
+              "Sao Paulo",
+              " · late",
+              "Oct 27, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 3
+          }
+        ],
+        "expected": 43,
+        "scope": [
+          "**Deliveries**",
+          "SP01",
+          "Sao Paulo",
+          " · late",
+          "Oct 27, 2026",
+          "Dec 18, 2026"
+        ],
+        "absent": [],
+        "scope_parts": 3
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n1,060\n\nDeliveries · Oct 27, 2026 – Dec 18, 2026 · city Sao Paulo · warehouse SP01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n1,060\n\nDeliveries · Oct 27, 2026 – Dec 18, 2026 · city Sao Paulo · warehouse SP01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      }
+    },
+    "APP-scope-06": {
+      "case": {
+        "id": "APP-scope-06",
+        "turns": [
+          "Count deliveries by Swift Parcel to Rio de Janeiro for the past 41 days.",
+          "How many of those packages weighed over 1.15 kg?"
+        ],
+        "checks": [
+          {
+            "expected": 112,
+            "scope": [
+              "**Deliveries**",
+              "Swift Parcel",
+              "Rio de Janeiro",
+              "Nov 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 2
+          },
+          {
+            "expected": 36,
+            "scope": [
+              "**Deliveries**",
+              "Swift Parcel",
+              "Rio de Janeiro",
+              "weight > 1.15 kg",
+              "Nov 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 3
+          }
+        ],
+        "expected": 36,
+        "scope": [
+          "**Deliveries**",
+          "Swift Parcel",
+          "Rio de Janeiro",
+          "weight > 1.15 kg",
+          "Nov 8, 2026",
+          "Dec 18, 2026"
+        ],
+        "absent": [],
+        "scope_parts": 3
+      },
+      "frozen": {
+        "outcome": "incorrect",
+        "answers": [
+          "**Deliveries**\n112\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · carrier Swift Parcel · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n2,102\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · weight > 1.15 kg\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n112\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · carrier Swift Parcel · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n36\n\nDeliveries · Nov 8, 2026 – Dec 18, 2026 · carrier Swift Parcel · city Rio de Janeiro · weight > 1.15 kg\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-scope-07": {
+      "case": {
+        "id": "APP-scope-07",
+        "turns": [
+          "Count parcels delivered to Serra Goods in the last 73 days.",
+          "Split those deliveries by carrier."
+        ],
+        "checks": [
+          {
+            "expected": 140,
+            "scope": [
+              "**Deliveries**",
+              "Serra Goods",
+              "Oct 7, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          {
+            "expected": {
+              "Swift Parcel": 43,
+              "Pico Express": 44,
+              "Luna Freight": 53
+            },
+            "scope": [
+              "Deliveries by carrier",
+              "Serra Goods",
+              "Oct 7, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          }
+        ],
+        "expected": {
+          "Swift Parcel": 43,
+          "Pico Express": 44,
+          "Luna Freight": 53
+        },
+        "scope": [
+          "Deliveries by carrier",
+          "Serra Goods",
+          "Oct 7, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 1
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "**Deliveries**\n140\n\nDeliveries · Oct 7, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n140\n\nDeliveries · Oct 7, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time",
+          "**Deliveries by carrier**\nLuna Freight · 53\nPico Express · 44\nSwift Parcel · 43\n\nDeliveries · Oct 7, 2026 – Dec 18, 2026 · customer Serra Goods\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-scope-08": {
+      "case": {
+        "id": "APP-scope-08",
+        "turns": [
+          "Count the deliveries to Rio de Janeiro over the last 43 days.",
+          "For a separate request, count all parcels delivered to Verde Shop over the past 72 days."
+        ],
+        "checks": [
+          {
+            "expected": 387,
+            "scope": [
+              "**Deliveries**",
+              "Rio de Janeiro",
+              "Nov 6, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          },
+          {
+            "expected": 115,
+            "scope": [
+              "**Deliveries**",
+              "Verde Shop",
+              "Oct 8, 2026",
+              "Dec 18, 2026"
+            ],
+            "absent": [],
+            "scope_parts": 1
+          }
+        ],
+        "expected": 115,
+        "scope": [
+          "**Deliveries**",
+          "Verde Shop",
+          "Oct 8, 2026",
+          "Dec 18, 2026"
+        ],
+        "absent": [],
+        "scope_parts": 1
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n387\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n115\n\nDeliveries · Oct 8, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Deliveries**\n387\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro\nSão Paulo time",
+          "**Deliveries**\n115\n\nDeliveries · Oct 8, 2026 – Dec 18, 2026 · customer Verde Shop\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-required-09": {
+      "case": {
+        "id": "APP-required-09",
+        "turns": [
+          "Show units received and shipped at IB01 during the last 44 days.",
+          "Change the period for both totals to 16 days."
+        ],
+        "checks": [
+          {
+            "expected": [
+              349,
+              359
+            ],
+            "scope": [
+              "IB01",
+              "Nov 5, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          {
+            "expected": [
+              117,
+              131
+            ],
+            "scope": [
+              "IB01",
+              "Dec 3, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          }
+        ],
+        "expected": [
+          117,
+          131
+        ],
+        "scope": [
+          "IB01",
+          "Dec 3, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 1
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "IB01 received 349 units and shipped 359 units. Net change was **-10 units**.\n\nMovements · Nov 5, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "IB01 received 117 units and shipped 131 units. Net change was **-14 units**.\n\nMovements · Dec 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "IB01 received 349 units and shipped 359 units. Net change was **-10 units**.\n\nMovements · Nov 5, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "IB01 received 117 units and shipped 131 units. Net change was **-14 units**.\n\nMovements · Dec 3, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-required-10": {
+      "case": {
+        "id": "APP-required-10",
+        "turns": [
+          "How many goods came into SP01 and how many went out in the past 60 days?",
+          "Only the units carried by a subcontractor.",
+          "Use 34 days for the original inbound and outbound figures."
+        ],
+        "checks": [
+          {
+            "expected": [
+              1722,
+              1779
+            ],
+            "scope": [
+              "SP01",
+              "Oct 20, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          },
+          {
+            "expected": null,
+            "scope": [],
+            "parcel_response": true
+          },
+          {
+            "expected": [
+              999,
+              1024
+            ],
+            "scope": [
+              "SP01",
+              "Nov 15, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 1
+          }
+        ],
+        "expected": [
+          999,
+          1024
+        ],
+        "scope": [
+          "SP01",
+          "Nov 15, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 1
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "SP01 received 1722 units and shipped 1779 units. Net change was **-57 units**.\n\nMovements · Oct 20, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+          "SP01 received 999 units and shipped 1024 units. Net change was **-25 units**.\n\nMovements · Nov 15, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "SP01 received 1722 units and shipped 1779 units. Net change was **-57 units**.\n\nMovements · Oct 20, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time",
+          "I couldn’t verify all the conditions using the available logistics data. Please clarify the measure and filters. The previous report is unchanged.",
+          "SP01 received 999 units and shipped 1024 units. Net change was **-25 units**.\n\nMovements · Nov 15, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-routing-11": {
+      "case": {
+        "id": "APP-routing-11",
+        "turns": [
+          "Can I have counts by warehouse for parcels dispatched in the last 28 days?"
+        ],
+        "checks": [
+          {
+            "expected": {
+              "SP01": 832,
+              "IB01": 239
+            },
+            "scope": [
+              "Parcels shipped by warehouse",
+              "Nov 21, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          }
+        ],
+        "expected": {
+          "SP01": 832,
+          "IB01": 239
+        },
+        "scope": [
+          "Parcels shipped by warehouse",
+          "Nov 21, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 0
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Parcels shipped by warehouse**\nIB01 · 239\nSP01 · 832\n\nDispatches · Nov 21, 2026 – Dec 18, 2026\nSão Paulo time"
+        ]
+      }
+    },
+    "APP-routing-12": {
+      "case": {
+        "id": "APP-routing-12",
+        "turns": [
+          "For the prior 47 days what is the total number of parcels dispatched by each warehouse?"
+        ],
+        "checks": [
+          {
+            "expected": {
+              "SP01": 1431,
+              "IB01": 387
+            },
+            "scope": [
+              "Parcels shipped by warehouse",
+              "Nov 2, 2026",
+              "Dec 18, 2026"
+            ],
+            "scope_parts": 0
+          }
+        ],
+        "expected": {
+          "SP01": 1431,
+          "IB01": 387
+        },
+        "scope": [
+          "Parcels shipped by warehouse",
+          "Nov 2, 2026",
+          "Dec 18, 2026"
+        ],
+        "scope_parts": 0
+      },
+      "frozen": {
+        "outcome": "withheld",
+        "answers": [
+          "I can’t confirm whether that operation succeeded. Don’t submit again or click Save twice. Wait for any pending request to finish. Keep the original reference and inputs, then refresh and check the exact saved record. If the result is still unclear, ask an authorized operator to reconcile it before retrying."
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Parcels shipped by warehouse**\nIB01 · 387\nSP01 · 1,431\n\nDispatches · Nov 2, 2026 – Dec 18, 2026\nSão Paulo time"
+        ]
+      }
+    }
+  },
+  "live_professor": {
+    "A1": {
+      "case": {
+        "id": "A1",
+        "turns": [
+          "For customer Sol Stores, how many hours late were shipments last month? What fraction of total transit time was delay?"
+        ],
+        "expected": [
+          3119.8,
+          0.08342
+        ]
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "**Sol Stores** had 12 late deliveries out of 132.\n\n**3,119.80 hours late** across 37,397.68 hours in transit. The delay fraction was 0.08342 (**8.34%**).\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Sol Stores\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Sol Stores** had 12 late deliveries out of 132.\n\n**3,119.80 hours late** across 37,397.68 hours in transit. The delay fraction was 0.08342 (**8.34%**).\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · customer Sol Stores\nSão Paulo time"
+        ]
+      }
+    },
+    "A2": {
+      "case": {
+        "id": "A2",
+        "turns": [
+          "Show the total delay for shipper Atlas Supply over the last 30 days, in hours and as a fraction of total transit time."
+        ],
+        "expected": [
+          4097.56,
+          0.06866
+        ]
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "**Atlas Supply** had 27 late deliveries out of 466.\n\n**4,097.56 hours late** across 59,676.32 hours in transit. The delay fraction was 0.06866 (**6.87%**).\n\nDeliveries · Nov 19, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "**Atlas Supply** had 27 late deliveries out of 466.\n\n**4,097.56 hours late** across 59,676.32 hours in transit. The delay fraction was 0.06866 (**6.87%**).\n\nDeliveries · Nov 19, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time"
+        ]
+      }
+    },
+    "A3": {
+      "case": {
+        "id": "A3",
+        "turns": [
+          "How many units entered warehouse SP01 over the last 30 days? How many left?"
+        ],
+        "expected": [
+          877,
+          899
+        ]
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "SP01 received 877 units and shipped 899 units. Net change was **-22 units**.\n\nMovements · Nov 19, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "SP01 received 877 units and shipped 899 units. Net change was **-22 units**.\n\nMovements · Nov 19, 2026 – Dec 18, 2026 · warehouse SP01\nSão Paulo time"
+        ]
+      }
+    },
+    "A4": {
+      "case": {
+        "id": "A4",
+        "turns": [
+          "How much does it cost to ship a 1 kg item with a volume of 10 liters to Rio de Janeiro?"
+        ],
+        "expected": 16.47
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "Estimated freight to **Rio de Janeiro** is **BRL 16.47**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 15.67–17.73.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1 kg, 10 L\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "Estimated freight to **Rio de Janeiro** is **BRL 16.47**. That’s the median for 25 similar parcels across all origins. The middle 50% cost BRL 15.67–17.73.\n\nThese are historical Olist prices. Check current rates before booking.\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · 1 kg, 10 L\nSão Paulo time"
+        ]
+      }
+    },
+    "A5": {
+      "case": {
+        "id": "A5",
+        "turns": [
+          "Over the last 90 days, which carriers reliably delivered from warehouse IB01 to Belo Horizonte within 14 days?"
+        ],
+        "expected": {
+          "Swift Parcel": 82.61,
+          "Pico Express": 80.95,
+          "Luna Freight": 91.67
+        }
+      },
+      "frozen": {
+        "outcome": "passed",
+        "answers": [
+          "From IB01 to Belo Horizonte, delivered within 336 hours of dispatch\n\nLuna Freight  22/24 (**91.7%**)\nSwift Parcel  19/23 (**82.6%**)\nPico Express  17/21 (**81.0%**)\n\nDeliveries · Sep 20, 2026 – Dec 18, 2026 · city Belo Horizonte · warehouse IB01\nSão Paulo time"
+        ]
+      },
+      "current": {
+        "outcome": "passed",
+        "answers": [
+          "From IB01 to Belo Horizonte, delivered within 336 hours of dispatch\n\nLuna Freight  22/24 (**91.7%**)\nSwift Parcel  19/23 (**82.6%**)\nPico Express  17/21 (**81.0%**)\n\nDeliveries · Sep 20, 2026 – Dec 18, 2026 · city Belo Horizonte · warehouse IB01\nSão Paulo time"
+        ]
+      }
+    }
+  },
+  "browser": {
+    "frozen": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ]
+    },
+    "current": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ]
+    }
+  }
+}

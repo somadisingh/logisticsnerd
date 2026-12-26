@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "demo:parcels": ".venv/bin/python scripts/test-guide-browser.py --parcels --serve",
+    "demo:phase33": "npm run demo:parcels",
+    "eval:parcels": ".venv/bin/python scripts/test-guide-browser.py --parcels --semantic-eval",
+    "test:parcels": ".venv/bin/python scripts/test-guide-browser.py --parcels",
     "dev:guide": ".venv/bin/python scripts/guide_services.py",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
