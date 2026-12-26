@@ -21,6 +21,8 @@ from pydantic import Field
 
 from .http_models import Command, Currency, Input, NonNegativeInt, PositiveInt, PositivePathInt
 from .guide_records import GuideSelection, read_selection
+from .semantics.planner import PlanningRequest, model_request
+from .semantics.catalog import Access
 
 
 @dataclass(frozen=True)
@@ -231,6 +233,14 @@ def create_app(
 
     def invoke(conn: Any, name: str, values: dict[str, Any]) -> Any:
         return _public_json(service.call(conn, name, values))
+
+    restricted = os.getenv('LOGISTICS_PARCEL_WAREHOUSES')
+    if settings.business_key == 'parcel-demo':
+        access = Access(None if restricted is None else frozenset(w.strip() for w in restricted.split(',') if w.strip()))
+
+        @app.post("/internal/parcel-plan", include_in_schema=False)
+        def parcel_plan(request: PlanningRequest, conn: Any = Depends(local_guidance_connection)) -> Any:
+            return JSONResponse(model_request(conn, request, access), headers={"Cache-Control": "no-store"})
 
     @app.get("/internal/local-guide-records", include_in_schema=False)
     def guide_records(selection: Annotated[GuideSelection, Query()],
