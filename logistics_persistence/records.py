@@ -338,6 +338,8 @@ def _values(conn, table, values, old=None):
             value = value.strip()
             if field["required"] and not value:
                 raise ValidationError(f"{field['label']} is required")
+            if not value:
+                value = None
         elif kind in {"integer", "money", "reference"}:
             if type(value) is not int or not -(2**63) <= value < 2**63:
                 raise ValidationError(f"{field['label']} must be a whole number")
