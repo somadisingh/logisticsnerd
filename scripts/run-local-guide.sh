@@ -9,7 +9,7 @@ if [[ "${LOGISTICS_GUIDE_BACKEND:-ollama}" == mlx ]]; then
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
   export PYTHONPATH="$cache/ministral-qlora/decoder"
   export LOGISTICS_GUIDE_OLLAMA_PORT="${LOGISTICS_GUIDE_OLLAMA_PORT:-11438}"
-  exec /usr/bin/sandbox-exec -p "$profile" "$cache/gemma-qlora/venv/bin/python" "$repo/scripts/guide_mlx.py"
+  exec /usr/bin/sandbox-exec -p "$profile" "$cache/gemma-qlora/venv/bin/python" "$repo/scripts/parcel109_mlx.py"
 fi
 runtime="${LOGISTICS_BENCH_OLLAMA:-$cache/runtime-0.40.21/ollama}"
 port="${LOGISTICS_GUIDE_OLLAMA_PORT:-11438}"

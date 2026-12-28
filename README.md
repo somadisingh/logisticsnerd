@@ -4,9 +4,26 @@
 
 On the provisioned Mac, run `npm run demo:parcels` and open [Ask LogisticsNerd](http://127.0.0.1:5187/). Choose an editable example for customer or shipper delay, warehouse flow, freight cost or carrier performance. The temporary database contains 6,718 historical Olist deliveries with fictional parties and warehouse activity. [Questions, dataset checks and optional persistent migration](docs/parcel-demo.md).
 
-[Corrected Phase 3.3](docs/parcel-pre5-review.md) is the only parcel planner. The local tag `parcel-phase33-corrected-baseline` preserves this stock control. Run `npm run demo:parcels` or its alias `npm run demo:phase33`. Stock Ministral interprets the request. The application checks the catalog, permissions and evidence before issuing read-only SQL. This is a local experiment. Verify the displayed measure, dates and filters. See the [frozen results](docs/parcel-pre5-results.json) and the [nine-phase plan](docs/logistics-planner-roadmap.md).
+**Previous 109** (`both109`) is the default parcel model and the [control for future comparisons](docs/logistics-planner-roadmap.md#current-decision). Both `npm run demo:parcels` and its legacy alias `npm run demo:phase33` use it. The 16-layer adapter handles coverage only. Stock Ministral handles the other decisions. The application checks the catalog, permissions and evidence before issuing read-only SQL. Verify the displayed measure, dates and filters.
 
-The [research baseline](docs/logistics-planner-roadmap.md#current-decision) for future comparisons is **Phase 5 previous 109** (`both109`, coverage only), frozen locally as `parcel-phase5-109-baseline`. Run `.venv/bin/python scripts/parcel5_baseline.py` to verify the checkpoint and scores. The demo continues to use corrected 3.3.
+The branch includes the [adapter](models/parcel-109/) and requires the provisioned MLX base model. Use a full checkout with tags. Run `.venv/bin/python scripts/parcel5_baseline.py` to verify the checkpoint and scores against `parcel-phase5-109-baseline`. The [corrected 3.3 results](docs/parcel-pre5-review.md) are historical. See the [final comparison](docs/parcel-sft16-daily/README.md).
+
+### First parcel setup on Apple Silicon
+
+Use Node.js 24 and Python 3.12. The [semantic_pipeline release](https://github.com/somadisingh/logisticsnerd/releases/tag/semantic_pipeline) provides the same MLX base. If already provisioned, skip the MLX installation and download. A fresh checkout can use the following commands.
+
+```sh
+git fetch origin --tags
+npm ci
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-purchasing-dev.txt
+venv=.local-planning/local-ai/gemma-qlora/venv
+python3.12 -m venv "$venv"
+"$venv/bin/python" -m pip install mlx==0.32.5 mlx-lm==0.32.2 transformers==5.26.0 llguidance==1.9.1
+"$venv/bin/python" scripts/prepare_guide_mlx.py
+.venv/bin/python scripts/parcel5_baseline.py
+npm run demo:parcels
+```
 
 ## Team testing · local AI
 
