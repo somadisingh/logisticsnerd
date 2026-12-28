@@ -92,6 +92,23 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(response.status_code, 422)
         self.assertEqual(self.service.calls, [])
 
+    def test_ids_and_quantities_beyond_bigint_are_rejected_before_service(self):
+        # Every id/quantity/price column is PostgreSQL bigint; a larger value
+        # can never match a row and must be a 422, not a backend failure.
+        too_big = 2**63
+        response = self.client.get(f"/api/purchasing/orders/{too_big}", headers=self.auth)
+        self.assertEqual(response.status_code, 422)
+        response = self.client.post("/api/purchasing/orders/12/lines", headers=self.auth,
+            json={"quote_version_id": 4, "quantity": too_big, "idempotency_key": "line"})
+        self.assertEqual(response.status_code, 422)
+        response = self.client.post("/api/purchasing/quotes", headers=self.auth, json={
+            "supplier_id": 4, "item_id": 2, "quantity_priced": 1, "capacity_quantity": 1,
+            "price_minor": too_big, "pricing_kind": "unit", "currency": "USD",
+            "expires_at": "2027-01-01T00:00:00Z", "expected_date": "2027-01-02",
+            "idempotency_key": "quote"})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.service.calls, [])
+
     def test_whole_delivery_is_one_service_command_with_all_portions(self):
         response = self.client.post("/api/purchasing/deliveries", headers=self.auth, json={
             "delivery_ref": "supplier-doc-123", "received_on": "2026-10-27", "idempotency_key": "delivery-once",
