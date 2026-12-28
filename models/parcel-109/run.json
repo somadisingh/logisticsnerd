@@ -1,0 +1,36 @@
+{
+  "seed": 109,
+  "initialization": "9c7d2e1b7ed640ee27865aa3eed772e32c9703f1081ef3cd6b8434ee1b868f89",
+  "order": "5397304016d1b5b070d6cd524c63c3b1fdb4b60db5d5006cbb5db4010a17bc9f",
+  "parity": {
+    "carrier-acceptance-0": {
+      "16": 6.508827209472656e-05
+    },
+    "metrics-weight-extrema-0": {
+      "16": 0.0005207061767578125
+    }
+  },
+  "train": "8abbfd198c243b415beff83a81aa8cd808591715855cdb2974356d7416df378c",
+  "dev": "468c830f6155075111fcbd3789b8f2cf89266eb3e7de6ae1b07cec9f5dc1ed1c",
+  "recipe": {
+    "rank": 8,
+    "depth": 16,
+    "rate": 2e-05,
+    "dropout": 0.0,
+    "mlp": false,
+    "epochs": 1
+  },
+  "batch": 6,
+  "adam": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "bias_correction": true,
+    "learning_rate": 2e-05
+  },
+  "source": "16d6cf796635dab975700e54f5f99e1e2fc2840c5e5398058ac4c2e8d0393eaa",
+  "protocol": "3028c27f0febe1167bd793d33e7962190a514116fcbe6de48ec6cb0721a3e687",
+  "optimizer_source": "a649eeb65133d1a21eec61ab83529badd0ec50938ee6476b1e59f7ee36def1f2"
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "courier-compare-0",
+    "answer": {
+      "coverage": "unknown name",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.21107694506645203,
+    "tokens": 15,
+    "ok": false
+  },
+  {
+    "id": "courier-compare-1",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.0032645862083882093,
+    "tokens": 15,
+    "ok": true
+  },
+  {
+    "id": "courier-compare-2",
+    "answer": {
+      "coverage": "available",
+      "status": "on_time",
+      "rank": "none"
+    },
+    "loss": 0.27819162607192993,
+    "tokens": 15,
+    "ok": false
+  },
+  {
+    "id": "unique-0",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.004199028015136719,
+    "tokens": 15,
+    "ok": true
+  },
+  {
+    "id": "unique-1",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "lowest"
+    },
+    "loss": 0.057904891669750214,
+    "tokens": 16,
+    "ok": true
+  },
+  {
+    "id": "unique-2",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "highest"
+    },
+    "loss": 0.016635313630104065,
+    "tokens": 16,
+    "ok": true
+  },
+  {
+    "id": "trip-stat-0",
+    "answer": {
+      "coverage": "available",
+      "status": "late",
+      "rank": "none"
+    },
+    "loss": 0.006981230340898037,
+    "tokens": 15,
+    "ok": true
+  },
+  {
+    "id": "trip-stat-1",
+    "answer": {
+      "coverage": "available",
+      "status": "on_time",
+      "rank": "lowest"
+    },
+    "loss": 0.09085840731859207,
+    "tokens": 16,
+    "ok": false
+  },
+  {
+    "id": "trip-stat-2",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.009183566085994244,
+    "tokens": 15,
+    "ok": true
+  },
+  {
+    "id": "exclusions-0",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.29720762372016907,
+    "tokens": 16,
+    "ok": false
+  },
+  {
+    "id": "exclusions-1",
+    "answer": {
+      "coverage": "missing data",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.04625634104013443,
+    "tokens": 16,
+    "ok": true
+  },
+  {
+    "id": "exclusions-2",
+    "answer": {
+      "coverage": "available",
+      "status": "all",
+      "rank": "none"
+    },
+    "loss": 0.14192034304141998,
+    "tokens": 16,
+    "ok": false
+  }
+]

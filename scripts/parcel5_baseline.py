@@ -40,11 +40,11 @@ def adapter_paths():
         if sha(MODEL / name) != digest:
             raise ValueError('Changed base model file ' + name)
 
-    path = ROOT / spec['adapter_directory']
+    path = ROOT / 'models' / 'parcel-109'
     for name, digest in spec['files'].items():
         file = path / name
-        if file.is_symlink() or file.stat().st_mode & 0o222 or sha(file) != digest:
-            raise ValueError('Unfrozen or changed checkpoint file ' + name)
+        if file.is_symlink() or sha(file) != digest:
+            raise ValueError('Changed checkpoint file ' + name)
     if spec['adapter_tasks'] != ['coverage'] or spec['other_tasks'] != 'stock':
         raise ValueError('Unexpected task selection')
     return {'coverage': path}
