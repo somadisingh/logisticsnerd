@@ -1,0 +1,327 @@
+{
+  "responses": [
+    {
+      "id": "0",
+      "focus": "units went out yesterday?",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "1",
+      "focus": "Swift Parcel figures. I",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "2",
+      "focus": "Intake again, same sheet",
+      "stock": "continuation",
+      "split": "independent"
+    },
+    {
+      "id": "3",
+      "focus": "the revised cut",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "4",
+      "focus": "That city table",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "5",
+      "focus": "deliveries arrived late",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "6",
+      "focus": "receipt count at SP01",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "7",
+      "focus": "Serra Goods. That",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "8",
+      "focus": "displaces 19.5 L",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "9",
+      "focus": "Origin sites next.",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "10",
+      "focus": "Same calculation for each",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "11",
+      "focus": "Roll those rows",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "12",
+      "focus": "Big carton totals.",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "13",
+      "focus": "all deliveries. Total freight",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "14",
+      "focus": "another consignment",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "15",
+      "focus": "Swift Parcel carried",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "16",
+      "focus": "Yesterday’s delivery count",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "17",
+      "focus": "the past 8 weeks?",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "18",
+      "focus": "median package weight in",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "19",
+      "focus": "Belo Horizonte deliveries",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "20",
+      "focus": "That lane starts",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "21",
+      "focus": "that service",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "22",
+      "focus": "Buyer shortlist.",
+      "stock": "independent",
+      "split": "ambiguous"
+    },
+    {
+      "id": "23",
+      "focus": "the carton we were",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "24",
+      "focus": "deliveries to Rio de",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "25",
+      "focus": "release count from 2026-10-07",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "26",
+      "focus": "Make the upper cut",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "27",
+      "focus": "That destination study",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "28",
+      "focus": "October, SP01.",
+      "stock": "continuation",
+      "split": "independent"
+    },
+    {
+      "id": "29",
+      "focus": "Hang on, that code",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "30",
+      "focus": "deliveries out of SP01",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "31",
+      "focus": "the smallest figure in",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "32",
+      "focus": "pencilled in next to",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "33",
+      "focus": "the most units",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "34",
+      "focus": "completed delivery count",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "35",
+      "focus": "the carrier totals",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "36",
+      "focus": "Swift Parcel last month,",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "37",
+      "focus": "Check performance again.",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "38",
+      "focus": "the deadline test still",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "39",
+      "focus": "quote slips, one loose",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "40",
+      "focus": "consignments above 13 L",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "41",
+      "focus": "units did the site",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "42",
+      "focus": "supplier tab needs figures.",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "43",
+      "focus": "Coral House for",
+      "stock": "independent",
+      "split": "independent"
+    },
+    {
+      "id": "44",
+      "focus": "the least?",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "45",
+      "focus": "those runs, score",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "46",
+      "focus": "Use IB01 on both",
+      "stock": "continuation",
+      "split": "continuation"
+    },
+    {
+      "id": "47",
+      "focus": "SP01 pricing.",
+      "stock": "independent",
+      "split": "independent"
+    }
+  ],
+  "stock": {
+    "passed": 30,
+    "confusion": {
+      "ambiguous": {
+        "independent": 13,
+        "continuation": 3
+      },
+      "continuation": {
+        "independent": 2,
+        "continuation": 14
+      },
+      "independent": {
+        "independent": 16
+      }
+    },
+    "complete_families": 0
+  },
+  "split": {
+    "passed": 31,
+    "confusion": {
+      "ambiguous": {
+        "independent": 14,
+        "continuation": 1,
+        "ambiguous": 1
+      },
+      "continuation": {
+        "independent": 2,
+        "continuation": 14
+      },
+      "independent": {
+        "independent": 16
+      }
+    },
+    "complete_families": 1
+  }
+}

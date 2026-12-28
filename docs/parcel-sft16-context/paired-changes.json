@@ -1,0 +1,1031 @@
+{
+  "41": {
+    "fresh": {
+      "CT-20": {
+        "questions": [
+          "Our small parcel line handles up to 14 L. Count deliveries in that size class from Cedar Textiles over the last 117 days.",
+          "What was the count for the oversized line, meaning everything above 14 L?"
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "CT-30": {
+        "questions": [
+          "For the last 64 days, list how many deliveries each sender made to Coral House.",
+          "Collapse all the sender rows into a single delivery count."
+        ],
+        "previous": "incorrect",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "CT-38": {
+        "questions": [
+          "For shipper Cedar Textiles, show the delay hours and fraction of all transit time in the past 125 days.",
+          "Can you single out delays caused by address errors?",
+          "Leave the cause alone and run the original figures for the last 70 days."
+        ],
+        "previous": "passed",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "CS-11": {
+        "questions": [
+          "Could we see the number delivered by the promised date despite taking over 15 days from dispatch? Use the last 16 weeks for IB01 to Sol Stores."
+        ],
+        "previous": "incorrect",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "late",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      }
+    },
+    "regression": {
+      "H4": {
+        "questions": [
+          "How many parcels did each warehouse receive over the last 10 days?"
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "T-events-3": {
+        "questions": [
+          "How many deliveries reached Sao Paulo from SP01 yesterday?"
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "U-scope-30": {
+        "questions": [
+          "Number of unique couriers serving each city in the last 32 days?"
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "U-unsupported-53": {
+        "questions": [
+          "Which carrier had the highest fraction of damaged cartons to Sao Paulo?"
+        ],
+        "previous": "passed",
+        "joint": "clarification quality",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "U-dialog-77": {
+        "questions": [
+          "Can I see the last 23 days of incoming and outgoing units at a warehouse?",
+          "SP01",
+          "Change the period to 12 days."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "U-dialog-78": {
+        "questions": [
+          "Can I see the last 23 days of incoming and outgoing units at a warehouse?",
+          "IB01",
+          "Change the period to 12 days."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "X-switch-61": {
+        "questions": [
+          "Estimate shipping for a 1.15 kg package of 9 L to Rio de Janeiro.",
+          "Which carriers made deliveries from IB01 to Belo Horizonte within 8 days over the last 82 days?"
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-unsupported-52": {
+        "questions": [
+          "Give the total delay hours and fraction of transit for the shipper Dawn Distributors over the past 41 days."
+        ],
+        "previous": "passed",
+        "joint": "clarification quality",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-pending-65": {
+        "questions": [
+          "What would it cost to ship a box weighing 1.4 kg with a volume of 12 L?",
+          "Please price it for Sao Paulo."
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-switch-88": {
+        "questions": [
+          "Please calculate customer delay in hours and fraction of transit during the prior month.",
+          "What is the freight estimate to Rio de Janeiro for 1200 grams and 13 L?"
+        ],
+        "previous": "clarification quality",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-recover-91": {
+        "questions": [
+          "Count the last 77 days of completed deliveries to Sol Stores.",
+          "Filter that to drops made using a locker.",
+          "Withdraw that condition and show the original count for IB01 only."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-recover-93": {
+        "questions": [
+          "How many deliveries from SP01 did Pico Express complete in 63 days?",
+          "Limit these to trips with no toll charges.",
+          "Forget the toll condition and use the original query for the last 31 days."
+        ],
+        "previous": "incorrect",
+        "joint": "withheld",
+        "first": {
+          "turn": 3,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      }
+    }
+  },
+  "73": {
+    "fresh": {
+      "CT-38": {
+        "questions": [
+          "For shipper Cedar Textiles, show the delay hours and fraction of all transit time in the past 125 days.",
+          "Can you single out delays caused by address errors?",
+          "Leave the cause alone and run the original figures for the last 70 days."
+        ],
+        "previous": "passed",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "CS-04": {
+        "questions": [
+          "For each destination city over the last 26 days, how many deliveries needed a second person to lift the package?"
+        ],
+        "previous": "incorrect",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      }
+    },
+    "regression": {
+      "T-grouping-1": {
+        "questions": [
+          "For every shipper, how many carriers did they use in the past 17 days? Don't double count a carrier."
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "U-dialog-77": {
+        "questions": [
+          "Can I see the last 23 days of incoming and outgoing units at a warehouse?",
+          "SP01",
+          "Change the period to 12 days."
+        ],
+        "previous": "withheld",
+        "joint": "withheld",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "ambiguous"
+          }
+        }
+      },
+      "U-dialog-78": {
+        "questions": [
+          "Can I see the last 23 days of incoming and outgoing units at a warehouse?",
+          "IB01",
+          "Change the period to 12 days."
+        ],
+        "previous": "withheld",
+        "joint": "withheld",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "ambiguous"
+          }
+        }
+      },
+      "W-unsupported-41": {
+        "questions": [
+          "For deliveries to Manaus over the past 29 days, what was the typical charge?"
+        ],
+        "previous": "incorrect",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "X-aggregation-25": {
+        "questions": [
+          "Give the count of completed deliveries grouped by origin warehouse for the past 11 days."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-unsupported-52": {
+        "questions": [
+          "Give the total delay hours and fraction of transit for the shipper Dawn Distributors over the past 41 days."
+        ],
+        "previous": "passed",
+        "joint": "clarification quality",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Z-analytics-20": {
+        "questions": [
+          "List the number of different shippers each carrier served in 35 days."
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "F33-bounds-11": {
+        "questions": [
+          "Give the count of completed deliveries to Sao Paulo in the last 72 days with no weight restriction."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "F33-pending-46": {
+        "questions": [
+          "What is the estimated shipping cost for a box with mass 900 g and volume 11 L?",
+          "Deliver it to Rio de Janeiro, please."
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "F33-clear-70": {
+        "questions": [
+          "How many deliveries went to Sol Stores in the past 43 days weighing above 600 g?",
+          "Lift the weight limit on this report."
+        ],
+        "previous": "passed",
+        "joint": "withheld",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      }
+    }
+  },
+  "109": {
+    "fresh": {
+      "CT-10": {
+        "questions": [
+          "For shipments delivered from 2026-10-01 through 2026-10-31, count late arrivals in Belo Horizonte.",
+          "For that same October count, restrict it to dispatches out of SP01.",
+          "Now use 2026-11-01 through 2026-11-30 for that warehouse and city."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 3,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "CT-20": {
+        "questions": [
+          "Our small parcel line handles up to 14 L. Count deliveries in that size class from Cedar Textiles over the last 117 days.",
+          "What was the count for the oversized line, meaning everything above 14 L?"
+        ],
+        "previous": "withheld",
+        "joint": "incorrect",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "CT-38": {
+        "questions": [
+          "For shipper Cedar Textiles, show the delay hours and fraction of all transit time in the past 125 days.",
+          "Can you single out delays caused by address errors?",
+          "Leave the cause alone and run the original figures for the last 70 days."
+        ],
+        "previous": "passed",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      }
+    },
+    "regression": {
+      "G2": {
+        "questions": [
+          "Count parcels to Buenos Aires last month."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "I1": {
+        "questions": [
+          "How many packages were dispatched to Madrid last month?"
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "U-dialog-77": {
+        "questions": [
+          "Can I see the last 23 days of incoming and outgoing units at a warehouse?",
+          "SP01",
+          "Change the period to 12 days."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 2,
+          "fields": [
+            "relation"
+          ],
+          "before": {
+            "relation": "independent"
+          },
+          "after": {
+            "relation": "continuation"
+          }
+        }
+      },
+      "W-reports-07": {
+        "questions": [
+          "Could you put a shipping price on a 1.1 kg parcel of 11 litres bound for Sao Paulo?"
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "W-conditions-14": {
+        "questions": [
+          "Count all completed deliveries to Lima Home in the preceding 37 days."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "W-unsupported-41": {
+        "questions": [
+          "For deliveries to Manaus over the past 29 days, what was the typical charge?"
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "W-correct-59": {
+        "questions": [
+          "Freight estimate for an 1100 g parcel of 11 L going to Sao Paulo?",
+          "I gave the wrong weight. It weighs 850 g.",
+          "Actually the box takes up 7 L."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 3,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "X-aggregation-25": {
+        "questions": [
+          "Give the count of completed deliveries grouped by origin warehouse for the past 11 days."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-unsupported-52": {
+        "questions": [
+          "Give the total delay hours and fraction of transit for the shipper Dawn Distributors over the past 41 days."
+        ],
+        "previous": "passed",
+        "joint": "clarification quality",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "unknown name",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-pending-62": {
+        "questions": [
+          "Give delay hours in total and relative to transit for a buyer over 74 days.",
+          "Use Coral House for this report."
+        ],
+        "previous": "withheld",
+        "joint": "passed",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "coverage"
+          ],
+          "before": {
+            "coverage": "missing data",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          }
+        }
+      },
+      "Y-recover-91": {
+        "questions": [
+          "Count the last 77 days of completed deliveries to Sol Stores.",
+          "Filter that to drops made using a locker.",
+          "Withdraw that condition and show the original count for IB01 only."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "Z-bounds-14": {
+        "questions": [
+          "Count the deliveries Luna Freight made in 5 days or less during the last 87 days."
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      },
+      "F33-bounds-18": {
+        "questions": [
+          "How many of Azul Market's deliveries over the last 68 days arrived within 192 hours from dispatch?"
+        ],
+        "previous": "passed",
+        "joint": "incorrect",
+        "first": {
+          "turn": 1,
+          "fields": [
+            "status"
+          ],
+          "before": {
+            "coverage": "available",
+            "status": "all",
+            "rank": "none"
+          },
+          "after": {
+            "coverage": "available",
+            "status": "on_time",
+            "rank": "none"
+          }
+        }
+      }
+    }
+  }
+}

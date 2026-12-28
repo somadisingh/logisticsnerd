@@ -1,0 +1,17 @@
+# Reference decisions in reporting conversations
+
+These are original synthetic exchanges. Each row of [relations.json](relations.json) points to a previously validated training request and an accepted amendment in [bounds](../parcel-sft16-dialogue/bounds.json) or [clarifications](../parcel-sft16-dialogue/clarifications.json). For each two-turn history, the opening and accepted amendment appear in order. Single-turn histories contain just the opening. Only the user words and the frozen model's selected span are visible to the relation classifier. No plans, values from results or scenario IDs are provided.
+
+Each authored row contains five requests. One depends on the amended calculation, three define their own calculations and one leaves it unresolved whether the old constraints apply. The first independent request and the ambiguous branch are assigned to the matching one- and two-turn histories in alternating proportions. The other two independent requests are paired with distinct, separately reviewed openings. The three independent branches include overlapping customers, measures or routes to avoid teaching that a shared name means a shared report. A new calculation can still be missing inputs. The other 42 examples come from previously reviewed training branches and new follow-ups, one per single-turn history. Each of the 56 histories has exactly one continuation and one contrast so the history alone cannot predict continuation. An unsupported change to an existing report can still depend on it. Field availability and interpretation of the reference are supervised separately.
+
+## Operational basis
+
+- [FedEx rate and transit time documentation](https://developer.fedex.com/api/en-us/catalog/rate/v1/docs.html) describes origin, destination, weight and package dimensions as quote inputs. The pricing branches distinguish correcting a measurement from starting a second consignment. The local planner estimates charges from historical freight.
+- [ShipStation analytics reports](https://help.shipstation.com/hc/en-us/articles/360026158191-Introduction-to-Analytics-Reports) describe separate shipment counts and shipping costs with filters for dates or accounts. The reporting branches change populations and rankings within one measure or start another report for a similar group.
+- [Oracle warehouse performance dashboards](https://docs.oracle.com/en/cloud/saas/warehouse-management/26b/owaig/inbound-and-outbound-performance-metrics.html) separate receipt activity from outbound work. The dock branches distinguish a revised period on an existing calculation from a new measure on the same site.
+
+The sources motivate the workflow. The frozen local prompt defines the three relation labels. Ambiguous examples deliberately include contradictory instructions concerning prior scope. Their prevalence in these training examples does not estimate how often they occur in real support traffic.
+
+## Pre-training checks
+
+An early draft allowed message length alone to separate 98 of 112 continuation and contrast labels using one cutoff. We rewrote examples to include brief new requests and longer corrections. Exhaustively testing either direction for every word-count threshold now gives at most 61 of 112. Each distinct history has exactly two examples with opposite continuation labels. The evaluation prompts and keys retained their original digests throughout this training review. The relation model is only called on disputed requests, so its actual exposure in the application should be measured separately.

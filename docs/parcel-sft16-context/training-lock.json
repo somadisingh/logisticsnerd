@@ -1,0 +1,39 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "sources": {
+    "scripts/parcel5_context_data.py": "6ba107c45e6862e7fbb512c4dd4b784bd08d975cb040bf868729b2a618cd55d4",
+    "scripts/parcel5_context_train.py": "43ba0b56828a0a8a666b656cf40e525145febca4295e50a35cfcd0ef052075dc",
+    "scripts/parcel5_context_regression.py": "b33f76c765b7d26d31e477f73e5f53b5feae3c95c94267b7d4bf16a0cbd07d83",
+    "scripts/parcel5-context-relations.mjs": "3614e9a4f134b4ef7a9499ab34c29e8302b596ed3668fe95424167ee4ab6054b",
+    "scripts/parcel16-inventory.mjs": "da15206a1d6a9565c268735a2ddd888710f7831dd67b3f2fdb3ffa41cc76d363",
+    "scripts/parcel-dialogue-inspect.mjs": "bf7b7147e06afe38320d18cecd81df128221b2c736b73a176420a64304f0b86d",
+    "docs/parcel-sft16-dialogue/training-lock.json": "77ced79517ead9a7b434063fe878cec822dd66a604f2b66937ec09724261d5e1",
+    "docs/parcel-sft16-context/protocol.md": "06792218d71a91ecc15aee484dea670f14e3b760e094e6f5a77de7d6a44fab28",
+    "docs/parcel-sft16-context/spans.json": "6e49cf227be959e25f075d195361bda6c252b1940e5ef032ad8327eba7ed60a1",
+    "docs/parcel-sft16-context/relations.md": "43e7f54eb4c81826317b5d5f3cac93b0364a04c2460a9666c4eed8b317063db3",
+    "docs/parcel-sft16-context/relations.json": "c1a62897aa3b9b4c1b983adae775ad81a047eb26af1299f04602d9cc5a29281f",
+    "docs/parcel-sft16-context/followups.md": "251ac8d04957a68fa1e90f17195b3feeaa14dcf1549c4b2a74a1a3793d6978a7",
+    "docs/parcel-sft16-context/followups.json": "9f633ef4a937ac7e09edc5097881210b21e7f99fc42741199f1cd54b002fd26c"
+  },
+  "training": "e268a7271babb4ba4b0e244a8317742ef94bd70db727744ce78552356d2137fe",
+  "max_overlap_history": 0.625,
+  "coverage": {
+    "nonempty_bounds": 62,
+    "short": 79,
+    "unnamed": {
+      "missing data": 32,
+      "available": 136,
+      "unknown name": 43
+    },
+    "coverage": {
+      "available": 224,
+      "missing data": 56,
+      "unknown name": 56
+    }
+  },
+  "relation": {
+    "continuation": 56,
+    "ambiguous": 14,
+    "independent": 42
+  }
+}

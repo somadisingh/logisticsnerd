@@ -1,0 +1,51 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+  "runs": [
+    [
+      "fresh",
+      "stock"
+    ],
+    [
+      "fresh",
+      "coverage"
+    ],
+    [
+      "fresh",
+      "split"
+    ],
+    [
+      "regression",
+      "split"
+    ],
+    [
+      "application",
+      "split"
+    ],
+    [
+      "browser",
+      "split"
+    ]
+  ],
+  "direct": 48,
+  "sources": {
+    "scripts/parcel5_split_eval.py": "320204c21295424f55d366976e51859644f7d568a75a30ff0fbb7f14aa8ffcfb",
+    "scripts/parcel5_split_model.py": "d528bf709fd9e161bf44615ed9d20e8aec959aa94920e20dc6b701c4c2e01255",
+    "docs/parcel-sft16-split/training-lock.json": "ee4b73ccd4f1b70a3f78db99eff74a92d548c9b8c72aa116c262dc6019e2881d",
+    "docs/parcel-sft16-split/holdout-lock.json": "976d99b13ccab53775fad68263ea448c0e480c4ccf050629345ff6343fe4bc88",
+    "docs/parcel-sft16-context/joint-regression.json": "19153c652495b2964a23bdfc86d6a1bd87542e2f2f302a3975d152b1e0f74239",
+    "docs/parcel-sft16-context/regression.json": "22552fd80d29e5af8fcf4d92063de48649528715f5a8aaa4f134efcbd6ecc657",
+    "scripts/parcel5_context_eval.py": "e5442ae6fd71899fa96268e584f4b2f571f5370c091be6250f99cd2cea574b73",
+    "scripts/parcel5_context_model.py": "fae056d5c46d59374c8fe973773888d23a1c6cf5bc131c8d0065d50673c06cec",
+    "scripts/parcel5_context_score.py": "dddeae71d1fb6b8edc618211923510394206dca161841355906d0f6f4d267c6b",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/parcel16_batch_score.py": "f3901c8a755cb214f7d94dc1f04d8affd5b81f5ddfabb91f52b902be44f5b2a2",
+    "scripts/check-semantics.py": "31f9c1993275efb74b629dfc87df2259e3cae2dad674aeca20e98fdbeaba6ac3",
+    "scripts/test-parcel-chat.mjs": "7bde6eed1efecd192a1030b8f9ae55908119a7c12d14da4559d5ba122f050509",
+    "scripts/evaluate-semantics.mjs": "4a1370f7d124e68cad0133421018e1e8e66ded6a952bc6d231441bc8971eadc8",
+    "scripts/parcel5-split-run.sh": "15e5e6cf77503f061956ccb7ba3a5711d9e429ca3121b45d860d06d1a024252c",
+    "docs/parcel-pre5-results.json": "2cac691f21a4d19f9569413a283e4fc96c715c8c821c0392debc83a2fe8376a0"
+  }
+}

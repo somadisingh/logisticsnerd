@@ -1,0 +1,74 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "runs": [
+    [
+      "fresh",
+      "stock"
+    ],
+    [
+      "fresh",
+      "both41"
+    ],
+    [
+      "fresh",
+      "both73"
+    ],
+    [
+      "fresh",
+      "both109"
+    ],
+    [
+      "fresh",
+      "joint41"
+    ],
+    [
+      "fresh",
+      "joint73"
+    ],
+    [
+      "fresh",
+      "joint109"
+    ],
+    [
+      "regression",
+      "joint41"
+    ],
+    [
+      "regression",
+      "joint73"
+    ],
+    [
+      "regression",
+      "joint109"
+    ]
+  ],
+  "primary": "joint41",
+  "checkpoints": {
+    "both41": "67a05c94c2ef937ca2b7e2ce4ed3704c63c718e1d2816dbdca8188a857435de2",
+    "both73": "e62a17889eff7fcf4755512414d72e24137c66f7b153679904633f37469d9cc3",
+    "both109": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+    "joint41": "7cfa268271de8b3344a07af1f3b82d6583b3e8c550ad54a51700088cb984d711",
+    "joint73": "e698615fbfa9386dc25e8af5f0b5efd4d3cdfbb305a287315b439ded67de4e60",
+    "joint109": "1a6af1d3f3aafd13eae0080358f84ff9a2c9ea986907e75e690bfbb7bda106a2"
+  },
+  "sources": {
+    "scripts/parcel5_context_eval.py": "e5442ae6fd71899fa96268e584f4b2f571f5370c091be6250f99cd2cea574b73",
+    "scripts/parcel5_context_model.py": "fae056d5c46d59374c8fe973773888d23a1c6cf5bc131c8d0065d50673c06cec",
+    "scripts/parcel5_context_score.py": "dddeae71d1fb6b8edc618211923510394206dca161841355906d0f6f4d267c6b",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/parcel16_batch_score.py": "f3901c8a755cb214f7d94dc1f04d8affd5b81f5ddfabb91f52b902be44f5b2a2",
+    "scripts/parcel16_model.py": "699189633018b4c13d1ae3048aa30a1068d76fa3a4811141c29e19da37439180",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/evaluate-semantics.mjs": "4a1370f7d124e68cad0133421018e1e8e66ded6a952bc6d231441bc8971eadc8",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c",
+    "scripts/check-semantics.py": "31f9c1993275efb74b629dfc87df2259e3cae2dad674aeca20e98fdbeaba6ac3",
+    "docs/parcel-pre5-results.json": "2cac691f21a4d19f9569413a283e4fc96c715c8c821c0392debc83a2fe8376a0",
+    "docs/parcel-sft16-context/training-lock.json": "b8648f9af8bad682448c4d2626657e9be48340030c1865ad793201b3d26e5e64",
+    "docs/parcel-sft16-context/holdout-lock.json": "ee44bd2971bb60089a2251bcfb7de2d2724d5356d83861959d16120dc83f5246",
+    "docs/parcel-sft16-context/grid.json": "dd235b5eefd730b56ccfa50d74377e8a08cfe4f0a35cf4c1a921773e16174774",
+    "docs/parcel-sft16-context/protocol.md": "06792218d71a91ecc15aee484dea670f14e3b760e094e6f5a77de7d6a44fab28",
+    "docs/parcel-sft16-context/regression-lock.json": "20ef26e68dae90056381b88a8310d2bd776cedb5e54a174b158e71cdeb11a865"
+  }
+}

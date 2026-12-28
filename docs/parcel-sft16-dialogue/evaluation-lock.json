@@ -1,0 +1,122 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "runs": [
+    [
+      "fresh",
+      "stock"
+    ],
+    [
+      "fresh",
+      "both41"
+    ],
+    [
+      "fresh",
+      "base41"
+    ],
+    [
+      "fresh",
+      "base73"
+    ],
+    [
+      "fresh",
+      "base109"
+    ],
+    [
+      "fresh",
+      "corrected41"
+    ],
+    [
+      "fresh",
+      "corrected73"
+    ],
+    [
+      "fresh",
+      "corrected109"
+    ],
+    [
+      "fresh",
+      "dialogue41"
+    ],
+    [
+      "fresh",
+      "dialogue73"
+    ],
+    [
+      "fresh",
+      "dialogue109"
+    ],
+    [
+      "fresh",
+      "both73"
+    ],
+    [
+      "fresh",
+      "both109"
+    ],
+    [
+      "application",
+      "both41"
+    ],
+    [
+      "browser",
+      "both41"
+    ],
+    [
+      "regression",
+      "both41"
+    ]
+  ],
+  "sources": {
+    "scripts/parcel_dialogue_eval.py": "10ab5e4e5613b70f0d23406dbc2fe79f7006621aaeab0e565c56e427773cd2d1",
+    "scripts/parcel_dialogue_model.py": "ad495e3a4323de3557c100cd372aca6be4984707d0dea55671950228b9219f62",
+    "scripts/parcel16-dialogue-cases.py": "37c8a8f1e0ab0f0c8177ee8fd0f2dc7456c7b5ad066959df835d9c0d1224c043",
+    "docs/parcel-sft16-dialogue/protocol.md": "3028c27f0febe1167bd793d33e7962190a514116fcbe6de48ec6cb0721a3e687",
+    "scripts/parcel_dialogue_train.py": "16d6cf796635dab975700e54f5f99e1e2fc2840c5e5398058ac4c2e8d0393eaa",
+    "scripts/parcel_dialogue_data.py": "bd56edd2241e0b01b8dfb2f4de93ada71eba700714f5b01acbb7d1071e91dc60",
+    "scripts/parcel_dialogue_score.py": "0055d8dc830bd6b48b4715c3a261c5cdeb4837f5581f162e52c5e99ac0740222",
+    "scripts/parcel_dialogue_reproduce.py": "262fb673a459ea51f8fd1f3c9b36b19e257d998fe0d784b0ce1af2c763b31838",
+    "scripts/parcel16_batch_score.py": "f3901c8a755cb214f7d94dc1f04d8affd5b81f5ddfabb91f52b902be44f5b2a2",
+    "scripts/parcel16_model.py": "699189633018b4c13d1ae3048aa30a1068d76fa3a4811141c29e19da37439180",
+    "scripts/parcel16_batch_eval.py": "cdecd6eeda0d8112f5bfebeaa0141be6cfd446b16b0261eadf5981e5a5d90340",
+    "scripts/parcel16_score.py": "2c1bd8cb7cd8b5d483d6c3c2e6c6666d661afe78318567854e668025917f47ed",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/check-parcel-phase31-keys.py": "300e89b2cc7cf20d1ff03653cb10f76a65eb5f61d4e6f555392a9a10f151c670",
+    "docs/parcel-pre5-results.json": "2cac691f21a4d19f9569413a283e4fc96c715c8c821c0392debc83a2fe8376a0",
+    "docs/parcel-sft16/batch-grid.json": "0f4a0d1285dddb92faea4f0ff8d7e255f9eb4a0a5fab58ac2c0e87adb2f12786",
+    "docs/parcel-sft16/batch-lock.json": "61feb19c3853ac73f637eb1475ed967065adf1db225c399a0b4de6a9ec72be92"
+  },
+  "prompts": {
+    "regression": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c",
+    "application": "9d8ae23a0bc56bdd0e4a03f23275dffd01dc6473bbe0c729088eb3835c34044e",
+    "fresh": "dc21391dcf2e6eb5432bd369ea8b50bada86302fefa5a40b9bcf1099d0798309"
+  },
+  "keys": {
+    "regression": "290c721b6183cb596cba5ddea53596dfcdc57946adbc66973e8ddac03ceb2cda",
+    "application": "0b62bc14f912b07ad3ee1c41da580247e457f0f45afa9a787db704fa04177bd9",
+    "fresh": "120457ec7a0b7d32b30cf3dad3421dd7d221e2b34fd9480214d29110f0fe4992"
+  },
+  "references": "b66f552d49c8bb847753bbe2dde56a28fe9c1bf5e377de02711286df816662da",
+  "oracle": "Checked 70 mismatched 0",
+  "scenarios": 56,
+  "turns": 96,
+  "families": {
+    "supply-then-revise": 4,
+    "supply-detail": 4,
+    "reuse-limit": 4,
+    "partial-edit": 4,
+    "reshape": 4,
+    "add-constraint": 4,
+    "unsupported-edit": 4,
+    "restart": 4,
+    "ledger-contrast": 2,
+    "pricing-contrast": 2,
+    "delay-contrast": 2,
+    "carrier-contrast": 2,
+    "joint": 4,
+    "aggregate": 4,
+    "unlisted": 4,
+    "write": 4
+  }
+}

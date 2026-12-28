@@ -1,0 +1,766 @@
+{
+  "run": {
+    "lock": "ee4b73ccd4f1b70a3f78db99eff74a92d548c9b8c72aa116c262dc6019e2881d",
+    "seed": 109,
+    "initialization": "9c7d2e1b7ed640ee27865aa3eed772e32c9703f1081ef3cd6b8434ee1b868f89",
+    "adam": {
+      "learning_rate": 2e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "bias_correction": true
+    },
+    "parity": {
+      "relation/bounds-mass-floor/1/follow": {
+        "16": 4.76837158203125e-07
+      },
+      "relation/bounds-bulky-charges/2/follow": {
+        "16": 4.76837158203125e-07
+      }
+    },
+    "training": "cc86a4c9732cba4ab4f288d972cca70de326ab13cf3f2ae6ab690e0f71998487"
+  },
+  "trace": {
+    "steps": [
+      [
+        {
+          "id": "relation/single/clarifications-lane/2/follow",
+          "loss": 5.2372307777404785,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-reprice/2/contrast",
+          "loss": 7.555734157562256,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-buyer/1/follow",
+          "loss": 4.586005210876465,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-lane/2/contrast",
+          "loss": 7.001255989074707,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-sender/4/follow",
+          "loss": 4.399876594543457,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-bundle/2/contrast",
+          "loss": 4.8268303871154785,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-reprice/1/follow",
+          "loss": 3.4979183673858643,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-volume-ceiling/1/contrast",
+          "loss": 4.072073936462402,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-services/2/follow",
+          "loss": 3.1295793056488037,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-shipper-window/3/contrast",
+          "loss": 3.401644229888916,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-two-limits/3/follow",
+          "loss": 2.5380544662475586,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-buyer-scope/1/contrast",
+          "loss": 2.789616346359253,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-deadline/1/follow",
+          "loss": 1.8413140773773193,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-reach/2/contrast",
+          "loss": 2.108851909637451,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-volume-charge/4/follow",
+          "loss": 1.4441758394241333,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-slow-delivery/1/contrast",
+          "loss": 3.810267925262451,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-slow-delivery/2/follow",
+          "loss": 1.0603594779968262,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-dock/2/contrast",
+          "loss": 3.1419503688812256,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-bundle/1/follow",
+          "loss": 1.2259739637374878,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-dock/2/contrast",
+          "loss": 0.918648898601532,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-dispatch-period/3/follow",
+          "loss": 0.710041880607605,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-seller-mix/4/contrast",
+          "loss": 0.5832476019859314,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-buyer/3/follow",
+          "loss": 0.5521175265312195,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-scale/4/contrast",
+          "loss": 0.5417436957359314,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-scale/4/follow",
+          "loss": 0.35303744673728943,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-volume-floor/2/contrast",
+          "loss": 0.5326887369155884,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-journey-window/3/follow",
+          "loss": 0.23579353094100952,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-volume-charge/4/contrast",
+          "loss": 0.240221306681633,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-mass-floor/1/follow",
+          "loss": 0.14873313903808594,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-intake/3/contrast",
+          "loss": 0.1676635891199112,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-courier-count/1/follow",
+          "loss": 0.12893705070018768,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-mass-freight/4/contrast",
+          "loss": 0.1102600172162056,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-city-cost/1/follow",
+          "loss": 0.08086450397968292,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-inbound-period/1/contrast",
+          "loss": 0.0667550265789032,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-volume-floor/2/follow",
+          "loss": 0.08763232082128525,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-fast-arrival/1/contrast",
+          "loss": 0.1717790961265564,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-courier-count/1/follow",
+          "loss": 0.034230779856443405,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-reprice/1/contrast",
+          "loss": 0.0518711656332016,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-mass-ceiling/1/follow",
+          "loss": 0.06592287868261337,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-lane/4/contrast",
+          "loss": 0.0367845818400383,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-inbound-period/1/follow",
+          "loss": 0.024197716265916824,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-services/2/contrast",
+          "loss": 0.02676391787827015,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-transit-cost/1/follow",
+          "loss": 0.017492294311523438,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-parcel-profile/3/contrast",
+          "loss": 0.02780369482934475,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-destination/2/follow",
+          "loss": 0.1491282433271408,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-exact-weight/2/contrast",
+          "loss": 0.0194680355489254,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-shipper-window/3/follow",
+          "loss": 0.12920966744422913,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-mass-floor/1/contrast",
+          "loss": 1.6101772785186768,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-slow-delivery/1/follow",
+          "loss": 0.01778016798198223,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-destination/2/contrast",
+          "loss": 1.4798235893249512,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-customer-count/1/follow",
+          "loss": 0.142364501953125,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-sender/4/contrast",
+          "loss": 1.2541940212249756,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-mass-floor/1/follow",
+          "loss": 0.01207624189555645,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-destination/1/contrast",
+          "loss": 0.0252794548869133,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-bulky-charges/1/follow",
+          "loss": 0.009845188818871975,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-deadline/1/contrast",
+          "loss": 0.02630833350121975,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-dock/2/follow",
+          "loss": 0.008494785986840725,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-journey-window/3/contrast",
+          "loss": 0.02320862002670765,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-volume-ceiling/1/follow",
+          "loss": 0.007799966260790825,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-buyer/3/contrast",
+          "loss": 0.6442130208015442,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-inbound-period/4/follow",
+          "loss": 0.09258570522069931,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-volume-floor/1/contrast",
+          "loss": 0.256626695394516,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-fast-arrival/3/follow",
+          "loss": 0.009017808362841606,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-buyer/1/contrast",
+          "loss": 0.1118534654378891,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-origin/2/follow",
+          "loss": 0.05659594014286995,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-dispatch-period/3/contrast",
+          "loss": 0.0751800537109375,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-buyer-scope/1/follow",
+          "loss": 0.07890115678310394,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-city-cost/1/contrast",
+          "loss": 0.9870758652687073,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-reach/2/follow",
+          "loss": 0.014926502481102943,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-bundle/1/contrast",
+          "loss": 0.0340183824300766,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-route/1/follow",
+          "loss": 0.0948486402630806,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-customer-count/1/contrast",
+          "loss": 1.2083544731140137,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-valuation/3/follow",
+          "loss": 0.027347156777977943,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-balance/3/contrast",
+          "loss": 0.3943372666835785,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-sender/1/follow",
+          "loss": 0.015144893899559975,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-transit-cost/1/contrast",
+          "loss": 0.1494968980550766,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-volume-reach/4/follow",
+          "loss": 0.02280249074101448,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-volume-reach/4/contrast",
+          "loss": 0.0956747904419899,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-bulky-charges/2/follow",
+          "loss": 0.0058105336502194405,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-valuation/3/contrast",
+          "loss": 0.1309182345867157,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-mass-freight/4/follow",
+          "loss": 0.11771474778652191,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-volume/2/contrast",
+          "loss": 0.0933358371257782,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-destination/1/follow",
+          "loss": 0.007028988562524319,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-bulky-charges/1/contrast",
+          "loss": 0.5674068331718445,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-balance/3/follow",
+          "loss": 0.012139457277953625,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-sender/1/contrast",
+          "loss": 0.016754150390625,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-intake/3/follow",
+          "loss": 0.013162068091332912,
+          "tokens": 7
+        },
+        {
+          "id": "relation/clarifications-courier-count/1/contrast",
+          "loss": 0.1408168375492096,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-volume/2/follow",
+          "loss": 0.0071400236338377,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-mass-floor/1/contrast",
+          "loss": 0.02447618916630745,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-volume-floor/1/follow",
+          "loss": 0.006496293470263481,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-origin/2/contrast",
+          "loss": 0.010323661379516125,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-lane/2/follow",
+          "loss": 0.024911608546972275,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-mass-ceiling/1/contrast",
+          "loss": 0.006211417261511087,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-seller-mix/4/follow",
+          "loss": 0.005603381898254156,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-inbound-period/4/contrast",
+          "loss": 0.643402099609375,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/clarifications-bundle/2/follow",
+          "loss": 0.021056177094578743,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-route/1/contrast",
+          "loss": 0.00984736904501915,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-reprice/2/follow",
+          "loss": 0.021492550149559975,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-lane/2/contrast",
+          "loss": 0.0064675468020141125,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/bounds-fast-arrival/1/follow",
+          "loss": 0.024889810010790825,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-slow-delivery/2/contrast",
+          "loss": 0.0604335255920887,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-exact-weight/2/follow",
+          "loss": 0.0037738257087767124,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/clarifications-courier-count/1/contrast",
+          "loss": 0.00885663740336895,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/clarifications-dock/2/follow",
+          "loss": 0.02417360059916973,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-fast-arrival/3/contrast",
+          "loss": 0.3292977511882782,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-lane/4/follow",
+          "loss": 0.09848309308290482,
+          "tokens": 7
+        },
+        {
+          "id": "relation/bounds-bulky-charges/2/contrast",
+          "loss": 0.005198342725634575,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/followups-payer/4/follow",
+          "loss": 0.005265099927783012,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/followups-payer/4/contrast",
+          "loss": 0.005879538599401712,
+          "tokens": 7
+        }
+      ],
+      [
+        {
+          "id": "relation/single/bounds-parcel-profile/3/follow",
+          "loss": 0.2874578833580017,
+          "tokens": 7
+        },
+        {
+          "id": "relation/single/bounds-two-limits/3/contrast",
+          "loss": 0.004353114869445562,
+          "tokens": 7
+        }
+      ]
+    ],
+    "update_norms": [
+      0.02172188088297844,
+      0.026677977293729782,
+      0.027116697281599045,
+      0.027621276676654816,
+      0.028132501989603043,
+      0.028540030121803284,
+      0.02856195531785488,
+      0.028275826945900917,
+      0.027944382280111313,
+      0.027178891003131866,
+      0.026113716885447502,
+      0.02517022378742695,
+      0.024022115394473076,
+      0.02292712591588497,
+      0.02163640782237053,
+      0.020339107140898705,
+      0.018933044746518135,
+      0.01759028434753418,
+      0.01624634861946106,
+      0.014974935911595821,
+      0.013776022009551525,
+      0.012658419087529182,
+      0.01177496649324894,
+      0.011646498925983906,
+      0.01169033907353878,
+      0.012856175191700459,
+      0.011665808036923409,
+      0.010536734946072102,
+      0.00955106783658266,
+      0.011537848971784115,
+      0.012485474348068237,
+      0.010160374455153942,
+      0.008007830008864403,
+      0.00606147013604641,
+      0.005571567919105291,
+      0.007147448603063822,
+      0.008556215092539787,
+      0.00921033788472414,
+      0.009413857944309711,
+      0.009580007754266262,
+      0.009364031255245209,
+      0.0073192245326936245,
+      0.006767652928829193,
+      0.005730804055929184,
+      0.005366949830204248,
+      0.00493299076333642,
+      0.0044912961311638355,
+      0.004778041038662195,
+      0.004275453742593527,
+      0.0038007465191185474,
+      0.003606137353926897,
+      0.003304022829979658,
+      0.003349020378664136,
+      0.0028707263991236687,
+      0.0026028119027614594,
+      0.0033261829521507025
+    ],
+    "elapsed": 83.70622620799986,
+    "peak_bytes": 5974586728,
+    "parameters": 2752512,
+    "adapter": "1a4fc7fe0268b29e564157d06ab1491010680df7eb216d9b00ebe50e2903ec80",
+    "config": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee"
+  },
+  "relation": "1a4fc7fe0268b29e564157d06ab1491010680df7eb216d9b00ebe50e2903ec80",
+  "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a"
+}

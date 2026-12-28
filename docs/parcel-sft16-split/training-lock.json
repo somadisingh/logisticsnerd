@@ -1,0 +1,274 @@
+{
+  "seed": 109,
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "original": ".local-planning/local-ai/parcel-sft16-dialogue/both/109",
+  "coverage": {
+    "adapter_config.json": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee",
+    "adapters.safetensors": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+    "trace.json": "bc9eca00b339d8a1e5d02277beb03d420132ebeff2fd5955b3f8d98aaa08f689",
+    "run.json": "a2f3244d9295e9dd9a0f411c9ff9502d2c9a9e6d0b833db402cede8e41b26eef",
+    "validation.json": "3f73895b9efa6a77116d77712ee83fc316150f9cb85200a0501f31fa9f5171ee"
+  },
+  "counts": {
+    "passed": 526,
+    "withheld": 84,
+    "incorrect": 58,
+    "clarification quality": 1,
+    "control": 1
+  },
+  "training": "cc86a4c9732cba4ab4f288d972cca70de326ab13cf3f2ae6ab690e0f71998487",
+  "classes": {
+    "continuation": 56,
+    "ambiguous": 14,
+    "independent": 42
+  },
+  "groups": [
+    [
+      "relation/single/clarifications-lane/2/follow",
+      "relation/single/clarifications-reprice/2/contrast"
+    ],
+    [
+      "relation/clarifications-buyer/1/follow",
+      "relation/clarifications-lane/2/contrast"
+    ],
+    [
+      "relation/single/clarifications-sender/4/follow",
+      "relation/clarifications-bundle/2/contrast"
+    ],
+    [
+      "relation/clarifications-reprice/1/follow",
+      "relation/single/bounds-volume-ceiling/1/contrast"
+    ],
+    [
+      "relation/single/followups-services/2/follow",
+      "relation/single/clarifications-shipper-window/3/contrast"
+    ],
+    [
+      "relation/single/bounds-two-limits/3/follow",
+      "relation/single/clarifications-buyer-scope/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-deadline/1/follow",
+      "relation/single/followups-reach/2/contrast"
+    ],
+    [
+      "relation/single/bounds-volume-charge/4/follow",
+      "relation/bounds-slow-delivery/1/contrast"
+    ],
+    [
+      "relation/single/bounds-slow-delivery/2/follow",
+      "relation/single/clarifications-dock/2/contrast"
+    ],
+    [
+      "relation/single/clarifications-bundle/1/follow",
+      "relation/clarifications-dock/2/contrast"
+    ],
+    [
+      "relation/single/bounds-dispatch-period/3/follow",
+      "relation/single/bounds-seller-mix/4/contrast"
+    ],
+    [
+      "relation/single/clarifications-buyer/3/follow",
+      "relation/single/clarifications-scale/4/contrast"
+    ],
+    [
+      "relation/single/clarifications-scale/4/follow",
+      "relation/bounds-volume-floor/2/contrast"
+    ],
+    [
+      "relation/single/bounds-journey-window/3/follow",
+      "relation/single/bounds-volume-charge/4/contrast"
+    ],
+    [
+      "relation/single/bounds-mass-floor/1/follow",
+      "relation/single/followups-intake/3/contrast"
+    ],
+    [
+      "relation/clarifications-courier-count/1/follow",
+      "relation/single/bounds-mass-freight/4/contrast"
+    ],
+    [
+      "relation/single/clarifications-city-cost/1/follow",
+      "relation/bounds-inbound-period/1/contrast"
+    ],
+    [
+      "relation/bounds-volume-floor/2/follow",
+      "relation/bounds-fast-arrival/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-courier-count/1/follow",
+      "relation/clarifications-reprice/1/contrast"
+    ],
+    [
+      "relation/single/bounds-mass-ceiling/1/follow",
+      "relation/single/followups-lane/4/contrast"
+    ],
+    [
+      "relation/bounds-inbound-period/1/follow",
+      "relation/single/followups-services/2/contrast"
+    ],
+    [
+      "relation/single/bounds-transit-cost/1/follow",
+      "relation/single/bounds-parcel-profile/3/contrast"
+    ],
+    [
+      "relation/single/clarifications-destination/2/follow",
+      "relation/single/bounds-exact-weight/2/contrast"
+    ],
+    [
+      "relation/single/clarifications-shipper-window/3/follow",
+      "relation/bounds-mass-floor/1/contrast"
+    ],
+    [
+      "relation/bounds-slow-delivery/1/follow",
+      "relation/single/clarifications-destination/2/contrast"
+    ],
+    [
+      "relation/single/clarifications-customer-count/1/follow",
+      "relation/single/clarifications-sender/4/contrast"
+    ],
+    [
+      "relation/bounds-mass-floor/1/follow",
+      "relation/clarifications-destination/1/contrast"
+    ],
+    [
+      "relation/single/bounds-bulky-charges/1/follow",
+      "relation/single/clarifications-deadline/1/contrast"
+    ],
+    [
+      "relation/clarifications-dock/2/follow",
+      "relation/single/bounds-journey-window/3/contrast"
+    ],
+    [
+      "relation/single/bounds-volume-ceiling/1/follow",
+      "relation/single/clarifications-buyer/3/contrast"
+    ],
+    [
+      "relation/single/bounds-inbound-period/4/follow",
+      "relation/single/bounds-volume-floor/1/contrast"
+    ],
+    [
+      "relation/single/bounds-fast-arrival/3/follow",
+      "relation/clarifications-buyer/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-origin/2/follow",
+      "relation/single/bounds-dispatch-period/3/contrast"
+    ],
+    [
+      "relation/single/clarifications-buyer-scope/1/follow",
+      "relation/single/clarifications-city-cost/1/contrast"
+    ],
+    [
+      "relation/single/followups-reach/2/follow",
+      "relation/single/clarifications-bundle/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-route/1/follow",
+      "relation/single/clarifications-customer-count/1/contrast"
+    ],
+    [
+      "relation/single/followups-valuation/3/follow",
+      "relation/single/clarifications-balance/3/contrast"
+    ],
+    [
+      "relation/clarifications-sender/1/follow",
+      "relation/single/bounds-transit-cost/1/contrast"
+    ],
+    [
+      "relation/single/bounds-volume-reach/4/follow",
+      "relation/single/bounds-volume-reach/4/contrast"
+    ],
+    [
+      "relation/bounds-bulky-charges/2/follow",
+      "relation/single/followups-valuation/3/contrast"
+    ],
+    [
+      "relation/single/bounds-mass-freight/4/follow",
+      "relation/single/clarifications-volume/2/contrast"
+    ],
+    [
+      "relation/clarifications-destination/1/follow",
+      "relation/single/bounds-bulky-charges/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-balance/3/follow",
+      "relation/clarifications-sender/1/contrast"
+    ],
+    [
+      "relation/single/followups-intake/3/follow",
+      "relation/clarifications-courier-count/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-volume/2/follow",
+      "relation/single/bounds-mass-floor/1/contrast"
+    ],
+    [
+      "relation/single/bounds-volume-floor/1/follow",
+      "relation/single/clarifications-origin/2/contrast"
+    ],
+    [
+      "relation/clarifications-lane/2/follow",
+      "relation/single/bounds-mass-ceiling/1/contrast"
+    ],
+    [
+      "relation/single/bounds-seller-mix/4/follow",
+      "relation/single/bounds-inbound-period/4/contrast"
+    ],
+    [
+      "relation/clarifications-bundle/2/follow",
+      "relation/single/clarifications-route/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-reprice/2/follow",
+      "relation/single/clarifications-lane/2/contrast"
+    ],
+    [
+      "relation/bounds-fast-arrival/1/follow",
+      "relation/single/bounds-slow-delivery/2/contrast"
+    ],
+    [
+      "relation/single/bounds-exact-weight/2/follow",
+      "relation/single/clarifications-courier-count/1/contrast"
+    ],
+    [
+      "relation/single/clarifications-dock/2/follow",
+      "relation/single/bounds-fast-arrival/3/contrast"
+    ],
+    [
+      "relation/single/followups-lane/4/follow",
+      "relation/bounds-bulky-charges/2/contrast"
+    ],
+    [
+      "relation/single/followups-payer/4/follow",
+      "relation/single/followups-payer/4/contrast"
+    ],
+    [
+      "relation/single/bounds-parcel-profile/3/follow",
+      "relation/single/bounds-two-limits/3/contrast"
+    ]
+  ],
+  "initialization": "9c7d2e1b7ed640ee27865aa3eed772e32c9703f1081ef3cd6b8434ee1b868f89",
+  "adam": {
+    "learning_rate": 2e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "bias_correction": true
+  },
+  "optimizer_source": "a649eeb65133d1a21eec61ab83529badd0ec50938ee6476b1e59f7ee36def1f2",
+  "sources": {
+    "scripts/parcel5_split_train.py": "f8b05de46bb1ebcd82f3141017fcf61f4a733828873fad1fcdc3e1c6bc4ef8ce",
+    "docs/parcel-sft16-split/protocol.md": "7193c378b31d7e0fc6fbd04001efec5d66d4fb0a775677ee2a1c3acd483feb0c",
+    "docs/parcel-sft16-context/training-lock.json": "b8648f9af8bad682448c4d2626657e9be48340030c1865ad793201b3d26e5e64",
+    "docs/parcel-sft16-context/grid.json": "dd235b5eefd730b56ccfa50d74377e8a08cfe4f0a35cf4c1a921773e16174774",
+    "docs/parcel-sft16-context/evaluation-lock.json": "d44adb37424a07d4bd79c5a4bb9846272157ff620931d2c6de870e1308a18859",
+    "docs/parcel-sft16-context/regression.json": "22552fd80d29e5af8fcf4d92063de48649528715f5a8aaa4f134efcbd6ecc657",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/parcel_sft_grid.py": "81d3388770913935eb1511a2fae626173eaab4db9e0f4b446869fc720bb21978",
+    "scripts/ministral_phase6_sweep.py": "5b8e5506ff79fce824ba3353ca9999b3ded02a5b57f1ec3dd3b7256b46cf14cf",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c"
+  }
+}

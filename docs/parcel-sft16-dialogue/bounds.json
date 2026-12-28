@@ -1,0 +1,614 @@
+{
+  "bounds-mass-floor": [
+    {
+      "context": "For parcels over 800 g, how many did each courier deliver this month?",
+      "prior": {"measure":"count_deliveries","group_by":"carrier","rank":"none","calendar":"this month","status":"all","matching":"include","bindings":{"800 g":"weight_greater_than"}},
+      "question": "typo on my end, 850 g",
+      "inspect": "850 g",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"850 g":"weight_greater_than"}}
+    },
+    {
+      "context": "For parcels over 800 g, how many did each courier deliver this month?",
+      "prior": {"measure":"count_deliveries","group_by":"carrier","rank":"none","calendar":"this month","status":"all","matching":"include","bindings":{"800 g":"weight_greater_than"}},
+      "question": "Make that 1 kg and just count on-time deliveries signed for.",
+      "inspect": "signed for.",
+      "target": {"coverage":"missing data","status":"on_time","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For parcels over 800 g, how many did each courier deliver this month?",
+      "prior": {"measure":"count_deliveries","group_by":"carrier","rank":"none","calendar":"this month","status":"all","matching":"include","bindings":{"800 g":"weight_greater_than"}},
+      "question": "Include the cutoff too. At least 1.25 kg, late only.",
+      "inspect": "At least 1.25 kg,",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"late","matching":"include","bindings":{"1.25 kg":"weight_at_least"}}
+    },
+    {
+      "context": "For parcels over 800 g, how many did each courier deliver this month?",
+      "prior": {"measure":"count_deliveries","group_by":"carrier","rank":"none","calendar":"this month","status":"all","matching":"include","bindings":{"800 g":"weight_greater_than"}},
+      "question": "Use 950 g for customer Boa Rua. Which carrier delivered the fewest?",
+      "inspect": "customer Boa Rua.",
+      "target": {"coverage":"unknown name","status":"all","rank":"lowest"},
+      "selection": null
+    }
+  ],
+  "bounds-mass-ceiling": [
+    {
+      "context": "I need mean box volume for deliveries of 1.5 kg or less, by buyer.",
+      "prior": {"measure":"avg_volume","group_by":"customer","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1.5 kg":"weight_at_most"}},
+      "question": "only padded mailers and lower that to 900 g. Which buyer had the biggest mean volume?",
+      "inspect": "only padded mailers",
+      "target": {"coverage":"missing data","status":"all","rank":"highest"},
+      "selection": null
+    },
+    {
+      "context": "I need mean box volume for deliveries of 1.5 kg or less, by buyer.",
+      "prior": {"measure":"avg_volume","group_by":"customer","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1.5 kg":"weight_at_most"}},
+      "question": "Can I see that for late parcels carried by Velo Azul instead?",
+      "inspect": "by Velo Azul",
+      "target": {"coverage":"unknown name","status":"late","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "I need mean box volume for deliveries of 1.5 kg or less, by buyer.",
+      "prior": {"measure":"avg_volume","group_by":"customer","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1.5 kg":"weight_at_most"}},
+      "question": "Keep it inclusive but take the ceiling down to 750 g.",
+      "inspect": "ceiling down to",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"750 g":"weight_at_most"}}
+    },
+    {
+      "context": "I need mean box volume for deliveries of 1.5 kg or less, by buyer.",
+      "prior": {"measure":"avg_volume","group_by":"customer","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1.5 kg":"weight_at_most"}},
+      "question": "Under 1 kg this time, just the buyer with the biggest average.",
+      "inspect": "biggest average.",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_less_than"}}
+    }
+  ],
+  "bounds-exact-weight": [
+    {
+      "context": "How many shipments to Rio de Janeiro weighed exactly 1 kg last month?",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","calendar":"last month","status":"all","matching":"include","bindings":{"Rio de Janeiro":"city","1 kg":"weight_equal"}},
+      "question": "Correction, 750 g in Sao Paulo.",
+      "inspect": "750 g",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"750 g":"weight_equal","Sao Paulo":"city"}}
+    },
+    {
+      "context": "How many shipments to Rio de Janeiro weighed exactly 1 kg last month?",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","calendar":"last month","status":"all","matching":"include","bindings":{"Rio de Janeiro":"city","1 kg":"weight_equal"}},
+      "question": "Switch the destination to Fortaleza and use 500 g.",
+      "inspect": "to Fortaleza",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "How many shipments to Rio de Janeiro weighed exactly 1 kg last month?",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","calendar":"last month","status":"all","matching":"include","bindings":{"Rio de Janeiro":"city","1 kg":"weight_equal"}},
+      "question": "Same month, but make it under 2 kg and separate the senders.",
+      "inspect": "under 2 kg",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_less_than"}}
+    },
+    {
+      "context": "How many shipments to Rio de Janeiro weighed exactly 1 kg last month?",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","calendar":"last month","status":"all","matching":"include","bindings":{"Rio de Janeiro":"city","1 kg":"weight_equal"}},
+      "question": "Instead try 2.5 kg, just the ones sent in wooden crates.",
+      "inspect": "in wooden crates.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    }
+  ],
+  "bounds-mass-freight": [
+    {
+      "context": "Break down total freight by warehouse for delivered parcels weighing less than 950 g.",
+      "prior": {"measure":"sum_freight","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"950 g":"weight_less_than"}},
+      "question": "new cutoff 700 g, residential addresses only",
+      "inspect": "residential addresses only",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Break down total freight by warehouse for delivered parcels weighing less than 950 g.",
+      "prior": {"measure":"sum_freight","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"950 g":"weight_less_than"}},
+      "question": "pls use 650 g and show just the warehouse with the lowest total",
+      "inspect": "650 g",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","calendar":"default","status":"all","matching":"include","bindings":{"650 g":"weight_less_than"}}
+    },
+    {
+      "context": "Break down total freight by warehouse for delivered parcels weighing less than 950 g.",
+      "prior": {"measure":"sum_freight","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"950 g":"weight_less_than"}},
+      "question": "Go as high as 1 kg inclusive, from shipper Nuvem Ferragens.",
+      "inspect": "shipper Nuvem Ferragens.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Break down total freight by warehouse for delivered parcels weighing less than 950 g.",
+      "prior": {"measure":"sum_freight","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"950 g":"weight_less_than"}},
+      "question": "Forget the weight cap. Compare only the late deliveries.",
+      "inspect": "Forget the weight cap.",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"late","discard":["weight"]}
+    }
+  ],
+  "bounds-volume-floor": [
+    {
+      "context": "For shipments above 4 L, show median weight for each destination city.",
+      "prior": {"measure":"median_weight","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"4 l":"volume_greater_than"}},
+      "question": "Try 0.006 m³ and skip deliveries with a damage claim.",
+      "inspect": "damage claim.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For shipments above 4 L, show median weight for each destination city.",
+      "prior": {"measure":"median_weight","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"4 l":"volume_greater_than"}},
+      "question": "use 4500 cm3 instead pls",
+      "inspect": "4500 cm3",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"4500 cm3":"volume_greater_than"}}
+    },
+    {
+      "context": "For shipments above 4 L, show median weight for each destination city.",
+      "prior": {"measure":"median_weight","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"4 l":"volume_greater_than"}},
+      "question": "And for the shipper Barro & Filhos, which city has the highest median?",
+      "inspect": "Barro & Filhos,",
+      "target": {"coverage":"unknown name","status":"all","rank":"highest"},
+      "selection": null
+    },
+    {
+      "context": "For shipments above 4 L, show median weight for each destination city.",
+      "prior": {"measure":"median_weight","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"4 l":"volume_greater_than"}},
+      "question": "Above 8 L and no heavier than 2 kg. Keep the city split.",
+      "inspect": "no heavier than",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"8 l":"volume_greater_than","2 kg":"weight_at_most"}}
+    }
+  ],
+  "bounds-volume-ceiling": [
+    {
+      "context": "Of deliveries at or below 16 litres last week, which customer received the most?",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"highest","calendar":"last week","status":"all","matching":"include","bindings":{"16 litres":"volume_at_most"}},
+      "question": "Redo that for Recife with a 12 L cap.",
+      "inspect": "for Recife",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Of deliveries at or below 16 litres last week, which customer received the most?",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"highest","calendar":"last week","status":"all","matching":"include","bindings":{"16 litres":"volume_at_most"}},
+      "question": "Sorry the limit should be 14 L, and I meant the fewest.",
+      "inspect": "the fewest.",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","calendar":"default","status":"all","matching":"include","bindings":{"14 l":"volume_at_most"}}
+    },
+    {
+      "context": "Of deliveries at or below 16 litres last week, which customer received the most?",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"highest","calendar":"last week","status":"all","matching":"include","bindings":{"16 litres":"volume_at_most"}},
+      "question": "For 9 litres, count only late arrivals with a doorstep photo.",
+      "inspect": "a doorstep photo.",
+      "target": {"coverage":"missing data","status":"late","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Of deliveries at or below 16 litres last week, which customer received the most?",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"highest","calendar":"last week","status":"all","matching":"include","bindings":{"16 litres":"volume_at_most"}},
+      "question": "Lift that to 20 L. Can I see all the customer counts?",
+      "inspect": "all the customer counts?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"20 l":"volume_at_most"},"discard":["rank"]}
+    }
+  ],
+  "bounds-volume-charge": [
+    {
+      "context": "What was the average shipping charge for boxes under 7 L delivered by Luna Freight?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"7 l":"volume_less_than","Luna Freight":"carrier"}},
+      "question": "6.5 litres is what I meant, on time only",
+      "inspect": "6.5 litres",
+      "target": {"coverage":"available","status":"on_time","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"on_time","matching":"include","bindings":{"6.5 litres":"volume_less_than"}}
+    },
+    {
+      "context": "What was the average shipping charge for boxes under 7 L delivered by Luna Freight?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"7 l":"volume_less_than","Luna Freight":"carrier"}},
+      "question": "6 L but only if the carrier listed a fuel surcharge.",
+      "inspect": "a fuel surcharge.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "What was the average shipping charge for boxes under 7 L delivered by Luna Freight?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"7 l":"volume_less_than","Luna Freight":"carrier"}},
+      "question": "Use Swift Parcel and up the volume cutoff to 8500 cm³.",
+      "inspect": "up the volume cutoff",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"Swift Parcel":"carrier","8500 cm³":"volume_less_than"}}
+    },
+    {
+      "context": "What was the average shipping charge for boxes under 7 L delivered by Luna Freight?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"7 l":"volume_less_than","Luna Freight":"carrier"}},
+      "question": "Actually use 10 L or more. Same courier.",
+      "inspect": "10 L or more.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"10 l":"volume_at_least"}}
+    }
+  ],
+  "bounds-volume-reach": [
+    {
+      "context": "Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?",
+      "prior": {"measure":"distinct_city","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"9 l":"volume_at_least","20 days":"lookback"}},
+      "question": "Tighten to over 15 L, and give me the shipper serving the most cities.",
+      "inspect": "the most cities.",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"15 l":"volume_greater_than"}}
+    },
+    {
+      "context": "Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?",
+      "prior": {"measure":"distinct_city","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"9 l":"volume_at_least","20 days":"lookback"}},
+      "question": "that was meant to be 900 cm3",
+      "inspect": "900 cm3",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"900 cm3":"volume_at_least"}}
+    },
+    {
+      "context": "Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?",
+      "prior": {"measure":"distinct_city","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"9 l":"volume_at_least","20 days":"lookback"}},
+      "question": "Go back 60 days and count locker deliveries only. Which shipper reached the fewest cities?",
+      "inspect": "locker deliveries only.",
+      "target": {"coverage":"missing data","status":"all","rank":"lowest"},
+      "selection": null
+    },
+    {
+      "context": "Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?",
+      "prior": {"measure":"distinct_city","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"9 l":"volume_at_least","20 days":"lookback"}},
+      "question": "10 litres for the past 4 weeks please.",
+      "inspect": "past 4 weeks",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"10 litres":"volume_at_least","4 weeks":"lookback"}}
+    }
+  ],
+  "bounds-slow-delivery": [
+    {
+      "context": "Show the number of shipments per customer that spent over 90 hours in transit.",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"none","calendar":"default","status":"all","bindings":{"90 hours":"transit_greater_than"}},
+      "question": "Move the trip threshold to 5 days, only late parcels please.",
+      "inspect": "trip threshold to",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"late","bindings":{"5 days":"transit_greater_than"}}
+    },
+    {
+      "context": "Show the number of shipments per customer that spent over 90 hours in transit.",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"none","calendar":"default","status":"all","bindings":{"90 hours":"transit_greater_than"}},
+      "question": "Could we do 84 hours and combine all customers?",
+      "inspect": "combine all customers?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"84 hours":"transit_greater_than"},"discard":["group"]}
+    },
+    {
+      "context": "Show the number of shipments per customer that spent over 90 hours in transit.",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"none","calendar":"default","status":"all","bindings":{"90 hours":"transit_greater_than"}},
+      "question": "I need 120 hours, just those that had a second delivery attempt.",
+      "inspect": "a second delivery attempt.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Show the number of shipments per customer that spent over 90 hours in transit.",
+      "prior": {"measure":"count_deliveries","group_by":"customer","rank":"none","calendar":"default","status":"all","bindings":{"90 hours":"transit_greater_than"}},
+      "question": "Keep the original journey limit. Dates should cover the past 18 days.",
+      "inspect": "past 18 days.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"18 days":"lookback"}}
+    }
+  ],
+  "bounds-fast-arrival": [
+    {
+      "context": "For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.",
+      "prior": {"measure":"sum_weight","group_by":"carrier","rank":"none","calendar":"default","status":"all","bindings":{"4 days":"transit_at_most","SP01":"warehouse"}},
+      "question": "From IB01 actually. Same limit.",
+      "inspect": "From IB01",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"IB01":"warehouse"}}
+    },
+    {
+      "context": "For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.",
+      "prior": {"measure":"sum_weight","group_by":"carrier","rank":"none","calendar":"default","status":"all","bindings":{"4 days":"transit_at_most","SP01":"warehouse"}},
+      "question": "Shorten to 48 hours but exclude trips with an address correction.",
+      "inspect": "an address correction.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.",
+      "prior": {"measure":"sum_weight","group_by":"carrier","rank":"none","calendar":"default","status":"all","bindings":{"4 days":"transit_at_most","SP01":"warehouse"}},
+      "question": "Make it strictly less than 72 hours and only parcels over 500 g.",
+      "inspect": "strictly less than",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"72 hours":"transit_less_than","500 g":"weight_greater_than"}}
+    },
+    {
+      "context": "For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.",
+      "prior": {"measure":"sum_weight","group_by":"carrier","rank":"none","calendar":"default","status":"all","bindings":{"4 days":"transit_at_most","SP01":"warehouse"}},
+      "question": "I meant 3 days on the road. My mistake.",
+      "inspect": "3 days",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"3 days":"transit_at_most"}}
+    }
+  ],
+  "bounds-transit-cost": [
+    {
+      "context": "Median freight per destination city for late deliveries taking at least 150 hours to arrive?",
+      "prior": {"measure":"median_freight","group_by":"city","rank":"none","calendar":"default","status":"late","bindings":{"150 hours":"transit_at_least"}},
+      "question": "Use 6 days in transit, just the ones insured against loss.",
+      "inspect": "insured against loss.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Median freight per destination city for late deliveries taking at least 150 hours to arrive?",
+      "prior": {"measure":"median_freight","group_by":"city","rank":"none","calendar":"default","status":"late","bindings":{"150 hours":"transit_at_least"}},
+      "question": "Raise the journey cutoff to 170 h and include all arrival statuses.",
+      "inspect": "all arrival statuses.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"170 h":"transit_at_least"},"discard":["status"]}
+    },
+    {
+      "context": "Median freight per destination city for late deliveries taking at least 150 hours to arrive?",
+      "prior": {"measure":"median_freight","group_by":"city","rank":"none","calendar":"default","status":"late","bindings":{"150 hours":"transit_at_least"}},
+      "question": "Which city had the cheapest median? Also switch to on-time arrivals.",
+      "inspect": "cheapest median?",
+      "target": {"coverage":"available","status":"on_time","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","calendar":"default","status":"on_time"}
+    },
+    {
+      "context": "Median freight per destination city for late deliveries taking at least 150 hours to arrive?",
+      "prior": {"measure":"median_freight","group_by":"city","rank":"none","calendar":"default","status":"late","bindings":{"150 hours":"transit_at_least"}},
+      "question": "change the travel time filter to trips shorter than 8 days",
+      "inspect": "shorter than 8 days",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"8 days":"transit_less_than"}}
+    }
+  ],
+  "bounds-journey-window": [
+    {
+      "context": "For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.",
+      "prior": {"measure":"count_deliveries","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"5 weeks":"lookback","8 days":"transit_less_than"}},
+      "question": "max 144 hours in transit, past 42 days",
+      "inspect": "max 144 hours",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"144 hours":"transit_at_most","42 days":"lookback"}}
+    },
+    {
+      "context": "For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.",
+      "prior": {"measure":"count_deliveries","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"5 weeks":"lookback","8 days":"transit_less_than"}},
+      "question": "Just last month, and limit it to trips rescheduled by the buyer.",
+      "inspect": "rescheduled by the buyer.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.",
+      "prior": {"measure":"count_deliveries","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"5 weeks":"lookback","8 days":"transit_less_than"}},
+      "question": "Oops I meant 7 days for the journey. Leave the reporting period as is.",
+      "inspect": "for the journey.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"7 days":"transit_less_than"}}
+    },
+    {
+      "context": "For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.",
+      "prior": {"measure":"count_deliveries","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"5 weeks":"lookback","8 days":"transit_less_than"}},
+      "question": "Keep the trip cutoff, do the preceding calendar month this time.",
+      "inspect": "preceding calendar month",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"last month","status":"all"}
+    }
+  ],
+  "bounds-parcel-profile": [
+    {
+      "context": "By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.",
+      "prior": {"measure":"count_deliveries","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_less_than","5 l":"volume_at_least"}},
+      "question": "wrong specs, 1.8 kg and 3500 cm³",
+      "inspect": "1.8 kg",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1.8 kg":"weight_less_than","3500 cm³":"volume_at_least"}}
+    },
+    {
+      "context": "By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.",
+      "prior": {"measure":"count_deliveries","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_less_than","5 l":"volume_at_least"}},
+      "question": "Skip the size minimum, keep the weight cap and show only on-time arrivals.",
+      "inspect": "Skip the size minimum,",
+      "target": {"coverage":"available","status":"on_time","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"on_time","discard":["volume"]}
+    },
+    {
+      "context": "By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.",
+      "prior": {"measure":"count_deliveries","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_less_than","5 l":"volume_at_least"}},
+      "question": "Use 1 kg, 4 L and the courier Asa Sul.",
+      "inspect": "courier Asa Sul.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.",
+      "prior": {"measure":"count_deliveries","group_by":"city","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_less_than","5 l":"volume_at_least"}},
+      "question": "Actually over 900 g and at most 7 litres, by sender.",
+      "inspect": "at most 7 litres,",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"900 g":"weight_greater_than","7 litres":"volume_at_most"}}
+    }
+  ],
+  "bounds-bulky-charges": [
+    {
+      "context": "Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"12 l":"volume_greater_than","4 kg":"weight_at_most"}},
+      "question": "Use 18 L and customer Rio Bazar.",
+      "inspect": "customer Rio Bazar.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"12 l":"volume_greater_than","4 kg":"weight_at_most"}},
+      "question": "Correction to both thresholds, 3000 g and 0.015 m3.",
+      "inspect": "both thresholds,",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"3000 g":"weight_at_most","0.015 m3":"volume_greater_than"}}
+    },
+    {
+      "context": "Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"12 l":"volume_greater_than","4 kg":"weight_at_most"}},
+      "question": "Change the weight to 2 kg and find the lowest freight total instead.",
+      "inspect": "lowest freight total",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","calendar":"default","status":"all","matching":"include","bindings":{"2 kg":"weight_at_most"}}
+    },
+    {
+      "context": "Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"highest","calendar":"default","status":"all","matching":"include","bindings":{"12 l":"volume_greater_than","4 kg":"weight_at_most"}},
+      "question": "Leave off both size restrictions, just take last month.",
+      "inspect": "both size restrictions,",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"last month","status":"all","discard":["weight","volume"]}
+    }
+  ],
+  "bounds-seller-mix": [
+    {
+      "context": "For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?",
+      "prior": {"measure":"distinct_customer","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"600 g":"weight_at_least","10 l":"volume_less_than"}},
+      "question": "Can you do that by warehouse for a 1 kg minimum?",
+      "inspect": "1 kg minimum?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_at_least"}}
+    },
+    {
+      "context": "For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?",
+      "prior": {"measure":"distinct_customer","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"600 g":"weight_at_least","10 l":"volume_less_than"}},
+      "question": "take the volume down to 6000 cm3 and narrow it to on-time deliveries in Campinas",
+      "inspect": "in Campinas",
+      "target": {"coverage":"unknown name","status":"on_time","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?",
+      "prior": {"measure":"distinct_customer","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"600 g":"weight_at_least","10 l":"volume_less_than"}},
+      "question": "Remove just the mass filter. Which sender reached the fewest buyers?",
+      "inspect": "the fewest buyers?",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","calendar":"default","status":"all","discard":["weight"]}
+    },
+    {
+      "context": "For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?",
+      "prior": {"measure":"distinct_customer","group_by":"shipper","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"600 g":"weight_at_least","10 l":"volume_less_than"}},
+      "question": "Those limits were backwards. Under 600 g, at least 10 L.",
+      "inspect": "Those limits were backwards.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"600 g":"weight_less_than","10 l":"volume_at_least"}}
+    }
+  ],
+  "bounds-two-limits": [
+    {
+      "context": "Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?",
+      "prior": {"measure":"avg_volume","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_greater_than","3 days":"transit_greater_than"}},
+      "question": "Can we see 2 kg and 80 hours, only the late arrivals?",
+      "inspect": "2 kg",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"late","matching":"include","bindings":{"2 kg":"weight_greater_than","80 hours":"transit_greater_than"}}
+    },
+    {
+      "context": "Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?",
+      "prior": {"measure":"avg_volume","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_greater_than","3 days":"transit_greater_than"}},
+      "question": "Call it 4 days in transit and use the latest 25 days of data.",
+      "inspect": "25 days of data.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"4 days":"transit_greater_than","25 days":"lookback"}}
+    },
+    {
+      "context": "Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?",
+      "prior": {"measure":"avg_volume","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_greater_than","3 days":"transit_greater_than"}},
+      "question": "Same mass, 96 hours transit, via Carta Rápida.",
+      "inspect": "via Carta Rápida.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?",
+      "prior": {"measure":"avg_volume","group_by":"warehouse","rank":"none","calendar":"default","status":"all","matching":"include","bindings":{"1 kg":"weight_greater_than","3 days":"transit_greater_than"}},
+      "question": "Remove the weight condition. Just the warehouse with the highest average.",
+      "inspect": "Remove the weight condition.",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","calendar":"default","status":"all","discard":["weight"]}
+    }
+  ],
+  "bounds-inbound-period": [
+    {
+      "context": "Please show units received by each warehouse over the last 9 weeks.",
+      "prior": {"measure":"count_receipts","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"9 weeks":"lookback"}},
+      "question": "Need a shorter view, past 11 days.",
+      "inspect": "past 11 days.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"11 days":"lookback"}}
+    },
+    {
+      "context": "Please show units received by each warehouse over the last 9 weeks.",
+      "prior": {"measure":"count_receipts","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"9 weeks":"lookback"}},
+      "question": "For warehouse Cedro instead, just yesterday.",
+      "inspect": "warehouse Cedro",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Please show units received by each warehouse over the last 9 weeks.",
+      "prior": {"measure":"count_receipts","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"9 weeks":"lookback"}},
+      "question": "Can you pool the sites and do last week only?",
+      "inspect": "pool the sites",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"last week","status":"all","discard":["group"]}
+    },
+    {
+      "context": "Please show units received by each warehouse over the last 9 weeks.",
+      "prior": {"measure":"count_receipts","group_by":"warehouse","rank":"none","calendar":"default","status":"all","bindings":{"9 weeks":"lookback"}},
+      "question": "Just give me the busiest warehouse by inbound units this month.",
+      "inspect": "busiest warehouse",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","calendar":"this month","status":"all"}
+    }
+  ],
+  "bounds-dispatch-period": [
+    {
+      "context": "Which warehouse dispatched the fewest units in the past 15 days?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"lowest","calendar":"default","status":"all","bindings":{"15 days":"lookback"}},
+      "question": "Scratch the ranking. Send all warehouse counts for the last 2 months.",
+      "inspect": "Scratch the ranking.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"default","status":"all","bindings":{"2 months":"lookback"},"discard":["rank"]}
+    },
+    {
+      "context": "Which warehouse dispatched the fewest units in the past 15 days?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"lowest","calendar":"default","status":"all","bindings":{"15 days":"lookback"}},
+      "question": "Most units, sorry. Keep those dates.",
+      "inspect": "Most units,",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","calendar":"default","status":"all"}
+    },
+    {
+      "context": "Which warehouse dispatched the fewest units in the past 15 days?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"lowest","calendar":"default","status":"all","bindings":{"15 days":"lookback"}},
+      "question": "Try the last calendar month and keep the ranking as is.",
+      "inspect": "last calendar month",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","calendar":"last month","status":"all"}
+    },
+    {
+      "context": "Which warehouse dispatched the fewest units in the past 15 days?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"lowest","calendar":"default","status":"all","bindings":{"15 days":"lookback"}},
+      "question": "Drop the ranking, just warehouse Lapa over the past 8 days.",
+      "inspect": "warehouse Lapa",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    }
+  ]
+}

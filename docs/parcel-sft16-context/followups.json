@@ -1,0 +1,410 @@
+{
+  "followups-payer": [
+    {
+      "context": "For last month's close, add up freight on Nova Trade deliveries by courier.",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"none","status":"all","calendar":"last month","bindings":{"Nova Trade":"shipper"}},
+      "question": "Which courier accounted for the most spend?",
+      "inspect": "the most spend?",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","status":"all","calendar":"default"}
+    },
+    {
+      "context": "For last month's close, add up freight on Nova Trade deliveries by courier.",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"none","status":"all","calendar":"last month","bindings":{"Nova Trade":"shipper"}},
+      "question": "Keep the month, but use shipper Lago Sul for deliveries to Sol Stores.",
+      "inspect": "shipper Lago Sul",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For last month's close, add up freight on Nova Trade deliveries by courier.",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"none","status":"all","calendar":"last month","bindings":{"Nova Trade":"shipper"}},
+      "question": "Could you split that by customer instead?",
+      "inspect": "by customer instead?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"customer","rank":"none","status":"all","calendar":"default"}
+    },
+    {
+      "context": "For last month's close, add up freight on Nova Trade deliveries by courier.",
+      "prior": {"measure":"sum_freight","group_by":"carrier","rank":"none","status":"all","calendar":"last month","bindings":{"Nova Trade":"shipper"}},
+      "question": "Could you split that by whoever paid the freight?",
+      "inspect": "whoever paid the freight?",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    }
+  ],
+  "followups-speed": [
+    {
+      "context": "Count deliveries into São Paulo that took under 150 hours from dispatch.",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Sao Paulo":"city","150 hours":"transit_less_than"}},
+      "question": "Same time limit, just the Pico Express parcels paid for on delivery.",
+      "inspect": "paid for on delivery.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Count deliveries into São Paulo that took under 150 hours from dispatch.",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Sao Paulo":"city","150 hours":"transit_less_than"}},
+      "question": "120 hours was the limit I meant.",
+      "inspect": "120 hours",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"120 hours":"transit_less_than"}}
+    },
+    {
+      "context": "Count deliveries into São Paulo that took under 150 hours from dispatch.",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Sao Paulo":"city","150 hours":"transit_less_than"}},
+      "question": "Same time limit, just the Pico Express parcels that missed their promised date.",
+      "inspect": "missed their promised date.",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"late","calendar":"default","bindings":{"Pico Express":"carrier"}}
+    },
+    {
+      "context": "Count deliveries into São Paulo that took under 150 hours from dispatch.",
+      "prior": {"measure":"count_deliveries","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Sao Paulo":"city","150 hours":"transit_less_than"}},
+      "question": "Change it to under 105 hours for deliveries to Maceió.",
+      "inspect": "to Maceió.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    }
+  ],
+  "followups-handling": [
+    {
+      "context": "For deliveries to Verde Shop above 15 L, give me the average parcel weight for each shipper.",
+      "prior": {"measure":"avg_weight","group_by":"shipper","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"Verde Shop":"customer","15 l":"volume_greater_than"}},
+      "question": "Over 12 L, customer Jardim Casa instead.",
+      "inspect": "customer Jardim Casa",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For deliveries to Verde Shop above 15 L, give me the average parcel weight for each shipper.",
+      "prior": {"measure":"avg_weight","group_by":"shipper","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"Verde Shop":"customer","15 l":"volume_greater_than"}},
+      "question": "Over 12 L, customer Azul Market instead.",
+      "inspect": "customer Azul Market",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"12 l":"volume_greater_than","Azul Market":"customer"}}
+    },
+    {
+      "context": "For deliveries to Verde Shop above 15 L, give me the average parcel weight for each shipper.",
+      "prior": {"measure":"avg_weight","group_by":"shipper","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"Verde Shop":"customer","15 l":"volume_greater_than"}},
+      "question": "Bring the minimum down to 9 L. Which shipper has the highest average?",
+      "inspect": "the highest average?",
+      "target": {"coverage":"available","status":"all","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","status":"all","calendar":"default","matching":"include","bindings":{"9 l":"volume_greater_than"}}
+    },
+    {
+      "context": "For deliveries to Verde Shop above 15 L, give me the average parcel weight for each shipper.",
+      "prior": {"measure":"avg_weight","group_by":"shipper","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"Verde Shop":"customer","15 l":"volume_greater_than"}},
+      "question": "For Azul Market, keep the ones above 12 L with a special handling fee.",
+      "inspect": "special handling fee.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    }
+  ],
+  "followups-reach": [
+    {
+      "context": "For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?",
+      "prior": {"measure":"distinct_customer","group_by":"city","rank":"none","status":"all","calendar":"default","bindings":{"Pico Express":"carrier","3 kg":"weight_greater_than","4 weeks":"lookback"},"matching":"include"},
+      "question": "Use Swift Parcel. Which city had the fewest buyers?",
+      "inspect": "fewest buyers?",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","status":"all","calendar":"default","bindings":{"Swift Parcel":"carrier"}}
+    },
+    {
+      "context": "For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?",
+      "prior": {"measure":"distinct_customer","group_by":"city","rank":"none","status":"all","calendar":"default","bindings":{"Pico Express":"carrier","3 kg":"weight_greater_than","4 weeks":"lookback"},"matching":"include"},
+      "question": "Show that by destination postal code instead.",
+      "inspect": "destination postal code",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?",
+      "prior": {"measure":"distinct_customer","group_by":"city","rank":"none","status":"all","calendar":"default","bindings":{"Pico Express":"carrier","3 kg":"weight_greater_than","4 weeks":"lookback"},"matching":"include"},
+      "question": "Use Brisa Cargo. Which city had the fewest buyers?",
+      "inspect": "Brisa Cargo.",
+      "target": {"coverage":"unknown name","status":"all","rank":"lowest"},
+      "selection": null
+    },
+    {
+      "context": "For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?",
+      "prior": {"measure":"distinct_customer","group_by":"city","rank":"none","status":"all","calendar":"default","bindings":{"Pico Express":"carrier","3 kg":"weight_greater_than","4 weeks":"lookback"},"matching":"include"},
+      "question": "Show that by origin warehouse instead.",
+      "inspect": "origin warehouse",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"warehouse","rank":"none","status":"all","calendar":"default"}
+    }
+  ],
+  "followups-lane": [
+    {
+      "context": "On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?",
+      "prior": {"measure":"carrier_reliability","calendar":"default","bindings":{"SP01":"warehouse","Belo Horizonte":"city","10 weeks":"lookback"}},
+      "question": "How about starting at IB01?",
+      "inspect": "starting at IB01?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse"}}
+    },
+    {
+      "context": "On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?",
+      "prior": {"measure":"carrier_reliability","calendar":"default","bindings":{"SP01":"warehouse","Belo Horizonte":"city","10 weeks":"lookback"}},
+      "question": "Keep that run but judge them on a transit time of at most 132 hours.",
+      "inspect": "at most 132 hours.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"132 hours":"transit_at_most"}}
+    },
+    {
+      "context": "On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?",
+      "prior": {"measure":"carrier_reliability","calendar":"default","bindings":{"SP01":"warehouse","Belo Horizonte":"city","10 weeks":"lookback"}},
+      "question": "How about starting at the Horizonte Sul depot?",
+      "inspect": "Horizonte Sul depot?",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?",
+      "prior": {"measure":"carrier_reliability","calendar":"default","bindings":{"SP01":"warehouse","Belo Horizonte":"city","10 weeks":"lookback"}},
+      "question": "For this month, use a target of less than 5 days in transit.",
+      "inspect": "less than 5 days",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"this month","bindings":{"5 days":"transit_less_than"}}
+    }
+  ],
+  "followups-median": [
+    {
+      "context": "Show median transit hours by courier for Atlas Supply deliveries that arrived late.",
+      "prior": {"measure":"median_transit","group_by":"carrier","rank":"none","status":"late","calendar":"default","bindings":{"Atlas Supply":"shipper"}},
+      "question": "How does that look for the on-time ones?",
+      "inspect": "the on-time ones?",
+      "target": {"coverage":"available","status":"on_time","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"on_time","calendar":"default"}
+    },
+    {
+      "context": "Show median transit hours by courier for Atlas Supply deliveries that arrived late.",
+      "prior": {"measure":"median_transit","group_by":"carrier","rank":"none","status":"late","calendar":"default","bindings":{"Atlas Supply":"shipper"}},
+      "question": "Sender Cais Norte, buyer Serra Goods, still late only.",
+      "inspect": "Sender Cais Norte,",
+      "target": {"coverage":"unknown name","status":"late","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Show median transit hours by courier for Atlas Supply deliveries that arrived late.",
+      "prior": {"measure":"median_transit","group_by":"carrier","rank":"none","status":"late","calendar":"default","bindings":{"Atlas Supply":"shipper"}},
+      "question": "Just the courier with the shortest median, please.",
+      "inspect": "the shortest median,",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","status":"all","calendar":"default"}
+    },
+    {
+      "context": "Show median transit hours by courier for Atlas Supply deliveries that arrived late.",
+      "prior": {"measure":"median_transit","group_by":"carrier","rank":"none","status":"late","calendar":"default","bindings":{"Atlas Supply":"shipper"}},
+      "question": "Sender Nova Trade, buyer Serra Goods, still late only.",
+      "inspect": "Nova Trade,",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"late","calendar":"default","bindings":{"Nova Trade":"shipper","Serra Goods":"customer"}}
+    }
+  ],
+  "followups-intake": [
+    {
+      "context": "Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.",
+      "prior": {"measure":"count_receipts","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse","11 weeks":"lookback"}},
+      "question": "Move the window to 2026-09-04 through 2026-09-29.",
+      "inspect": "2026-09-04 through 2026-09-29.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"2026-09-04 to 2026-09-29":"dates"}}
+    },
+    {
+      "context": "Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.",
+      "prior": {"measure":"count_receipts","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse","11 weeks":"lookback"}},
+      "question": "Run that for the Santa Rosa warehouse.",
+      "inspect": "Santa Rosa warehouse.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.",
+      "prior": {"measure":"count_receipts","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse","11 weeks":"lookback"}},
+      "question": "Only yesterday's intake please.",
+      "inspect": "yesterday's intake",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"yesterday"}
+    },
+    {
+      "context": "Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.",
+      "prior": {"measure":"count_receipts","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse","11 weeks":"lookback"}},
+      "question": "Run that for the SP01 warehouse.",
+      "inspect": "SP01 warehouse.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"SP01":"warehouse"}}
+    }
+  ],
+  "followups-overrun": [
+    {
+      "context": "One sender needs a delay report on parcels delivered into São Paulo. How many hours beyond promise, and what percentage of all transit hours?",
+      "prior": {"measure":"shipper_delay","calendar":"default","bindings":{"Sao Paulo":"city"}},
+      "question": "For Vale Goods via Luna Freight.",
+      "inspect": "Vale Goods",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Vale Goods":"shipper","Luna Freight":"carrier"}}
+    },
+    {
+      "context": "One sender needs a delay report on parcels delivered into São Paulo. How many hours beyond promise, and what percentage of all transit hours?",
+      "prior": {"measure":"shipper_delay","calendar":"default","bindings":{"Sao Paulo":"city"}},
+      "question": "The sender on that account is Ouro Têxtil.",
+      "inspect": "Ouro Têxtil.",
+      "target": {"coverage":"unknown name","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "One sender needs a delay report on parcels delivered into São Paulo. How many hours beyond promise, and what percentage of all transit hours?",
+      "prior": {"measure":"shipper_delay","calendar":"default","bindings":{"Sao Paulo":"city"}},
+      "question": "The sender on that account is Atlas Supply.",
+      "inspect": "Atlas Supply.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"Atlas Supply":"shipper"}}
+    },
+    {
+      "context": "One sender needs a delay report on parcels delivered into São Paulo. How many hours beyond promise, and what percentage of all transit hours?",
+      "prior": {"measure":"shipper_delay","calendar":"default","bindings":{"Sao Paulo":"city"}},
+      "question": "nova trade, last month if possible",
+      "inspect": "nova trade,",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"last month","bindings":{"Nova Trade":"shipper"}}
+    }
+  ],
+  "followups-valuation": [
+    {
+      "context": "What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?",
+      "prior": {"measure":"median_freight","group_by":"customer","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"IB01":"warehouse","1.5 kg":"weight_less_than"}},
+      "question": "Could you put each sender on a separate line?",
+      "inspect": "each sender",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"shipper","rank":"none","status":"all","calendar":"default"}
+    },
+    {
+      "context": "What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?",
+      "prior": {"measure":"median_freight","group_by":"customer","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"IB01":"warehouse","1.5 kg":"weight_less_than"}},
+      "question": "Which buyer has the lowest median if we lower the cutoff to 700 g?",
+      "inspect": "the lowest median",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","status":"all","calendar":"default","matching":"include","bindings":{"700 g":"weight_less_than"}}
+    },
+    {
+      "context": "What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?",
+      "prior": {"measure":"median_freight","group_by":"customer","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"IB01":"warehouse","1.5 kg":"weight_less_than"}},
+      "question": "Could you put each declared value on a separate line?",
+      "inspect": "each declared value",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?",
+      "prior": {"measure":"median_freight","group_by":"customer","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"IB01":"warehouse","1.5 kg":"weight_less_than"}},
+      "question": "Rerun for on-time arrivals only.",
+      "inspect": "on-time arrivals only.",
+      "target": {"coverage":"available","status":"on_time","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"on_time","calendar":"default"}
+    }
+  ],
+  "followups-outbound": [
+    {
+      "context": "Our October dispatch log runs from 2026-10-01 through 2026-10-31. How many parcels went out from each warehouse?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"none","status":"all","calendar":"default","bindings":{"2026-10-01 to 2026-10-31":"dates"}},
+      "question": "Which site shipped the fewest in that period?",
+      "inspect": "shipped the fewest",
+      "target": {"coverage":"available","status":"all","rank":"lowest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"lowest","status":"all","calendar":"default"}
+    },
+    {
+      "context": "Our October dispatch log runs from 2026-10-01 through 2026-10-31. How many parcels went out from each warehouse?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"none","status":"all","calendar":"default","bindings":{"2026-10-01 to 2026-10-31":"dates"}},
+      "question": "Keep the dates but give me both sites combined.",
+      "inspect": "both sites combined.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","discard":["group"]}
+    },
+    {
+      "context": "Our October dispatch log runs from 2026-10-01 through 2026-10-31. How many parcels went out from each warehouse?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"none","status":"all","calendar":"default","bindings":{"2026-10-01 to 2026-10-31":"dates"}},
+      "question": "Only count the scheduled pickups from SP01.",
+      "inspect": "scheduled pickups",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "Our October dispatch log runs from 2026-10-01 through 2026-10-31. How many parcels went out from each warehouse?",
+      "prior": {"measure":"count_dispatches","group_by":"warehouse","rank":"none","status":"all","calendar":"default","bindings":{"2026-10-01 to 2026-10-31":"dates"}},
+      "question": "Can you limit that to the past 4 weeks?",
+      "inspect": "past 4 weeks?",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"4 weeks":"lookback"}}
+    }
+  ],
+  "followups-services": [
+    {
+      "context": "How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?",
+      "prior": {"measure":"sum_weight","group_by":"warehouse","rank":"none","status":"all","calendar":"this month","bindings":{"Rio de Janeiro":"city"}},
+      "question": "For late arrivals, can I see those totals by service class?",
+      "inspect": "by service class?",
+      "target": {"coverage":"missing data","status":"late","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?",
+      "prior": {"measure":"sum_weight","group_by":"warehouse","rank":"none","status":"all","calendar":"this month","bindings":{"Rio de Janeiro":"city"}},
+      "question": "Only late arrivals. Which site accounts for the greatest weight?",
+      "inspect": "greatest weight?",
+      "target": {"coverage":"available","status":"late","rank":"highest"},
+      "selection": {"measure":"refine","group_by":"none","rank":"highest","status":"late","calendar":"default"}
+    },
+    {
+      "context": "How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?",
+      "prior": {"measure":"sum_weight","group_by":"warehouse","rank":"none","status":"all","calendar":"this month","bindings":{"Rio de Janeiro":"city"}},
+      "question": "For late arrivals, can I see those totals by carrier?",
+      "inspect": "by carrier?",
+      "target": {"coverage":"available","status":"late","rank":"none"},
+      "selection": {"measure":"refine","group_by":"carrier","rank":"none","status":"late","calendar":"default"}
+    },
+    {
+      "context": "How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?",
+      "prior": {"measure":"sum_weight","group_by":"warehouse","rank":"none","status":"all","calendar":"this month","bindings":{"Rio de Janeiro":"city"}},
+      "question": "Keep parcels weighing at least 1.45 kg.",
+      "inspect": "at least 1.45 kg.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","matching":"include","bindings":{"1.45 kg":"weight_at_least"}}
+    }
+  ],
+  "followups-returns": [
+    {
+      "context": "What was the average freight on deliveries from SP01 that reached buyers within 6 days of dispatch?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"SP01":"warehouse","6 days":"transit_at_most"}},
+      "question": "From IB01 via Pico Express within 72 hours, please.",
+      "inspect": "within 72 hours,",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"IB01":"warehouse","Pico Express":"carrier","72 hours":"transit_at_most"}}
+    },
+    {
+      "context": "What was the average freight on deliveries from SP01 that reached buyers within 6 days of dispatch?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"SP01":"warehouse","6 days":"transit_at_most"}},
+      "question": "Cap transit at 108 hours. Only parcels for Coral House with a return authorization.",
+      "inspect": "a return authorization.",
+      "target": {"coverage":"missing data","status":"all","rank":"none"},
+      "selection": null
+    },
+    {
+      "context": "What was the average freight on deliveries from SP01 that reached buyers within 6 days of dispatch?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"SP01":"warehouse","6 days":"transit_at_most"}},
+      "question": "Separate that by destination city for on-time deliveries only.",
+      "inspect": "on-time deliveries only.",
+      "target": {"coverage":"available","status":"on_time","rank":"none"},
+      "selection": {"measure":"refine","group_by":"city","rank":"none","status":"on_time","calendar":"default"}
+    },
+    {
+      "context": "What was the average freight on deliveries from SP01 that reached buyers within 6 days of dispatch?",
+      "prior": {"measure":"avg_freight","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"SP01":"warehouse","6 days":"transit_at_most"}},
+      "question": "Cap transit at 108 hours, only on parcels for Coral House.",
+      "inspect": "for Coral House.",
+      "target": {"coverage":"available","status":"all","rank":"none"},
+      "selection": {"measure":"refine","group_by":"none","rank":"none","status":"all","calendar":"default","bindings":{"108 hours":"transit_at_most","Coral House":"customer"}}
+    }
+  ]
+}

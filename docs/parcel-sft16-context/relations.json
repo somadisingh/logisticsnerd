@@ -1,0 +1,114 @@
+[
+  [
+    "bounds-mass-floor/1",
+    "Can you put the late ones in a separate run of that report, keeping the amended minimum and the same dates?",
+    "Which courier delivered the largest number of boxes for Verde Shop last week?",
+    "What was the average transit time out of IB01 in June?",
+    "SP01 dispatch tally yesterday?",
+    "Redo or start over?"
+  ],
+  [
+    "bounds-volume-floor/2",
+    "Drop the cut on size and leave the cities as separate lines.",
+    "Median delivered mass to Belo Horizonte, all sizes?",
+    "How many cities did Luna Freight serve last week?",
+    "Could you estimate what it costs to send a 2.7 kg, 18 L box to Rio de Janeiro?",
+    "Start fresh but keep the old analysis?"
+  ],
+  [
+    "bounds-fast-arrival/1",
+    "For the warehouse we just switched to, limit those figures to late arrivals but leave the speed test alone.",
+    "On the IB01 to Rio de Janeiro lane, compare hauliers by share delivered by the promised date.",
+    "How much did Swift Parcel charge over the last fortnight?",
+    "Yesterday's SP01 dock movements?",
+    "I'm back. For the carrier review I can't tell if we want that slice again or the business as a whole."
+  ],
+  [
+    "bounds-inbound-period/1",
+    "I'd like to see a single network figure for those receipts.",
+    "Yesterday's outbound parcel count?",
+    "Which depot received the most parcels over three weeks?",
+    "How many deliveries from IB01 per customer in November?",
+    "Update receipts or open another sheet? Unsure."
+  ],
+  [
+    "bounds-slow-delivery/1",
+    "Take out the late restriction on that cut, and leave the five day transit threshold and buyer breakdown alone.",
+    "I have a buyer escalation. How many hours late in total for Lima Home, and what fraction of time on the road?",
+    "Under two days to Lima Home, how many deliveries last month?",
+    "Total freight per shipper across all deliveries?",
+    "Do we reuse this or start fresh? I forget."
+  ],
+  [
+    "bounds-bulky-charges/2",
+    "After checking with accounts I need the entire list of carriers in that comparison, keeping the revised thresholds and dropping the ranking.",
+    "Which buyer received the most weight last month?",
+    "I'd like a price for a consignment to Sao Paulo weighing 3 kg with a packed size of 15 litres.",
+    "What was the largest single freight charge this month?",
+    "Run the next comparison from scratch using all of the previous constraints, or maybe without them."
+  ],
+  [
+    "clarifications-destination/1",
+    "Use the warehouse in IB01 as the origin of that package.",
+    "Another quote please. Rio de Janeiro, 8 kg, 12 L.",
+    "Last month's freight spend to Belo Horizonte?",
+    "Late deliveries last Friday?",
+    "Same carton or another one? Unsure."
+  ],
+  [
+    "clarifications-bundle/2",
+    "I finally found the last measurement on the packaging slip for the parcel we were discussing. It's 3.9 L.",
+    "Actual freight by destination last month, please.",
+    "Let's price a different order now. It's bound for Sao Paulo and weighs 1.75 kg.",
+    "Can we see receipts by site over twelve weeks?",
+    "Unsure which order these dimensions belong to."
+  ],
+  [
+    "clarifications-lane/2",
+    "Use the original promises as the yardstick for that route instead.",
+    "Networkwide, how many trips exceeded 96 hours in 21 days?",
+    "Number of carriers reaching Rio de Janeiro last month?",
+    "For a consignment leaving SP01, estimate the price to Belo Horizonte at 3.5 kg and 23 litres.",
+    "Same lane or a new analysis?"
+  ],
+  [
+    "clarifications-buyer/1",
+    "For the buyer I just gave you I need a longer view of that delay report, the most recent ten weeks.",
+    "Number sent by Vale Goods to Lima Home this year?",
+    "Give the total delay hours for Coral House and the ratio to time in transit across all deliveries.",
+    "Which buyer took the greatest total volume last week?",
+    "Should that other customer figure replace the one on screen or go on its own? I don't have the brief."
+  ],
+  [
+    "clarifications-sender/1",
+    "Remove the courier filter from the delay calculation, please.",
+    "How many buyers did Nova Trade reach over 60 days?",
+    "Swift Parcel's mean journey time, all accounts?",
+    "Which carrier delivered least often to Rio de Janeiro in October?",
+    "Do we reuse this delay report? The instructions conflict."
+  ],
+  [
+    "clarifications-dock/2",
+    "I need the numbers from that same dock for the same two movements, but for all of last week.",
+    "SP01 receipts since month start?",
+    "Total dispatches networkwide, 12 weeks?",
+    "Compare carrier punctuality on a lane from IB01?",
+    "I'm not sure which sheet to use, the dock one open here or a new report. Pull the figures anyway."
+  ],
+  [
+    "clarifications-courier-count/1",
+    "Keep the late arrivals, but break the result out for every courier again.",
+    "This month's freight spend to Rio de Janeiro?",
+    "Any late arrivals for Sol Stores yesterday?",
+    "Network receipts over 40 days?",
+    "Both restart and continue?"
+  ],
+  [
+    "clarifications-reprice/1",
+    "The carton I asked you to reprice is going to the address we just agreed on, but please change its volume to 9.4 litres.",
+    "What was the median price actually charged for all deliveries to Rio de Janeiro last quarter?",
+    "New shipment to Belo Horizonte. Quote for 780 g, 6 L?",
+    "Distinct senders in 33 days?",
+    "Which quote are we doing now? The ticket's unclear."
+  ]
+]

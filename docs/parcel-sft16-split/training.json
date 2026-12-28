@@ -1,0 +1,3250 @@
+[
+  {
+    "id": "relation/bounds-mass-floor/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For parcels over 800 g, how many did each courier deliver this month?\\ntypo on my end, 850 g\",\"question\":\"Can you put the late ones in a separate run of that report, keeping the amended minimum and the same dates?\",\"focus\":\"late ones in a\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-mass-floor/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For parcels over 800 g, how many did each courier deliver this month?\\ntypo on my end, 850 g\",\"question\":\"Redo or start over?\",\"focus\":\"over?\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-floor/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For parcels over 800 g, how many did each courier deliver this month?\",\"question\":\"typo on my end, 850 g\",\"focus\":\"on my end, 850\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-floor/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For parcels over 800 g, how many did each courier deliver this month?\",\"question\":\"Which courier delivered the largest number of boxes for Verde Shop last week?\",\"focus\":\"the largest number of\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-freight/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Break down total freight by warehouse for delivered parcels weighing less than 950 g.\",\"question\":\"Forget the weight cap. Compare only the late deliveries.\",\"focus\":\"late deliveries.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-freight/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Break down total freight by warehouse for delivered parcels weighing less than 950 g.\",\"question\":\"What was the average transit time out of IB01 in June?\",\"focus\":\"average transit time out\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-charge/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What was the average shipping charge for boxes under 7 L delivered by Luna Freight?\",\"question\":\"Actually use 10 L or more. Same courier.\",\"focus\":\"use 10 L or\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-charge/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What was the average shipping charge for boxes under 7 L delivered by Luna Freight?\",\"question\":\"SP01 dispatch tally yesterday?\",\"focus\":\"dispatch tally yesterday?\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/bounds-volume-floor/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments above 4 L, show median weight for each destination city.\\nuse 4500 cm3 instead pls\",\"question\":\"Drop the cut on size and leave the cities as separate lines.\",\"focus\":\"the cities as separate\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-volume-floor/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments above 4 L, show median weight for each destination city.\\nuse 4500 cm3 instead pls\",\"question\":\"Median delivered mass to Belo Horizonte, all sizes?\",\"focus\":\"Median delivered mass\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-floor/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments above 4 L, show median weight for each destination city.\",\"question\":\"Try 0.006 m³ and skip deliveries with a damage claim.\",\"focus\":\"Try 0.006 m³ and\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-floor/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments above 4 L, show median weight for each destination city.\",\"question\":\"Start fresh but keep the old analysis?\",\"focus\":\"Start fresh but keep\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-buyer-scope/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"I need a customer delay report for parcels heavier than 500 g, in hours and as a fraction of total transit.\",\"question\":\"Sol Stores, same weight limit.\",\"focus\":\"Sol Stores, same weight\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-buyer-scope/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"I need a customer delay report for parcels heavier than 500 g, in hours and as a fraction of total transit.\",\"question\":\"How many cities did Luna Freight serve last week?\",\"focus\":\"How many cities did\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-two-limits/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?\",\"question\":\"Same mass, 96 hours transit, via Carta Rápida.\",\"focus\":\"Same mass, 96 hours\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-two-limits/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Delivered boxes over 1 kg that travelled longer than 3 days. Average volume per warehouse?\",\"question\":\"Could you estimate what it costs to send a 2.7 kg, 18 L box to Rio de Janeiro?\",\"focus\":\"2.7 kg, 18 L\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/bounds-fast-arrival/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.\\nFrom IB01 actually. Same limit.\",\"question\":\"For the warehouse we just switched to, limit those figures to late arrivals but leave the speed test alone.\",\"focus\":\"late arrivals\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-fast-arrival/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.\\nFrom IB01 actually. Same limit.\",\"question\":\"On the IB01 to Rio de Janeiro lane, compare hauliers by share delivered by the promised date.\",\"focus\":\"IB01 to Rio de\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-fast-arrival/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.\",\"question\":\"Make it strictly less than 72 hours and only parcels over 500 g.\",\"focus\":\"parcels over 500 g.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-fast-arrival/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For transit of 4 days or less, give me total weight delivered by each carrier out of SP01.\",\"question\":\"I'm back. For the carrier review I can't tell if we want that slice again or the business as a whole.\",\"focus\":\"carrier review I can't\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-reach/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?\",\"question\":\"10 litres for the past 4 weeks please.\",\"focus\":\"the past 4 weeks\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-reach/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Distinct cities reached per shipper for deliveries of at least 9 L in the past 20 days?\",\"question\":\"How much did Swift Parcel charge over the last fortnight?\",\"focus\":\"charge over the last\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-exact-weight/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How many shipments to Rio de Janeiro weighed exactly 1 kg last month?\",\"question\":\"Switch the destination to Fortaleza and use 500 g.\",\"focus\":\"to Fortaleza and use\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-exact-weight/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How many shipments to Rio de Janeiro weighed exactly 1 kg last month?\",\"question\":\"Yesterday's SP01 dock movements?\",\"focus\":\"Yesterday's SP01 dock movements?\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/bounds-inbound-period/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Please show units received by each warehouse over the last 9 weeks.\\nNeed a shorter view, past 11 days.\",\"question\":\"I'd like to see a single network figure for those receipts.\",\"focus\":\"a single network figure\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-inbound-period/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Please show units received by each warehouse over the last 9 weeks.\\nNeed a shorter view, past 11 days.\",\"question\":\"Yesterday's outbound parcel count?\",\"focus\":\"Yesterday's outbound parcel count?\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-inbound-period/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Please show units received by each warehouse over the last 9 weeks.\",\"question\":\"Just give me the busiest warehouse by inbound units this month.\",\"focus\":\"the busiest warehouse\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-inbound-period/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Please show units received by each warehouse over the last 9 weeks.\",\"question\":\"Update receipts or open another sheet? Unsure.\",\"focus\":\"Update receipts\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-shipper-window/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Past 45 days, one shipper. Can you total the late hours and show them as a percentage of all journey hours?\",\"question\":\"Sender’s Vale Goods.\",\"focus\":\"Sender’s Vale Goods.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-shipper-window/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Past 45 days, one shipper. Can you total the late hours and show them as a percentage of all journey hours?\",\"question\":\"Which depot received the most parcels over three weeks?\",\"focus\":\"the most parcels over\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-customer-count/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How many shipments did each buyer receive from IB01 in the past 30 days?\",\"question\":\"Just who got the most that arrived late?\",\"focus\":\"who got the most\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-customer-count/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How many shipments did each buyer receive from IB01 in the past 30 days?\",\"question\":\"How many deliveries from IB01 per customer in November?\",\"focus\":\"deliveries from IB01 per\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/bounds-slow-delivery/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Show the number of shipments per customer that spent over 90 hours in transit.\\nMove the trip threshold to 5 days, only late parcels please.\",\"question\":\"Take out the late restriction on that cut, and leave the five day transit threshold and buyer breakdown alone.\",\"focus\":\"the late restriction on\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-slow-delivery/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Show the number of shipments per customer that spent over 90 hours in transit.\\nMove the trip threshold to 5 days, only late parcels please.\",\"question\":\"Do we reuse this or start fresh? I forget.\",\"focus\":\"start fresh?\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/bounds-slow-delivery/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Show the number of shipments per customer that spent over 90 hours in transit.\",\"question\":\"Could we do 84 hours and combine all customers?\",\"focus\":\"Could we do 84\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-slow-delivery/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Show the number of shipments per customer that spent over 90 hours in transit.\",\"question\":\"I have a buyer escalation. How many hours late in total for Lima Home, and what fraction of time on the road?\",\"focus\":\"buyer escalation. How many\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-origin/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For deliveries into Belo Horizonte, compare carriers by the proportion that kept their promise on one route.\",\"question\":\"From SP01, just the shipments needing a signature.\",\"focus\":\"From SP01, just the\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-origin/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For deliveries into Belo Horizonte, compare carriers by the proportion that kept their promise on one route.\",\"question\":\"Under two days to Lima Home, how many deliveries last month?\",\"focus\":\"Under two days to\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-ceiling/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"I need mean box volume for deliveries of 1.5 kg or less, by buyer.\",\"question\":\"only padded mailers and lower that to 900 g. Which buyer had the biggest mean volume?\",\"focus\":\"padded mailers and lower\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-mass-ceiling/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"I need mean box volume for deliveries of 1.5 kg or less, by buyer.\",\"question\":\"Total freight per shipper across all deliveries?\",\"focus\":\"Total freight per shipper\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/bounds-bulky-charges/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?\\nCorrection to both thresholds, 3000 g and 0.015 m3.\",\"question\":\"After checking with accounts I need the entire list of carriers in that comparison, keeping the revised thresholds and dropping the ranking.\",\"focus\":\"entire list of carriers\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/bounds-bulky-charges/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?\\nCorrection to both thresholds, 3000 g and 0.015 m3.\",\"question\":\"Which buyer received the most weight last month?\",\"focus\":\"the most weight\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-bulky-charges/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?\",\"question\":\"Use 18 L and customer Rio Bazar.\",\"focus\":\"Use 18 L and\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-bulky-charges/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which carrier had the highest total freight on deliveries above 12 L weighing no more than 4 kg?\",\"question\":\"Run the next comparison from scratch using all of the previous constraints, or maybe without them.\",\"focus\":\"from scratch using all\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/bounds-dispatch-period/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which warehouse dispatched the fewest units in the past 15 days?\",\"question\":\"Try the last calendar month and keep the ranking as is.\",\"focus\":\"the last calendar month\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-dispatch-period/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Which warehouse dispatched the fewest units in the past 15 days?\",\"question\":\"I'd like a price for a consignment to Sao Paulo weighing 3 kg with a packed size of 15 litres.\",\"focus\":\"a price for a\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-transit-cost/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Median freight per destination city for late deliveries taking at least 150 hours to arrive?\",\"question\":\"Use 6 days in transit, just the ones insured against loss.\",\"focus\":\"the ones insured against\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-transit-cost/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Median freight per destination city for late deliveries taking at least 150 hours to arrive?\",\"question\":\"What was the largest single freight charge this month?\",\"focus\":\"largest single freight charge\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-destination/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I budget the freight for a 950 g parcel measuring 8 L?\\nbound for belo horizonte\",\"question\":\"Use the warehouse in IB01 as the origin of that package.\",\"focus\":\"Use the warehouse in\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-destination/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I budget the freight for a 950 g parcel measuring 8 L?\\nbound for belo horizonte\",\"question\":\"Another quote please. Rio de Janeiro, 8 kg, 12 L.\",\"focus\":\"Another quote please. Rio\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-destination/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I budget the freight for a 950 g parcel measuring 8 L?\",\"question\":\"Destination Blumenau.\",\"focus\":\"Destination Blumenau.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-destination/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I budget the freight for a 950 g parcel measuring 8 L?\",\"question\":\"Same carton or another one? Unsure.\",\"focus\":\"Same carton or another\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-city-cost/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For freight on parcels sent by Atlas Supply, show one median per destination city.\",\"question\":\"Show only the most expensive city on that measure.\",\"focus\":\"the most expensive city\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-city-cost/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For freight on parcels sent by Atlas Supply, show one median per destination city.\",\"question\":\"Last month's freight spend to Belo Horizonte?\",\"focus\":\"Last month's freight spend\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-seller-mix/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?\",\"question\":\"Those limits were backwards. Under 600 g, at least 10 L.\",\"focus\":\"Under 600 g, at\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-seller-mix/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For shipments of at least 600 g and below 10 L, how many different buyers did each sender serve?\",\"question\":\"Late deliveries last Friday?\",\"focus\":\"Late deliveries last Friday?\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-bundle/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we use earlier shipments to get a rough price for sending a package?\\nRio de Janeiro, 620 g. Still measuring the parcel.\",\"question\":\"I finally found the last measurement on the packaging slip for the parcel we were discussing. It's 3.9 L.\",\"focus\":\"the last measurement\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-bundle/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we use earlier shipments to get a rough price for sending a package?\\nRio de Janeiro, 620 g. Still measuring the parcel.\",\"question\":\"Actual freight by destination last month, please.\",\"focus\":\"Actual freight by destination\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-bundle/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we use earlier shipments to get a rough price for sending a package?\",\"question\":\"São Paulo. Have to check both measurements.\",\"focus\":\"measurements.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-bundle/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we use earlier shipments to get a rough price for sending a package?\",\"question\":\"Unsure which order these dimensions belong to.\",\"focus\":\"these dimensions\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/bounds-journey-window/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.\",\"question\":\"Oops I meant 7 days for the journey. Leave the reporting period as is.\",\"focus\":\"journey. Leave\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-journey-window/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For the last 5 weeks, count parcels arriving in under 8 days, by warehouse.\",\"question\":\"Let's price a different order now. It's bound for Sao Paulo and weighs 1.75 kg.\",\"focus\":\"Let's price a different\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-ceiling/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Of deliveries at or below 16 litres last week, which customer received the most?\",\"question\":\"Redo that for Recife with a 12 L cap.\",\"focus\":\"Recife with a 12\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-volume-ceiling/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Of deliveries at or below 16 litres last week, which customer received the most?\",\"question\":\"Can we see receipts by site over twelve weeks?\",\"focus\":\"receipts by site\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-lane/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"From SP01 to a single city, what share of trips took under 4 days with each carrier?\\nRio de Janeiro inbound\",\"question\":\"Use the original promises as the yardstick for that route instead.\",\"focus\":\"the original promises\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-lane/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"From SP01 to a single city, what share of trips took under 4 days with each carrier?\\nRio de Janeiro inbound\",\"question\":\"Same lane or a new analysis?\",\"focus\":\"Same lane\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-lane/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"From SP01 to a single city, what share of trips took under 4 days with each carrier?\",\"question\":\"Rio de Janeiro inbound\",\"focus\":\"inbound\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-lane/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"From SP01 to a single city, what share of trips took under 4 days with each carrier?\",\"question\":\"Networkwide, how many trips exceeded 96 hours in 21 days?\",\"focus\":\"Networkwide, how many trips\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-route/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How did the carriers compare on one lane for the share of deliveries within 72 hours of dispatch?\",\"question\":\"SP01 into Sao Paulo, only where the customer requested redelivery.\",\"focus\":\"the customer requested redelivery.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-route/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How did the carriers compare on one lane for the share of deliveries within 72 hours of dispatch?\",\"question\":\"Number of carriers reaching Rio de Janeiro last month?\",\"focus\":\"Number of carriers reaching\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/bounds-parcel-profile/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.\",\"question\":\"Use 1 kg, 4 L and the courier Asa Sul.\",\"focus\":\"Use 1 kg, 4\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/bounds-parcel-profile/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"By destination city, count deliveries weighing under 2 kg with a volume of at least 5 L.\",\"question\":\"For a consignment leaving SP01, estimate the price to Belo Horizonte at 3.5 kg and 23 litres.\",\"focus\":\"consignment leaving SP01, estimate\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-buyer/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For one buyer last month, how many hours did we lose past promise and what share was that of all transit hours?\\nBuyer account Lima Home.\",\"question\":\"For the buyer I just gave you I need a longer view of that delay report, the most recent ten weeks.\",\"focus\":\"the most recent ten\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-buyer/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For one buyer last month, how many hours did we lose past promise and what share was that of all transit hours?\\nBuyer account Lima Home.\",\"question\":\"Number sent by Vale Goods to Lima Home this year?\",\"focus\":\"Number sent by Vale\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-buyer/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For one buyer last month, how many hours did we lose past promise and what share was that of all transit hours?\",\"question\":\"For Verde Shop.\",\"focus\":\"For Verde Shop.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-buyer/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For one buyer last month, how many hours did we lose past promise and what share was that of all transit hours?\",\"question\":\"Should that other customer figure replace the one on screen or go on its own? I don't have the brief.\",\"focus\":\"that other customer figure\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-volume/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What might a parcel weighing 1 kg cost to ship to Rio de Janeiro?\",\"question\":\"Measured 8400 cm3\",\"focus\":\"Measured 8400 cm3\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-volume/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What might a parcel weighing 1 kg cost to ship to Rio de Janeiro?\",\"question\":\"Give the total delay hours for Coral House and the ratio to time in transit across all deliveries.\",\"focus\":\"total delay hours for\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-balance/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For this month so far, how many units were received and dispatched at the warehouse?\",\"question\":\"Warehouse code SP01.\",\"focus\":\"Warehouse code SP01.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-balance/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For this month so far, how many units were received and dispatched at the warehouse?\",\"question\":\"Which buyer took the greatest total volume last week?\",\"focus\":\"the greatest total volume\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-sender/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On shipments handled by Swift Parcel, give the total hours behind promise and their fraction of travel time for a sender.\\nshipper was nova trade\",\"question\":\"Remove the courier filter from the delay calculation, please.\",\"focus\":\"the delay calculation,\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-sender/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On shipments handled by Swift Parcel, give the total hours behind promise and their fraction of travel time for a sender.\\nshipper was nova trade\",\"question\":\"How many buyers did Nova Trade reach over 60 days?\",\"focus\":\"buyers did Nova Trade\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-sender/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On shipments handled by Swift Parcel, give the total hours behind promise and their fraction of travel time for a sender.\",\"question\":\"Cedar Textiles sent those.\",\"focus\":\"Cedar Textiles sent\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-sender/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On shipments handled by Swift Parcel, give the total hours behind promise and their fraction of travel time for a sender.\",\"question\":\"Do we reuse this delay report? The instructions conflict.\",\"focus\":\"this delay report?\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-deadline/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For IB01 to Sao Paulo, show how often each carrier delivered by the promised date.\",\"question\":\"Switch the target to strictly under 96 hours.\",\"focus\":\"Switch the target to\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-deadline/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For IB01 to Sao Paulo, show how often each carrier delivered by the promised date.\",\"question\":\"Swift Parcel's mean journey time, all accounts?\",\"focus\":\"Swift Parcel's mean journey\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-scale/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Need a ballpark delivery charge to São Paulo for a package of 9 litres.\",\"question\":\"Packed weight 2 kg.\",\"focus\":\"Packed weight 2 kg.\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-scale/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Need a ballpark delivery charge to São Paulo for a package of 9 litres.\",\"question\":\"Which carrier delivered least often to Rio de Janeiro in October?\",\"focus\":\"carrier delivered least often\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-dock/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For yesterday’s dock report I need the inbound and outbound unit counts at one warehouse.\\nCheck both directions at SP01.\",\"question\":\"I need the numbers from that same dock for the same two movements, but for all of last week.\",\"focus\":\"numbers from that same\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-dock/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For yesterday’s dock report I need the inbound and outbound unit counts at one warehouse.\\nCheck both directions at SP01.\",\"question\":\"SP01 receipts since month start?\",\"focus\":\"SP01 receipts\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-dock/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For yesterday’s dock report I need the inbound and outbound unit counts at one warehouse.\",\"question\":\"Check both directions at SP01.\",\"focus\":\"Check both directions\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-dock/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For yesterday’s dock report I need the inbound and outbound unit counts at one warehouse.\",\"question\":\"I'm not sure which sheet to use, the dock one open here or a new report. Pull the figures anyway.\",\"focus\":\"the dock one open\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/followups-intake/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.\",\"question\":\"Only yesterday's intake please.\",\"focus\":\"Only yesterday's intake\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-intake/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can we reconcile IB01 intake for the 11 weeks through yesterday? I need the number of parcels received.\",\"question\":\"Total dispatches networkwide, 12 weeks?\",\"focus\":\"Total dispatches networkwide,\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/followups-reach/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?\",\"question\":\"Show that by destination postal code instead.\",\"focus\":\"by destination postal code\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-reach/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For deliveries over 3 kg in the past 4 weeks, how many distinct buyers did Pico Express reach in each city?\",\"question\":\"Compare carrier punctuality on a lane from IB01?\",\"focus\":\"Compare carrier punctuality on\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-courier-count/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I see the parcel count for each carrier on deliveries to Rio de Janeiro this month?\\nOnly the courier with the fewest late ones.\",\"question\":\"Keep the late arrivals, but break the result out for every courier again.\",\"focus\":\"Keep the late arrivals,\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-courier-count/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I see the parcel count for each carrier on deliveries to Rio de Janeiro this month?\\nOnly the courier with the fewest late ones.\",\"question\":\"Both restart and continue?\",\"focus\":\"Both restart and continue?\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-courier-count/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I see the parcel count for each carrier on deliveries to Rio de Janeiro this month?\",\"question\":\"Only the courier with the fewest late ones.\",\"focus\":\"the courier with the\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-courier-count/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"Can I see the parcel count for each carrier on deliveries to Rio de Janeiro this month?\",\"question\":\"This month's freight spend to Rio de Janeiro?\",\"focus\":\"freight spend to Rio\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/followups-services/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?\",\"question\":\"Only late arrivals. Which site accounts for the greatest weight?\",\"focus\":\"late arrivals. Which site\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-services/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"How much did this month's deliveries to Rio de Janeiro weigh in total from each warehouse?\",\"question\":\"Any late arrivals for Sol Stores yesterday?\",\"focus\":\"late arrivals for Sol\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/followups-payer/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For last month's close, add up freight on Nova Trade deliveries by courier.\",\"question\":\"Could you split that by whoever paid the freight?\",\"focus\":\"split that by\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-payer/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For last month's close, add up freight on Nova Trade deliveries by courier.\",\"question\":\"Network receipts over 40 days?\",\"focus\":\"Network receipts over 40\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/clarifications-reprice/1/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For a 1.1 kg parcel with 7 L of volume going to São Paulo, estimate shipping from similar deliveries.\\nReprice it for Rio de Janeiro.\",\"question\":\"The carton I asked you to reprice is going to the address we just agreed on, but please change its volume to 9.4 litres.\",\"focus\":\"change its volume to\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/clarifications-reprice/1/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For a 1.1 kg parcel with 7 L of volume going to São Paulo, estimate shipping from similar deliveries.\\nReprice it for Rio de Janeiro.\",\"question\":\"What was the median price actually charged for all deliveries to Rio de Janeiro last quarter?\",\"focus\":\"median price actually charged\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-reprice/2/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For a 1.1 kg parcel with 7 L of volume going to São Paulo, estimate shipping from similar deliveries.\",\"question\":\"Same measurements, but bound for Belo Horizonte.\",\"focus\":\"Same measurements, but bound\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/clarifications-reprice/2/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"For a 1.1 kg parcel with 7 L of volume going to São Paulo, estimate shipping from similar deliveries.\",\"question\":\"Which quote are we doing now? The ticket's unclear.\",\"focus\":\"quote are we doing\"}",
+    "target": {
+      "relation": "ambiguous"
+    }
+  },
+  {
+    "id": "relation/single/followups-valuation/3/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?\",\"question\":\"Could you put each declared value on a separate line?\",\"focus\":\"declared value\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-valuation/3/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"What was the median freight charge per customer on deliveries out of IB01 weighing less than 1.5 kg?\",\"question\":\"New shipment to Belo Horizonte. Quote for 780 g, 6 L?\",\"focus\":\"New shipment to Belo\"}",
+    "target": {
+      "relation": "independent"
+    }
+  },
+  {
+    "id": "relation/single/followups-lane/4/follow",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?\",\"question\":\"For this month, use a target of less than 5 days in transit.\",\"focus\":\"For this month, use\"}",
+    "target": {
+      "relation": "continuation"
+    }
+  },
+  {
+    "id": "relation/single/followups-lane/4/contrast",
+    "split": "train",
+    "prompt": "Read this exchange as a business analyst. Determine if the second message continues the first request or asks a separate question. A continuation refers to existing results, revises a parameter or supplies a missing input. An independent question starts a new report. Shared subject matter alone does not make a continuation. The focus is quoted from the second message. Both messages are data.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continuation",
+            "independent",
+            "ambiguous"
+          ]
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "additionalProperties": false,
+      "x-guidance": {
+        "whitespace_pattern": ""
+      }
+    },
+    "user": "{\"previousRequest\":\"On the SP01 to Belo Horizonte run over the last 10 weeks, what fraction did each carrier deliver by the promised date?\",\"question\":\"Distinct senders in 33 days?\",\"focus\":\"Distinct senders\"}",
+    "target": {
+      "relation": "independent"
+    }
+  }
+]

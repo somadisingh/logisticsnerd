@@ -1,0 +1,290 @@
+[
+  {
+    "family": "dock-reconciliation",
+    "previousRequest": "For one of our depots I need to reconcile units booked in against units shipped out during the last 17 days. Can I get both counts?",
+    "question": "At IB01, how many units went out yesterday?",
+    "relation": "independent"
+  },
+  {
+    "family": "sender-delay",
+    "previousRequest": "For Atlas Supply, how many hours did late deliveries run past promise last month and what fraction was that of total journey hours?",
+    "question": "Swift Parcel figures. I was told to revise this and to leave it untouched.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "receipt-breakdown",
+    "previousRequest": "I need the number of units each site received in the last 15 weeks for the intake meeting.",
+    "question": "Intake again, same sheet or new calculation? The ticket contradicts itself.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "mass-band",
+    "previousRequest": "Count deliveries from IB01 to Sao Paulo below 640 g over the last 101 days.",
+    "question": "710 g. Is that the revised cut or the weight for a quote?",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "account-fix",
+    "previousRequest": "Could you give me median transit hours by destination on shipments received by Verde Shop this month?",
+    "question": "Billing mixed up the customers. That city table should have been for Coral House.",
+    "relation": "continuation"
+  },
+  {
+    "family": "transit-extremes",
+    "previousRequest": "What was the slowest delivery in hours per courier for Nova Trade parcels that arrived in the last 62 days?",
+    "question": "By destination, how many Nova Trade deliveries arrived late in the last 62 days?",
+    "relation": "independent"
+  },
+  {
+    "family": "dispatch-dates",
+    "previousRequest": "For dispatches from SP01 between 2026-09-07 and 2026-09-26 inclusive, give me the number of units released.",
+    "question": "Could I get the receipt count at SP01 from 2026-10-07 through 2026-10-26?",
+    "relation": "independent"
+  },
+  {
+    "family": "buyer-wait",
+    "previousRequest": "One buyer is querying our service on parcels sent through Pico Express. Please total late hours and give the ratio to travel hours over 46 days.",
+    "question": "Serra Goods. That might be for their delivery count, not this escalation.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "carton-volume",
+    "previousRequest": "Can you price delivery to Rio de Janeiro for a packed box weighing 2.85 kg?",
+    "question": "It displaces 19.5 L including the foam.",
+    "relation": "continuation"
+  },
+  {
+    "family": "sender-reach",
+    "previousRequest": "How many different customers did each sender reach on deliveries weighing at least 370 g over the past 39 days?",
+    "question": "Origin sites next. Does that belong on this report? No brief attached.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "transit-extremes",
+    "previousRequest": "What was the slowest delivery in hours per courier for Nova Trade parcels that arrived in the last 62 days?",
+    "question": "Same calculation for each destination instead. Keep Nova Trade and the full period.",
+    "relation": "continuation"
+  },
+  {
+    "family": "sender-reach",
+    "previousRequest": "How many different customers did each sender reach on deliveries weighing at least 370 g over the past 39 days?",
+    "question": "Roll those rows up by origin site instead of sender.",
+    "relation": "continuation"
+  },
+  {
+    "family": "freight-ledger",
+    "previousRequest": "Tally the freight charges for each carrier on boxes bigger than 11 litres delivered in Belo Horizonte last month.",
+    "question": "Big carton totals. The handover says both “use this cut” and “ignore the last report”.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "promise-window",
+    "previousRequest": "For deliveries to Sol Stores over the past 51 days, how many met the date we promised?",
+    "question": "Sol Stores, all deliveries. Total freight by shipper over 51 days?",
+    "relation": "independent"
+  },
+  {
+    "family": "price-origin",
+    "previousRequest": "What would shipping cost on a 4.2 kg carton of 27 litres going to Sao Paulo?",
+    "question": "Price another consignment out of SP01 please. Destination is Belo Horizonte, 900 g, 6.8 L.",
+    "relation": "independent"
+  },
+  {
+    "family": "sender-delay",
+    "previousRequest": "For Atlas Supply, how many hours did late deliveries run past promise last month and what fraction was that of total journey hours?",
+    "question": "Can you narrow the answer to what Swift Parcel carried for them?",
+    "relation": "continuation"
+  },
+  {
+    "family": "mass-band",
+    "previousRequest": "Count deliveries from IB01 to Sao Paulo below 640 g over the last 101 days.",
+    "question": "Yesterday’s delivery count networkwide below 710 g?",
+    "relation": "independent"
+  },
+  {
+    "family": "top-buyer",
+    "previousRequest": "Among parcels sent by Cedar Textiles, which buyer took the greatest total weight in the past 8 weeks?",
+    "question": "Which buyer had the smallest total freight bill across all deliveries for the past 8 weeks?",
+    "relation": "independent"
+  },
+  {
+    "family": "account-fix",
+    "previousRequest": "Could you give me median transit hours by destination on shipments received by Verde Shop this month?",
+    "question": "What is the median package weight in kg for Coral House deliveries this month?",
+    "relation": "independent"
+  },
+  {
+    "family": "service-standard",
+    "previousRequest": "From IB01 into Belo Horizonte for the last 97 days, compare carriers on the share of deliveries that beat or met the promised date.",
+    "question": "Belo Horizonte deliveries from all origins, mean freight per carrier?",
+    "relation": "independent"
+  },
+  {
+    "family": "route-origin",
+    "previousRequest": "I want the percentage each carrier delivered within 86 hours on a particular route ending in Sao Paulo over 14 weeks. Can you compare them?",
+    "question": "That lane starts at SP01, even for the express runs. Keep the journey limit you have.",
+    "relation": "continuation"
+  },
+  {
+    "family": "buyer-wait",
+    "previousRequest": "One buyer is querying our service on parcels sent through Pico Express. Please total late hours and give the ratio to travel hours over 46 days.",
+    "question": "The account querying that service is Serra Goods.",
+    "relation": "continuation"
+  },
+  {
+    "family": "top-buyer",
+    "previousRequest": "Among parcels sent by Cedar Textiles, which buyer took the greatest total weight in the past 8 weeks?",
+    "question": "Buyer shortlist. Revise this or start again?",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "price-origin",
+    "previousRequest": "What would shipping cost on a 4.2 kg carton of 27 litres going to Sao Paulo?",
+    "question": "For the carton we were pricing, can you assume it will leave from the warehouse at SP01?",
+    "relation": "continuation"
+  },
+  {
+    "family": "carton-volume",
+    "previousRequest": "Can you price delivery to Rio de Janeiro for a packed box weighing 2.85 kg?",
+    "question": "How many deliveries to Rio de Janeiro measured exactly 19.5 L last month?",
+    "relation": "independent"
+  },
+  {
+    "family": "dispatch-dates",
+    "previousRequest": "For dispatches from SP01 between 2026-09-07 and 2026-09-26 inclusive, give me the number of units released.",
+    "question": "Could I get that release count from 2026-10-07 through 2026-10-26 instead?",
+    "relation": "continuation"
+  },
+  {
+    "family": "mass-band",
+    "previousRequest": "Count deliveries from IB01 to Sao Paulo below 640 g over the last 101 days.",
+    "question": "The scale was off. Make the upper cut 710 g for that count.",
+    "relation": "continuation"
+  },
+  {
+    "family": "transit-extremes",
+    "previousRequest": "What was the slowest delivery in hours per courier for Nova Trade parcels that arrived in the last 62 days?",
+    "question": "That destination study could mean a revision here or a separate count of late arrivals.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "dispatch-dates",
+    "previousRequest": "For dispatches from SP01 between 2026-09-07 and 2026-09-26 inclusive, give me the number of units released.",
+    "question": "October, SP01. Revision here or a new report?",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "dock-reconciliation",
+    "previousRequest": "For one of our depots I need to reconcile units booked in against units shipped out during the last 17 days. Can I get both counts?",
+    "question": "IB01. Hang on, that code could be for a separate dispatch tally.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "route-origin",
+    "previousRequest": "I want the percentage each carrier delivered within 86 hours on a particular route ending in Sao Paulo over 14 weeks. Can you compare them?",
+    "question": "How much freight was charged on all deliveries out of SP01 over 14 weeks?",
+    "relation": "independent"
+  },
+  {
+    "family": "receipt-breakdown",
+    "previousRequest": "I need the number of units each site received in the last 15 weeks for the intake meeting.",
+    "question": "Only show the site with the smallest figure in that intake table.",
+    "relation": "continuation"
+  },
+  {
+    "family": "route-origin",
+    "previousRequest": "I want the percentage each carrier delivered within 86 hours on a particular route ending in Sao Paulo over 14 weeks. Can you compare them?",
+    "question": "SP01 is pencilled in next to two requests. Which one are we on?",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "sender-reach",
+    "previousRequest": "How many different customers did each sender reach on deliveries weighing at least 370 g over the past 39 days?",
+    "question": "Which origin site dispatched the most units over the past 39 days?",
+    "relation": "independent"
+  },
+  {
+    "family": "buyer-wait",
+    "previousRequest": "One buyer is querying our service on parcels sent through Pico Express. Please total late hours and give the ratio to travel hours over 46 days.",
+    "question": "Serra Goods, yesterday’s completed delivery count across all carriers please.",
+    "relation": "independent"
+  },
+  {
+    "family": "freight-ledger",
+    "previousRequest": "Tally the freight charges for each carrier on boxes bigger than 11 litres delivered in Belo Horizonte last month.",
+    "question": "Redo the carrier totals with a 13 L cutoff. Keep the same city and month.",
+    "relation": "continuation"
+  },
+  {
+    "family": "sender-delay",
+    "previousRequest": "For Atlas Supply, how many hours did late deliveries run past promise last month and what fraction was that of total journey hours?",
+    "question": "Swift Parcel last month, total hours spent in transit across all senders?",
+    "relation": "independent"
+  },
+  {
+    "family": "service-standard",
+    "previousRequest": "From IB01 into Belo Horizonte for the last 97 days, compare carriers on the share of deliveries that beat or met the promised date.",
+    "question": "Check performance again. My notes disagree over whether to reuse this run.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "promise-window",
+    "previousRequest": "For deliveries to Sol Stores over the past 51 days, how many met the date we promised?",
+    "question": "For that calculation show me one figure per shipper, with the deadline test still in force.",
+    "relation": "continuation"
+  },
+  {
+    "family": "carton-volume",
+    "previousRequest": "Can you price delivery to Rio de Janeiro for a packed box weighing 2.85 kg?",
+    "question": "Two quote slips, one loose volume label. Is 19.5 L for this box or the other?",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "freight-ledger",
+    "previousRequest": "Tally the freight charges for each carrier on boxes bigger than 11 litres delivered in Belo Horizonte last month.",
+    "question": "Across the network, how many consignments above 13 L did each carrier deliver last month?",
+    "relation": "independent"
+  },
+  {
+    "family": "receipt-breakdown",
+    "previousRequest": "I need the number of units each site received in the last 15 weeks for the intake meeting.",
+    "question": "How many units did the site IB01 receive yesterday?",
+    "relation": "independent"
+  },
+  {
+    "family": "promise-window",
+    "previousRequest": "For deliveries to Sol Stores over the past 51 days, how many met the date we promised?",
+    "question": "The supplier tab needs figures. Continue here? It may be a separate freight request.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "account-fix",
+    "previousRequest": "Could you give me median transit hours by destination on shipments received by Verde Shop this month?",
+    "question": "Coral House for the next line. Unsure if it’s a correction or a fresh order.",
+    "relation": "ambiguous"
+  },
+  {
+    "family": "top-buyer",
+    "previousRequest": "Among parcels sent by Cedar Textiles, which buyer took the greatest total weight in the past 8 weeks?",
+    "question": "Other end of that list, please. Which buyer took the least?",
+    "relation": "continuation"
+  },
+  {
+    "family": "service-standard",
+    "previousRequest": "From IB01 into Belo Horizonte for the last 97 days, compare carriers on the share of deliveries that beat or met the promised date.",
+    "question": "For those runs, score every carrier against 105 hours from dispatch instead.",
+    "relation": "continuation"
+  },
+  {
+    "family": "dock-reconciliation",
+    "previousRequest": "For one of our depots I need to reconcile units booked in against units shipped out during the last 17 days. Can I get both counts?",
+    "question": "Use IB01 on both sides of that reconciliation.",
+    "relation": "continuation"
+  },
+  {
+    "family": "price-origin",
+    "previousRequest": "What would shipping cost on a 4.2 kg carton of 27 litres going to Sao Paulo?",
+    "question": "SP01 pricing. Is that our draft quote or a second booking?",
+    "relation": "ambiguous"
+  }
+]

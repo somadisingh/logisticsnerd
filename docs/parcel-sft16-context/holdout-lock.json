@@ -1,0 +1,56 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "scenarios": 96,
+  "turns": 159,
+  "families": {
+    "ct-pending-pair": 4,
+    "ct-fill-account": 4,
+    "ct-audit-window": 4,
+    "ct-delivery-standard": 4,
+    "ct-mixed-units": 4,
+    "ct-lift-filter": 4,
+    "ct-rank-reversal": 4,
+    "ct-change-breakdown": 4,
+    "ct-absent-attribute": 4,
+    "ct-resume-after-gap": 4,
+    "ct-unlisted-revision": 4,
+    "ct-change-subject": 4,
+    "single-packing": 4,
+    "single-bills": 4,
+    "single-timing": 4,
+    "single-carrier": 4,
+    "single-quotation": 4,
+    "single-movement": 4,
+    "single-overdue": 4,
+    "single-space": 4,
+    "single-reach": 4,
+    "single-calendar": 4,
+    "single-unlisted": 4,
+    "single-write": 4
+  },
+  "split": {
+    "historical_turns": 8885,
+    "test_vs_history": 0.6470588235294118,
+    "test_vs_additions": 0.48,
+    "train_vs_history": 0.625
+  },
+  "keys": "d2488a6921845d913de0c929e8c40bb8b2d54993bfac669cfa93a7a51fff798b",
+  "oracle": "Checked 117 mismatched 0",
+  "prompts": {
+    "fresh": "58723fd74ae451897462fd23e24125711a84e272d43be54b4c14a1b37c040f35",
+    "regression": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c"
+  },
+  "sources": {
+    "scripts/parcel5_context_holdout.py": "8034992bfe315935b04c3a5f8775d245e7754e8e5113610e6a2c68c9fb267bb3",
+    "scripts/parcel5_context_conversations.py": "a9e06ec8e104d504eec1c380819d4bb033f840eed7266efbd7fafedd2b6e63b1",
+    "scripts/parcel5_context_singles.py": "2d6442b801745410ac67eefbaa39968720c3f55005ce984ed17c0fac480df014",
+    "scripts/parcel-sft16-cases.py": "48c8d72028fd56c83bcbfec488b50d98e72d044f363a9705d0b6d213c608755b",
+    "scripts/check-parcel-phase31-keys.py": "300e89b2cc7cf20d1ff03653cb10f76a65eb5f61d4e6f555392a9a10f151c670",
+    "scripts/benchmark-parcel-phase33.py": "28d832281c34ac4d909a8c8f98287df0ae96b031474a04b5864bdd98ddf8a30a",
+    "scripts/parcel5_context_data.py": "6ba107c45e6862e7fbb512c4dd4b784bd08d975cb040bf868729b2a618cd55d4",
+    "docs/parcel-sft16-context/relations.json": "c1a62897aa3b9b4c1b983adae775ad81a047eb26af1299f04602d9cc5a29281f",
+    "docs/parcel-sft16-context/followups.json": "9f633ef4a937ac7e09edc5097881210b21e7f99fc42741199f1cd54b002fd26c",
+    "docs/parcel-sft16-context/protocol.md": "06792218d71a91ecc15aee484dea670f14e3b760e094e6f5a77de7d6a44fab28",
+    "docs/parcel-sft16-dialogue/evaluation-lock.json": "119bc6f0fae4fa28c8f2fdd9c6a185201d3a9929e8b3e6a36d9924d0518298a3"
+  }
+}

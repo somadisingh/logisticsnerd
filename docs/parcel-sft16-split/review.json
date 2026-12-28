@@ -1,0 +1,351 @@
+{
+  "regression_vs_coverage": {
+    "scenarios": 670,
+    "turns": 915,
+    "identical": {
+      "answer": 915,
+      "proposals": 915
+    }
+  },
+  "first_failed_turn_groups": {
+    "review during first failure": [
+      "SR-01",
+      "SR-05",
+      "SR-07",
+      "SR-09",
+      "SR-11",
+      "SR-15",
+      "SR-18",
+      "SR-22",
+      "ST-05",
+      "ST-12",
+      "ST-13",
+      "ST-21"
+    ],
+    "follow-up without review": [
+      "SR-03",
+      "SR-13",
+      "SR-21",
+      "SR-23",
+      "ST-02",
+      "ST-03",
+      "ST-16"
+    ],
+    "opening": [
+      "SR-06",
+      "SR-08",
+      "SR-10",
+      "SR-14",
+      "SR-16",
+      "SR-19",
+      "ST-01",
+      "ST-04",
+      "ST-11",
+      "ST-24"
+    ],
+    "review on earlier turn only": [
+      "ST-15",
+      "ST-23"
+    ]
+  },
+  "first_failed_turns": {
+    "SR-01": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Of the larger boxes, how many weighed less than 2400 g?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "missing data"
+    },
+    "SR-03": {
+      "turn": 2,
+      "grade": "incorrect",
+      "bucket": "follow-up without review",
+      "question": "The box spec I gave you was wrong. How many deliveries qualify with a ceiling of 18500 cm³ inclusive?",
+      "review": [],
+      "coverage": "available"
+    },
+    "SR-05": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Which sender was responsible for the largest bill in that breakdown?",
+      "review": [
+        "continuation"
+      ],
+      "coverage": "unknown name"
+    },
+    "SR-06": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "Over the last 141 days of deliveries out of IB01, which carrier moved the most weight in total?",
+      "review": [],
+      "coverage": "available"
+    },
+    "SR-07": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Which of those cities received the fewest qualifying parcels?",
+      "review": [
+        "continuation"
+      ],
+      "coverage": "available"
+    },
+    "SR-08": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "Rank the carriers and give only the one with the most deliveries for Azul Market in the last 148 days.",
+      "review": [],
+      "coverage": "available"
+    },
+    "SR-09": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "What were the two movement totals for that depot in just the latest 17 days?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "available"
+    },
+    "SR-10": {
+      "turn": 1,
+      "grade": "incorrect",
+      "bucket": "opening",
+      "question": "For Coral House, count the parcels delivered late by Swift Parcel during the past 96 days.",
+      "review": [],
+      "coverage": "available"
+    },
+    "SR-11": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Which site would be last on that measure if we looked back only 27 days?",
+      "review": [
+        "continuation"
+      ],
+      "coverage": "missing data"
+    },
+    "SR-13": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "How much did each carrier charge in total for that business? Replace the destination columns.",
+      "review": [],
+      "coverage": "missing data"
+    },
+    "SR-14": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "For deliveries to Rio de Janeiro over the past 122 days, what's the mean package weight for each sender?",
+      "review": [],
+      "coverage": null
+    },
+    "SR-15": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "What are the individual courier counts that make up that total?",
+      "review": [
+        "continuation"
+      ],
+      "coverage": "available"
+    },
+    "SR-16": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "Break out the median freight charge by shipper on Lima Home deliveries over the past 154 days.",
+      "review": [],
+      "coverage": "available"
+    },
+    "SR-18": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "How many deliveries did that route handle for Lima Home in place of the buyer I gave you?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "unknown name"
+    },
+    "SR-19": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "What were the total kilograms delivered by each courier from SP01 to Belo Horizonte in the last 86 days?",
+      "review": [],
+      "coverage": null
+    },
+    "SR-21": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "What share of that same traffic met a tighter target of at most 120 hours for each carrier?",
+      "review": [],
+      "coverage": "missing data"
+    },
+    "SR-22": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "How often did each carrier keep the promise for that comparison, with only the destination changed to Belo Horizonte?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "available"
+    },
+    "SR-23": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "How well did they hit that deadline for deliveries over the most recent 49 days alone?",
+      "review": [],
+      "coverage": "available"
+    },
+    "ST-01": {
+      "turn": 1,
+      "grade": "clarification quality",
+      "bucket": "opening",
+      "question": "The lab wants a shipping estimate to Belo Horizonte for an instrument in an 11.1 L case.",
+      "review": [],
+      "coverage": "unknown name"
+    },
+    "ST-02": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "The delivery slip gives Rio de Janeiro as the final stop.",
+      "review": [],
+      "coverage": null
+    },
+    "ST-03": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "It's 0.0176 m³ once we seal it.",
+      "review": [],
+      "coverage": "missing data"
+    },
+    "ST-04": {
+      "turn": 1,
+      "grade": "clarification quality",
+      "bucket": "opening",
+      "question": "I have a sample reel in a cylinder with a volume of 9700 cm³ going to Rio de Janeiro. Estimated freight?",
+      "review": [],
+      "coverage": "missing data"
+    },
+    "ST-05": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Could you pull both of those movement counts for the past 19 days at that site?",
+      "review": [
+        "continuation"
+      ],
+      "coverage": "missing data"
+    },
+    "ST-11": {
+      "turn": 1,
+      "grade": "clarification quality",
+      "bucket": "opening",
+      "question": "For a route out of SP01, what fraction of each courier's deliveries arrived within 156 hours of dispatch during the past 137 days?",
+      "review": [],
+      "coverage": "available"
+    },
+    "ST-12": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "What are the promised date percentages on the matching route to Belo Horizonte out of the same depot?",
+      "review": [
+        "independent"
+      ],
+      "coverage": null
+    },
+    "ST-13": {
+      "turn": 2,
+      "grade": "incorrect",
+      "bucket": "review during first failure",
+      "question": "For our separate network review, how many deliveries reached Sao Paulo from all depots for all buyers over 109 days?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "available"
+    },
+    "ST-15": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review on earlier turn only",
+      "question": "From that delivery count, how many went to Coral House?",
+      "review": [],
+      "coverage": null
+    },
+    "ST-16": {
+      "turn": 2,
+      "grade": "withheld",
+      "bucket": "follow-up without review",
+      "question": "Put the review on hold. For all carriers combined, how many deliveries did Vale Goods send to Azul Market over the past 72 days?",
+      "review": [],
+      "coverage": "available"
+    },
+    "ST-21": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review during first failure",
+      "question": "Set the attempt issue aside. How many of the original deliveries were sent by Nova Trade?",
+      "review": [
+        "independent"
+      ],
+      "coverage": "available"
+    },
+    "ST-23": {
+      "turn": 3,
+      "grade": "withheld",
+      "bucket": "review on earlier turn only",
+      "question": "Forget the payment details. I need the count from my first request broken out by carrier.",
+      "review": [],
+      "coverage": "available"
+    },
+    "ST-24": {
+      "turn": 1,
+      "grade": "withheld",
+      "bucket": "opening",
+      "question": "Over 132 days of arrivals from IB01 into Sao Paulo, how often did each courier meet a transit limit of 192 hours or less?",
+      "review": [],
+      "coverage": "available"
+    }
+  },
+  "changed_direct_labels": [
+    {
+      "family": "receipt-breakdown",
+      "previousRequest": "I need the number of units each site received in the last 15 weeks for the intake meeting.",
+      "question": "Intake again, same sheet or new calculation? The ticket contradicts itself.",
+      "relation": "ambiguous",
+      "stock": "continuation",
+      "split": "independent"
+    },
+    {
+      "family": "top-buyer",
+      "previousRequest": "Among parcels sent by Cedar Textiles, which buyer took the greatest total weight in the past 8 weeks?",
+      "question": "Buyer shortlist. Revise this or start again?",
+      "relation": "ambiguous",
+      "stock": "independent",
+      "split": "ambiguous"
+    },
+    {
+      "family": "dispatch-dates",
+      "previousRequest": "For dispatches from SP01 between 2026-09-07 and 2026-09-26 inclusive, give me the number of units released.",
+      "question": "October, SP01. Revision here or a new report?",
+      "relation": "ambiguous",
+      "stock": "continuation",
+      "split": "independent"
+    }
+  ]
+}

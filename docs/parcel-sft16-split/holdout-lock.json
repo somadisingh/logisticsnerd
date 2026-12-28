@@ -1,0 +1,44 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "oracle": "Checked 92 mismatched 0",
+  "overlap": {
+    "prior": 9210,
+    "app": 0.6363636363636364,
+    "direct": 0.6428571428571429,
+    "direct_vs_app": 0.6111111111111112
+  },
+  "scenarios": 48,
+  "turns": 114,
+  "direct": 48,
+  "families": {
+    "sr-packing": 4,
+    "sr-standings": 4,
+    "sr-calendar": 4,
+    "sr-regroup": 4,
+    "sr-account": 4,
+    "sr-service": 4,
+    "st-quote-detail": 4,
+    "st-account-or-dock": 4,
+    "st-lane-endpoint": 4,
+    "st-related-new-report": 4,
+    "st-unlisted-change": 4,
+    "st-missing-attribute": 4
+  },
+  "keys": "ad0ad9fb07a0fe64f95378c3555794fa6f8c4e66d2a8a4f6d5c4828dcc356eda",
+  "sources": {
+    "scripts/parcel5_split_holdout.py": "fe1c16715c8733f34c67c1374efe84b4421f569d6e0cab816fa2c61b0c7772e5",
+    "docs/parcel-sft16-split/contrast.json": "87ccbe12dffad45502fe812a4effe3ff653733da7cbb11d19422593b2f032385",
+    "docs/parcel-sft16-split/contrast.md": "d41f3eb55fa1e41029d787aff8e98f14e50c6242f8db5504e9cbff2fbf178162",
+    "scripts/parcel5_split_revisions.py": "efc07d55ba0e7e276cb4f092ecb857361bae040668764f6ffafac290d4166fd6",
+    "scripts/parcel5_split_transitions.py": "13f3c986175a78ea9c31f7b3473bdbfa50048567e883bcfa3f72a82296237cdd",
+    "scripts/parcel5_context_conversations.py": "a9e06ec8e104d504eec1c380819d4bb033f840eed7266efbd7fafedd2b6e63b1",
+    "scripts/parcel5-context-relations.mjs": "3614e9a4f134b4ef7a9499ab34c29e8302b596ed3668fe95424167ee4ab6054b",
+    "scripts/check-parcel-phase31-keys.py": "300e89b2cc7cf20d1ff03653cb10f76a65eb5f61d4e6f555392a9a10f151c670",
+    "scripts/benchmark-parcel-phase33.py": "28d832281c34ac4d909a8c8f98287df0ae96b031474a04b5864bdd98ddf8a30a",
+    ".local-planning/local-ai/parcel-sft16-split/evaluation/unseen-keys.json": "9ec5a213738f60b77be94ffb1a9ef288fba43fa1b28c3bc5d1becb376dffce03",
+    ".local-planning/local-ai/parcel-sft16-split/evaluation/fresh.json": "ac819efc50b847d31adf6577308be33d1069535c40a79bfaa9e2fb0b0d1bd382",
+    ".local-planning/local-ai/parcel-sft16-split/evaluation/blind.json": "8d6ca6f495c0456a4011a1c5d07f18faab3dff33407b2c4977e55cfb9c619496",
+    ".local-planning/local-ai/parcel-sft16-split/evaluation/regression.json": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c",
+    ".local-planning/local-ai/parcel-sft16-split/evaluation/application.json": "9d8ae23a0bc56bdd0e4a03f23275dffd01dc6473bbe0c729088eb3835c34044e"
+  }
+}
