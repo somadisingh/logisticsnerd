@@ -4,7 +4,9 @@
 
 On the provisioned Mac, run `npm run demo:parcels` and open [Ask LogisticsNerd](http://127.0.0.1:5187/). Choose an editable example for customer or shipper delay, warehouse flow, freight cost or carrier performance. The temporary database contains 6,718 historical Olist deliveries with fictional parties and warehouse activity. [Questions, dataset checks and optional persistent migration](docs/parcel-demo.md).
 
-[Corrected Phase 3.3](docs/parcel-pre5-review.md) is the only parcel planner. The local tag `parcel-phase33-corrected-baseline` freezes it for phases 5–9. Run `npm run demo:parcels` or its alias `npm run demo:phase33`. Stock Ministral interprets the request. The application checks the catalog, permissions and evidence before issuing read-only SQL. This is a local experiment. Verify the displayed measure, dates and filters. See the [frozen results](docs/parcel-pre5-results.json) and the [nine-phase plan](docs/logistics-planner-roadmap.md).
+[Corrected Phase 3.3](docs/parcel-pre5-review.md) is the only parcel planner. The local tag `parcel-phase33-corrected-baseline` preserves this stock control. Run `npm run demo:parcels` or its alias `npm run demo:phase33`. Stock Ministral interprets the request. The application checks the catalog, permissions and evidence before issuing read-only SQL. This is a local experiment. Verify the displayed measure, dates and filters. See the [frozen results](docs/parcel-pre5-results.json) and the [nine-phase plan](docs/logistics-planner-roadmap.md).
+
+The [research baseline](docs/logistics-planner-roadmap.md#current-decision) for future comparisons is **Phase 5 previous 109** (`both109`, coverage only), frozen locally as `parcel-phase5-109-baseline`. Run `.venv/bin/python scripts/parcel5_baseline.py` to verify the checkpoint and scores. The demo continues to use corrected 3.3.
 
 ## Team testing · local AI
 

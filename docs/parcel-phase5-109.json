@@ -1,0 +1,90 @@
+{
+  "tag": "parcel-phase5-109-baseline",
+  "checkpoint": "both109",
+  "mode": "coverage",
+  "adapter_tasks": [
+    "coverage"
+  ],
+  "other_tasks": "stock",
+  "application": {
+    "tag": "parcel-phase33-corrected-baseline",
+    "commit": "e5d101540e6304613294ff3ad0c62b94b4cab9e4",
+    "manifest": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48"
+  },
+  "setup": {
+    "model": "Stock Ministral 3 8B Instruct 2512",
+    "backend": "MLX",
+    "bits": 4,
+    "temperature": 0,
+    "seed": 41,
+    "replay": "2026-12-19"
+  },
+  "model": {
+    "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+    "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+    "mlx_lm": "0.32.2",
+    "weights": {
+      "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+      "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+    },
+    "tokenizer": {
+      "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+      "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+      "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+      "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+      "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+    }
+  },
+  "training_seed": 109,
+  "adapter_config": {
+    "fine_tune_type": "lora",
+    "num_layers": 16,
+    "lora_parameters": {
+      "rank": 8,
+      "dropout": 0.0,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj",
+        "self_attn.o_proj"
+      ],
+      "scale": 8.0
+    }
+  },
+  "adapter_directory": ".local-planning/local-ai/parcel-phase5-109-baseline",
+  "original": ".local-planning/local-ai/parcel-sft16-dialogue/both/109",
+  "files": {
+    "adapter_config.json": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee",
+    "adapters.safetensors": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+    "trace.json": "bc9eca00b339d8a1e5d02277beb03d420132ebeff2fd5955b3f8d98aaa08f689",
+    "run.json": "a2f3244d9295e9dd9a0f411c9ff9502d2c9a9e6d0b833db402cede8e41b26eef",
+    "validation.json": "3f73895b9efa6a77116d77712ee83fc316150f9cb85200a0501f31fa9f5171ee"
+  },
+  "benchmarks": {
+    "regression": {
+      "source": "docs/parcel-sft16-context/regression.json",
+      "sha256": "22552fd80d29e5af8fcf4d92063de48649528715f5a8aaa4f134efcbd6ecc657",
+      "run": "both109",
+      "cases": 670,
+      "turns": 915,
+      "counts": {
+        "passed": 526,
+        "withheld": 84,
+        "incorrect": 58,
+        "clarification quality": 1,
+        "control": 1
+      }
+    },
+    "everyday": {
+      "source": "docs/parcel-sft16-daily/results.json",
+      "sha256": "243fb35d857b751146cdc207bfe1d09a04c95a29806cbd446d3d85ca117ad1a5",
+      "run": "coverage",
+      "cases": 72,
+      "turns": 126,
+      "counts": {
+        "passed": 45,
+        "withheld": 20,
+        "incorrect": 7
+      }
+    }
+  }
+}

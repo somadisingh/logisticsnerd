@@ -1,6 +1,6 @@
 # LogisticsNerd · Nine-phase plan for model-driven analytics
 
-[Corrected Phase 3.3](parcel-pre5-review.md) is the sole logistics baseline for phases 5–9. Use the local Git tag `parcel-phase33-corrected-baseline`. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the training grids, experiment designs, examples and release thresholds. The numbering below governs implementation.
+**Previous 109** is the primary supervised research baseline from Phase 6 onward. Its local Git tag is `parcel-phase5-109-baseline`. [Corrected Phase 3.3](parcel-pre5-review.md) remains the stock control and application version under `parcel-phase33-corrected-baseline`. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the training grids, experiment designs, examples and release thresholds. The numbering below governs implementation.
 
 | Phase | Deliverable | Source in the Ministral plan | Decision to move forward |
 | --- | --- | --- | --- |
@@ -13,14 +13,24 @@
 | 3.3 | Combine planning and safeguards with explicit report edits | Pre-training baseline | Preserve the frozen comparison, isolate application defects, and retest before training. |
 | 4 | Compare model foundations (skipped) | 3.1, 10 | No new models in the current work. |
 | 5 | Curate data and run supervised experiments | 5, 6, 6.1 | Require repeatable transfer to unseen families before preferences. |
-| 6 | Preference optimization | 7 | Show gains over the best supervised checkpoint without new critical errors. |
+| 6 | Preference optimization | 7 | Show gains over previous 109 on untouched families without new critical errors. |
 | 7 | Additional domains and production controls | 0–4 and readiness criteria | Require approved definitions, access policies and independent domain tests. |
 | 8 | Causal investigation of model failures | 8 | Reproduce a causal effect before editing a separate copy. |
 | 9 | Specialized looped reasoning research | Remaining neural architecture work in 9 | Justify added complexity against the inference and state experiments in 2–3. |
 
 ## Current decision
 
-The [initial planner](logistics-model-planner.md), [phase 3.0](parcel-condition-review.md), [phase 3.1](parcel-phase31-review.md) and [phase 3.2](parcel-phase32-review.md) have been retired. Their scores are historical. The local Git tag `parcel-phase33-baseline` preserves the evaluated Phase 3.3 source before the application fixes. Its [scores](parcel-phase33-results.json) remain fixed. The working application uses the corrected Phase 3.3 path only. The [failure review](parcel-pre5-review.md) separates the effect of the application changes from remaining interpretation errors. Phase 4 is skipped. Phase 5 has not started.
+Phase 5 is closed. The [selected checkpoint](parcel-phase5-109.json) is `both109`, the previous 16-layer, rank-8 coverage adapter trained with seed 109 and Adam bias correction. Only the existing coverage decision uses this adapter. Reference review, write classification and all other stages use the stock model. Split 109 remains a separate experimental comparator.
+
+| Frozen comparison | Corrected 3.3 | Previous 109 |
+|---|---:|---:|
+| [Historical regression](parcel-sft16-context/regression.json) | 499/670 | 526/670 |
+| [Everyday conversations](parcel-sft16-daily/README.md) | 37/72 | 45/72 |
+| Multi-turn subset of the everyday panel | 19/48 | 23/48 |
+
+The research choice is exploratory. The previous adapter lost four historical passes and introduced six newly incorrect cases. The application stays on corrected 3.3. The [earlier stock comparison](parcel-phase33-results.json) and [application corrections](parcel-pre5-review.md) remain separate historical records.
+
+Run `.venv/bin/python scripts/parcel5_baseline.py` from the repository root. The [verifier](../scripts/parcel5_baseline.py) checks the tagged manifest, application files, base model, tokenizer, read-only adapter and paired outcomes. The adapter files live locally in `.local-planning/local-ai/parcel-phase5-109-baseline/`. Git stores the hashes and evaluation records. Use `parcel5_baseline.adapter_paths()` for the research control and `parcel5_baseline.verify()` for paired scoring. Train future candidates in separate directories.
 
 ## The frozen starting point
 
@@ -72,7 +82,7 @@ Start with 200 reviewed conversations and scale toward the original 2,500 across
 
 ## 6. Preference optimization
 
-Create 500–1,000 independently reviewed pairs after supervised transfer succeeds. Favor correctness, clarification, verified facts, honest uncertainty, corrections, brevity, safe recovery and approachable language. Include near-identical plans differing by a boundary, role, denominator, unit or retained filter. Include interrupted saves where the user must verify the result before retrying. Compare DPO, simpler preference methods and the best supervised checkpoint on untouched families.
+Create 500–1,000 independently reviewed pairs after supervised transfer succeeds. Favor correctness, clarification, verified facts, honest uncertainty, corrections, brevity, safe recovery and approachable language. Include near-identical plans differing by a boundary, role, denominator, unit or retained filter. Include interrupted saves where the user must verify the result before retrying. Compare DPO and simpler preference methods against frozen previous 109 on untouched families.
 
 ## 7. Extend coverage and permissions
 
@@ -88,6 +98,6 @@ Compare bounded inference and structured state from phases 2–3 on conflicting 
 
 ## Evaluation and release
 
-Freeze each version before looking at new results. Compare candidates against corrected Phase 3.3 with stock Ministral on the same fresh questions and identical application code. Compare all 670 regression outcomes by scenario ID against the frozen `regression.outcomes` in [the corrected results](parcel-pre5-results.json). Track the 12 additional cases separately against `live_new` using each case’s `current.outcome`. Report gains, lost answers, wrong scope or numbers, withheld answers, unsafe responses, guide routing, latency and full trajectories. Test partitions, subset monotonicity, unit equivalence and rate bounds. Include browser checks and independent human review. Once inspected, a set is regression material.
+Freeze each version before looking at new results. Compare candidates primarily against previous 109 using the same fresh questions and identical application code. Report corrected Phase 3.3 separately as the stock control. Pair all 670 historical outcomes by scenario ID with `runs.both109.outcomes` in the [supervised results](parcel-sft16-context/regression.json) and `regression.outcomes` in [the corrected results](parcel-pre5-results.json). The everyday panel is now regression material under `runs.coverage.outcomes` in the [final evaluation](parcel-sft16-daily/results.json). Track the 12 additional cases separately against `live_new` using each case’s `current.outcome`. Report gains, lost answers, wrong scope or numbers, withheld answers, unsafe responses, guide routing, latency and full trajectories. Test partitions, subset monotonicity, unit equivalence and rate bounds. Include browser checks and independent human review. Once inspected, a set is regression material.
 
 Any previously correct answer lost, new wrong calculation, access breach, missing verification or critical error blocks promotion. Keep the demo experimental until independent testing resolves the losses. Preserve the wider 850-conversation goal and original production thresholds. Require at least 95% for knowledge, beginner help, ambiguity and end-to-end beginner workflows, 98% for corrections and memory, 100% for verified arithmetic and critical inventory calculations, and zero fabricated controls or actions, unsafe retries or critical mistakes.
