@@ -14,6 +14,7 @@ from typing import Any
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from .csv_export import render_records_csv
 from .db import json_value, run_command
 from .errors import Conflict, NotFound, ValidationError
 
@@ -308,6 +309,14 @@ def list_records(conn, table_slug, include_archived=False):
         for ref, progress in order_progress(conn, submitted).items():
             submitted[ref]["system"]["progress"] = progress
     return {"records": records}
+
+
+def export_records_csv(conn, table_slug, include_archived=False):
+    """One registered table as CSV text, same rows/order as list_records."""
+    table = _table(conn, table_slug)
+    fields = _fields(conn, table)
+    records = list_records(conn, table_slug, include_archived=include_archived)["records"]
+    return render_records_csv(fields, records)
 
 
 def get_record(conn, table_slug, record_id):

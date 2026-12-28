@@ -6,6 +6,7 @@ documents and the stock ledger never pass through the generic CRUD endpoints.
 from typing import Annotated, Any, Callable, Literal
 
 from fastapi import Depends, FastAPI, Query
+from fastapi.responses import PlainTextResponse
 from pydantic import Field, StrictBool, StrictInt
 
 from .http_models import Command, Input, NonNegativeInt, PositivePathInt
@@ -85,6 +86,15 @@ def register_routes(app: FastAPI, connection: Callable, public_json: Callable) -
     @app.get(prefix + "/tables/{table_slug}/records")
     def list_records(table_slug: Name, include_archived: bool = Query(False), conn: Any = Depends(connection)) -> Any:
         return public_json(records.list_records(conn, table_slug=table_slug, include_archived=include_archived))
+
+    @app.get(prefix + "/tables/{table_slug}/records.csv")
+    def export_records(table_slug: Name, include_archived: bool = Query(False),
+                       conn: Any = Depends(connection)) -> PlainTextResponse:
+        return PlainTextResponse(
+            records.export_records_csv(conn, table_slug=table_slug,
+                                       include_archived=include_archived),
+            media_type="text/csv",
+            headers={"Content-Disposition": f'attachment; filename="{table_slug}.csv"'})
 
     @app.post(prefix + "/tables/{table_slug}/records", status_code=201)
     def create_record(table_slug: Name, body: RecordInput, conn: Any = Depends(connection)) -> Any:
