@@ -1,0 +1,74 @@
+{
+  "identity-buyer": [
+    ["How much did we pay in freight on deliveries to Jardim Office last month?", "Jardim Office", "all", "none", {"Jardim Office":"customer"}],
+    ["For Verde Shop, which courier delivered the most parcels past the due date?", "past the due date?", "late", "highest", {"Verde Shop":"customer"}],
+    ["Median weight for consignments delivered on schedule to Rosa & Co please.", "Rosa & Co", "on_time", "none", {"Rosa & Co":"customer"}],
+    ["In the last 8 weeks who sent the fewest parcels to customer Leme Design?", "fewest parcels", "all", "lowest", {"Leme Design":"customer"}]
+  ],
+  "identity-sender": [
+    ["Pinha Têxtil is the sender. How many deliveries arrived after the agreed date?", "Pinha Têxtil", "late", "none", {"Pinha Têxtil":"shipper"}],
+    ["Of everything Nova Trade sent that arrived by the promised date, which destination city took the most kilos in total?", "Nova Trade", "on_time", "highest", {"Nova Trade":"shipper"}],
+    ["Need the time lost in hours and as a share of journey time for shipper Alto Tools.", "time lost", "all", "none", {"Alto Tools":"shipper"}],
+    ["Which carrier billed the least freight in total on delayed deliveries for sender Vale Goods?", "sender Vale Goods?", "late", "lowest", {"Vale Goods":"shipper"}]
+  ],
+  "identity-linehaul": [
+    ["On-time arrivals carried by Lago Cargo, broken down by sender please.", "Lago Cargo,", "on_time", "none", {"Lago Cargo":"carrier"}],
+    ["which warehouse used pico express for the most deliveries this month?", "pico express", "all", "highest", {"Pico Express":"carrier"}],
+    ["Median cost to ship via Horizonte Sul for deliveries that missed the promise?", "missed the promise?", "late", "none", {"Horizonte Sul":"carrier"}],
+    ["For the courier Bento Logistics which customer had the shortest average trip on parcels delivered by the deadline?", "shortest average trip", "on_time", "lowest", {"Bento Logistics":"carrier"}]
+  ],
+  "identity-site": [
+    ["Can I reconcile yesterday's inbound and outbound unit totals at hub Ponte Alta?", "hub Ponte Alta?", "all", "none", {"Ponte Alta":"warehouse"}],
+    ["Which carrier hauled the most weight altogether from warehouse Castanho on shipments delivered late?", "from warehouse Castanho", "late", "highest", {"Castanho":"warehouse"}],
+    ["How many different cities took delivery on time of goods from warehouse Estação Sul?", "different cities", "on_time", "none", {"Estação Sul":"warehouse"}],
+    ["Give me the smallest package volume recorded on a delivery from depot Porto Norte.", "smallest package volume", "all", "none", {"Porto Norte":"warehouse"}]
+  ],
+  "identity-city": [
+    ["For Curitiba, what's the largest freight charge on a delivery that ran late?", "For Curitiba,", "late", "none", {"Curitiba":"city"}],
+    ["Shipments arriving on schedule in São Paulo last month. Which sender shipped the fewest?", "São Paulo", "on_time", "lowest", {"Sao Paulo":"city"}],
+    ["To estimate freight to Salvador I have the weight, 3 kg. I'll need to get the volume.", "freight to Salvador", "all", "none", {"Salvador":"city"}],
+    ["Deliveries that turned up late in Campinas, which customer had the highest total freight charges?", "highest total freight charges?", "late", "highest", {"Campinas":"city"}]
+  ],
+  "identity-service": [
+    ["For on-time shipments out of SP01 via Rota Livre, break down freight by customer as an average.", "Rota Livre,", "on_time", "none", {"SP01":"warehouse","Rota Livre":"carrier"}],
+    ["From depot Leste to Rio de Janeiro, compare carriers by the share of trips within 6 days.", "within 6 days.", "all", "none", {"Leste":"warehouse","Rio de Janeiro":"city"}],
+    ["Out of IB01 which shipper had the fewest late deliveries to Recife?", "to Recife?", "late", "lowest", {"IB01":"warehouse","Recife":"city"}],
+    ["From SP01 to Belo Horizonte which buyer got the most deliveries on or before the promised day?", "SP01", "on_time", "highest", {"Belo Horizonte":"city","SP01":"warehouse"}]
+  ],
+  "identity-consignee": [
+    ["How many shipments did Azul Market receive from Cedar Textiles this month?", "Cedar Textiles", "all", "none", {"Cedar Textiles":"shipper","Azul Market":"customer"}],
+    ["From Atlas Supply to customer Arco Papel, what was the median volume in litres for parcels that came in late?", "median volume", "late", "none", {"Atlas Supply":"shipper","Arco Papel":"customer"}],
+    ["Which carrier had the lowest median shipping charge for on-time deliveries from Aurora Metal to Sol Stores?", "from Aurora Metal", "on_time", "lowest", {"Sol Stores":"customer","Aurora Metal":"shipper"}],
+    ["For consignments from Nova Trade to Vela Casa which courier carried the most parcels over 750 g?", "carried the most", "all", "highest", {"Nova Trade":"shipper","Vela Casa":"customer"}]
+  ],
+  "identity-route": [
+    ["Need late arrivals for customer Grão Azul in São Paulo, one count per courier.", "Grão Azul", "late", "none", {"Sao Paulo":"city","Grão Azul":"customer"}],
+    ["Which sender had the largest average parcel by volume on punctual deliveries to Lima Home in Santos?", "in Santos?", "on_time", "highest", {"Lima Home":"customer","Santos":"city"}],
+    ["For Coral House in Rio de Janeiro, how many parcels spent less than 4 days on the road?", "on the road?", "all", "none", {"Rio de Janeiro":"city","Coral House":"customer"}],
+    ["On overdue deliveries to Boa Vista Retail in Belo Horizonte which carrier had the lowest average charge?", "Boa Vista Retail", "late", "lowest", {"Belo Horizonte":"city","Boa Vista Retail":"customer"}]
+  ],
+  "identity-cost": [
+    ["Give me total shipping charges for the parcels Luna Freight delivered on time to Estrela Lar.", "delivered on time", "on_time", "none", {"Luna Freight":"carrier","Estrela Lar":"customer"}],
+    ["Parcels carried by Ferro Cargo for shipper Vale Goods. Which city cost us the least per shipment on average?", "Ferro Cargo", "all", "lowest", {"Vale Goods":"shipper","Ferro Cargo":"carrier"}],
+    ["Total freight paid per sender for late arrivals via Swift Parcel in Niterói?", "Niterói?", "late", "none", {"Swift Parcel":"carrier","Niterói":"city"}],
+    ["For Atlas Supply, which city had the highest median freight on deliveries that made it on time with Via Mar?", "highest median freight", "on_time", "highest", {"Atlas Supply":"shipper","Via Mar":"carrier"}]
+  ],
+  "identity-range": [
+    ["How many distinct customers received parcels above 1.5 kg from Campo Industrial?", "distinct customers", "all", "none", {"Campo Industrial":"shipper"}],
+    ["Counting late deliveries only, which warehouse supplied the greatest number of different buyers in Guarulhos?", "in Guarulhos?", "late", "highest", {"Guarulhos":"city"}],
+    ["For the shipments to Serra Goods that were on time, how many separate carriers were used?", "Serra Goods", "on_time", "none", {"Serra Goods":"customer"}],
+    ["Which shipper used the smallest number of different couriers for deliveries into Porto Alegre?", "different couriers", "all", "lowest", {"Porto Alegre":"city"}]
+  ],
+  "identity-clock": [
+    ["Out of warehouse North Gate, what's the shortest trip for a delivery that was still late?", "shortest trip", "late", "none", {"North Gate":"warehouse"}],
+    ["For shipments to customer Ramo Pet that kept the delivery promise, which warehouse had the lowest median transit time?", "customer Ramo Pet", "on_time", "lowest", {"Ramo Pet":"customer"}],
+    ["For deliveries by the courier Pico Express into Fortaleza, how many took at least 5 days?", "into Fortaleza,", "all", "none", {"Pico Express":"carrier","Fortaleza":"city"}],
+    ["From sender Bela Forma what was the longest journey among the parcels that missed their deadline?", "longest journey", "late", "none", {"Bela Forma":"shipper"}]
+  ],
+  "identity-edits": [
+    ["Keep only deliveries to Sol Stores that came through on time.", "to Sol Stores", "on_time", "none", {"Sol Stores":"customer"}],
+    ["Sorry, I meant the warehouse name was Cedro.", "Cedro.", "all", "none", {"Cedro":"warehouse"}],
+    ["Switch to courier Lua Rápida and restrict that count to late deliveries.", "restrict that count", "late", "none", {"Lua Rápida":"carrier"}],
+    ["Same breakdown for deliveries to Manaus that met the promised date please.", "met the promised date", "on_time", "none", {"Manaus":"city"}]
+  ]
+}

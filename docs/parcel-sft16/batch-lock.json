@@ -1,0 +1,25 @@
+{
+  "training": "14f056c99237c5128fad8a99779c130982232b21671d836868829dc7765286ef",
+  "max_supplement_prior": 0.6153846153846154,
+  "max_fresh_supplement": 0.42105263157894735,
+  "counts": {
+    "available": 192,
+    "missing data": 48,
+    "unknown name": 48
+  },
+  "orders": {
+    "41": "357973be289b2de4904b169d982884a24ea9e5dbe8c6d8fb5e9ed363a338f7a4",
+    "73": "63faee67c28e990e30c2b5a79b9d9d1c80cee790238cc91f89dfd6cfd3b113cf",
+    "109": "5397304016d1b5b070d6cd524c63c3b1fdb4b60db5d5006cbb5db4010a17bc9f"
+  },
+  "sources": {
+    "scripts/parcel16_batch.py": "7f8ec7c580e78798852828f809a67cf89cbc62c6bef988699c13a8764cafde5b",
+    "docs/parcel-sft16/batch-protocol.md": "f73ca317c13b4f3ff941c5b6ad01afc7d8c05d7c3b2429055470587177a76ed1",
+    "docs/parcel-sft16/evaluation-lock.json": "7b842379558a3b33b5123accf99d2b29adba012f33ffc6d33f83121f589144b9",
+    "scripts/parcel16_batch_eval.py": "cdecd6eeda0d8112f5bfebeaa0141be6cfd446b16b0261eadf5981e5a5d90340",
+    "docs/parcel-sft16/operations.json": "98f61329ac6eebaec14f7799c670f4e168a6dc781f58c2e797e057719da08cc2",
+    "docs/parcel-sft16/operations.md": "fa3148112f0f4eb50a3c1a28313699e076836fc41d403d19982525ebaf33a3e1",
+    "docs/parcel-sft16/metrics.json": "eaf8c37254d56666d882088046b4a40af674689f1356fa65607df88426d3b764",
+    "docs/parcel-sft16/metrics.md": "2c86381b34bfde98d4ee010c999819165e808289821e3e25485b7c75cc598a4f"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "adapter": "47568c3c9a7f504b76424a8642d4a586595a0283068bd079cce53ac9e05dd684",
+  "reference": "2cac691f21a4d19f9569413a283e4fc96c715c8c821c0392debc83a2fe8376a0",
+  "sources": {
+    "scripts/parcel-sft-cases.py": "6a8ca7dbc9bdb4e8457f8f9df65fbb3b7f0e5dedd0b10aa896e89257d8fcee1a",
+    "docs/parcel-sft/inventory.json": "f6a0081e767a06327b384a502649be4198cbf08732e8da724b4fb5b0e58973b9",
+    "docs/parcel-sft/protocol.md": "011ed1a353c000a05b4cf4fc538480362a2a416362c84afe042b9631f5ba2bce",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c",
+    "scripts/parcel_sft_grid.py": "81d3388770913935eb1511a2fae626173eaab4db9e0f4b446869fc720bb21978",
+    "scripts/parcel-sft-examples.mjs": "c6a9690a9972dfe33dfa2603832078aed001d7b74f6f193fb6d0e8ee53a32f6b"
+  },
+  "keys": {
+    "regression": "e1cc531086902567bfbb319567cf1ac65c62b2b7a26624769a2092ea5b90b46c",
+    "application": "4e8b522e8b6474427d15c1fff5edc82f03e5dd79ebeb51bce459dfaa36df73af",
+    "fresh": "b061c24bce94b7f9eb929d6ea85c7d52ea803df2c3261bf9c44db0ab993e1f94"
+  },
+  "prompts": {
+    "regression": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c",
+    "application": "9d8ae23a0bc56bdd0e4a03f23275dffd01dc6473bbe0c729088eb3835c34044e",
+    "fresh": "7c6d63f1b29fb98986855f97ff815cb98a7de91f79088dd979a7c7defda93a97"
+  }
+}

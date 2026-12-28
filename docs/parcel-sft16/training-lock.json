@@ -1,0 +1,40 @@
+{
+  "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+  "examples": "ae4993269ac4acc08e58a572b7c49429254fa722b3a77851f9799a9b15b9cefd",
+  "cases": "437f9731793bf8341a5e51418fa130cb069ea81c3b63bbb6cfc8dd98a52b7ed9",
+  "counts": {
+    "coverage": {
+      "available": 96,
+      "missing data": 48,
+      "unknown name": 48
+    },
+    "rank": {
+      "none": 120,
+      "highest": 36,
+      "lowest": 36
+    },
+    "status": {
+      "all": 90,
+      "late": 52,
+      "on_time": 50
+    }
+  },
+  "prior_turns": 8043,
+  "unique_training_questions": 144,
+  "max_train_prior": 0.5833333333333334,
+  "max_test_train": 0.4375,
+  "max_test_prior": 0.6470588235294118,
+  "sources": {
+    "scripts/parcel16_data.py": "09739b265b905c295275ad91c809445ad8bc3c44cb66e1c099a631d83a223a25",
+    "scripts/parcel-sft16-cases.py": "48c8d72028fd56c83bcbfec488b50d98e72d044f363a9705d0b6d213c608755b",
+    "scripts/parcel16-inventory.mjs": "da15206a1d6a9565c268735a2ddd888710f7831dd67b3f2fdb3ffa41cc76d363",
+    "supabase/demo/parcels.sql": "28765d5796473350c2d74158297dbca927297d162cbe41766bdd8db41b73c6e0",
+    "docs/parcel-sft16/protocol.md": "a7fbe8cc7a54391a3576019491834685afb7fd5081ead7d01d5d7bb35746a62d",
+    "docs/parcel-sft16/freight.json": "5679b255788a69d1b3a5d4dd7b50397f3ebc8ee0a666e3d8a629bc956734fe46",
+    "docs/parcel-sft16/freight.md": "5d95add4d1f2bbc460ff576733bc536bc63b450a705836da28689232a93d867a",
+    "docs/parcel-sft16/carrier.json": "662042ff81f5aa43c703be54e45bf6397a52cadf899fc2121a31f6d416e56b81",
+    "docs/parcel-sft16/carrier.md": "070f1bd2a65f00af7ee0793c491ef722a164e83e91344c94fdc6f88692900cbe",
+    "docs/parcel-sft16/parties.json": "a51af816cd3026af59367f0ce10c582455460f985903a5f4f746297d5a07676d",
+    "docs/parcel-sft16/parties.md": "b4b12c498ef5c8f6ca9fb5f8e0382d1cb0041050bf0b3a56643f865f20254c8d"
+  }
+}

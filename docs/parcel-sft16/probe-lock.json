@@ -1,0 +1,16 @@
+{
+  "source": "27b166f4b17dc55ba07d857205a931e1e90c944e791927f0e9c35a6770b077d3",
+  "driver": "76f7822d5bf0c46af80d4daae00f86887581e503d8245c3396b62428e9e0b52d",
+  "cases": "919cf2035380ec3d5dc6037fbd530c5f147e8322833e9d51c612d0420753d9b5",
+  "prompts": "deba5cd30006bc2199edcd315be563a5d8920a8bf42518eea45f913c2a96110d",
+  "arms": [
+    "stock",
+    "b41_41",
+    "b73_73",
+    "b109_109"
+  ],
+  "max_overlap": 0.6666666666666666,
+  "prior_turns": 8463,
+  "oracle": "Checked 26 mismatched 0",
+  "batch": "61feb19c3853ac73f637eb1475ed967065adf1db225c399a0b4de6a9ec72be92"
+}

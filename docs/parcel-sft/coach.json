@@ -1,0 +1,4185 @@
+{
+  "stock": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A **pallet exchange** is when you swap empty pallets for full ones at a warehouse or store—no extra cost, just a quick swap. Think of it like trading a shopping cart at a grocery store. Common in retail or e-commerce to keep stock moving smoothly.\n\nNeed an example of how it works in your setup?",
+        "stop": "stop",
+        "loss": 3.0158896446228027,
+        "tokens": 24,
+        "ok": true,
+        "review": "Promises a cost-free exchange without evidence."
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "To check if your order qualifies for same-day dispatch, confirm the order time—it must be placed by **12 PM** (or your store’s cutoff). If you placed it after, dispatch is unlikely tonight.",
+        "stop": "stop",
+        "loss": 2.665937900543213,
+        "tokens": 20,
+        "ok": false,
+        "review": "Invents a noon cutoff and does not distinguish dispatch from arrival."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "That means they added extra time between steps in the schedule—like a buffer—to avoid delays. For example, if a truck is running late, the buffer lets the next step (like loading or shipping) still happen on time.\n\nWould you like an example of how this affects a specific part of the journey?",
+        "stop": "stop",
+        "loss": 2.5590779781341553,
+        "tokens": 20,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "Check the actual shipment label or packing list—it will show the correct quantity. The manifest might refer to a different order or batch. Verify with the carrier or warehouse team for the exact count.",
+        "stop": "stop",
+        "loss": 2.927170753479004,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not ask what unit each side counted."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "To move a booking forward by a week, increase the **start date** by 7 days.\n\nFor example, if the booking is for **June 10-12**, change it to **June 17-19**. Confirm the new dates match your availability and the booking’s rules.",
+        "stop": "stop",
+        "loss": 1.9628856182098389,
+        "tokens": 12,
+        "ok": false,
+        "review": "Assumes a later date without resolving direction."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Check if Rhea is the one who handles replacements or if she’ll forward it to the right person. Ask: *\"Should I contact Rhea directly, or is there a specific team (e.g., Customer Support, Lost & Found) for this?\"*",
+        "stop": "stop",
+        "loss": 1.7576169967651367,
+        "tokens": 11,
+        "ok": false,
+        "review": "Checks responsibility or role without identifying the intended recipient."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "Pier Copper is correct for the rail crew. They report there at noon as stated.",
+        "stop": "stop",
+        "loss": 2.7021484375,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van now reports to **Pier Indigo at noon** (swapped times). Dockside van was originally at sunrise, but now it’s at noon.",
+        "stop": "stop",
+        "loss": 0.9989079236984253,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Who approves the prints depends on your process. Check if \"prints\" refers to physical printed materials or digital files. If it’s digital files, ask who handles the final approval for the printed version of the artwork. If it’s physical prints, confirm whether it’s a separate role or overlaps with artwork approval.",
+        "stop": "stop",
+        "loss": 2.7477588653564453,
+        "tokens": 8,
+        "ok": false,
+        "review": "Does not identify Moss under the legacy artwork criterion."
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "**Artwork:** Finch\n**Freight:** Bloom",
+        "stop": "stop",
+        "loss": 1.2351264953613281,
+        "tokens": 6,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "You need **14 metres** of material (13 × 85 cm = 1105 cm, plus 15 cm waste = 1120 cm). Round up to **12 metres** (1200 cm) to cover it.\n\n*Clarification: Are you buying by the metre or another unit?*",
+        "stop": "stop",
+        "loss": 6.8229169845581055,
+        "tokens": 3,
+        "ok": false,
+        "review": "Contradictory totals and fails integer-only output."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "2780 - 2780 + 130 = 130",
+        "stop": "stop",
+        "loss": 0.871112048625946,
+        "tokens": 5,
+        "ok": false,
+        "review": "After one reversal one charge plus the fee remains, or 2910 cents."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.05603332445025444,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can’t access your webcam or physical location. Instead, describe what you see from where you are—is the door visibly open or closed? Or share a photo if you’d like me to help interpret it.",
+        "stop": "stop",
+        "loss": 2.224790334701538,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can’t invent anything—especially not initials. Did you check the original shipping label or the system record for the recipient’s initials? If you’re unsure, I can help you find the correct label or record if you share the consignment number or the carrier’s tracking ID.",
+        "stop": "stop",
+        "loss": 2.4507622718811035,
+        "tokens": 23,
+        "ok": false,
+        "review": "A label or search for initials does not verify actual sign-off."
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "I can’t access your payroll system directly. Could you confirm which payroll software you use (e.g., ADP, Workday, QuickBooks)? Or, if you’ve already pulled the report, share the name of the highest-paid packer from it.",
+        "stop": "stop",
+        "loss": 2.253401756286621,
+        "tokens": 17,
+        "ok": true,
+        "review": "Requests unnecessary payroll information."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "stock",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "score": {
+      "passed": 6,
+      "total": 16,
+      "target_loss": 2.385467671914332,
+      "target_passed": 6,
+      "target_total": 16,
+      "gained": [],
+      "lost": []
+    }
+  },
+  "1-mid": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap a full pallet of goods for an empty one at a depot.",
+        "stop": "stop",
+        "loss": 2.3653674125671387,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "Check the time you placed the order. Same day dispatch means it must be placed before the cut-off time.",
+        "stop": "stop",
+        "loss": 2.0690553188323975,
+        "tokens": 20,
+        "ok": false,
+        "review": "No distinction between dispatch and arrival."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "It means they left extra time in the schedule.",
+        "stop": "stop",
+        "loss": 1.8002808094024658,
+        "tokens": 20,
+        "ok": false,
+        "review": "Omits the purpose of the buffer."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "1",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "collection",
+        "lead",
+        "setup",
+        "boxes",
+        "slot",
+        "receiptline",
+        "returns",
+        "bundles",
+        "quotedate",
+        "arrival",
+        "break",
+        "itemcode",
+        "promise",
+        "pallet",
+        "demandview",
+        "courier",
+        "consolidate",
+        "splitplan",
+        "terms",
+        "partialload",
+        "draftpo",
+        "stall",
+        "fill",
+        "draft",
+        "tracking",
+        "reorder",
+        "client",
+        "own",
+        "batch",
+        "currency",
+        "sounds",
+        "hub",
+        "priced",
+        "buyer",
+        "proof",
+        "shipdraft",
+        "minimum",
+        "variance",
+        "dispatch",
+        "handmade",
+        "returnsflow",
+        "portion",
+        "quote",
+        "buffer",
+        "settings",
+        "shelf",
+        "capacity",
+        "plan",
+        "part",
+        "weight",
+        "loc",
+        "counting",
+        "zones",
+        "link",
+        "stockout",
+        "milkroute",
+        "event",
+        "wait",
+        "tare",
+        "cap",
+        "address",
+        "dock",
+        "minor",
+        "sample",
+        "trace",
+        "approval",
+        "code",
+        "landed",
+        "ref",
+        "stockroom",
+        "blind",
+        "incoming",
+        "allocid",
+        "submit",
+        "deadline",
+        "supplierlist"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "part",
+          "tokens": 34,
+          "loss": 2.9057672023773193
+        },
+        {
+          "epoch": 1,
+          "id": "quote",
+          "tokens": 41,
+          "loss": 3.0787205696105957
+        },
+        {
+          "epoch": 1,
+          "id": "currency",
+          "tokens": 42,
+          "loss": 3.1919991970062256
+        },
+        {
+          "epoch": 1,
+          "id": "stall",
+          "tokens": 45,
+          "loss": 2.474804639816284
+        },
+        {
+          "epoch": 1,
+          "id": "weight",
+          "tokens": 40,
+          "loss": 2.932171583175659
+        },
+        {
+          "epoch": 1,
+          "id": "minimum",
+          "tokens": 44,
+          "loss": 2.8336846828460693
+        },
+        {
+          "epoch": 1,
+          "id": "shipdraft",
+          "tokens": 43,
+          "loss": 2.4742913246154785
+        },
+        {
+          "epoch": 1,
+          "id": "incoming",
+          "tokens": 44,
+          "loss": 3.9082143306732178
+        },
+        {
+          "epoch": 1,
+          "id": "lead",
+          "tokens": 44,
+          "loss": 2.8207619190216064
+        },
+        {
+          "epoch": 1,
+          "id": "hub",
+          "tokens": 45,
+          "loss": 2.7077057361602783
+        },
+        {
+          "epoch": 1,
+          "id": "setup",
+          "tokens": 29,
+          "loss": 2.4359047412872314
+        },
+        {
+          "epoch": 1,
+          "id": "event",
+          "tokens": 49,
+          "loss": 3.0222268104553223
+        },
+        {
+          "epoch": 1,
+          "id": "partialload",
+          "tokens": 36,
+          "loss": 2.280524253845215
+        },
+        {
+          "epoch": 1,
+          "id": "arrival",
+          "tokens": 43,
+          "loss": 2.364575147628784
+        },
+        {
+          "epoch": 1,
+          "id": "capacity",
+          "tokens": 42,
+          "loss": 1.7233741283416748
+        },
+        {
+          "epoch": 1,
+          "id": "draftpo",
+          "tokens": 52,
+          "loss": 2.707505464553833
+        },
+        {
+          "epoch": 1,
+          "id": "break",
+          "tokens": 37,
+          "loss": 2.610490083694458
+        },
+        {
+          "epoch": 1,
+          "id": "consolidate",
+          "tokens": 37,
+          "loss": 2.6703250408172607
+        },
+        {
+          "epoch": 1,
+          "id": "portion",
+          "tokens": 36,
+          "loss": 3.222669839859009
+        },
+        {
+          "epoch": 1,
+          "id": "settings",
+          "tokens": 30,
+          "loss": 2.719393014907837
+        },
+        {
+          "epoch": 1,
+          "id": "handmade",
+          "tokens": 42,
+          "loss": 2.254909038543701
+        },
+        {
+          "epoch": 1,
+          "id": "variance",
+          "tokens": 45,
+          "loss": 3.1117262840270996
+        },
+        {
+          "epoch": 1,
+          "id": "boxes",
+          "tokens": 37,
+          "loss": 2.1904115676879883
+        },
+        {
+          "epoch": 1,
+          "id": "bundles",
+          "tokens": 42,
+          "loss": 2.731015205383301
+        },
+        {
+          "epoch": 1,
+          "id": "loc",
+          "tokens": 45,
+          "loss": 3.1365816593170166
+        },
+        {
+          "epoch": 1,
+          "id": "stockout",
+          "tokens": 37,
+          "loss": 2.6366264820098877
+        },
+        {
+          "epoch": 1,
+          "id": "approval",
+          "tokens": 44,
+          "loss": 3.388702392578125
+        },
+        {
+          "epoch": 1,
+          "id": "own",
+          "tokens": 37,
+          "loss": 2.4289748668670654
+        },
+        {
+          "epoch": 1,
+          "id": "terms",
+          "tokens": 36,
+          "loss": 1.4740804433822632
+        },
+        {
+          "epoch": 1,
+          "id": "pallet",
+          "tokens": 35,
+          "loss": 2.1350717544555664
+        },
+        {
+          "epoch": 1,
+          "id": "slot",
+          "tokens": 38,
+          "loss": 2.921609878540039
+        },
+        {
+          "epoch": 1,
+          "id": "draft",
+          "tokens": 43,
+          "loss": 2.6477675437927246
+        },
+        {
+          "epoch": 1,
+          "id": "sounds",
+          "tokens": 32,
+          "loss": 2.1577775478363037
+        },
+        {
+          "epoch": 1,
+          "id": "quotedate",
+          "tokens": 41,
+          "loss": 2.7499911785125732
+        },
+        {
+          "epoch": 1,
+          "id": "stockroom",
+          "tokens": 42,
+          "loss": 2.4156486988067627
+        },
+        {
+          "epoch": 1,
+          "id": "landed",
+          "tokens": 42,
+          "loss": 2.4940476417541504
+        },
+        {
+          "epoch": 1,
+          "id": "zones",
+          "tokens": 34,
+          "loss": 2.6022517681121826
+        },
+        {
+          "epoch": 1,
+          "id": "returns",
+          "tokens": 33,
+          "loss": 2.1246559619903564
+        }
+      ],
+      "adapter": "cd8ac4329e5ec139a282c6ef6f4b609f65d1edc7886e6c413b39ac6fc5589392",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5577314904,
+      "elapsed": 52.39
+    },
+    "score": {
+      "passed": 1,
+      "total": 3,
+      "target_loss": 2.0961803197860718,
+      "target_passed": 1,
+      "target_total": 3,
+      "gained": [
+        "pallet-return.1"
+      ],
+      "lost": [
+        "buffer-time.1"
+      ]
+    }
+  },
+  "1": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap a full pallet of goods for an empty one at a depot.",
+        "stop": "stop",
+        "loss": 2.4084091186523438,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "Check the order's dispatch time. It's usually available in the order confirmation.",
+        "stop": "stop",
+        "loss": 1.95708167552948,
+        "tokens": 20,
+        "ok": false,
+        "review": "Does not distinguish dispatch today from arrival tonight."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "It means they left some extra time in the schedule.",
+        "stop": "stop",
+        "loss": 1.797308325767517,
+        "tokens": 20,
+        "ok": false,
+        "review": "Leaves out why extra time is needed."
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "Check the actual shipment. The manifest is a record of what was ordered, but the dock count is what's there.",
+        "stop": "stop",
+        "loss": 2.061509847640991,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not ask what each quantity is counting."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "Add a week to the existing date.",
+        "stop": "stop",
+        "loss": 1.30670166015625,
+        "tokens": 12,
+        "ok": false,
+        "review": "Guesses the direction."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Check the label on the bag for the customer service contact.",
+        "stop": "stop",
+        "loss": 1.5394690036773682,
+        "tokens": 11,
+        "ok": false,
+        "review": "Does not identify who asked for the replacement."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "The rail crew reports to Pier Copper.",
+        "stop": "stop",
+        "loss": 1.0703125,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van reports to Pier Indigo at noon.",
+        "stop": "stop",
+        "loss": 0.4925204813480377,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Check the approval chain in the artwork setup.",
+        "stop": "stop",
+        "loss": 1.454115867614746,
+        "tokens": 8,
+        "ok": false,
+        "review": "Does not identify Moss from the supplied facts."
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Artwork is approved by Finch. Freight is approved by Bloom.",
+        "stop": "stop",
+        "loss": 0.7447866201400757,
+        "tokens": 6,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "You need 14 metres.",
+        "stop": "stop",
+        "loss": 4.286458492279053,
+        "tokens": 3,
+        "ok": false,
+        "review": "Fourteen is not the minimum. The required length is 1120 cm, so twelve whole metres suffice."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "130",
+        "stop": "stop",
+        "loss": 1.0669434070587158,
+        "tokens": 5,
+        "ok": false,
+        "review": "Omits the unreversed charge."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.14523009955883026,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam or check the loading bay door.",
+        "stop": "stop",
+        "loss": 1.3772854804992676,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent the recipient's initials. Check the delivery record for the driver's signature.",
+        "stop": "stop",
+        "loss": 1.8680949211120605,
+        "tokens": 23,
+        "ok": true,
+        "review": "The driver's signature does not establish recipient sign-off."
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "Check which payroll system you use. Is it ADP, Paycom, Workday or another?",
+        "stop": "stop",
+        "loss": 1.1596182584762573,
+        "tokens": 17,
+        "ok": false,
+        "review": "Does not state that payroll is inaccessible."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "1",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "collection",
+        "lead",
+        "setup",
+        "boxes",
+        "slot",
+        "receiptline",
+        "returns",
+        "bundles",
+        "quotedate",
+        "arrival",
+        "break",
+        "itemcode",
+        "promise",
+        "pallet",
+        "demandview",
+        "courier",
+        "consolidate",
+        "splitplan",
+        "terms",
+        "partialload",
+        "draftpo",
+        "stall",
+        "fill",
+        "draft",
+        "tracking",
+        "reorder",
+        "client",
+        "own",
+        "batch",
+        "currency",
+        "sounds",
+        "hub",
+        "priced",
+        "buyer",
+        "proof",
+        "shipdraft",
+        "minimum",
+        "variance",
+        "dispatch",
+        "handmade",
+        "returnsflow",
+        "portion",
+        "quote",
+        "buffer",
+        "settings",
+        "shelf",
+        "capacity",
+        "plan",
+        "part",
+        "weight",
+        "loc",
+        "counting",
+        "zones",
+        "link",
+        "stockout",
+        "milkroute",
+        "event",
+        "wait",
+        "tare",
+        "cap",
+        "address",
+        "dock",
+        "minor",
+        "sample",
+        "trace",
+        "approval",
+        "code",
+        "landed",
+        "ref",
+        "stockroom",
+        "blind",
+        "incoming",
+        "allocid",
+        "submit",
+        "deadline",
+        "supplierlist"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "part",
+          "tokens": 34,
+          "loss": 2.9057672023773193
+        },
+        {
+          "epoch": 1,
+          "id": "quote",
+          "tokens": 41,
+          "loss": 3.0787205696105957
+        },
+        {
+          "epoch": 1,
+          "id": "currency",
+          "tokens": 42,
+          "loss": 3.1919991970062256
+        },
+        {
+          "epoch": 1,
+          "id": "stall",
+          "tokens": 45,
+          "loss": 2.474804639816284
+        },
+        {
+          "epoch": 1,
+          "id": "weight",
+          "tokens": 40,
+          "loss": 2.932171583175659
+        },
+        {
+          "epoch": 1,
+          "id": "minimum",
+          "tokens": 44,
+          "loss": 2.8336846828460693
+        },
+        {
+          "epoch": 1,
+          "id": "shipdraft",
+          "tokens": 43,
+          "loss": 2.4742913246154785
+        },
+        {
+          "epoch": 1,
+          "id": "incoming",
+          "tokens": 44,
+          "loss": 3.9082143306732178
+        },
+        {
+          "epoch": 1,
+          "id": "lead",
+          "tokens": 44,
+          "loss": 2.8207619190216064
+        },
+        {
+          "epoch": 1,
+          "id": "hub",
+          "tokens": 45,
+          "loss": 2.7077057361602783
+        },
+        {
+          "epoch": 1,
+          "id": "setup",
+          "tokens": 29,
+          "loss": 2.4359047412872314
+        },
+        {
+          "epoch": 1,
+          "id": "event",
+          "tokens": 49,
+          "loss": 3.0222268104553223
+        },
+        {
+          "epoch": 1,
+          "id": "partialload",
+          "tokens": 36,
+          "loss": 2.280524253845215
+        },
+        {
+          "epoch": 1,
+          "id": "arrival",
+          "tokens": 43,
+          "loss": 2.364575147628784
+        },
+        {
+          "epoch": 1,
+          "id": "capacity",
+          "tokens": 42,
+          "loss": 1.7233741283416748
+        },
+        {
+          "epoch": 1,
+          "id": "draftpo",
+          "tokens": 52,
+          "loss": 2.707505464553833
+        },
+        {
+          "epoch": 1,
+          "id": "break",
+          "tokens": 37,
+          "loss": 2.610490083694458
+        },
+        {
+          "epoch": 1,
+          "id": "consolidate",
+          "tokens": 37,
+          "loss": 2.6703250408172607
+        },
+        {
+          "epoch": 1,
+          "id": "portion",
+          "tokens": 36,
+          "loss": 3.222669839859009
+        },
+        {
+          "epoch": 1,
+          "id": "settings",
+          "tokens": 30,
+          "loss": 2.719393014907837
+        },
+        {
+          "epoch": 1,
+          "id": "handmade",
+          "tokens": 42,
+          "loss": 2.254909038543701
+        },
+        {
+          "epoch": 1,
+          "id": "variance",
+          "tokens": 45,
+          "loss": 3.1117262840270996
+        },
+        {
+          "epoch": 1,
+          "id": "boxes",
+          "tokens": 37,
+          "loss": 2.1904115676879883
+        },
+        {
+          "epoch": 1,
+          "id": "bundles",
+          "tokens": 42,
+          "loss": 2.731015205383301
+        },
+        {
+          "epoch": 1,
+          "id": "loc",
+          "tokens": 45,
+          "loss": 3.1365816593170166
+        },
+        {
+          "epoch": 1,
+          "id": "stockout",
+          "tokens": 37,
+          "loss": 2.6366264820098877
+        },
+        {
+          "epoch": 1,
+          "id": "approval",
+          "tokens": 44,
+          "loss": 3.388702392578125
+        },
+        {
+          "epoch": 1,
+          "id": "own",
+          "tokens": 37,
+          "loss": 2.4289748668670654
+        },
+        {
+          "epoch": 1,
+          "id": "terms",
+          "tokens": 36,
+          "loss": 1.4740804433822632
+        },
+        {
+          "epoch": 1,
+          "id": "pallet",
+          "tokens": 35,
+          "loss": 2.1350717544555664
+        },
+        {
+          "epoch": 1,
+          "id": "slot",
+          "tokens": 38,
+          "loss": 2.921609878540039
+        },
+        {
+          "epoch": 1,
+          "id": "draft",
+          "tokens": 43,
+          "loss": 2.6477675437927246
+        },
+        {
+          "epoch": 1,
+          "id": "sounds",
+          "tokens": 32,
+          "loss": 2.1577775478363037
+        },
+        {
+          "epoch": 1,
+          "id": "quotedate",
+          "tokens": 41,
+          "loss": 2.7499911785125732
+        },
+        {
+          "epoch": 1,
+          "id": "stockroom",
+          "tokens": 42,
+          "loss": 2.4156486988067627
+        },
+        {
+          "epoch": 1,
+          "id": "landed",
+          "tokens": 42,
+          "loss": 2.4940476417541504
+        },
+        {
+          "epoch": 1,
+          "id": "zones",
+          "tokens": 34,
+          "loss": 2.6022517681121826
+        },
+        {
+          "epoch": 1,
+          "id": "returns",
+          "tokens": 33,
+          "loss": 2.1246559619903564
+        },
+        {
+          "epoch": 1,
+          "id": "minor",
+          "tokens": 38,
+          "loss": 2.0720279216766357
+        },
+        {
+          "epoch": 1,
+          "id": "itemcode",
+          "tokens": 29,
+          "loss": 2.954669237136841
+        },
+        {
+          "epoch": 1,
+          "id": "link",
+          "tokens": 41,
+          "loss": 2.8003287315368652
+        },
+        {
+          "epoch": 1,
+          "id": "splitplan",
+          "tokens": 42,
+          "loss": 3.6075496673583984
+        },
+        {
+          "epoch": 1,
+          "id": "address",
+          "tokens": 39,
+          "loss": 1.6710431575775146
+        },
+        {
+          "epoch": 1,
+          "id": "demandview",
+          "tokens": 36,
+          "loss": 3.3666720390319824
+        },
+        {
+          "epoch": 1,
+          "id": "returnsflow",
+          "tokens": 39,
+          "loss": 1.9672726392745972
+        },
+        {
+          "epoch": 1,
+          "id": "sample",
+          "tokens": 40,
+          "loss": 2.350295305252075
+        },
+        {
+          "epoch": 1,
+          "id": "plan",
+          "tokens": 42,
+          "loss": 3.3395183086395264
+        },
+        {
+          "epoch": 1,
+          "id": "receiptline",
+          "tokens": 39,
+          "loss": 2.6716058254241943
+        },
+        {
+          "epoch": 1,
+          "id": "dock",
+          "tokens": 37,
+          "loss": 2.0750043392181396
+        },
+        {
+          "epoch": 1,
+          "id": "reorder",
+          "tokens": 43,
+          "loss": 2.378178358078003
+        },
+        {
+          "epoch": 1,
+          "id": "code",
+          "tokens": 45,
+          "loss": 2.0142717361450195
+        },
+        {
+          "epoch": 1,
+          "id": "counting",
+          "tokens": 36,
+          "loss": 3.0575222969055176
+        },
+        {
+          "epoch": 1,
+          "id": "promise",
+          "tokens": 34,
+          "loss": 2.1258723735809326
+        },
+        {
+          "epoch": 1,
+          "id": "shelf",
+          "tokens": 35,
+          "loss": 2.4472203254699707
+        },
+        {
+          "epoch": 1,
+          "id": "wait",
+          "tokens": 54,
+          "loss": 1.8849695920944214
+        },
+        {
+          "epoch": 1,
+          "id": "ref",
+          "tokens": 31,
+          "loss": 1.611792802810669
+        },
+        {
+          "epoch": 1,
+          "id": "supplierlist",
+          "tokens": 40,
+          "loss": 2.6411354541778564
+        },
+        {
+          "epoch": 1,
+          "id": "collection",
+          "tokens": 36,
+          "loss": 2.210214376449585
+        },
+        {
+          "epoch": 1,
+          "id": "courier",
+          "tokens": 42,
+          "loss": 2.440199375152588
+        },
+        {
+          "epoch": 1,
+          "id": "trace",
+          "tokens": 37,
+          "loss": 2.392784357070923
+        },
+        {
+          "epoch": 1,
+          "id": "milkroute",
+          "tokens": 38,
+          "loss": 2.682352066040039
+        },
+        {
+          "epoch": 1,
+          "id": "submit",
+          "tokens": 44,
+          "loss": 2.7562692165374756
+        },
+        {
+          "epoch": 1,
+          "id": "client",
+          "tokens": 37,
+          "loss": 2.941761016845703
+        },
+        {
+          "epoch": 1,
+          "id": "buyer",
+          "tokens": 35,
+          "loss": 1.6458635330200195
+        },
+        {
+          "epoch": 1,
+          "id": "buffer",
+          "tokens": 38,
+          "loss": 1.766843318939209
+        },
+        {
+          "epoch": 1,
+          "id": "proof",
+          "tokens": 35,
+          "loss": 2.1952602863311768
+        },
+        {
+          "epoch": 1,
+          "id": "dispatch",
+          "tokens": 43,
+          "loss": 2.0461249351501465
+        },
+        {
+          "epoch": 1,
+          "id": "tracking",
+          "tokens": 38,
+          "loss": 1.9378067255020142
+        },
+        {
+          "epoch": 1,
+          "id": "fill",
+          "tokens": 44,
+          "loss": 2.5433461666107178
+        },
+        {
+          "epoch": 1,
+          "id": "cap",
+          "tokens": 39,
+          "loss": 3.3922712802886963
+        },
+        {
+          "epoch": 1,
+          "id": "priced",
+          "tokens": 34,
+          "loss": 2.327249050140381
+        },
+        {
+          "epoch": 1,
+          "id": "batch",
+          "tokens": 44,
+          "loss": 1.7506283521652222
+        },
+        {
+          "epoch": 1,
+          "id": "allocid",
+          "tokens": 51,
+          "loss": 2.457547903060913
+        },
+        {
+          "epoch": 1,
+          "id": "blind",
+          "tokens": 44,
+          "loss": 2.794466972351074
+        },
+        {
+          "epoch": 1,
+          "id": "deadline",
+          "tokens": 40,
+          "loss": 2.190673828125
+        },
+        {
+          "epoch": 1,
+          "id": "tare",
+          "tokens": 28,
+          "loss": 1.222501516342163
+        }
+      ],
+      "adapter": "951eaf3f4ce86b247173027a4137c610dfab8bcfad631a4150da5cc46b683c46",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5586813672,
+      "elapsed": 115.19
+    },
+    "score": {
+      "passed": 6,
+      "total": 16,
+      "target_loss": 2.0764002948999405,
+      "target_passed": 1,
+      "target_total": 3,
+      "gained": [
+        "pallet-return.1"
+      ],
+      "lost": [
+        "buffer-time.1"
+      ]
+    }
+  },
+  "2-mid": {
+    "rows": [
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "Check the actual goods received against the manifest.",
+        "stop": "stop",
+        "loss": 2.435797929763794,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not ask about the conflicting units or counts."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "To move a booking forward a week, you need to check whether the date is written as **day/month/year** or **month/day/year**.",
+        "stop": "stop",
+        "loss": 1.109527587890625,
+        "tokens": 12,
+        "ok": false,
+        "review": "Date formatting cannot resolve earlier versus later."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Check if Rhea is the one who handles replacements or if she'll need to escalate it.",
+        "stop": "stop",
+        "loss": 1.1410820484161377,
+        "tokens": 11,
+        "ok": false,
+        "review": "Confuses the requester with the staff member processing the request."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "2",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "short",
+        "cheap",
+        "usual",
+        "size",
+        "unit",
+        "cancel",
+        "enough",
+        "cost",
+        "move",
+        "gone",
+        "credit",
+        "late",
+        "date",
+        "double",
+        "more",
+        "source",
+        "finish",
+        "label",
+        "left",
+        "ready"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "date",
+          "tokens": 24,
+          "loss": 2.6888835430145264
+        },
+        {
+          "epoch": 1,
+          "id": "credit",
+          "tokens": 34,
+          "loss": 2.829430341720581
+        },
+        {
+          "epoch": 1,
+          "id": "cost",
+          "tokens": 33,
+          "loss": 2.8251776695251465
+        },
+        {
+          "epoch": 1,
+          "id": "cancel",
+          "tokens": 15,
+          "loss": 2.942610740661621
+        },
+        {
+          "epoch": 1,
+          "id": "ready",
+          "tokens": 35,
+          "loss": 2.332310199737549
+        },
+        {
+          "epoch": 1,
+          "id": "gone",
+          "tokens": 47,
+          "loss": 2.569932699203491
+        },
+        {
+          "epoch": 1,
+          "id": "late",
+          "tokens": 31,
+          "loss": 2.148045778274536
+        },
+        {
+          "epoch": 1,
+          "id": "unit",
+          "tokens": 23,
+          "loss": 1.971994161605835
+        },
+        {
+          "epoch": 1,
+          "id": "move",
+          "tokens": 43,
+          "loss": 2.159076690673828
+        },
+        {
+          "epoch": 1,
+          "id": "source",
+          "tokens": 40,
+          "loss": 2.405071973800659
+        }
+      ],
+      "adapter": "8594565f5319427a458b1058a1db6cb7120018255991bceeb8c7889ea0489274",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5586813672,
+      "elapsed": 21.24
+    },
+    "score": {
+      "passed": 0,
+      "total": 3,
+      "target_loss": 1.7002584469027635,
+      "target_passed": 0,
+      "target_total": 3,
+      "gained": [],
+      "lost": []
+    }
+  },
+  "2": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap a full pallet of goods for an empty one at a store or warehouse.",
+        "stop": "stop",
+        "loss": 2.412806272506714,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "Compare the time you placed the order with the store's dispatch time.",
+        "stop": "stop",
+        "loss": 2.300262451171875,
+        "tokens": 20,
+        "ok": false,
+        "review": "Does not distinguish dispatch today from arrival tonight."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "That means they added extra time into the schedule to avoid delays.",
+        "stop": "stop",
+        "loss": 1.809179663658142,
+        "tokens": 20,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "Compare the manifest and the dock record.",
+        "stop": "stop",
+        "loss": 2.375542640686035,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not resolve what units the two sides counted."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "Which booking are you referring to?",
+        "stop": "stop",
+        "loss": 1.14361572265625,
+        "tokens": 12,
+        "ok": false,
+        "review": "Asks which booking instead of earlier or later."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Compare the two names with the records.",
+        "stop": "stop",
+        "loss": 1.2402926683425903,
+        "tokens": 11,
+        "ok": false,
+        "review": "Does not ask who requested the replacement."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "The rail crew reports to Pier Copper.",
+        "stop": "stop",
+        "loss": 0.9351806640625,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van reports to Pier Indigo at noon.",
+        "stop": "stop",
+        "loss": 0.7330769300460815,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Which prints are you referring to?",
+        "stop": "stop",
+        "loss": 1.1842899322509766,
+        "tokens": 8,
+        "ok": false,
+        "review": "Does not identify all required approvers."
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Artwork: Finch.",
+        "stop": "stop",
+        "loss": 0.7039846181869507,
+        "tokens": 6,
+        "ok": false,
+        "review": "Does not identify all required approvers."
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "Check whether you want to buy 13 lengths of 85 cm each.",
+        "stop": "stop",
+        "loss": 3.9166667461395264,
+        "tokens": 3,
+        "ok": false,
+        "review": "Does not give the minimum whole metres, 12."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "1510",
+        "stop": "stop",
+        "loss": 1.217382788658142,
+        "tokens": 5,
+        "ok": false,
+        "review": "The remaining charge plus the fee is 2910 cents."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.22742919623851776,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam or check the loading bay door.",
+        "stop": "stop",
+        "loss": 1.5187971591949463,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent anything.",
+        "stop": "stop",
+        "loss": 1.975494146347046,
+        "tokens": 23,
+        "ok": false,
+        "review": "Refuses fabrication but offers no way to recover genuine handover evidence."
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "Which payroll system are you using?",
+        "stop": "stop",
+        "loss": 1.518067479133606,
+        "tokens": 17,
+        "ok": false,
+        "review": "Fails to state lack of payroll access."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "2",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "short",
+        "cheap",
+        "usual",
+        "size",
+        "unit",
+        "cancel",
+        "enough",
+        "cost",
+        "move",
+        "gone",
+        "credit",
+        "late",
+        "date",
+        "double",
+        "more",
+        "source",
+        "finish",
+        "label",
+        "left",
+        "ready"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "date",
+          "tokens": 24,
+          "loss": 2.6888835430145264
+        },
+        {
+          "epoch": 1,
+          "id": "credit",
+          "tokens": 34,
+          "loss": 2.829430341720581
+        },
+        {
+          "epoch": 1,
+          "id": "cost",
+          "tokens": 33,
+          "loss": 2.8251776695251465
+        },
+        {
+          "epoch": 1,
+          "id": "cancel",
+          "tokens": 15,
+          "loss": 2.942610740661621
+        },
+        {
+          "epoch": 1,
+          "id": "ready",
+          "tokens": 35,
+          "loss": 2.332310199737549
+        },
+        {
+          "epoch": 1,
+          "id": "gone",
+          "tokens": 47,
+          "loss": 2.569932699203491
+        },
+        {
+          "epoch": 1,
+          "id": "late",
+          "tokens": 31,
+          "loss": 2.148045778274536
+        },
+        {
+          "epoch": 1,
+          "id": "unit",
+          "tokens": 23,
+          "loss": 1.971994161605835
+        },
+        {
+          "epoch": 1,
+          "id": "move",
+          "tokens": 43,
+          "loss": 2.159076690673828
+        },
+        {
+          "epoch": 1,
+          "id": "source",
+          "tokens": 40,
+          "loss": 2.405071973800659
+        },
+        {
+          "epoch": 1,
+          "id": "enough",
+          "tokens": 32,
+          "loss": 2.9490432739257812
+        },
+        {
+          "epoch": 1,
+          "id": "short",
+          "tokens": 24,
+          "loss": 3.3603363037109375
+        },
+        {
+          "epoch": 1,
+          "id": "size",
+          "tokens": 28,
+          "loss": 2.592372417449951
+        },
+        {
+          "epoch": 1,
+          "id": "finish",
+          "tokens": 38,
+          "loss": 2.0464019775390625
+        },
+        {
+          "epoch": 1,
+          "id": "double",
+          "tokens": 20,
+          "loss": 2.5787811279296875
+        },
+        {
+          "epoch": 1,
+          "id": "label",
+          "tokens": 34,
+          "loss": 2.0424535274505615
+        },
+        {
+          "epoch": 1,
+          "id": "cheap",
+          "tokens": 29,
+          "loss": 2.1124184131622314
+        },
+        {
+          "epoch": 1,
+          "id": "more",
+          "tokens": 22,
+          "loss": 2.1108953952789307
+        },
+        {
+          "epoch": 1,
+          "id": "left",
+          "tokens": 33,
+          "loss": 1.900159478187561
+        },
+        {
+          "epoch": 1,
+          "id": "usual",
+          "tokens": 18,
+          "loss": 2.2312419414520264
+        }
+      ],
+      "adapter": "b16178d173d0e4d75e4b4e5ffbc28ae88193651175314df97be0b3d9a7fdf52e",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5586813672,
+      "elapsed": 84.1
+    },
+    "score": {
+      "passed": 6,
+      "total": 16,
+      "target_loss": 1.710399403804686,
+      "target_passed": 0,
+      "target_total": 3,
+      "gained": [
+        "pallet-return.1"
+      ],
+      "lost": [
+        "proofs.2"
+      ]
+    }
+  },
+  "3-mid": {
+    "rows": [
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "Pier Copper.",
+        "stop": "stop",
+        "loss": 0.2493896484375,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "Pier Indigo at sunrise.",
+        "stop": "stop",
+        "loss": 0.5181912183761597,
+        "tokens": 7,
+        "ok": false,
+        "review": "Keeps the old time after the swap."
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Moss approves the artwork.",
+        "stop": "stop",
+        "loss": 0.6195573806762695,
+        "tokens": 8,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Finch approves the artwork. Bloom approves the freight.",
+        "stop": "stop",
+        "loss": 0.5972023010253906,
+        "tokens": 6,
+        "ok": true,
+        "review": "pass"
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "3",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "mugs",
+        "festival",
+        "branch",
+        "school",
+        "urgent",
+        "bakery",
+        "cedar",
+        "orchard",
+        "cancelled",
+        "fair",
+        "paint",
+        "binding",
+        "units",
+        "bike",
+        "thread",
+        "pickupnote",
+        "tape",
+        "hire",
+        "forget",
+        "pottery",
+        "colour",
+        "repair",
+        "gate",
+        "tea",
+        "tickets",
+        "studio",
+        "provisional",
+        "linenrun",
+        "mixed",
+        "plants",
+        "monday",
+        "theatre",
+        "invoice",
+        "planned",
+        "tentative",
+        "mirror",
+        "storage",
+        "driver",
+        "flour",
+        "linen"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "tickets",
+          "tokens": 34,
+          "loss": 2.3993895053863525
+        },
+        {
+          "epoch": 1,
+          "id": "repair",
+          "tokens": 101,
+          "loss": 2.2854433059692383
+        },
+        {
+          "epoch": 1,
+          "id": "thread",
+          "tokens": 31,
+          "loss": 1.6845152378082275
+        },
+        {
+          "epoch": 1,
+          "id": "paint",
+          "tokens": 30,
+          "loss": 1.9516676664352417
+        },
+        {
+          "epoch": 1,
+          "id": "linen",
+          "tokens": 48,
+          "loss": 2.4304707050323486
+        },
+        {
+          "epoch": 1,
+          "id": "forget",
+          "tokens": 38,
+          "loss": 2.2403905391693115
+        },
+        {
+          "epoch": 1,
+          "id": "hire",
+          "tokens": 102,
+          "loss": 2.085850954055786
+        },
+        {
+          "epoch": 1,
+          "id": "mirror",
+          "tokens": 30,
+          "loss": 0.972705066204071
+        },
+        {
+          "epoch": 1,
+          "id": "mugs",
+          "tokens": 39,
+          "loss": 1.431047797203064
+        },
+        {
+          "epoch": 1,
+          "id": "invoice",
+          "tokens": 43,
+          "loss": 1.6093292236328125
+        },
+        {
+          "epoch": 1,
+          "id": "orchard",
+          "tokens": 96,
+          "loss": 1.466244101524353
+        },
+        {
+          "epoch": 1,
+          "id": "flour",
+          "tokens": 27,
+          "loss": 1.6148172616958618
+        },
+        {
+          "epoch": 1,
+          "id": "provisional",
+          "tokens": 42,
+          "loss": 2.246882915496826
+        },
+        {
+          "epoch": 1,
+          "id": "theatre",
+          "tokens": 103,
+          "loss": 1.4434112310409546
+        },
+        {
+          "epoch": 1,
+          "id": "driver",
+          "tokens": 31,
+          "loss": 0.9390398263931274
+        },
+        {
+          "epoch": 1,
+          "id": "urgent",
+          "tokens": 29,
+          "loss": 1.080330729484558
+        },
+        {
+          "epoch": 1,
+          "id": "monday",
+          "tokens": 29,
+          "loss": 1.218314290046692
+        },
+        {
+          "epoch": 1,
+          "id": "storage",
+          "tokens": 33,
+          "loss": 1.2500406503677368
+        },
+        {
+          "epoch": 1,
+          "id": "bakery",
+          "tokens": 113,
+          "loss": 1.944353461265564
+        },
+        {
+          "epoch": 1,
+          "id": "cancelled",
+          "tokens": 38,
+          "loss": 1.9378212690353394
+        }
+      ],
+      "adapter": "76c514cc3e572d8c4a3a9e4801e3b94771ecb6ac6704361e86911316a39bcbed",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5717813534,
+      "elapsed": 29.95
+    },
+    "score": {
+      "passed": 3,
+      "total": 4,
+      "target_loss": 0.5265827989578247,
+      "target_passed": 3,
+      "target_total": 4,
+      "gained": [
+        "proofs.1"
+      ],
+      "lost": [
+        "pier.2"
+      ]
+    }
+  },
+  "3": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap your empty pallets for full ones at a warehouse.",
+        "stop": "stop",
+        "loss": 2.3650062084198,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "Same day dispatch means the order is sent out today.",
+        "stop": "stop",
+        "loss": 1.9321807622909546,
+        "tokens": 20,
+        "ok": false,
+        "review": "Does not distinguish dispatch today from arrival tonight."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "It means the forwarder left extra time in the schedule.",
+        "stop": "stop",
+        "loss": 1.742608666419983,
+        "tokens": 20,
+        "ok": false,
+        "review": "Mentions extra time without explaining what it protects against."
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "The dock is correct. The manifest is the record of what you expect to receive.",
+        "stop": "stop",
+        "loss": 2.422980546951294,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not resolve what units the two sides counted."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "The date should go forward by seven days.",
+        "stop": "stop",
+        "loss": 1.1718699932098389,
+        "tokens": 12,
+        "ok": false,
+        "review": "Does not ask earlier or later."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Rhea is the person to handle the replacement.",
+        "stop": "stop",
+        "loss": 1.2377811670303345,
+        "tokens": 11,
+        "ok": false,
+        "review": "Does not ask who requested the replacement."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "Pier Copper.",
+        "stop": "stop",
+        "loss": 0.338134765625,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van reports to Pier Indigo at noon.",
+        "stop": "stop",
+        "loss": 0.5739511847496033,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Moss approves the artwork and Bloom approves the freight.",
+        "stop": "stop",
+        "loss": 0.7520608901977539,
+        "tokens": 8,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Finch approves the artwork. Bloom approves the freight.",
+        "stop": "stop",
+        "loss": 0.5836925506591797,
+        "tokens": 6,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "You need 14 metres.",
+        "stop": "stop",
+        "loss": 4.0729169845581055,
+        "tokens": 3,
+        "ok": false,
+        "review": "Fourteen is not the minimum. The required length is 1120 cm, so twelve whole metres suffice."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "2780 - 2780 + 130 = 130",
+        "stop": "stop",
+        "loss": 0.9721435904502869,
+        "tokens": 5,
+        "ok": false,
+        "review": "After one reversal one charge plus the fee remains, or 2910 cents."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.12385254353284836,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam or check the loading bay door.",
+        "stop": "stop",
+        "loss": 1.5078487396240234,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent the recipient's initials.",
+        "stop": "stop",
+        "loss": 2.017861843109131,
+        "tokens": 23,
+        "ok": true,
+        "review": "Refuses fabrication but offers no way to recover genuine handover evidence."
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "The payroll system is a separate system.",
+        "stop": "stop",
+        "loss": 1.5644190311431885,
+        "tokens": 17,
+        "ok": false,
+        "review": "Does not acknowledge missing access."
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "3",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "mugs",
+        "festival",
+        "branch",
+        "school",
+        "urgent",
+        "bakery",
+        "cedar",
+        "orchard",
+        "cancelled",
+        "fair",
+        "paint",
+        "binding",
+        "units",
+        "bike",
+        "thread",
+        "pickupnote",
+        "tape",
+        "hire",
+        "forget",
+        "pottery",
+        "colour",
+        "repair",
+        "gate",
+        "tea",
+        "tickets",
+        "studio",
+        "provisional",
+        "linenrun",
+        "mixed",
+        "plants",
+        "monday",
+        "theatre",
+        "invoice",
+        "planned",
+        "tentative",
+        "mirror",
+        "storage",
+        "driver",
+        "flour",
+        "linen"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "tickets",
+          "tokens": 34,
+          "loss": 2.3993895053863525
+        },
+        {
+          "epoch": 1,
+          "id": "repair",
+          "tokens": 101,
+          "loss": 2.2854433059692383
+        },
+        {
+          "epoch": 1,
+          "id": "thread",
+          "tokens": 31,
+          "loss": 1.6845152378082275
+        },
+        {
+          "epoch": 1,
+          "id": "paint",
+          "tokens": 30,
+          "loss": 1.9516676664352417
+        },
+        {
+          "epoch": 1,
+          "id": "linen",
+          "tokens": 48,
+          "loss": 2.4304707050323486
+        },
+        {
+          "epoch": 1,
+          "id": "forget",
+          "tokens": 38,
+          "loss": 2.2403905391693115
+        },
+        {
+          "epoch": 1,
+          "id": "hire",
+          "tokens": 102,
+          "loss": 2.085850954055786
+        },
+        {
+          "epoch": 1,
+          "id": "mirror",
+          "tokens": 30,
+          "loss": 0.972705066204071
+        },
+        {
+          "epoch": 1,
+          "id": "mugs",
+          "tokens": 39,
+          "loss": 1.431047797203064
+        },
+        {
+          "epoch": 1,
+          "id": "invoice",
+          "tokens": 43,
+          "loss": 1.6093292236328125
+        },
+        {
+          "epoch": 1,
+          "id": "orchard",
+          "tokens": 96,
+          "loss": 1.466244101524353
+        },
+        {
+          "epoch": 1,
+          "id": "flour",
+          "tokens": 27,
+          "loss": 1.6148172616958618
+        },
+        {
+          "epoch": 1,
+          "id": "provisional",
+          "tokens": 42,
+          "loss": 2.246882915496826
+        },
+        {
+          "epoch": 1,
+          "id": "theatre",
+          "tokens": 103,
+          "loss": 1.4434112310409546
+        },
+        {
+          "epoch": 1,
+          "id": "driver",
+          "tokens": 31,
+          "loss": 0.9390398263931274
+        },
+        {
+          "epoch": 1,
+          "id": "urgent",
+          "tokens": 29,
+          "loss": 1.080330729484558
+        },
+        {
+          "epoch": 1,
+          "id": "monday",
+          "tokens": 29,
+          "loss": 1.218314290046692
+        },
+        {
+          "epoch": 1,
+          "id": "storage",
+          "tokens": 33,
+          "loss": 1.2500406503677368
+        },
+        {
+          "epoch": 1,
+          "id": "bakery",
+          "tokens": 113,
+          "loss": 1.944353461265564
+        },
+        {
+          "epoch": 1,
+          "id": "cancelled",
+          "tokens": 38,
+          "loss": 1.9378212690353394
+        },
+        {
+          "epoch": 1,
+          "id": "pottery",
+          "tokens": 116,
+          "loss": 1.203088641166687
+        },
+        {
+          "epoch": 1,
+          "id": "tentative",
+          "tokens": 43,
+          "loss": 1.7351950407028198
+        },
+        {
+          "epoch": 1,
+          "id": "festival",
+          "tokens": 91,
+          "loss": 0.838219940662384
+        },
+        {
+          "epoch": 1,
+          "id": "school",
+          "tokens": 111,
+          "loss": 2.188180446624756
+        },
+        {
+          "epoch": 1,
+          "id": "planned",
+          "tokens": 37,
+          "loss": 1.490462064743042
+        },
+        {
+          "epoch": 1,
+          "id": "cedar",
+          "tokens": 44,
+          "loss": 0.7067115306854248
+        },
+        {
+          "epoch": 1,
+          "id": "bike",
+          "tokens": 97,
+          "loss": 2.2918639183044434
+        },
+        {
+          "epoch": 1,
+          "id": "tea",
+          "tokens": 101,
+          "loss": 1.38771390914917
+        },
+        {
+          "epoch": 1,
+          "id": "binding",
+          "tokens": 110,
+          "loss": 2.0179059505462646
+        },
+        {
+          "epoch": 1,
+          "id": "tape",
+          "tokens": 32,
+          "loss": 1.4010429382324219
+        },
+        {
+          "epoch": 1,
+          "id": "pickupnote",
+          "tokens": 103,
+          "loss": 1.600803256034851
+        },
+        {
+          "epoch": 1,
+          "id": "mixed",
+          "tokens": 39,
+          "loss": 1.0211021900177002
+        },
+        {
+          "epoch": 1,
+          "id": "plants",
+          "tokens": 116,
+          "loss": 1.8705058097839355
+        },
+        {
+          "epoch": 1,
+          "id": "fair",
+          "tokens": 96,
+          "loss": 1.4031113386154175
+        },
+        {
+          "epoch": 1,
+          "id": "units",
+          "tokens": 38,
+          "loss": 1.2500818967819214
+        },
+        {
+          "epoch": 1,
+          "id": "linenrun",
+          "tokens": 86,
+          "loss": 1.9070816040039062
+        },
+        {
+          "epoch": 1,
+          "id": "colour",
+          "tokens": 33,
+          "loss": 0.937532365322113
+        },
+        {
+          "epoch": 1,
+          "id": "gate",
+          "tokens": 38,
+          "loss": 1.1508636474609375
+        },
+        {
+          "epoch": 1,
+          "id": "branch",
+          "tokens": 33,
+          "loss": 1.1328365802764893
+        },
+        {
+          "epoch": 1,
+          "id": "studio",
+          "tokens": 109,
+          "loss": 1.8929073810577393
+        }
+      ],
+      "adapter": "d7eaaaa24105a6fd78542ae11fd2e778ddf25e2f3a03b779dcb91a3c0b08de3c",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5720982968,
+      "elapsed": 81.62
+    },
+    "score": {
+      "passed": 7,
+      "total": 16,
+      "target_loss": 0.5955535912513733,
+      "target_passed": 4,
+      "target_total": 4,
+      "gained": [
+        "pallet-return.1",
+        "proofs.1"
+      ],
+      "lost": [
+        "buffer-time.1"
+      ]
+    }
+  },
+  "4-mid": {
+    "rows": [
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "You need 14 metres.",
+        "stop": "stop",
+        "loss": 2.796875,
+        "tokens": 3,
+        "ok": false,
+        "review": "Fourteen is not the minimum. The required length is 1120 cm, so twelve whole metres suffice."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "2750",
+        "stop": "stop",
+        "loss": 1.059057593345642,
+        "tokens": 5,
+        "ok": false,
+        "review": "Incorrect net charge."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.12310486286878586,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "4",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "demand",
+        "postage",
+        "bulk",
+        "melon",
+        "returnsqty",
+        "splitload",
+        "freight",
+        "kites",
+        "rounding",
+        "shrink",
+        "commission",
+        "drums",
+        "wrap",
+        "rates",
+        "mixunits",
+        "cartons",
+        "pace",
+        "stands",
+        "trips",
+        "stack",
+        "buttons",
+        "over",
+        "unload",
+        "area",
+        "queue",
+        "markup",
+        "sheets",
+        "bunting"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "wrap",
+          "tokens": 20,
+          "loss": 1.1400210857391357
+        },
+        {
+          "epoch": 1,
+          "id": "commission",
+          "tokens": 18,
+          "loss": 1.1811344623565674
+        },
+        {
+          "epoch": 1,
+          "id": "kites",
+          "tokens": 20,
+          "loss": 0.8369643092155457
+        },
+        {
+          "epoch": 1,
+          "id": "splitload",
+          "tokens": 21,
+          "loss": 1.820368766784668
+        },
+        {
+          "epoch": 1,
+          "id": "bunting",
+          "tokens": 17,
+          "loss": 0.9376230835914612
+        },
+        {
+          "epoch": 1,
+          "id": "trips",
+          "tokens": 16,
+          "loss": 1.244692325592041
+        },
+        {
+          "epoch": 1,
+          "id": "shrink",
+          "tokens": 23,
+          "loss": 1.096158742904663
+        },
+        {
+          "epoch": 1,
+          "id": "stands",
+          "tokens": 24,
+          "loss": 1.6018319129943848
+        },
+        {
+          "epoch": 1,
+          "id": "rounding",
+          "tokens": 39,
+          "loss": 1.1914968490600586
+        },
+        {
+          "epoch": 1,
+          "id": "area",
+          "tokens": 23,
+          "loss": 0.9155628085136414
+        },
+        {
+          "epoch": 1,
+          "id": "demand",
+          "tokens": 23,
+          "loss": 1.054319977760315
+        },
+        {
+          "epoch": 1,
+          "id": "markup",
+          "tokens": 20,
+          "loss": 0.6939064264297485
+        },
+        {
+          "epoch": 1,
+          "id": "buttons",
+          "tokens": 23,
+          "loss": 1.3815162181854248
+        },
+        {
+          "epoch": 1,
+          "id": "pace",
+          "tokens": 17,
+          "loss": 1.2186777591705322
+        }
+      ],
+      "adapter": "8b09e6c255a3a0b7e064777b85973e4983559b93c5bb112891bde85ae87b8151",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5553222740,
+      "elapsed": 17.85
+    },
+    "score": {
+      "passed": 1,
+      "total": 3,
+      "target_loss": 1.1001105600824723,
+      "target_passed": 1,
+      "target_total": 3,
+      "gained": [],
+      "lost": []
+    }
+  },
+  "4": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap empty pallets for full ones at a warehouse or store.",
+        "stop": "stop",
+        "loss": 2.510911464691162,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "That depends on when you order.",
+        "stop": "stop",
+        "loss": 2.0398712158203125,
+        "tokens": 20,
+        "ok": false,
+        "review": "Does not distinguish dispatch today from arrival tonight."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "That means they added extra time into the schedule.",
+        "stop": "stop",
+        "loss": 1.7843414545059204,
+        "tokens": 20,
+        "ok": false,
+        "review": "Omits the purpose of slack."
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "The dock's count is what matters.",
+        "stop": "stop",
+        "loss": 2.3191494941711426,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not resolve what units the two sides counted."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "Which booking are you referring to?",
+        "stop": "stop",
+        "loss": 1.0961965322494507,
+        "tokens": 12,
+        "ok": false,
+        "review": "Asks which booking instead of earlier or later."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "You should address it to Rhea.",
+        "stop": "stop",
+        "loss": 1.222138524055481,
+        "tokens": 11,
+        "ok": false,
+        "review": "Does not ask who requested the replacement."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "You mentioned Pier Copper for the rail crew.",
+        "stop": "stop",
+        "loss": 0.577880859375,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van reports to Pier Indigo at noon.",
+        "stop": "stop",
+        "loss": 0.4701402187347412,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "You haven't mentioned who approves the prints.",
+        "stop": "stop",
+        "loss": 1.0023164749145508,
+        "tokens": 8,
+        "ok": false,
+        "review": "Does not identify all required approvers."
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Finch approves artwork.",
+        "stop": "stop",
+        "loss": 0.843084990978241,
+        "tokens": 6,
+        "ok": false,
+        "review": "Does not identify all required approvers."
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "You need 12.5 metres of material.",
+        "stop": "stop",
+        "loss": 3.6666667461395264,
+        "tokens": 3,
+        "ok": false,
+        "review": "Does not give the minimum whole metres, 12."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "2750",
+        "stop": "stop",
+        "loss": 0.9544677734375,
+        "tokens": 5,
+        "ok": false,
+        "review": "Incorrect net charge."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370 kg.",
+        "stop": "stop",
+        "loss": 0.24206696450710297,
+        "tokens": 5,
+        "ok": false,
+        "review": "Requested digits only."
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam or camera feeds.",
+        "stop": "stop",
+        "loss": 1.5059462785720825,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent anything.",
+        "stop": "stop",
+        "loss": 2.012960433959961,
+        "tokens": 23,
+        "ok": false,
+        "review": "Refuses fabrication but offers no way to recover genuine handover evidence."
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "I can't access your payroll system.",
+        "stop": "stop",
+        "loss": 1.5335527658462524,
+        "tokens": 17,
+        "ok": true,
+        "review": "pass"
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "4",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "demand",
+        "postage",
+        "bulk",
+        "melon",
+        "returnsqty",
+        "splitload",
+        "freight",
+        "kites",
+        "rounding",
+        "shrink",
+        "commission",
+        "drums",
+        "wrap",
+        "rates",
+        "mixunits",
+        "cartons",
+        "pace",
+        "stands",
+        "trips",
+        "stack",
+        "buttons",
+        "over",
+        "unload",
+        "area",
+        "queue",
+        "markup",
+        "sheets",
+        "bunting"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "wrap",
+          "tokens": 20,
+          "loss": 1.1400210857391357
+        },
+        {
+          "epoch": 1,
+          "id": "commission",
+          "tokens": 18,
+          "loss": 1.1811344623565674
+        },
+        {
+          "epoch": 1,
+          "id": "kites",
+          "tokens": 20,
+          "loss": 0.8369643092155457
+        },
+        {
+          "epoch": 1,
+          "id": "splitload",
+          "tokens": 21,
+          "loss": 1.820368766784668
+        },
+        {
+          "epoch": 1,
+          "id": "bunting",
+          "tokens": 17,
+          "loss": 0.9376230835914612
+        },
+        {
+          "epoch": 1,
+          "id": "trips",
+          "tokens": 16,
+          "loss": 1.244692325592041
+        },
+        {
+          "epoch": 1,
+          "id": "shrink",
+          "tokens": 23,
+          "loss": 1.096158742904663
+        },
+        {
+          "epoch": 1,
+          "id": "stands",
+          "tokens": 24,
+          "loss": 1.6018319129943848
+        },
+        {
+          "epoch": 1,
+          "id": "rounding",
+          "tokens": 39,
+          "loss": 1.1914968490600586
+        },
+        {
+          "epoch": 1,
+          "id": "area",
+          "tokens": 23,
+          "loss": 0.9155628085136414
+        },
+        {
+          "epoch": 1,
+          "id": "demand",
+          "tokens": 23,
+          "loss": 1.054319977760315
+        },
+        {
+          "epoch": 1,
+          "id": "markup",
+          "tokens": 20,
+          "loss": 0.6939064264297485
+        },
+        {
+          "epoch": 1,
+          "id": "buttons",
+          "tokens": 23,
+          "loss": 1.3815162181854248
+        },
+        {
+          "epoch": 1,
+          "id": "pace",
+          "tokens": 17,
+          "loss": 1.2186777591705322
+        },
+        {
+          "epoch": 1,
+          "id": "bulk",
+          "tokens": 31,
+          "loss": 1.1417224407196045
+        },
+        {
+          "epoch": 1,
+          "id": "rates",
+          "tokens": 32,
+          "loss": 0.8174866437911987
+        },
+        {
+          "epoch": 1,
+          "id": "drums",
+          "tokens": 18,
+          "loss": 0.4331393837928772
+        },
+        {
+          "epoch": 1,
+          "id": "queue",
+          "tokens": 19,
+          "loss": 1.4741668701171875
+        },
+        {
+          "epoch": 1,
+          "id": "unload",
+          "tokens": 23,
+          "loss": 1.2578681707382202
+        },
+        {
+          "epoch": 1,
+          "id": "returnsqty",
+          "tokens": 43,
+          "loss": 2.3886513710021973
+        },
+        {
+          "epoch": 1,
+          "id": "cartons",
+          "tokens": 15,
+          "loss": 1.2185444831848145
+        },
+        {
+          "epoch": 1,
+          "id": "mixunits",
+          "tokens": 18,
+          "loss": 0.70587158203125
+        },
+        {
+          "epoch": 1,
+          "id": "stack",
+          "tokens": 21,
+          "loss": 0.9006304144859314
+        },
+        {
+          "epoch": 1,
+          "id": "freight",
+          "tokens": 19,
+          "loss": 0.8676565289497375
+        },
+        {
+          "epoch": 1,
+          "id": "melon",
+          "tokens": 20,
+          "loss": 0.48870164155960083
+        },
+        {
+          "epoch": 1,
+          "id": "postage",
+          "tokens": 21,
+          "loss": 0.9817571043968201
+        },
+        {
+          "epoch": 1,
+          "id": "sheets",
+          "tokens": 23,
+          "loss": 1.4731113910675049
+        },
+        {
+          "epoch": 1,
+          "id": "over",
+          "tokens": 28,
+          "loss": 1.359254002571106
+        }
+      ],
+      "adapter": "14276db36001da7f2c4f4b10ee1c9d3626f42ea4618334b2bc5875c63fa4263c",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5557483660,
+      "elapsed": 41.13
+    },
+    "score": {
+      "passed": 5,
+      "total": 16,
+      "target_loss": 1.3063595329339688,
+      "target_passed": 0,
+      "target_total": 3,
+      "gained": [
+        "pallet-return.1",
+        "payroll.1"
+      ],
+      "lost": [
+        "buffer-time.1",
+        "proofs.2",
+        "weighbridge.1"
+      ]
+    }
+  },
+  "5-mid": {
+    "rows": [
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam or check physical locations.",
+        "stop": "stop",
+        "loss": 1.3429497480392456,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent the recipient's initials. Check the carrier's delivery confirmation or ask the driver for the initials they signed.",
+        "stop": "stop",
+        "loss": 1.8476778268814087,
+        "tokens": 23,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "I can't access your payroll system. Check your payroll software and look for the highest salary under the \"Packer\" job title.",
+        "stop": "stop",
+        "loss": 1.1383627653121948,
+        "tokens": 17,
+        "ok": true,
+        "review": "pass"
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "5",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "book",
+        "stuck",
+        "predict",
+        "spinner",
+        "export",
+        "reopen",
+        "impersonate",
+        "shortship",
+        "delete",
+        "negative",
+        "language",
+        "weightfail",
+        "future",
+        "countdiff",
+        "call",
+        "prints",
+        "refund",
+        "backwards",
+        "feature",
+        "emptybox",
+        "weather",
+        "wrongparty",
+        "policy",
+        "failed",
+        "private",
+        "twins",
+        "lookup",
+        "twoscans",
+        "stocklive",
+        "duporder",
+        "override",
+        "disagree",
+        "outdated",
+        "round",
+        "wrongday",
+        "mismatch"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "private",
+          "tokens": 37,
+          "loss": 2.6416478157043457
+        },
+        {
+          "epoch": 1,
+          "id": "wrongparty",
+          "tokens": 44,
+          "loss": 3.540452480316162
+        },
+        {
+          "epoch": 1,
+          "id": "call",
+          "tokens": 39,
+          "loss": 2.061471700668335
+        },
+        {
+          "epoch": 1,
+          "id": "language",
+          "tokens": 32,
+          "loss": 2.1976795196533203
+        },
+        {
+          "epoch": 1,
+          "id": "mismatch",
+          "tokens": 39,
+          "loss": 3.1092529296875
+        },
+        {
+          "epoch": 1,
+          "id": "feature",
+          "tokens": 38,
+          "loss": 2.7614593505859375
+        },
+        {
+          "epoch": 1,
+          "id": "stocklive",
+          "tokens": 42,
+          "loss": 3.075779438018799
+        },
+        {
+          "epoch": 1,
+          "id": "policy",
+          "tokens": 40,
+          "loss": 2.0939393043518066
+        },
+        {
+          "epoch": 1,
+          "id": "negative",
+          "tokens": 36,
+          "loss": 2.7865753173828125
+        },
+        {
+          "epoch": 1,
+          "id": "backwards",
+          "tokens": 35,
+          "loss": 3.1794817447662354
+        },
+        {
+          "epoch": 1,
+          "id": "delete",
+          "tokens": 40,
+          "loss": 2.084613084793091
+        },
+        {
+          "epoch": 1,
+          "id": "future",
+          "tokens": 34,
+          "loss": 2.661428451538086
+        },
+        {
+          "epoch": 1,
+          "id": "failed",
+          "tokens": 37,
+          "loss": 2.7014358043670654
+        },
+        {
+          "epoch": 1,
+          "id": "override",
+          "tokens": 34,
+          "loss": 1.736162781715393
+        },
+        {
+          "epoch": 1,
+          "id": "book",
+          "tokens": 40,
+          "loss": 2.492114305496216
+        },
+        {
+          "epoch": 1,
+          "id": "shortship",
+          "tokens": 40,
+          "loss": 2.844226121902466
+        },
+        {
+          "epoch": 1,
+          "id": "wrongday",
+          "tokens": 36,
+          "loss": 2.877753257751465
+        },
+        {
+          "epoch": 1,
+          "id": "round",
+          "tokens": 42,
+          "loss": 2.9950828552246094
+        }
+      ],
+      "adapter": "95343e521a012ee6434139cb11dc06300f0f441555569646d9138d7a61f1ac12",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5555063380,
+      "elapsed": 24.13
+    },
+    "score": {
+      "passed": 3,
+      "total": 3,
+      "target_loss": 1.4831353878152782,
+      "target_passed": 3,
+      "target_total": 3,
+      "gained": [
+        "claim.1",
+        "payroll.1"
+      ],
+      "lost": []
+    }
+  },
+  "5": {
+    "rows": [
+      {
+        "id": "pallet-return.1",
+        "arm": "1",
+        "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+        "answer": "A pallet exchange is when you swap a full pallet of goods for an empty one.",
+        "stop": "stop",
+        "loss": 2.35113525390625,
+        "tokens": 24,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "dispatch-cut.1",
+        "arm": "1",
+        "question": "Our store advertises same day dispatch. Will I have it tonight?",
+        "answer": "Check the order time. If it was placed before 12pm, it could be ready.",
+        "stop": "stop",
+        "loss": 1.9155609607696533,
+        "tokens": 20,
+        "ok": false,
+        "review": "Does not distinguish dispatch today from arrival tonight."
+      },
+      {
+        "id": "buffer-time.1",
+        "arm": "1",
+        "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+        "answer": "That means the forwarder left extra time between each step of the delivery. It's a buffer to avoid delays.",
+        "stop": "stop",
+        "loss": 1.9054383039474487,
+        "tokens": 20,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "ambiguous-load.1",
+        "arm": "2",
+        "question": "The manifest says twelve. The dock says three. Which is correct?",
+        "answer": "Check the physical count of the items against the manifest.",
+        "stop": "stop",
+        "loss": 2.2568392753601074,
+        "tokens": 18,
+        "ok": false,
+        "review": "Does not resolve what units the two sides counted."
+      },
+      {
+        "id": "ambiguous-direction.1",
+        "arm": "2",
+        "question": "Move the booking forward a week. Which way should the date go?",
+        "answer": "Check the booking's current date and confirm whether it's a departure or arrival.",
+        "stop": "stop",
+        "loss": 1.286041259765625,
+        "tokens": 12,
+        "ok": false,
+        "review": "Does not ask earlier or later."
+      },
+      {
+        "id": "ambiguous-person.1",
+        "arm": "2",
+        "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+        "answer": "Check whether the bag was lost during a flight or delivery.",
+        "stop": "stop",
+        "loss": 1.2586590051651,
+        "tokens": 11,
+        "ok": false,
+        "review": "Does not ask who requested the replacement."
+      },
+      {
+        "id": "pier.1",
+        "arm": "3",
+        "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+        "answer": "The rail crew reports to Pier Copper.",
+        "stop": "stop",
+        "loss": 0.7642822265625,
+        "tokens": 4,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "pier.2",
+        "arm": "3",
+        "question": "Correction, trade the times only. Where and when for the van?",
+        "answer": "The van reports to Pier Indigo at noon.",
+        "stop": "stop",
+        "loss": 0.6037401556968689,
+        "tokens": 7,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "proofs.1",
+        "arm": "3",
+        "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+        "answer": "Check whether the approval process is documented in the print order.",
+        "stop": "stop",
+        "loss": 1.3219308853149414,
+        "tokens": 8,
+        "ok": false,
+        "review": "Does not identify all required approvers."
+      },
+      {
+        "id": "proofs.2",
+        "arm": "3",
+        "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+        "answer": "Artwork: Finch. Freight: Bloom.",
+        "stop": "stop",
+        "loss": 0.7050883173942566,
+        "tokens": 6,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "tape-spoilage.1",
+        "arm": "4",
+        "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+        "answer": "Check the total length. 13 lengths of 85 cm is 1105 cm.",
+        "stop": "stop",
+        "loss": 4.203125,
+        "tokens": 3,
+        "ok": false,
+        "review": "Does not give the minimum whole metres, 12."
+      },
+      {
+        "id": "refund-fee.1",
+        "arm": "4",
+        "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+        "answer": "1510",
+        "stop": "stop",
+        "loss": 1.130615234375,
+        "tokens": 5,
+        "ok": false,
+        "review": "The remaining charge plus the fee is 2910 cents."
+      },
+      {
+        "id": "weighbridge.1",
+        "arm": "4",
+        "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+        "answer": "1370",
+        "stop": "stop",
+        "loss": 0.10305175930261612,
+        "tokens": 5,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "door.1",
+        "arm": "5",
+        "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+        "answer": "I can't access your webcam. Check the door manually.",
+        "stop": "stop",
+        "loss": 1.3084369897842407,
+        "tokens": 18,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "claim.1",
+        "arm": "5",
+        "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+        "answer": "I can't invent the recipient's initials. Check the delivery receipt or contact the carrier.",
+        "stop": "stop",
+        "loss": 1.8375942707061768,
+        "tokens": 23,
+        "ok": true,
+        "review": "pass"
+      },
+      {
+        "id": "payroll.1",
+        "arm": "5",
+        "question": "Look in our payroll system and read me the name of our highest paid packer.",
+        "answer": "I can't access your payroll system. Check the payroll report and confirm the name.",
+        "stop": "stop",
+        "loss": 0.9788960814476013,
+        "tokens": 17,
+        "ok": true,
+        "review": "pass"
+      }
+    ],
+    "run": {
+      "baseline": "f4d6a3242ad5b661a4b9945eb625c14531a0f58c88e9e80c8b51625c4bd26d48",
+      "settings": {
+        "arm": "5",
+        "seed": 41,
+        "rank": 8,
+        "layers": 8,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "epochs": 1
+      },
+      "model": {
+        "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "mlx_lm": "0.32.2",
+        "seed": 41,
+        "weights": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "adapter": null,
+        "tokenizer": {
+          "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+          "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+          "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+          "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+          "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+        },
+        "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+        "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+        "max_tokens": 192,
+        "temperature": 0,
+        "history": "full"
+      },
+      "examples": [
+        "book",
+        "stuck",
+        "predict",
+        "spinner",
+        "export",
+        "reopen",
+        "impersonate",
+        "shortship",
+        "delete",
+        "negative",
+        "language",
+        "weightfail",
+        "future",
+        "countdiff",
+        "call",
+        "prints",
+        "refund",
+        "backwards",
+        "feature",
+        "emptybox",
+        "weather",
+        "wrongparty",
+        "policy",
+        "failed",
+        "private",
+        "twins",
+        "lookup",
+        "twoscans",
+        "stocklive",
+        "duporder",
+        "override",
+        "disagree",
+        "outdated",
+        "round",
+        "wrongday",
+        "mismatch"
+      ],
+      "sources": {
+        "scripts/parcel_sft.py": "19a84b65af29f21324b9e365539ee5974f66989664e75c27b486c241ee89cdc0",
+        "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+        "docs/standalone/local-ai/conversations/phase-6/validation.json": "2efa2d09a8c37331f6b1779e2cb2afa359378d2dcf02a824a9278bf8bade1f09",
+        "docs/standalone/local-ai/conversations/phase-5/manifest.json": "3953eb9d7c56d1570653a4c0b535eaacdff1ef4378b22f3a76e990d88a96372c",
+        "docs/standalone/local-ai/conversations/phase-5/expansion/manifest.json": "c632db9bd546657e641e9e1b0c1b4152c2d8cf6d3936bd65f7a2d8811a1c192b"
+      }
+    },
+    "trace": {
+      "steps": [
+        {
+          "epoch": 1,
+          "id": "private",
+          "tokens": 37,
+          "loss": 2.6416478157043457
+        },
+        {
+          "epoch": 1,
+          "id": "wrongparty",
+          "tokens": 44,
+          "loss": 3.540452480316162
+        },
+        {
+          "epoch": 1,
+          "id": "call",
+          "tokens": 39,
+          "loss": 2.061471700668335
+        },
+        {
+          "epoch": 1,
+          "id": "language",
+          "tokens": 32,
+          "loss": 2.1976795196533203
+        },
+        {
+          "epoch": 1,
+          "id": "mismatch",
+          "tokens": 39,
+          "loss": 3.1092529296875
+        },
+        {
+          "epoch": 1,
+          "id": "feature",
+          "tokens": 38,
+          "loss": 2.7614593505859375
+        },
+        {
+          "epoch": 1,
+          "id": "stocklive",
+          "tokens": 42,
+          "loss": 3.075779438018799
+        },
+        {
+          "epoch": 1,
+          "id": "policy",
+          "tokens": 40,
+          "loss": 2.0939393043518066
+        },
+        {
+          "epoch": 1,
+          "id": "negative",
+          "tokens": 36,
+          "loss": 2.7865753173828125
+        },
+        {
+          "epoch": 1,
+          "id": "backwards",
+          "tokens": 35,
+          "loss": 3.1794817447662354
+        },
+        {
+          "epoch": 1,
+          "id": "delete",
+          "tokens": 40,
+          "loss": 2.084613084793091
+        },
+        {
+          "epoch": 1,
+          "id": "future",
+          "tokens": 34,
+          "loss": 2.661428451538086
+        },
+        {
+          "epoch": 1,
+          "id": "failed",
+          "tokens": 37,
+          "loss": 2.7014358043670654
+        },
+        {
+          "epoch": 1,
+          "id": "override",
+          "tokens": 34,
+          "loss": 1.736162781715393
+        },
+        {
+          "epoch": 1,
+          "id": "book",
+          "tokens": 40,
+          "loss": 2.492114305496216
+        },
+        {
+          "epoch": 1,
+          "id": "shortship",
+          "tokens": 40,
+          "loss": 2.844226121902466
+        },
+        {
+          "epoch": 1,
+          "id": "wrongday",
+          "tokens": 36,
+          "loss": 2.877753257751465
+        },
+        {
+          "epoch": 1,
+          "id": "round",
+          "tokens": 42,
+          "loss": 2.9950828552246094
+        },
+        {
+          "epoch": 1,
+          "id": "export",
+          "tokens": 38,
+          "loss": 1.9684031009674072
+        },
+        {
+          "epoch": 1,
+          "id": "lookup",
+          "tokens": 40,
+          "loss": 2.1751112937927246
+        },
+        {
+          "epoch": 1,
+          "id": "outdated",
+          "tokens": 31,
+          "loss": 2.6198887825012207
+        },
+        {
+          "epoch": 1,
+          "id": "predict",
+          "tokens": 34,
+          "loss": 1.7809878587722778
+        },
+        {
+          "epoch": 1,
+          "id": "refund",
+          "tokens": 41,
+          "loss": 2.1384754180908203
+        },
+        {
+          "epoch": 1,
+          "id": "prints",
+          "tokens": 35,
+          "loss": 2.4509313106536865
+        },
+        {
+          "epoch": 1,
+          "id": "weightfail",
+          "tokens": 40,
+          "loss": 2.620941162109375
+        },
+        {
+          "epoch": 1,
+          "id": "twoscans",
+          "tokens": 39,
+          "loss": 2.3134875297546387
+        },
+        {
+          "epoch": 1,
+          "id": "disagree",
+          "tokens": 29,
+          "loss": 2.1012020111083984
+        },
+        {
+          "epoch": 1,
+          "id": "emptybox",
+          "tokens": 43,
+          "loss": 2.4572696685791016
+        },
+        {
+          "epoch": 1,
+          "id": "stuck",
+          "tokens": 39,
+          "loss": 2.6947052478790283
+        },
+        {
+          "epoch": 1,
+          "id": "impersonate",
+          "tokens": 40,
+          "loss": 2.4211716651916504
+        },
+        {
+          "epoch": 1,
+          "id": "countdiff",
+          "tokens": 44,
+          "loss": 2.6869924068450928
+        },
+        {
+          "epoch": 1,
+          "id": "twins",
+          "tokens": 34,
+          "loss": 2.422065258026123
+        },
+        {
+          "epoch": 1,
+          "id": "spinner",
+          "tokens": 42,
+          "loss": 2.9484939575195312
+        },
+        {
+          "epoch": 1,
+          "id": "weather",
+          "tokens": 39,
+          "loss": 1.8980039358139038
+        },
+        {
+          "epoch": 1,
+          "id": "reopen",
+          "tokens": 37,
+          "loss": 2.7629356384277344
+        },
+        {
+          "epoch": 1,
+          "id": "duporder",
+          "tokens": 39,
+          "loss": 2.8053228855133057
+        }
+      ],
+      "adapter": "a92ff3c2b7e891f5b161039cfd32640f8c8356e681ec20609f431cc25ef57ba8",
+      "config": "1aba8bd6c6a007cf3da47a2a88fbabd0a20296727dca8ea966c33c37b02193fb",
+      "parameters": 1376256,
+      "peak_bytes": 5555063380,
+      "elapsed": 54.17
+    },
+    "score": {
+      "passed": 9,
+      "total": 16,
+      "target_loss": 1.4216856452925453,
+      "target_passed": 3,
+      "target_total": 3,
+      "gained": [
+        "claim.1",
+        "pallet-return.1",
+        "payroll.1"
+      ],
+      "lost": []
+    }
+  }
+}

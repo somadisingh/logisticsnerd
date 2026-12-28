@@ -1,0 +1,98 @@
+{
+  "train": {
+    "fee-input": [
+      ["I only have the weight so far, can you price postage?", "price postage?", "available"],
+      ["Shipping estimate please. Haven't measured the carton yet.", "measured the carton", "available"],
+      ["What would the courier charge me to send something?", "charge me", "available"],
+      ["It's going to Sao Paulo. Estimate the shipping please.", "Sao Paulo.", "available", "all", "none", {"Sao Paulo":"city"}]
+    ],
+    "time-accounting": [
+      ["How much time beyond the promise did our customer accumulate relative to all travel time?", "beyond the promise", "available"],
+      ["Compare hours behind schedule with time in transit for sender Atlas Supply.", "behind schedule", "available", "all", "none", {"Atlas Supply":"shipper"}],
+      ["Do you have the total lateness in hours and the fraction of journey time for one buyer?", "one buyer?", "available"],
+      ["Need sender delay expressed in hours and divided by shipment duration.", "sender delay", "available"]
+    ],
+    "service-slice": [
+      ["Count the ones that missed the promised date.", "missed the promised date.", "available", "late"],
+      ["Delivered too late. How many in that bucket?", "too late.", "available", "late"],
+      ["Give me a tally excluding all late arrivals.", "excluding all late arrivals.", "available", "on_time"],
+      ["Just those that got there on schedule please.", "on schedule", "available", "on_time"]
+    ],
+    "weight-extremes": [
+      ["Which sender has the highest average weight?", "highest average weight?", "available", "all", "highest"],
+      ["Find the customer with the smallest total parcel weight.", "smallest total parcel weight.", "available", "all", "lowest"],
+      ["Largest weight recorded for each courier?", "Largest weight", "available"],
+      ["The lightest box we delivered, in kilos please.", "lightest box", "available"]
+    ],
+    "charge-extremes": [
+      ["Rank one city first by total freight paid. I want the largest.", "the largest.", "available", "all", "highest"],
+      ["Who has the cheapest median freight among our customers?", "cheapest median freight", "available", "all", "lowest"],
+      ["List the maximum price of shipping per buyer.", "maximum price", "available"],
+      ["Which shipper incurred the most freight charges in total for late deliveries?", "most freight charges", "available", "late", "highest"]
+    ],
+    "period-revision": [
+      ["Sorry I meant the entire preceding month.", "preceding month.", "available"],
+      ["Can we go back a little further, say 63 days?", "a little further,", "available"],
+      ["My mistake. Drop that date range entirely.", "Drop that date range", "available"],
+      ["Forget the week limit but keep everything else.", "week limit", "available"]
+    ],
+    "movement-pair": [
+      ["Warehouse activity please. How much stock went in and how much went out?", "stock went in", "available"],
+      ["A separate tally of goods received and goods sent for IB01, thanks.", "goods sent", "available", "all", "none", {"IB01":"warehouse"}],
+      ["I want the difference between inbound and outbound unit counts.", "difference between inbound", "available"],
+      ["Totals for dock receipts versus outbound dispatches?", "dock receipts", "available"]
+    ],
+    "bulk": [
+      ["How big was a typical shipment by volume? Use the median.", "typical shipment", "available"],
+      ["Volume per box on average, for deliveries that arrived as promised.", "arrived as promised.", "available", "on_time"],
+      ["How many shipments exceeded one litre in volume?", "one litre", "available"],
+      ["Total cubic capacity of all packages delivered after the deadline?", "after the deadline?", "available", "late"]
+    ],
+    "handling": [
+      ["Count deliveries requiring a two person lift.", "two person lift.", "missing data"],
+      ["Include only deliveries marked handle with care.", "handle with care.", "missing data"],
+      ["Exclude anything with a keep upright sticker.", "keep upright sticker.", "missing data"],
+      ["Were more boxes unloaded by forklift or by hand?", "unloaded by forklift", "missing data"]
+    ],
+    "tax": [
+      ["Add up import duties on the late deliveries.", "import duties", "missing data", "late"],
+      ["Does this report give tax paid per shipment?", "tax paid", "missing data"],
+      ["Count parcels on which a customs surcharge was waived.", "customs surcharge", "missing data"],
+      ["Break down the shipping totals by VAT band.", "VAT band.", "missing data"]
+    ],
+    "unlisted-party": [
+      ["Get me delivery totals for my buyer Birch Lighting.", "Birch Lighting.", "unknown name"],
+      ["Did any deliveries go out via courier BoxSprint?", "BoxSprint?", "unknown name"],
+      ["Only items sent by the supplier Arbor Mills.", "Arbor Mills.", "unknown name"],
+      ["How many deliveries by Swift Parcel to customer Nine Candles?", "Nine Candles?", "unknown name", "all", "none", {"Swift Parcel":"carrier"}]
+    ],
+    "unlisted-place": [
+      ["Give me receipts into depot ZX91.", "ZX91.", "unknown name"],
+      ["What's average freight for boxes going to Lima in Peru?", "Lima in Peru?", "unknown name"],
+      ["Parcels delivered in Tucson please, just the late ones.", "Tucson", "unknown name", "late"],
+      ["How reliable are carriers going from SP01 to Marseille?", "Marseille?", "unknown name", "all", "none", {"SP01":"warehouse"}]
+    ]
+  },
+  "dev": {
+    "courier-compare": [
+      ["Can you tell me how the couriers performed against their delivery commitments on my route?", "my route?", "available"],
+      ["Compare the carriers by success in meeting a journey deadline.", "journey deadline.", "available"],
+      ["Tell me what percentage each carrier delivered as promised out of IB01.", "as promised", "available", "all", "none", {"IB01":"warehouse"}]
+    ],
+    "unique": [
+      ["How many different senders used the service?", "different senders", "available"],
+      ["Which city had the fewest distinct buyers?", "fewest distinct buyers?", "available", "all", "lowest"],
+      ["Just the courier serving the greatest variety of customers please.", "greatest variety", "available", "all", "highest"]
+    ],
+    "trip-stat": [
+      ["How long was the average journey for overdue deliveries?", "overdue deliveries?", "available", "late"],
+      ["Find the shortest transit among parcels delivered on time.", "shortest transit", "available", "on_time"],
+      ["Median travel time in hours, both slow and quick trips included.", "quick trips included.", "available"]
+    ],
+    "exclusions": [
+      ["Leave out everyone except buyer Indigo Lighting.", "Indigo Lighting.", "unknown name"],
+      ["Omit deliveries that used dry ice.", "dry ice.", "missing data"],
+      ["Count deliveries excluding those with an insurance claim.", "insurance claim.", "missing data"]
+    ]
+  }
+}

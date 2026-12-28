@@ -1,0 +1,74 @@
+{
+  "metrics-receiving": [
+    ["units recieved yesterday pls", "units recieved", "available", "all", "none", {}],
+    ["Warehouse by warehouse, how much stock came in this month? Count units.", "came in", "available", "all", "none", {}],
+    ["Which depot took in the most units last week?", "took in the most", "available", "all", "highest", {}],
+    ["For the receiving desk I need the total incoming units over the past 5 weeks.", "total incoming units", "available", "all", "none", {}]
+  ],
+  "metrics-dispatch": [
+    ["Outbound units by warehouse?", "Outbound units", "available", "all", "none", {}],
+    ["Who shipped the fewest units yesterday? Compare warehouses.", "fewest units", "available", "all", "lowest", {}],
+    ["Total goods dispatched in the last 45 days, all sites together.", "all sites together.", "available", "all", "none", {}],
+    ["how many units left the warehouses last month", "left the warehouses", "available", "all", "none", {}]
+  ],
+  "metrics-flow": [
+    ["yesterday's units in vs out at a warehouse", "units in vs out", "available", "all", "none", {}],
+    ["Can we pull receipts and dispatches for a single site? Unit totals please.", "receipts and dispatches", "available", "all", "none", {}],
+    ["Need a depot's inbound and outbound figures for the last 12 days.", "inbound and outbound figures", "available", "all", "none", {}],
+    ["I'm doing the stock reconciliation. How many units entered the warehouse last week and how many left?", "stock reconciliation.", "available", "all", "none", {}]
+  ],
+  "metrics-mass": [
+    ["avg parcel weigth in kg?", "parcel weigth", "available", "all", "none", {}],
+    ["Add up the kilos delivered to each buyer last month.", "kilos delivered", "available", "all", "none", {}],
+    ["Weight at the median for late deliveries by city please.", "Weight at the median", "available", "late", "none", {}],
+    ["On-time deliveries only. What did all those parcels weigh together?", "weigh together?", "available", "on_time", "none", {}]
+  ],
+  "metrics-volume": [
+    ["Total litres delivered per sender?", "Total litres", "available", "all", "none", {}],
+    ["how much space did the delivered parcels take up on average in litres", "on average in litres", "available", "all", "none", {}],
+    ["For my packing review, give me median parcel volume by courier.", "packing review,", "available", "all", "none", {}],
+    ["Need combined box volume by warehouse for deliveries that missed their due date.", "combined box volume", "available", "late", "none", {}]
+  ],
+  "metrics-weight-band": [
+    ["How many deliveries weighed exactly 500 g?", "exactly 500 g?", "available", "all", "none", {}],
+    ["Count shippments from 1 kg up to but excluding 2 kg.", "but excluding 2 kg.", "available", "all", "none", {}],
+    ["For parcels no heavier than 750 g, average volume?", "no heavier than", "available", "all", "none", {}],
+    ["Which carrier delivered the most parcels over 3 kg on time?", "over 3 kg", "available", "on_time", "highest", {}]
+  ],
+  "metrics-volume-band": [
+    ["Delivery count for boxes under 4500 cm3?", "under 4500 cm3?", "available", "all", "none", {}],
+    ["At least 6 litres and below 9 litres. How many parcels arrived late?", "below 9 litres.", "available", "late", "none", {}],
+    ["Median weight of deliveries above 0.01 m³ by customer.", "above 0.01 m³", "available", "all", "none", {}],
+    ["Which sender had the fewest deliveries at 5 L or less?", "5 L or less?", "available", "all", "lowest", {}]
+  ],
+  "metrics-distinct": [
+    ["how many different couriers delivered last week", "different couriers", "available", "all", "none", {}],
+    ["Count buyers with a late delivery. Each buyer once.", "Each buyer once.", "available", "late", "none", {}],
+    ["Unique destination cities for on-time arrivals?", "Unique destination cities", "available", "on_time", "none", {}],
+    ["Over the last 6 weeks, how many separate warehouses did our deliveries come from?", "separate warehouses", "available", "all", "none", {}]
+  ],
+  "metrics-distinct-by-group": [
+    ["Different shippers per buyer, just the count.", "Different shippers per buyer,", "available", "all", "none", {}],
+    ["For each courier count the cities it delivered to on time, no repeats.", "no repeats.", "available", "on_time", "none", {}],
+    ["Which warehouse reached the most distinct customers last month?", "most distinct customers", "available", "all", "highest", {}],
+    ["Late deliveries only, which city saw the fewest different carriers?", "fewest different carriers?", "available", "late", "lowest", {}]
+  ],
+  "metrics-weight-extrema": [
+    ["Heaviest parcel in kg for every destination city?", "Heaviest parcel", "available", "all", "none", {}],
+    ["Which city got the heaviest single parcel?", "heaviest single parcel?", "available", "all", "highest", {}],
+    ["Minimum delivered weight for each sender, on time only.", "Minimum delivered weight", "available", "on_time", "none", {}],
+    ["Of parcels delivered on time, which sender sent the lightest one?", "the lightest one?", "available", "on_time", "lowest", {}]
+  ],
+  "metrics-volume-extrema": [
+    ["smallest box volume per customer pls", "smallest box volume", "available", "all", "none", {}],
+    ["Which customer had the smallest median box volume?", "smallest median box volume?", "available", "all", "lowest", {}],
+    ["Max volume by carrier for late parcels.", "Max volume by carrier", "available", "late", "none", {}],
+    ["Which carrier delivered the bulkiest late parcel by volume?", "bulkiest late parcel", "available", "late", "highest", {}]
+  ],
+  "metrics-edits": [
+    ["keep the breakdown but only count late ones", "only count late ones", "available", "late", "none", {}],
+    ["Actually just give me the carrier with the most.", "carrier with the most.", "available", "all", "highest", {}],
+    ["Drop the carrier split, one total please.", "Drop the carrier split,", "available", "all", "none", {}],
+    ["same report for boxes under 350 g", "under 350 g", "available", "all", "none", {}]
+  ]
+}

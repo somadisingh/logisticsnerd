@@ -1,0 +1,74 @@
+{
+  "freight-price-basis": [
+    ["Based on similar shipments, what might it cost to send 1.2 kg in 8 L to Rio de Janeiro?", "similar shipments,", "available", "all", "none", {"Rio de Janeiro":"city"}],
+    ["Could you price a 1.2 kg parcel to Rio de Janeiro at our negotiated contract rate? Volume is 8 L.", "negotiated contract rate?", "missing data", "all", "none", {"Rio de Janeiro":"city"}],
+    ["Sao Paulo, 650 g, 4 litres. What's today's posted retail tariff for that shipment?", "posted retail tariff", "missing data", "all", "none", {"Sao Paulo":"city"}],
+    ["Need a ballpark shipping price to Sao Paulo for 650 g. Still waiting on the volume.", "ballpark shipping price", "available", "all", "none", {"Sao Paulo":"city"}]
+  ],
+  "freight-charge-components": [
+    ["For late deliveries last month, give me just the fuel portion of the freight bill by carrier.", "fuel portion", "missing data", "late", "none", {}],
+    ["How much did we spend on freight with each carrier last month for parcels that arrived late?", "spend on freight", "available", "late", "none", {}],
+    ["Which destination city had the highest median shipping charge on parcels over 2 kg?", "median shipping charge", "available", "all", "highest", {}],
+    ["For parcels over 2 kg, which city had the highest median additional handling charge?", "additional handling charge?", "missing data", "all", "highest", {}]
+  ],
+  "freight-declared-value": [
+    ["Total freight on deliveries to Azul Market that made the promised date?", "made the promised date?", "available", "on_time", "none", {"Azul Market":"customer"}],
+    ["What was the total value declared for insurance on the on-time deliveries to Azul Market?", "declared for insurance", "missing data", "on_time", "none", {"Azul Market":"customer"}],
+    ["Average cost of declared value cover per parcel sent by Nova Trade, please.", "declared value cover", "missing data", "all", "none", {"Nova Trade":"shipper"}],
+    ["Nova Trade sent the goods. How much was shipping on average per delivery?", "shipping on average", "available", "all", "none", {"Nova Trade":"shipper"}]
+  ],
+  "freight-billing-weight": [
+    ["Which shipper had the lowest average chargeable weight after dimensional pricing?", "chargeable weight", "missing data", "all", "lowest", {}],
+    ["Looking at delivered parcels, which shipper had the lowest mean weight in kg?", "mean weight", "available", "all", "lowest", {}],
+    ["How many deliveries to Belo Horizonte weighed at least 900 g?", "at least 900 g?", "available", "all", "none", {"Belo Horizonte":"city"}],
+    ["To Belo Horizonte, count deliveries where billed weight exceeded actual weight.", "billed weight", "missing data", "all", "none", {"Belo Horizonte":"city"}]
+  ],
+  "freight-measurements": [
+    ["What's the largest volume in litres of any parcel delivered from IB01?", "largest volume", "available", "all", "none", {"IB01":"warehouse"}],
+    ["For deliveries out of IB01, what's the longest side of the biggest parcel by volume?", "longest side", "missing data", "all", "none", {"IB01":"warehouse"}],
+    ["Give me median width by customer for parcels under 1 kg.", "median width", "missing data", "all", "none", {}],
+    ["Under 1 kg only. What's the median parcel volume for each customer?", "median parcel volume", "available", "all", "none", {}]
+  ],
+  "freight-packaging": [
+    ["Count the deliveries under 3 L that went in padded envelopes.", "in padded envelopes.", "missing data", "all", "none", {}],
+    ["For the packing team, how many deliveries had a volume below 3 L?", "the packing team,", "available", "all", "none", {}],
+    ["Planning our carton budget. What's the average freight cost for deliveries over 12 L?", "our carton budget.", "available", "all", "none", {}],
+    ["Over 12 L, how much did we pay on average per delivery for the cardboard carton itself?", "cardboard carton itself?", "missing data", "all", "none", {}]
+  ],
+  "freight-receiving": [
+    ["How many units did the receiving desk book in at SP01 yesterday?", "book in", "available", "all", "none", {"SP01":"warehouse"}],
+    ["Of the units received at SP01 yesterday, how many passed inspection?", "passed inspection?", "missing data", "all", "none", {"SP01":"warehouse"}],
+    ["Which warehouse put away the most units into storage last week?", "put away", "missing data", "all", "highest", {}],
+    ["Last week which warehouse recorded the most incoming units?", "incoming units?", "available", "all", "highest", {}]
+  ],
+  "freight-dispatch": [
+    ["Outbound at IB01 yesterday, how many units got picked but never packed?", "picked but never packed?", "missing data", "all", "none", {"IB01":"warehouse"}],
+    ["Just the outbound count for IB01 yesterday. How many units were dispatched?", "units were dispatched?", "available", "all", "none", {"IB01":"warehouse"}],
+    ["Can I get units shipped out by warehouse for the past 14 days?", "shipped out", "available", "all", "none", {}],
+    ["For each warehouse, count units staged for pickup in the past 14 days.", "staged for pickup", "missing data", "all", "none", {}]
+  ],
+  "freight-stock-availability": [
+    ["For the SP01 stock review can I get inbound and outbound units last month?", "inbound and outbound units", "available", "all", "none", {"SP01":"warehouse"}],
+    ["For SP01 last month, show receipts, dispatches and how many units were still available to sell at close.", "available to sell", "missing data", "all", "none", {"SP01":"warehouse"}],
+    ["IB01 stock check please. How much was committed to unfulfilled orders at the end of yesterday?", "committed to unfulfilled orders", "missing data", "all", "none", {"IB01":"warehouse"}],
+    ["IB01 stock check please. How much came in and how much went out yesterday?", "How much came in", "available", "all", "none", {"IB01":"warehouse"}]
+  ],
+  "freight-return-receipts": [
+    ["From last week's IB01 receipts, how many units came back from customers?", "came back from customers?", "missing data", "all", "none", {"IB01":"warehouse"}],
+    ["I'm auditing returns and need the overall inbound count for IB01 last week, regardless of source.", "regardless of source.", "available", "all", "none", {"IB01":"warehouse"}],
+    ["Which warehouse received the fewest units this month across all inbound goods?", "received the fewest units", "available", "all", "lowest", {}],
+    ["This month which warehouse received the fewest units against a return authorization?", "against a return authorization?", "missing data", "all", "lowest", {}]
+  ],
+  "freight-disposition": [
+    ["For Coral House, how many completed deliveries were later returned for repair?", "returned for repair?", "missing data", "all", "none", {"Coral House":"customer"}],
+    ["I need a denominator for our returns report. Count all completed deliveries to Coral House.", "all completed deliveries", "available", "all", "none", {"Coral House":"customer"}],
+    ["Tally late deliveries from SP01 over the last 3 weeks.", "late deliveries", "available", "late", "none", {"SP01":"warehouse"}],
+    ["Of the late deliveries from SP01 in the last 3 weeks, count those returned and scrapped.", "returned and scrapped.", "missing data", "late", "none", {"SP01":"warehouse"}]
+  ],
+  "freight-receipt-documents": [
+    ["Need a cross-check for the advance shipping notices. Give me the total units received by warehouse for last month.", "total units received", "available", "all", "none", {}],
+    ["How many units did each warehouse receive without an advance shipping notice last month?", "an advance shipping notice", "missing data", "all", "none", {}],
+    ["At SP01 in the past 10 days, how many units were received with a purchase order attached?", "a purchase order attached?", "missing data", "all", "none", {"SP01":"warehouse"}],
+    ["Total units received at SP01 in the past 10 days, please.", "Total units received", "available", "all", "none", {"SP01":"warehouse"}]
+  ]
+}

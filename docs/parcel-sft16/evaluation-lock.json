@@ -1,0 +1,98 @@
+{
+  "keys": {
+    "regression": "e1cc531086902567bfbb319567cf1ac65c62b2b7a26624769a2092ea5b90b46c",
+    "application": "4e8b522e8b6474427d15c1fff5edc82f03e5dd79ebeb51bce459dfaa36df73af",
+    "fresh": "437f9731793bf8341a5e51418fa130cb069ea81c3b63bbb6cfc8dd98a52b7ed9"
+  },
+  "reference": "b66f552d49c8bb847753bbe2dde56a28fe9c1bf5e377de02711286df816662da",
+  "oracle": "Checked 90 mismatched 0",
+  "runs": [
+    [
+      "fresh",
+      "stock"
+    ],
+    [
+      "fresh",
+      "e41_41"
+    ],
+    [
+      "fresh",
+      "o41_41"
+    ],
+    [
+      "fresh",
+      "o73_73"
+    ],
+    [
+      "fresh",
+      "o109_109"
+    ],
+    [
+      "fresh",
+      "e41_73"
+    ],
+    [
+      "fresh",
+      "e41_109"
+    ],
+    [
+      "fresh",
+      "e73_41"
+    ],
+    [
+      "fresh",
+      "e73_73"
+    ],
+    [
+      "fresh",
+      "e73_109"
+    ],
+    [
+      "fresh",
+      "e109_41"
+    ],
+    [
+      "fresh",
+      "e109_73"
+    ],
+    [
+      "fresh",
+      "e109_109"
+    ],
+    [
+      "application",
+      "e41_41"
+    ],
+    [
+      "browser",
+      "e41_41"
+    ],
+    [
+      "regression",
+      "e41_41"
+    ]
+  ],
+  "sources": {
+    "scripts/parcel16_eval.py": "b52c7441c19443c87bdbccfb3f279aa004429f61e466a0b0f31a1b56e57efd5e",
+    "scripts/parcel16_model.py": "699189633018b4c13d1ae3048aa30a1068d76fa3a4811141c29e19da37439180",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/parcel16_train.py": "61f36c5b8fbb6d64886ac16369c434c9ecd56548ff10b955c9872494deecae17",
+    "scripts/check-parcel-phase31-keys.py": "300e89b2cc7cf20d1ff03653cb10f76a65eb5f61d4e6f555392a9a10f151c670",
+    "scripts/benchmark-parcel-phase33.py": "28d832281c34ac4d909a8c8f98287df0ae96b031474a04b5864bdd98ddf8a30a",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/parcel_sft_grid.py": "81d3388770913935eb1511a2fae626173eaab4db9e0f4b446869fc720bb21978",
+    "scripts/ministral_phase6_sweep.py": "5b8e5506ff79fce824ba3353ca9999b3ded02a5b57f1ec3dd3b7256b46cf14cf",
+    "docs/parcel-sft16/training-lock.json": "f3474b8932073f1e4f16b76adee28e0ced79d29e74b0631bc209f78ffef425ed",
+    "scripts/evaluate-semantics.mjs": "4a1370f7d124e68cad0133421018e1e8e66ded6a952bc6d231441bc8971eadc8",
+    "scripts/test-parcel-chat.mjs": "7bde6eed1efecd192a1030b8f9ae55908119a7c12d14da4559d5ba122f050509",
+    "docs/parcel-pre5-results.json": "2cac691f21a4d19f9569413a283e4fc96c715c8c821c0392debc83a2fe8376a0"
+  },
+  "prompts": {
+    "regression": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c",
+    "application": "9d8ae23a0bc56bdd0e4a03f23275dffd01dc6473bbe0c729088eb3835c34044e",
+    "fresh": "c5c50bbcc22948de909535ba9a28863fbeda9c369e84db64cc5ec1993ad05cde"
+  }
+}

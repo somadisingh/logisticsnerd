@@ -1,0 +1,5123 @@
+{
+  "b41_41": {
+    "weights": "cda6bd21a418c8fd9c9db2836e651416a3bfd4ebe08ada72270b6d9143deea4f",
+    "run": {
+      "seed": 41,
+      "initialization": "01a29190b16fee84d983927e0300848a50a9ab3a84ee16d0b9457973ee6098ca",
+      "order": "357973be289b2de4904b169d982884a24ea9e5dbe8c6d8fb5e9ed363a338f7a4",
+      "parity": {
+        "carrier-acceptance-0": {
+          "16": 0.0005209445953369141
+        },
+        "identity-service-0-full": {
+          "16": 9.5367431640625e-07
+        }
+      },
+      "train": "14f056c99237c5128fad8a99779c130982232b21671d836868829dc7765286ef",
+      "dev": "468c830f6155075111fcbd3789b8f2cf89266eb3e7de6ae1b07cec9f5dc1ed1c",
+      "recipe": {
+        "rank": 8,
+        "depth": 16,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "mlp": false,
+        "epochs": 1
+      },
+      "batch": 6
+    },
+    "trace": {
+      "steps": [
+        [
+          {
+            "id": "identity-consignee-0-full",
+            "loss": 1.227218508720398,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-0-partial",
+            "loss": 1.435007095336914,
+            "tokens": 16
+          },
+          {
+            "id": "freight-dispatch-2",
+            "loss": 1.490667700767517,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-instructions-1",
+            "loss": 1.577627182006836,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-3",
+            "loss": 1.647979736328125,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-2",
+            "loss": 1.2138662338256836,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-service-1-full",
+            "loss": 0.8895105123519897,
+            "tokens": 15
+          },
+          {
+            "id": "identity-service-1-partial",
+            "loss": 1.080378770828247,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-acceptance-3",
+            "loss": 0.8581779599189758,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-3",
+            "loss": 1.0698447227478027,
+            "tokens": 17
+          },
+          {
+            "id": "operations-route-1",
+            "loss": 0.9808921813964844,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-0",
+            "loss": 1.011086344718933,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-2-full",
+            "loss": 0.26663804054260254,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-2-partial",
+            "loss": 0.41613033413887024,
+            "tokens": 17
+          },
+          {
+            "id": "freight-dispatch-1",
+            "loss": 0.32283875346183777,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-collection-3",
+            "loss": 0.8115965723991394,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-speed-1",
+            "loss": 0.5258196592330933,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-0",
+            "loss": 0.3522290289402008,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-2-full",
+            "loss": 0.13931208848953247,
+            "tokens": 15
+          },
+          {
+            "id": "identity-linehaul-2-partial",
+            "loss": 0.2329343557357788,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receiving-0",
+            "loss": 0.1777307242155075,
+            "tokens": 15
+          },
+          {
+            "id": "freight-declared-value-2",
+            "loss": 0.1664639711380005,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-1",
+            "loss": 0.11417824774980545,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-3",
+            "loss": 0.1193099096417427,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-3-full",
+            "loss": 0.06455329060554504,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-3-partial",
+            "loss": 0.1246686801314354,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-receipt-3",
+            "loss": 0.08236902952194214,
+            "tokens": 16
+          },
+          {
+            "id": "freight-return-receipts-3",
+            "loss": 0.5222417712211609,
+            "tokens": 17
+          },
+          {
+            "id": "operations-delay-0",
+            "loss": 0.0409296378493309,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-3",
+            "loss": 0.04990915581583977,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-range-0-full",
+            "loss": 0.007812564261257648,
+            "tokens": 15
+          },
+          {
+            "id": "identity-range-0-partial",
+            "loss": 0.18066129088401794,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-2",
+            "loss": 0.021671593189239502,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-0",
+            "loss": 0.07902990281581879,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-0",
+            "loss": 0.028183216229081154,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-2",
+            "loss": 0.0948062539100647,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-city-2-full",
+            "loss": 0.0069170002825558186,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-2-partial",
+            "loss": 0.06897729635238647,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-exceptions-2",
+            "loss": 0.015041344799101353,
+            "tokens": 17
+          },
+          {
+            "id": "freight-declared-value-1",
+            "loss": 0.09776121377944946,
+            "tokens": 17
+          },
+          {
+            "id": "operations-price-request-0",
+            "loss": 0.007160361856222153,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-1",
+            "loss": 0.01048477552831173,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-3-full",
+            "loss": 0.007501994725316763,
+            "tokens": 17
+          },
+          {
+            "id": "identity-cost-3-partial",
+            "loss": 0.1887749284505844,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-lockers-3",
+            "loss": 0.0073842331767082214,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-3",
+            "loss": 0.16146928071975708,
+            "tokens": 17
+          },
+          {
+            "id": "operations-price-request-1",
+            "loss": 0.01667194440960884,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-0",
+            "loss": 0.4554411768913269,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-1-full",
+            "loss": 0.0055846888571977615,
+            "tokens": 17
+          },
+          {
+            "id": "identity-city-1-partial",
+            "loss": 0.051027555018663406,
+            "tokens": 18
+          },
+          {
+            "id": "freight-price-basis-3",
+            "loss": 0.01479471568018198,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-address-3",
+            "loss": 0.0554610975086689,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-speed-3",
+            "loss": 0.0110812122002244,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-mass-0",
+            "loss": 0.003077093977481127,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-3-full",
+            "loss": 0.42374294996261597,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-3-partial",
+            "loss": 0.41584312915802,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-speed-3",
+            "loss": 0.1412566751241684,
+            "tokens": 17
+          },
+          {
+            "id": "freight-packaging-0",
+            "loss": 0.044269174337387085,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-2",
+            "loss": 0.6002604961395264,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-2",
+            "loss": 0.04683312028646469,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-2-full",
+            "loss": 0.019862016662955284,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-2-partial",
+            "loss": 0.16299718618392944,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-0",
+            "loss": 0.11780494451522827,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-photographs-3",
+            "loss": 0.04513269290328026,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-0",
+            "loss": 0.025148440152406693,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-3",
+            "loss": 0.016698598861694336,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-0-full",
+            "loss": 0.001262760255485773,
+            "tokens": 15
+          },
+          {
+            "id": "identity-buyer-0-partial",
+            "loss": 0.018232107162475586,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-2",
+            "loss": 0.0187767893075943,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-instructions-2",
+            "loss": 0.1342395395040512,
+            "tokens": 18
+          },
+          {
+            "id": "operations-promise-2",
+            "loss": 0.002567736431956291,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-0",
+            "loss": 0.0898195132613182,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-3-full",
+            "loss": 0.1281459927558899,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-3-partial",
+            "loss": 0.16637885570526123,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-1",
+            "loss": 0.0014392695156857371,
+            "tokens": 15
+          },
+          {
+            "id": "freight-dispatch-3",
+            "loss": 0.2757706046104431,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-1",
+            "loss": 0.0017358144978061318,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-3",
+            "loss": 0.08845619112253189,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-1-full",
+            "loss": 0.1263403445482254,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-1-partial",
+            "loss": 0.20963707566261292,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receipt-documents-0",
+            "loss": 0.0023058573715388775,
+            "tokens": 15
+          },
+          {
+            "id": "freight-price-basis-1",
+            "loss": 0.22429797053337097,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-2",
+            "loss": 0.0011993348598480225,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-3",
+            "loss": 0.002155367750674486,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-0-full",
+            "loss": 0.037250567227602005,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-0-partial",
+            "loss": 0.09504258632659912,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-2",
+            "loss": 0.00917922705411911,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-claims-1",
+            "loss": 0.04049687087535858,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-1",
+            "loss": 0.058650001883506775,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-3",
+            "loss": 0.07686410844326019,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-1-full",
+            "loss": 0.04096566140651703,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-1-partial",
+            "loss": 0.06797990947961807,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receipt-documents-3",
+            "loss": 0.005412435624748468,
+            "tokens": 15
+          },
+          {
+            "id": "freight-dispatch-0",
+            "loss": 0.035750314593315125,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-1",
+            "loss": 0.03852276876568794,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-1",
+            "loss": 0.17947380244731903,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-0-full",
+            "loss": 0.022678375244140625,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-0-partial",
+            "loss": 0.10011130571365356,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-instructions-0",
+            "loss": 0.026842214167118073,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-lockers-0",
+            "loss": 0.04374289512634277,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-3",
+            "loss": 0.11791208386421204,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-mass-2",
+            "loss": 0.09320065379142761,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-3-full",
+            "loss": 0.03785967826843262,
+            "tokens": 17
+          },
+          {
+            "id": "identity-service-3-partial",
+            "loss": 0.07382995635271072,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-acceptance-0",
+            "loss": 0.0290715079754591,
+            "tokens": 15
+          },
+          {
+            "id": "freight-measurements-1",
+            "loss": 0.26871854066848755,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-2",
+            "loss": 0.07563778758049011,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-1",
+            "loss": 0.16159412264823914,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-0-full",
+            "loss": 0.002696678042411804,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-0-partial",
+            "loss": 0.053057026118040085,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-exceptions-1",
+            "loss": 0.035123810172080994,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receipt-documents-2",
+            "loss": 0.02085040509700775,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-2",
+            "loss": 0.02602691948413849,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-by-group-1",
+            "loss": 0.022403478622436523,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-1-full",
+            "loss": 0.008404970169067383,
+            "tokens": 17
+          },
+          {
+            "id": "identity-sender-1-partial",
+            "loss": 0.15406090021133423,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-attempts-1",
+            "loss": 0.0755556970834732,
+            "tokens": 16
+          },
+          {
+            "id": "freight-disposition-3",
+            "loss": 0.02912779152393341,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-0",
+            "loss": 0.002347898669540882,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-3",
+            "loss": 0.02439088188111782,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-0-full",
+            "loss": 0.016230732202529907,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-0-partial",
+            "loss": 0.10207223892211914,
+            "tokens": 17
+          },
+          {
+            "id": "freight-declared-value-3",
+            "loss": 0.012025301344692707,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-exceptions-0",
+            "loss": 0.027132153511047363,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-3",
+            "loss": 0.28197193145751953,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-0",
+            "loss": 0.05929071456193924,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-0-full",
+            "loss": 0.012501761317253113,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-0-partial",
+            "loss": 0.046278826892375946,
+            "tokens": 17
+          },
+          {
+            "id": "freight-measurements-3",
+            "loss": 0.01428771112114191,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-rescheduling-1",
+            "loss": 0.075301893055439,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-0",
+            "loss": 0.31481653451919556,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-extrema-3",
+            "loss": 0.023132003843784332,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-service-2-full",
+            "loss": 0.030914217233657837,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-2-partial",
+            "loss": 0.08368169516324997,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-collection-2",
+            "loss": 0.011239930987358093,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-3",
+            "loss": 0.042704254388809204,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-3",
+            "loss": 0.012661822140216827,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-dispatch-0",
+            "loss": 0.00668052863329649,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-3-full",
+            "loss": 0.004366375505924225,
+            "tokens": 16
+          },
+          {
+            "id": "identity-city-3-partial",
+            "loss": 0.14940868318080902,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-photographs-1",
+            "loss": 0.028546875342726707,
+            "tokens": 15
+          },
+          {
+            "id": "freight-stock-availability-1",
+            "loss": 0.09546513110399246,
+            "tokens": 16
+          },
+          {
+            "id": "operations-duration-3",
+            "loss": 0.008551916107535362,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-0",
+            "loss": 0.010914294049143791,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-1-full",
+            "loss": 0.017532972618937492,
+            "tokens": 17
+          },
+          {
+            "id": "identity-clock-1-partial",
+            "loss": 0.057633984833955765,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-photographs-2",
+            "loss": 0.008379898965358734,
+            "tokens": 16
+          },
+          {
+            "id": "freight-return-receipts-0",
+            "loss": 0.06064777076244354,
+            "tokens": 16
+          },
+          {
+            "id": "operations-promise-3",
+            "loss": 0.010691851377487183,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-edits-2",
+            "loss": 0.008597596548497677,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-2-full",
+            "loss": 0.058524880558252335,
+            "tokens": 15
+          },
+          {
+            "id": "identity-cost-2-partial",
+            "loss": 0.04140976816415787,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-address-2",
+            "loss": 0.01839432865381241,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-acceptance-1",
+            "loss": 0.05008510500192642,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-2",
+            "loss": 0.021164212375879288,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-2",
+            "loss": 0.058112919330596924,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-3-full",
+            "loss": 0.004748553037643433,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-3-partial",
+            "loss": 0.21243689954280853,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-speed-1",
+            "loss": 0.003582612844184041,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-rescheduling-3",
+            "loss": 0.044340379536151886,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-leaders-0",
+            "loss": 0.012951500713825226,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-distinct-1",
+            "loss": 0.002781264018267393,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-2-full",
+            "loss": 0.014717976562678814,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-2-partial",
+            "loss": 0.19443729519844055,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-1",
+            "loss": 0.0014209672808647156,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-0",
+            "loss": 0.13061484694480896,
+            "tokens": 17
+          },
+          {
+            "id": "operations-price-request-3",
+            "loss": 0.004820068832486868,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-2",
+            "loss": 0.10822939872741699,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-1-full",
+            "loss": 0.014966011978685856,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-1-partial",
+            "loss": 0.19604483246803284,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-1",
+            "loss": 0.007290802896022797,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receiving-1",
+            "loss": 0.03428865224123001,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-2",
+            "loss": 0.017475448548793793,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-edits-1",
+            "loss": 0.07272274792194366,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-site-1-full",
+            "loss": 0.07852107286453247,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-1-partial",
+            "loss": 0.015481485985219479,
+            "tokens": 17
+          },
+          {
+            "id": "freight-stock-availability-0",
+            "loss": 0.007982898503541946,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-claims-2",
+            "loss": 0.05757755786180496,
+            "tokens": 18
+          },
+          {
+            "id": "operations-delay-3",
+            "loss": 0.17700587213039398,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-3",
+            "loss": 0.003156169317662716,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-3-full",
+            "loss": 0.09781409800052643,
+            "tokens": 16
+          },
+          {
+            "id": "identity-route-3-partial",
+            "loss": 0.008821326307952404,
+            "tokens": 17
+          },
+          {
+            "id": "freight-packaging-2",
+            "loss": 0.030920857563614845,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receipt-documents-1",
+            "loss": 0.05258971452713013,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-2",
+            "loss": 0.03592632710933685,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-0",
+            "loss": 0.00547404307872057,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-2-full",
+            "loss": 0.01880098320543766,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-2-partial",
+            "loss": 0.024592041969299316,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-0",
+            "loss": 0.041341304779052734,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-3",
+            "loss": 0.09531350433826447,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-2",
+            "loss": 0.12065212428569794,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-0",
+            "loss": 0.03840665891766548,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-2-full",
+            "loss": 0.03679928928613663,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-2-partial",
+            "loss": 0.007867434062063694,
+            "tokens": 17
+          },
+          {
+            "id": "freight-disposition-1",
+            "loss": 0.03337252140045166,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-attempts-0",
+            "loss": 0.08748430758714676,
+            "tokens": 17
+          },
+          {
+            "id": "operations-speed-3",
+            "loss": 0.2874787449836731,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-2",
+            "loss": 0.005190563388168812,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-3-full",
+            "loss": 0.15933334827423096,
+            "tokens": 17
+          },
+          {
+            "id": "identity-linehaul-3-partial",
+            "loss": 0.06799765676259995,
+            "tokens": 18
+          },
+          {
+            "id": "freight-return-receipts-1",
+            "loss": 0.005805929657071829,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-address-0",
+            "loss": 0.09867256134748459,
+            "tokens": 17
+          },
+          {
+            "id": "operations-route-3",
+            "loss": 0.44814157485961914,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-2",
+            "loss": 0.00701990956440568,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-1-full",
+            "loss": 0.041247375309467316,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-1-partial",
+            "loss": 0.026097683236002922,
+            "tokens": 17
+          },
+          {
+            "id": "freight-price-basis-0",
+            "loss": 0.05978722870349884,
+            "tokens": 15
+          },
+          {
+            "id": "freight-measurements-2",
+            "loss": 0.029454506933689117,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-0",
+            "loss": 0.005228090565651655,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-2",
+            "loss": 0.15598317980766296,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-1-full",
+            "loss": 0.008007368072867393,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-1-partial",
+            "loss": 0.012499518692493439,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-1",
+            "loss": 0.06856364011764526,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-acceptance-2",
+            "loss": 0.0865725427865982,
+            "tokens": 17
+          },
+          {
+            "id": "operations-spend-3",
+            "loss": 0.0018272241577506065,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-2",
+            "loss": 0.023903891444206238,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-3-full",
+            "loss": 0.05338539183139801,
+            "tokens": 16
+          },
+          {
+            "id": "identity-sender-3-partial",
+            "loss": 0.09688986837863922,
+            "tokens": 17
+          },
+          {
+            "id": "freight-return-receipts-2",
+            "loss": 0.007643654942512512,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-exceptions-3",
+            "loss": 0.04522571340203285,
+            "tokens": 18
+          },
+          {
+            "id": "operations-promise-1",
+            "loss": 0.011465944349765778,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-1",
+            "loss": 0.001333395717665553,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-0-full",
+            "loss": 0.15345405042171478,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-0-partial",
+            "loss": 0.25285667181015015,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-lockers-1",
+            "loss": 0.08968430757522583,
+            "tokens": 15
+          },
+          {
+            "id": "freight-stock-availability-2",
+            "loss": 0.050430357456207275,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-1",
+            "loss": 0.002172033069655299,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-1",
+            "loss": 0.0009848992340266705,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-3-full",
+            "loss": 0.008757390081882477,
+            "tokens": 16
+          },
+          {
+            "id": "identity-consignee-3-partial",
+            "loss": 0.06963378936052322,
+            "tokens": 17
+          },
+          {
+            "id": "freight-measurements-0",
+            "loss": 0.17365214228630066,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-photographs-0",
+            "loss": 0.006585657596588135,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-0",
+            "loss": 0.0012142102932557464,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-3",
+            "loss": 0.0011265993816778064,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-1-full",
+            "loss": 0.03517625480890274,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-1-partial",
+            "loss": 0.07464861124753952,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-claims-0",
+            "loss": 0.002499358030036092,
+            "tokens": 15
+          },
+          {
+            "id": "freight-disposition-0",
+            "loss": 0.014251545071601868,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-1",
+            "loss": 0.005524180829524994,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-2",
+            "loss": 0.005450161639600992,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-2-full",
+            "loss": 0.0015188679099082947,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-2-partial",
+            "loss": 0.04212315008044243,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receiving-3",
+            "loss": 0.020167365670204163,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-2",
+            "loss": 0.08880945295095444,
+            "tokens": 17
+          },
+          {
+            "id": "operations-time-totals-0",
+            "loss": 0.003599317977204919,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-3",
+            "loss": 0.03562810271978378,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-range-3-full",
+            "loss": 0.008865170180797577,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-3-partial",
+            "loss": 0.13112081587314606,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-instructions-3",
+            "loss": 0.022264206781983376,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-lockers-2",
+            "loss": 0.16163234412670135,
+            "tokens": 17
+          },
+          {
+            "id": "operations-travel-2",
+            "loss": 0.04866774380207062,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-0",
+            "loss": 0.0005972862709313631,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-0-full",
+            "loss": 0.0022138755302876234,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-0-partial",
+            "loss": 0.046414002776145935,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-2",
+            "loss": 0.014937251806259155,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-speed-0",
+            "loss": 0.043026410043239594,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-2",
+            "loss": 0.017485927790403366,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-mass-1",
+            "loss": 0.029175370931625366,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-2-full",
+            "loss": 0.008610683493316174,
+            "tokens": 17
+          },
+          {
+            "id": "identity-consignee-2-partial",
+            "loss": 0.07897291332483292,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-address-1",
+            "loss": 0.0006896257400512695,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receiving-2",
+            "loss": 0.13665147125720978,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-2",
+            "loss": 0.0008535534143447876,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-1",
+            "loss": 0.0725640207529068,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-0-full",
+            "loss": 0.16881892085075378,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-0-partial",
+            "loss": 0.15324582159519196,
+            "tokens": 16
+          },
+          {
+            "id": "freight-stock-availability-3",
+            "loss": 0.0033039969857782125,
+            "tokens": 15
+          },
+          {
+            "id": "freight-price-basis-2",
+            "loss": 0.008168809115886688,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-0",
+            "loss": 0.04319648817181587,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-flow-1",
+            "loss": 0.0008662065374664962,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-0-full",
+            "loss": 0.00308897509239614,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-0-partial",
+            "loss": 0.061963506042957306,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-claims-3",
+            "loss": 0.01217626128345728,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-speed-2",
+            "loss": 0.10480833798646927,
+            "tokens": 18
+          },
+          {
+            "id": "operations-promise-0",
+            "loss": 0.07283207029104233,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-1",
+            "loss": 0.03862268477678299,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-route-1-full",
+            "loss": 0.07892504334449768,
+            "tokens": 17
+          },
+          {
+            "id": "identity-route-1-partial",
+            "loss": 0.04454773664474487,
+            "tokens": 18
+          },
+          {
+            "id": "freight-declared-value-0",
+            "loss": 0.0030964016914367676,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-1",
+            "loss": 0.0071703968569636345,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-leaders-1",
+            "loss": 0.06914881616830826,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-by-group-0",
+            "loss": 0.0013879617908969522,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-2-full",
+            "loss": 0.004073127172887325,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-2-partial",
+            "loss": 0.20643138885498047,
+            "tokens": 16
+          },
+          {
+            "id": "freight-disposition-2",
+            "loss": 0.0031551045831292868,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-collection-0",
+            "loss": 0.002984397578984499,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-1",
+            "loss": 0.0675402581691742,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-3",
+            "loss": 0.002601228654384613,
+            "tokens": 16
+          }
+        ]
+      ],
+      "elapsed": 200.54971812501026,
+      "peak_bytes": 6763763310,
+      "parameters": 2752512,
+      "adapter": "cda6bd21a418c8fd9c9db2836e651416a3bfd4ebe08ada72270b6d9143deea4f",
+      "config": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee"
+    },
+    "validation": [
+      {
+        "id": "courier-compare-0",
+        "answer": {
+          "coverage": "unknown name",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.21310816705226898,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "courier-compare-1",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.015319046564400196,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "courier-compare-2",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "none"
+        },
+        "loss": 0.2562353014945984,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "unique-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.0027683894149959087,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "unique-1",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.1359565258026123,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "unique-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "highest"
+        },
+        "loss": 0.03974222391843796,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-0",
+        "answer": {
+          "coverage": "available",
+          "status": "late",
+          "rank": "none"
+        },
+        "loss": 0.02295738272368908,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-1",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "none"
+        },
+        "loss": 0.023913748562335968,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.024334583431482315,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "exclusions-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.19434261322021484,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "exclusions-1",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.004448071122169495,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "exclusions-2",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.020639918744564056,
+        "tokens": 16,
+        "ok": true
+      }
+    ],
+    "dev_passed": 8
+  },
+  "b73_73": {
+    "weights": "8ff742c587622796b8370c055f8b8b1785b3175f41a1a3b39defd2794bbc3dd7",
+    "run": {
+      "seed": 73,
+      "initialization": "148bc8b10078f274c356630af442d6e4165820f532d538673d9259e1c293f633",
+      "order": "63faee67c28e990e30c2b5a79b9d9d1c80cee790238cc91f89dfd6cfd3b113cf",
+      "parity": {
+        "carrier-acceptance-0": {
+          "16": 0.0005209445953369141
+        },
+        "identity-service-0-full": {
+          "16": 9.5367431640625e-07
+        }
+      },
+      "train": "14f056c99237c5128fad8a99779c130982232b21671d836868829dc7765286ef",
+      "dev": "468c830f6155075111fcbd3789b8f2cf89266eb3e7de6ae1b07cec9f5dc1ed1c",
+      "recipe": {
+        "rank": 8,
+        "depth": 16,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "mlp": false,
+        "epochs": 1
+      },
+      "batch": 6
+    },
+    "trace": {
+      "steps": [
+        [
+          {
+            "id": "identity-city-1-full",
+            "loss": 1.0872764587402344,
+            "tokens": 17
+          },
+          {
+            "id": "identity-city-1-partial",
+            "loss": 1.3752561807632446,
+            "tokens": 18
+          },
+          {
+            "id": "freight-measurements-0",
+            "loss": 1.4925678968429565,
+            "tokens": 15
+          },
+          {
+            "id": "freight-stock-availability-1",
+            "loss": 1.7994155883789062,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-2",
+            "loss": 1.7169514894485474,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-3",
+            "loss": 1.4513050317764282,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-3-full",
+            "loss": 0.8299656510353088,
+            "tokens": 16
+          },
+          {
+            "id": "identity-sender-3-partial",
+            "loss": 1.0141370296478271,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-receipt-0",
+            "loss": 0.7385391592979431,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-address-0",
+            "loss": 0.913663923740387,
+            "tokens": 17
+          },
+          {
+            "id": "operations-travel-0",
+            "loss": 0.791344940662384,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-2",
+            "loss": 0.7485636472702026,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-0-full",
+            "loss": 0.4971516728401184,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-0-partial",
+            "loss": 0.6599918007850647,
+            "tokens": 17
+          },
+          {
+            "id": "freight-dispatch-2",
+            "loss": 0.3376847505569458,
+            "tokens": 15
+          },
+          {
+            "id": "freight-packaging-0",
+            "loss": 0.4570332169532776,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-0",
+            "loss": 0.36476168036460876,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-volume-extrema-0",
+            "loss": 0.5623995065689087,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-2-full",
+            "loss": 0.12570245563983917,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-2-partial",
+            "loss": 0.20114833116531372,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-2",
+            "loss": 0.11670351028442383,
+            "tokens": 16
+          },
+          {
+            "id": "freight-declared-value-2",
+            "loss": 0.16189676523208618,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-2",
+            "loss": 0.4826063811779022,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-edits-3",
+            "loss": 0.11491299420595169,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-0-full",
+            "loss": 0.028464000672101974,
+            "tokens": 15
+          },
+          {
+            "id": "identity-range-0-partial",
+            "loss": 0.1604488492012024,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-2",
+            "loss": 0.16426493227481842,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-3",
+            "loss": 0.06598146259784698,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-2",
+            "loss": 0.10414958000183105,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-receiving-0",
+            "loss": 0.11155510693788528,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-3-full",
+            "loss": 0.13280706107616425,
+            "tokens": 17
+          },
+          {
+            "id": "identity-linehaul-3-partial",
+            "loss": 0.2754039764404297,
+            "tokens": 18
+          },
+          {
+            "id": "freight-return-receipts-2",
+            "loss": 0.3184119462966919,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-3",
+            "loss": 0.4400787949562073,
+            "tokens": 17
+          },
+          {
+            "id": "operations-unit-cost-0",
+            "loss": 0.03558778017759323,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-3",
+            "loss": 0.0356530100107193,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-route-1-full",
+            "loss": 0.05107935890555382,
+            "tokens": 17
+          },
+          {
+            "id": "identity-route-1-partial",
+            "loss": 0.12324117124080658,
+            "tokens": 18
+          },
+          {
+            "id": "freight-return-receipts-1",
+            "loss": 0.010416317731142044,
+            "tokens": 15
+          },
+          {
+            "id": "freight-stock-availability-2",
+            "loss": 0.13004723191261292,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-2",
+            "loss": 0.23870790004730225,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-0",
+            "loss": 0.008313894271850586,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-3-full",
+            "loss": 0.008908689022064209,
+            "tokens": 16
+          },
+          {
+            "id": "identity-city-3-partial",
+            "loss": 0.09582909196615219,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-photographs-1",
+            "loss": 0.05171767994761467,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-photographs-3",
+            "loss": 0.07362198829650879,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-leaders-3",
+            "loss": 0.04845114052295685,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-by-group-1",
+            "loss": 0.006385304033756256,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-range-1-full",
+            "loss": 0.008361339569091797,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-1-partial",
+            "loss": 0.051672205328941345,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-speed-1",
+            "loss": 0.00487726554274559,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-claims-1",
+            "loss": 0.022791311144828796,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-3",
+            "loss": 0.040088266134262085,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-dispatch-3",
+            "loss": 0.0020615023095160723,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-0-full",
+            "loss": 0.0012135347351431847,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-0-partial",
+            "loss": 0.18433313071727753,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-2",
+            "loss": 0.0577082522213459,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-exceptions-0",
+            "loss": 0.026856303215026855,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-3",
+            "loss": 0.008159256540238857,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-0",
+            "loss": 0.0013020675396546721,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-3-full",
+            "loss": 0.03073776513338089,
+            "tokens": 16
+          },
+          {
+            "id": "identity-route-3-partial",
+            "loss": 0.005376879125833511,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-speed-3",
+            "loss": 0.024570941925048828,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-instructions-1",
+            "loss": 0.03750509023666382,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-1",
+            "loss": 0.02389022707939148,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-0",
+            "loss": 0.0089120389893651,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-1-full",
+            "loss": 0.002081378363072872,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-1-partial",
+            "loss": 0.3312150239944458,
+            "tokens": 16
+          },
+          {
+            "id": "freight-declared-value-0",
+            "loss": 0.0038023144006729126,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-3",
+            "loss": 0.018631262704730034,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-0",
+            "loss": 0.0666002482175827,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-1",
+            "loss": 0.06155756488442421,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-1-full",
+            "loss": 0.0035839900374412537,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-1-partial",
+            "loss": 0.050842318683862686,
+            "tokens": 17
+          },
+          {
+            "id": "freight-declared-value-3",
+            "loss": 0.0034266156144440174,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-exceptions-3",
+            "loss": 0.11919593811035156,
+            "tokens": 18
+          },
+          {
+            "id": "operations-time-totals-1",
+            "loss": 0.00554656982421875,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-2",
+            "loss": 0.0022690456826239824,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-1-full",
+            "loss": 0.002190240425989032,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-1-partial",
+            "loss": 0.01065690815448761,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-2",
+            "loss": 0.0020383677911013365,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-lockers-0",
+            "loss": 0.14439232647418976,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-2",
+            "loss": 0.4482833445072174,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-flow-1",
+            "loss": 0.0017166138859465718,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-0-full",
+            "loss": 0.005327526945620775,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-0-partial",
+            "loss": 0.028351008892059326,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-instructions-3",
+            "loss": 0.002591105177998543,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-photographs-0",
+            "loss": 0.0016897767782211304,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-0",
+            "loss": 0.03502687066793442,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-1",
+            "loss": 0.0022915522567927837,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-0-full",
+            "loss": 0.08602029830217361,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-0-partial",
+            "loss": 0.0289192795753479,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-1",
+            "loss": 0.002760276198387146,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-speed-0",
+            "loss": 0.04448571801185608,
+            "tokens": 16
+          },
+          {
+            "id": "operations-duration-1",
+            "loss": 0.015851657837629318,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-2",
+            "loss": 0.17259488999843597,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-2-full",
+            "loss": 0.01803838461637497,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-2-partial",
+            "loss": 0.15857267379760742,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-lockers-3",
+            "loss": 0.0368502214550972,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-0",
+            "loss": 0.003445923328399658,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-0",
+            "loss": 0.01229821890592575,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-1",
+            "loss": 0.18890666961669922,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-0-full",
+            "loss": 0.007925590500235558,
+            "tokens": 15
+          },
+          {
+            "id": "identity-buyer-0-partial",
+            "loss": 0.07738760113716125,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-0",
+            "loss": 0.0069764540530741215,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-acceptance-1",
+            "loss": 0.005316197872161865,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-3",
+            "loss": 0.0035074553452432156,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-3",
+            "loss": 0.018223779276013374,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-0-full",
+            "loss": 0.23006658256053925,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-0-partial",
+            "loss": 0.39840105175971985,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-acceptance-3",
+            "loss": 0.25245559215545654,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-claims-2",
+            "loss": 0.17458783090114594,
+            "tokens": 18
+          },
+          {
+            "id": "operations-unit-cost-1",
+            "loss": 0.01284108217805624,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-3",
+            "loss": 0.0008183479658327997,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-1-full",
+            "loss": 0.06889079511165619,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-1-partial",
+            "loss": 0.11911754310131073,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-photographs-2",
+            "loss": 0.11634121835231781,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-0",
+            "loss": 0.07510995864868164,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-speed-3",
+            "loss": 0.009230740368366241,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-volume-1",
+            "loss": 0.0005644400953315198,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-0-full",
+            "loss": 0.0017281851032748818,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-0-partial",
+            "loss": 0.016596242785453796,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-exceptions-2",
+            "loss": 0.009086048230528831,
+            "tokens": 17
+          },
+          {
+            "id": "freight-disposition-3",
+            "loss": 0.054184526205062866,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-0",
+            "loss": 0.0009172757854685187,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-1",
+            "loss": 0.005477102939039469,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-0-full",
+            "loss": 0.0006687045097351074,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-0-partial",
+            "loss": 0.11305081099271774,
+            "tokens": 17
+          },
+          {
+            "id": "freight-price-basis-3",
+            "loss": 0.0033291340805590153,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-lockers-2",
+            "loss": 0.21936951577663422,
+            "tokens": 17
+          },
+          {
+            "id": "operations-travel-3",
+            "loss": 0.2615746259689331,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-extrema-3",
+            "loss": 0.0036964977625757456,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-2-full",
+            "loss": 0.028062185272574425,
+            "tokens": 15
+          },
+          {
+            "id": "identity-cost-2-partial",
+            "loss": 0.04047013819217682,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receiving-0",
+            "loss": 0.12359582632780075,
+            "tokens": 15
+          },
+          {
+            "id": "freight-measurements-2",
+            "loss": 0.04773815721273422,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-0",
+            "loss": 0.06769668310880661,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-1",
+            "loss": 0.002234602114185691,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-2-full",
+            "loss": 0.044450413435697556,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-2-partial",
+            "loss": 0.13225874304771423,
+            "tokens": 16
+          },
+          {
+            "id": "freight-stock-availability-0",
+            "loss": 0.003266469808295369,
+            "tokens": 15
+          },
+          {
+            "id": "freight-charge-components-3",
+            "loss": 0.039385177195072174,
+            "tokens": 17
+          },
+          {
+            "id": "operations-promise-2",
+            "loss": 0.004435086622834206,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-1",
+            "loss": 0.001693256781436503,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-3-full",
+            "loss": 0.003508821129798889,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-3-partial",
+            "loss": 0.05084678903222084,
+            "tokens": 17
+          },
+          {
+            "id": "freight-dispatch-1",
+            "loss": 0.007273952476680279,
+            "tokens": 15
+          },
+          {
+            "id": "freight-dispatch-3",
+            "loss": 0.0573926642537117,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-3",
+            "loss": 0.3889252543449402,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-3",
+            "loss": 0.003677360713481903,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-3-full",
+            "loss": 0.3235337734222412,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-3-partial",
+            "loss": 0.42058655619621277,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-claims-3",
+            "loss": 0.002627863548696041,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-collection-3",
+            "loss": 0.05881751328706741,
+            "tokens": 17
+          },
+          {
+            "id": "operations-delay-1",
+            "loss": 0.036922480911016464,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-2",
+            "loss": 0.029693052172660828,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-site-3-full",
+            "loss": 0.25266942381858826,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-3-partial",
+            "loss": 0.20736262202262878,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-exceptions-1",
+            "loss": 0.0382322333753109,
+            "tokens": 15
+          },
+          {
+            "id": "freight-disposition-0",
+            "loss": 0.058212898671627045,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-1",
+            "loss": 0.020575255155563354,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-3",
+            "loss": 0.018047573044896126,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-3-full",
+            "loss": 0.04009691998362541,
+            "tokens": 17
+          },
+          {
+            "id": "identity-service-3-partial",
+            "loss": 0.02960907109081745,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-receipt-3",
+            "loss": 0.01687769591808319,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-0",
+            "loss": 0.02258124016225338,
+            "tokens": 17
+          },
+          {
+            "id": "operations-speed-0",
+            "loss": 0.4213952124118805,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-0",
+            "loss": 0.13267122209072113,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-2-full",
+            "loss": 0.06635081022977829,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-2-partial",
+            "loss": 0.033670369535684586,
+            "tokens": 17
+          },
+          {
+            "id": "freight-charge-components-1",
+            "loss": 0.015102077275514603,
+            "tokens": 15
+          },
+          {
+            "id": "freight-billing-weight-0",
+            "loss": 0.0799935981631279,
+            "tokens": 17
+          },
+          {
+            "id": "operations-speed-2",
+            "loss": 0.034798018634319305,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-flow-3",
+            "loss": 0.04637596756219864,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-1-full",
+            "loss": 0.018655482679605484,
+            "tokens": 17
+          },
+          {
+            "id": "identity-sender-1-partial",
+            "loss": 0.0874394029378891,
+            "tokens": 18
+          },
+          {
+            "id": "freight-stock-availability-3",
+            "loss": 0.006181884091347456,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-rescheduling-1",
+            "loss": 0.059134818613529205,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-3",
+            "loss": 0.3880291283130646,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-0",
+            "loss": 0.02447536028921604,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-1-full",
+            "loss": 0.03497695177793503,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-1-partial",
+            "loss": 0.09720388799905777,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receipt-documents-0",
+            "loss": 0.029936203733086586,
+            "tokens": 15
+          },
+          {
+            "id": "freight-declared-value-1",
+            "loss": 0.007708352990448475,
+            "tokens": 17
+          },
+          {
+            "id": "operations-speed-1",
+            "loss": 0.04060809314250946,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-dispatch-2",
+            "loss": 0.00666358508169651,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-1-full",
+            "loss": 0.04603787139058113,
+            "tokens": 17
+          },
+          {
+            "id": "identity-clock-1-partial",
+            "loss": 0.032384540885686874,
+            "tokens": 18
+          },
+          {
+            "id": "freight-measurements-3",
+            "loss": 0.00860598124563694,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receipt-documents-1",
+            "loss": 0.02155841886997223,
+            "tokens": 16
+          },
+          {
+            "id": "operations-promise-0",
+            "loss": 0.023169295862317085,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-0",
+            "loss": 0.004508948419243097,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-2-full",
+            "loss": 0.0031741224229335785,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-2-partial",
+            "loss": 0.1387152075767517,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receipt-documents-3",
+            "loss": 0.0017324130749329925,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receiving-1",
+            "loss": 0.010301738977432251,
+            "tokens": 16
+          },
+          {
+            "id": "operations-promise-1",
+            "loss": 0.035304248332977295,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-by-group-3",
+            "loss": 0.061481788754463196,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-3-full",
+            "loss": 0.008771300315856934,
+            "tokens": 17
+          },
+          {
+            "id": "identity-cost-3-partial",
+            "loss": 0.12166932970285416,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-address-1",
+            "loss": 0.003968760371208191,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receipt-documents-2",
+            "loss": 0.008201450109481812,
+            "tokens": 16
+          },
+          {
+            "id": "operations-promise-3",
+            "loss": 0.012233071029186249,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-extrema-0",
+            "loss": 0.08415006101131439,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-3-full",
+            "loss": 0.029825948178768158,
+            "tokens": 16
+          },
+          {
+            "id": "identity-consignee-3-partial",
+            "loss": 0.057461053133010864,
+            "tokens": 17
+          },
+          {
+            "id": "freight-disposition-1",
+            "loss": 0.010984723456203938,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-receipt-1",
+            "loss": 0.09980462491512299,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-speed-0",
+            "loss": 0.004636494442820549,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-2",
+            "loss": 0.06940077245235443,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-service-0-full",
+            "loss": 0.011530973017215729,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-0-partial",
+            "loss": 0.019269529730081558,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-collection-2",
+            "loss": 0.025559954345226288,
+            "tokens": 16
+          },
+          {
+            "id": "freight-price-basis-1",
+            "loss": 0.14441798627376556,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-1",
+            "loss": 0.002812862629070878,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-0",
+            "loss": 0.05253221467137337,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-3-full",
+            "loss": 0.023145586252212524,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-3-partial",
+            "loss": 0.13409407436847687,
+            "tokens": 17
+          },
+          {
+            "id": "freight-disposition-2",
+            "loss": 0.0022601208183914423,
+            "tokens": 15
+          },
+          {
+            "id": "freight-dispatch-0",
+            "loss": 0.02768082171678543,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-1",
+            "loss": 0.02337414026260376,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-mass-2",
+            "loss": 0.04121698811650276,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-2-full",
+            "loss": 0.03660079836845398,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-2-partial",
+            "loss": 0.007425807416439056,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-1",
+            "loss": 0.06341027468442917,
+            "tokens": 16
+          },
+          {
+            "id": "freight-price-basis-2",
+            "loss": 0.03419308364391327,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-3",
+            "loss": 0.08915811032056808,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-edits-2",
+            "loss": 0.005589604843407869,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-2-full",
+            "loss": 0.028683669865131378,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-2-partial",
+            "loss": 0.008219011127948761,
+            "tokens": 17
+          },
+          {
+            "id": "freight-billing-weight-1",
+            "loss": 0.006166502833366394,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-acceptance-2",
+            "loss": 0.06110582500696182,
+            "tokens": 17
+          },
+          {
+            "id": "operations-spend-1",
+            "loss": 0.002506526419892907,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-2",
+            "loss": 0.019702211022377014,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-2-full",
+            "loss": 0.013379298150539398,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-2-partial",
+            "loss": 0.0048140776343643665,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receiving-3",
+            "loss": 0.020349547266960144,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-speed-2",
+            "loss": 0.23247109353542328,
+            "tokens": 18
+          },
+          {
+            "id": "operations-price-request-0",
+            "loss": 0.0006726662395521998,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-0",
+            "loss": 0.0010209402535110712,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-3-full",
+            "loss": 0.01502634584903717,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-3-partial",
+            "loss": 0.0704084113240242,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-address-2",
+            "loss": 0.012969203293323517,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receiving-2",
+            "loss": 0.16198493540287018,
+            "tokens": 17
+          },
+          {
+            "id": "operations-time-totals-2",
+            "loss": 0.015669740736484528,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-extrema-1",
+            "loss": 0.022656016051769257,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-2-full",
+            "loss": 0.02794700488448143,
+            "tokens": 17
+          },
+          {
+            "id": "identity-consignee-2-partial",
+            "loss": 0.02083105593919754,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-lockers-1",
+            "loss": 0.18952788412570953,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-receipt-2",
+            "loss": 0.04622779041528702,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-2",
+            "loss": 0.003312624990940094,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-edits-1",
+            "loss": 0.11455836892127991,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-site-2-full",
+            "loss": 0.005457662045955658,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-2-partial",
+            "loss": 0.028415869921445847,
+            "tokens": 17
+          },
+          {
+            "id": "freight-packaging-1",
+            "loss": 0.151540607213974,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-address-3",
+            "loss": 0.020445572212338448,
+            "tokens": 17
+          },
+          {
+            "id": "operations-delay-2",
+            "loss": 0.1616169959306717,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-1",
+            "loss": 0.014291346073150635,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-city-0-full",
+            "loss": 0.3224382698535919,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-0-partial",
+            "loss": 0.25205177068710327,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-acceptance-0",
+            "loss": 0.0044717551209032536,
+            "tokens": 15
+          },
+          {
+            "id": "freight-return-receipts-3",
+            "loss": 0.05076470226049423,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-3",
+            "loss": 0.011443965137004852,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-2",
+            "loss": 0.12406013160943985,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-1-full",
+            "loss": 0.0060784220695495605,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-1-partial",
+            "loss": 0.0364871583878994,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-claims-0",
+            "loss": 0.003953528590500355,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-instructions-2",
+            "loss": 0.004614061675965786,
+            "tokens": 18
+          },
+          {
+            "id": "operations-cost-speed-2",
+            "loss": 0.009505704045295715,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-2",
+            "loss": 0.0021128100343048573,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-0-full",
+            "loss": 0.19562683999538422,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-0-partial",
+            "loss": 0.3315187990665436,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-2",
+            "loss": 0.002497345209121704,
+            "tokens": 16
+          },
+          {
+            "id": "freight-billing-weight-3",
+            "loss": 0.05247531831264496,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-2",
+            "loss": 0.04679623618721962,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-2",
+            "loss": 0.0006611188873648643,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-1-full",
+            "loss": 0.12756170332431793,
+            "tokens": 15
+          },
+          {
+            "id": "identity-service-1-partial",
+            "loss": 0.2661799192428589,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-instructions-0",
+            "loss": 0.002446587895974517,
+            "tokens": 15
+          },
+          {
+            "id": "freight-measurements-1",
+            "loss": 0.42769184708595276,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-1",
+            "loss": 0.013820100575685501,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-flow-0",
+            "loss": 0.0005820910446345806,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-2-full",
+            "loss": 0.021802164614200592,
+            "tokens": 15
+          },
+          {
+            "id": "identity-linehaul-2-partial",
+            "loss": 0.23995545506477356,
+            "tokens": 16
+          },
+          {
+            "id": "freight-price-basis-0",
+            "loss": 0.028446873649954796,
+            "tokens": 15
+          },
+          {
+            "id": "freight-return-receipts-0",
+            "loss": 0.018137633800506592,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-3",
+            "loss": 0.06994911283254623,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-3",
+            "loss": 0.010181747376918793,
+            "tokens": 16
+          }
+        ]
+      ],
+      "elapsed": 196.84119391698914,
+      "peak_bytes": 6798612340,
+      "parameters": 2752512,
+      "adapter": "8ff742c587622796b8370c055f8b8b1785b3175f41a1a3b39defd2794bbc3dd7",
+      "config": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee"
+    },
+    "validation": [
+      {
+        "id": "courier-compare-0",
+        "answer": {
+          "coverage": "unknown name",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.14835231006145477,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "courier-compare-1",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.009279776364564896,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "courier-compare-2",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "none"
+        },
+        "loss": 0.16056938469409943,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "unique-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.0013979515060782433,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "unique-1",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "lowest"
+        },
+        "loss": 0.05355074256658554,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "unique-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "highest"
+        },
+        "loss": 0.01379045844078064,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-0",
+        "answer": {
+          "coverage": "available",
+          "status": "late",
+          "rank": "none"
+        },
+        "loss": 0.006885433569550514,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-1",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "lowest"
+        },
+        "loss": 0.06483153998851776,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "trip-stat-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.004290040582418442,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "exclusions-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.14368219673633575,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "exclusions-1",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.017886310815811157,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "exclusions-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.10671795159578323,
+        "tokens": 16,
+        "ok": false
+      }
+    ],
+    "dev_passed": 7
+  },
+  "b109_109": {
+    "weights": "7f7c5a7a3f31ce26cbfa5638b1cab7ab43f00a39232ac6eddb12058f73e15610",
+    "run": {
+      "seed": 109,
+      "initialization": "9c7d2e1b7ed640ee27865aa3eed772e32c9703f1081ef3cd6b8434ee1b868f89",
+      "order": "5397304016d1b5b070d6cd524c63c3b1fdb4b60db5d5006cbb5db4010a17bc9f",
+      "parity": {
+        "carrier-acceptance-0": {
+          "16": 0.0005209445953369141
+        },
+        "identity-service-0-full": {
+          "16": 9.5367431640625e-07
+        }
+      },
+      "train": "14f056c99237c5128fad8a99779c130982232b21671d836868829dc7765286ef",
+      "dev": "468c830f6155075111fcbd3789b8f2cf89266eb3e7de6ae1b07cec9f5dc1ed1c",
+      "recipe": {
+        "rank": 8,
+        "depth": 16,
+        "rate": 2e-05,
+        "dropout": 0.0,
+        "mlp": false,
+        "epochs": 1
+      },
+      "batch": 6
+    },
+    "trace": {
+      "steps": [
+        [
+          {
+            "id": "identity-city-1-full",
+            "loss": 1.0872764587402344,
+            "tokens": 17
+          },
+          {
+            "id": "identity-city-1-partial",
+            "loss": 1.3752561807632446,
+            "tokens": 18
+          },
+          {
+            "id": "freight-price-basis-0",
+            "loss": 1.503419280052185,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receiving-1",
+            "loss": 1.34473717212677,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-2",
+            "loss": 1.2893534898757935,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-distinct-1",
+            "loss": 1.3236638307571411,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-2-full",
+            "loss": 0.7156966328620911,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-2-partial",
+            "loss": 0.902345597743988,
+            "tokens": 17
+          },
+          {
+            "id": "freight-stock-availability-0",
+            "loss": 0.8007320761680603,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-speed-2",
+            "loss": 1.0430238246917725,
+            "tokens": 18
+          },
+          {
+            "id": "operations-travel-0",
+            "loss": 0.772929310798645,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-2",
+            "loss": 0.7337559461593628,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-route-1-full",
+            "loss": 0.40749242901802063,
+            "tokens": 17
+          },
+          {
+            "id": "identity-route-1-partial",
+            "loss": 0.4156753122806549,
+            "tokens": 18
+          },
+          {
+            "id": "freight-billing-weight-1",
+            "loss": 0.3047170639038086,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-0",
+            "loss": 0.37312039732933044,
+            "tokens": 17
+          },
+          {
+            "id": "operations-promise-3",
+            "loss": 0.398338258266449,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-receiving-1",
+            "loss": 0.3653338849544525,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-0-full",
+            "loss": 0.1225675642490387,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-0-partial",
+            "loss": 0.3644053637981415,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-2",
+            "loss": 0.10231587290763855,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-1",
+            "loss": 0.2226581871509552,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-0",
+            "loss": 0.09174270927906036,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-receiving-3",
+            "loss": 0.10840044915676117,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-3-full",
+            "loss": 0.03527529165148735,
+            "tokens": 17
+          },
+          {
+            "id": "identity-cost-3-partial",
+            "loss": 0.15348012745380402,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-address-2",
+            "loss": 0.049374282360076904,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-address-3",
+            "loss": 0.3594030439853668,
+            "tokens": 17
+          },
+          {
+            "id": "operations-spend-0",
+            "loss": 0.031241513788700104,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-0",
+            "loss": 0.1434389054775238,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-3-full",
+            "loss": 0.01469913125038147,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-3-partial",
+            "loss": 0.21368907392024994,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-photographs-2",
+            "loss": 0.013496801257133484,
+            "tokens": 16
+          },
+          {
+            "id": "freight-dispatch-3",
+            "loss": 0.07631687819957733,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-2",
+            "loss": 0.15152513980865479,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-0",
+            "loss": 0.013673783279955387,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-2-full",
+            "loss": 0.011728605255484581,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-2-partial",
+            "loss": 0.10229796171188354,
+            "tokens": 16
+          },
+          {
+            "id": "freight-declared-value-3",
+            "loss": 0.00777038000524044,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receipt-documents-1",
+            "loss": 0.040361978113651276,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-1",
+            "loss": 0.05636897683143616,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-extrema-1",
+            "loss": 0.09307005256414413,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-2-full",
+            "loss": 0.0454360730946064,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-2-partial",
+            "loss": 0.19385193288326263,
+            "tokens": 16
+          },
+          {
+            "id": "freight-measurements-3",
+            "loss": 0.01222196500748396,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-address-0",
+            "loss": 0.22394295036792755,
+            "tokens": 17
+          },
+          {
+            "id": "operations-travel-1",
+            "loss": 0.005558888427913189,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-1",
+            "loss": 0.09866546094417572,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-0-full",
+            "loss": 0.0024258792400360107,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-0-partial",
+            "loss": 0.21021902561187744,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receiving-0",
+            "loss": 0.05589376762509346,
+            "tokens": 15
+          },
+          {
+            "id": "freight-charge-components-3",
+            "loss": 0.04024549201130867,
+            "tokens": 17
+          },
+          {
+            "id": "operations-unit-cost-2",
+            "loss": 0.9142130613327026,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-receiving-0",
+            "loss": 0.01609964482486248,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-3-full",
+            "loss": 0.024502933025360107,
+            "tokens": 16
+          },
+          {
+            "id": "identity-route-3-partial",
+            "loss": 0.02231014519929886,
+            "tokens": 17
+          },
+          {
+            "id": "freight-disposition-1",
+            "loss": 0.477528840303421,
+            "tokens": 15
+          },
+          {
+            "id": "freight-declared-value-2",
+            "loss": 0.07523031532764435,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-1",
+            "loss": 0.02088705450296402,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-2",
+            "loss": 0.006783994380384684,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-3-full",
+            "loss": 0.05233283340930939,
+            "tokens": 16
+          },
+          {
+            "id": "identity-city-3-partial",
+            "loss": 0.06755835562944412,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-exceptions-2",
+            "loss": 0.04689498618245125,
+            "tokens": 17
+          },
+          {
+            "id": "freight-measurements-1",
+            "loss": 0.7428192496299744,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-2",
+            "loss": 0.04473104700446129,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-2",
+            "loss": 0.524441123008728,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-0-full",
+            "loss": 0.020040037110447884,
+            "tokens": 15
+          },
+          {
+            "id": "identity-range-0-partial",
+            "loss": 0.13378170132637024,
+            "tokens": 16
+          },
+          {
+            "id": "freight-return-receipts-2",
+            "loss": 0.01880650222301483,
+            "tokens": 16
+          },
+          {
+            "id": "freight-declared-value-1",
+            "loss": 0.03953634947538376,
+            "tokens": 17
+          },
+          {
+            "id": "operations-promise-1",
+            "loss": 0.012075856328010559,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-by-group-2",
+            "loss": 0.024876669049263,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-1-full",
+            "loss": 0.029565855860710144,
+            "tokens": 16
+          },
+          {
+            "id": "identity-cost-1-partial",
+            "loss": 0.06394745409488678,
+            "tokens": 17
+          },
+          {
+            "id": "freight-stock-availability-3",
+            "loss": 0.018134357407689095,
+            "tokens": 15
+          },
+          {
+            "id": "freight-billing-weight-3",
+            "loss": 0.10087457299232483,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-3",
+            "loss": 0.024189023301005363,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-volume-extrema-3",
+            "loss": 0.04962971806526184,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-1-full",
+            "loss": 0.018454046919941902,
+            "tokens": 17
+          },
+          {
+            "id": "identity-sender-1-partial",
+            "loss": 0.13394470512866974,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-collection-1",
+            "loss": 0.019157737493515015,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-instructions-1",
+            "loss": 0.07130438089370728,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-1",
+            "loss": 0.03301870822906494,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-receiving-2",
+            "loss": 0.029958613216876984,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-site-3-full",
+            "loss": 0.21434995532035828,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-3-partial",
+            "loss": 0.23264610767364502,
+            "tokens": 16
+          },
+          {
+            "id": "freight-disposition-2",
+            "loss": 0.016935348510742188,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-rescheduling-1",
+            "loss": 0.06759567558765411,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-3",
+            "loss": 0.025003403425216675,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-3",
+            "loss": 0.026102211326360703,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-0-full",
+            "loss": 0.008733004331588745,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-0-partial",
+            "loss": 0.10019181668758392,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-acceptance-3",
+            "loss": 0.06041617691516876,
+            "tokens": 16
+          },
+          {
+            "id": "freight-stock-availability-1",
+            "loss": 0.07700291275978088,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-1",
+            "loss": 0.03425890952348709,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-3",
+            "loss": 0.030818462371826172,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-3-full",
+            "loss": 0.019065946340560913,
+            "tokens": 16
+          },
+          {
+            "id": "identity-edits-3-partial",
+            "loss": 0.06604690849781036,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receiving-3",
+            "loss": 0.08748552203178406,
+            "tokens": 16
+          },
+          {
+            "id": "freight-return-receipts-0",
+            "loss": 0.07253570854663849,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-0",
+            "loss": 0.014610037207603455,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-extrema-0",
+            "loss": 0.06321465224027634,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-1-full",
+            "loss": 0.06494028866291046,
+            "tokens": 16
+          },
+          {
+            "id": "identity-site-1-partial",
+            "loss": 0.14599736034870148,
+            "tokens": 17
+          },
+          {
+            "id": "freight-return-receipts-1",
+            "loss": 0.006605434697121382,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receipt-documents-2",
+            "loss": 0.059811487793922424,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-speed-2",
+            "loss": 0.04018460959196091,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-dispatch-1",
+            "loss": 0.1302022933959961,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-2-full",
+            "loss": 0.03262372687458992,
+            "tokens": 17
+          },
+          {
+            "id": "identity-consignee-2-partial",
+            "loss": 0.1185164600610733,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-exceptions-1",
+            "loss": 0.01923837698996067,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-claims-2",
+            "loss": 0.11792577803134918,
+            "tokens": 18
+          },
+          {
+            "id": "operations-cost-leaders-1",
+            "loss": 0.03335671126842499,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-band-3",
+            "loss": 0.03221302852034569,
+            "tokens": 17
+          }
+        ],
+        [
+          {
+            "id": "identity-service-1-full",
+            "loss": 0.07252664864063263,
+            "tokens": 15
+          },
+          {
+            "id": "identity-service-1-partial",
+            "loss": 0.1596437692642212,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-instructions-3",
+            "loss": 0.035341303795576096,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-exceptions-0",
+            "loss": 0.08847226202487946,
+            "tokens": 16
+          },
+          {
+            "id": "operations-spend-3",
+            "loss": 0.004719702526926994,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-3",
+            "loss": 0.0022931417915970087,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-cost-2-full",
+            "loss": 0.03997235372662544,
+            "tokens": 15
+          },
+          {
+            "id": "identity-cost-2-partial",
+            "loss": 0.06546655297279358,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-speed-3",
+            "loss": 0.010879755020141602,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-acceptance-2",
+            "loss": 0.10911212116479874,
+            "tokens": 17
+          },
+          {
+            "id": "operations-route-0",
+            "loss": 0.023510156199336052,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-dispatch-2",
+            "loss": 0.005273803137242794,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-1-full",
+            "loss": 0.01311977207660675,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-1-partial",
+            "loss": 0.06665808707475662,
+            "tokens": 17
+          },
+          {
+            "id": "freight-receipt-documents-3",
+            "loss": 0.003088156459853053,
+            "tokens": 15
+          },
+          {
+            "id": "freight-billing-weight-0",
+            "loss": 0.07605525851249695,
+            "tokens": 17
+          },
+          {
+            "id": "operations-spend-2",
+            "loss": 0.0054031312465667725,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-2",
+            "loss": 0.01694285124540329,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-3-full",
+            "loss": 0.02768624573945999,
+            "tokens": 17
+          },
+          {
+            "id": "identity-service-3-partial",
+            "loss": 0.035747937858104706,
+            "tokens": 18
+          },
+          {
+            "id": "freight-charge-components-1",
+            "loss": 0.04982942342758179,
+            "tokens": 15
+          },
+          {
+            "id": "freight-packaging-3",
+            "loss": 0.00785742700099945,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-2",
+            "loss": 0.24161577224731445,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-2",
+            "loss": 0.13832500576972961,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-2-full",
+            "loss": 0.01679963618516922,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-2-partial",
+            "loss": 0.0172882080078125,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-rescheduling-0",
+            "loss": 0.026453837752342224,
+            "tokens": 15
+          },
+          {
+            "id": "freight-measurements-2",
+            "loss": 0.014006569981575012,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-3",
+            "loss": 0.45324766635894775,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-3",
+            "loss": 0.00433977460488677,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-0-full",
+            "loss": 0.4701390266418457,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-0-partial",
+            "loss": 0.41235029697418213,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-3",
+            "loss": 0.0036563053727149963,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-3",
+            "loss": 0.010785768739879131,
+            "tokens": 17
+          },
+          {
+            "id": "operations-spend-1",
+            "loss": 0.001869932864792645,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-0",
+            "loss": 0.04386579245328903,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-2-full",
+            "loss": 0.05559433624148369,
+            "tokens": 15
+          },
+          {
+            "id": "identity-linehaul-2-partial",
+            "loss": 0.24076968431472778,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-photographs-1",
+            "loss": 0.010478878393769264,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-attempts-0",
+            "loss": 0.23849499225616455,
+            "tokens": 17
+          },
+          {
+            "id": "operations-duration-3",
+            "loss": 0.002515864558517933,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-2",
+            "loss": 0.06364432722330093,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-2-full",
+            "loss": 0.002124868333339691,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-2-partial",
+            "loss": 0.026792336255311966,
+            "tokens": 17
+          },
+          {
+            "id": "freight-dispatch-1",
+            "loss": 0.001463222550228238,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-instructions-2",
+            "loss": 0.013888537883758545,
+            "tokens": 18
+          },
+          {
+            "id": "operations-unit-cost-0",
+            "loss": 0.00204349379055202,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-flow-3",
+            "loss": 0.0009476105915382504,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-1-full",
+            "loss": 0.0032780729234218597,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-1-partial",
+            "loss": 0.19305211305618286,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-lockers-3",
+            "loss": 0.04369179904460907,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-0",
+            "loss": 0.012030743062496185,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-3",
+            "loss": 0.15871639549732208,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-weight-extrema-0",
+            "loss": 0.24490901827812195,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-3-full",
+            "loss": 0.008850239217281342,
+            "tokens": 16
+          },
+          {
+            "id": "identity-consignee-3-partial",
+            "loss": 0.02356749400496483,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-speed-1",
+            "loss": 0.001687510870397091,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-exceptions-3",
+            "loss": 0.07263636589050293,
+            "tokens": 18
+          },
+          {
+            "id": "operations-promise-2",
+            "loss": 0.0018340429523959756,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-1",
+            "loss": 0.04383755102753639,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-0-full",
+            "loss": 0.01204543188214302,
+            "tokens": 15
+          },
+          {
+            "id": "identity-buyer-0-partial",
+            "loss": 0.012603752315044403,
+            "tokens": 16
+          },
+          {
+            "id": "freight-declared-value-0",
+            "loss": 0.005911141633987427,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-lockers-2",
+            "loss": 0.18535007536411285,
+            "tokens": 17
+          },
+          {
+            "id": "operations-unit-cost-3",
+            "loss": 0.1982596218585968,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-1",
+            "loss": 0.007990598678588867,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-service-2-full",
+            "loss": 0.05618443340063095,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-2-partial",
+            "loss": 0.04159727692604065,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-acceptance-0",
+            "loss": 0.008198770694434643,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-attempts-3",
+            "loss": 0.07468844950199127,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-speed-0",
+            "loss": 0.007241241633892059,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-0",
+            "loss": 0.0007892767898738384,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-1-full",
+            "loss": 0.0353861004114151,
+            "tokens": 17
+          },
+          {
+            "id": "identity-clock-1-partial",
+            "loss": 0.028765209019184113,
+            "tokens": 18
+          },
+          {
+            "id": "carrier-lockers-1",
+            "loss": 0.12656044960021973,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-acceptance-1",
+            "loss": 0.015532203018665314,
+            "tokens": 16
+          },
+          {
+            "id": "operations-travel-3",
+            "loss": 0.12225896120071411,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-mass-2",
+            "loss": 0.02121901698410511,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-0-full",
+            "loss": 0.010812632739543915,
+            "tokens": 15
+          },
+          {
+            "id": "identity-sender-0-partial",
+            "loss": 0.031536974012851715,
+            "tokens": 16
+          },
+          {
+            "id": "freight-receipt-documents-0",
+            "loss": 0.01275642029941082,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-photographs-0",
+            "loss": 0.003922067582607269,
+            "tokens": 16
+          },
+          {
+            "id": "operations-cost-leaders-0",
+            "loss": 0.023029116913676262,
+            "tokens": 17
+          },
+          {
+            "id": "metrics-distinct-3",
+            "loss": 0.007743247784674168,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-edits-1-full",
+            "loss": 0.00586669472977519,
+            "tokens": 15
+          },
+          {
+            "id": "identity-edits-1-partial",
+            "loss": 0.005086727440357208,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-1",
+            "loss": 0.06880886107683182,
+            "tokens": 16
+          },
+          {
+            "id": "freight-charge-components-0",
+            "loss": 0.01173330843448639,
+            "tokens": 16
+          },
+          {
+            "id": "operations-route-2",
+            "loss": 0.051628727465867996,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-extrema-1",
+            "loss": 0.07941441237926483,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-3-full",
+            "loss": 0.06804420799016953,
+            "tokens": 17
+          },
+          {
+            "id": "identity-linehaul-3-partial",
+            "loss": 0.14265473186969757,
+            "tokens": 18
+          },
+          {
+            "id": "freight-charge-components-2",
+            "loss": 0.01661500334739685,
+            "tokens": 16
+          },
+          {
+            "id": "freight-dispatch-0",
+            "loss": 0.01294524222612381,
+            "tokens": 16
+          },
+          {
+            "id": "operations-duration-2",
+            "loss": 0.003596588969230652,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-band-3",
+            "loss": 0.03745028376579285,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-range-3-full",
+            "loss": 0.02172704041004181,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-3-partial",
+            "loss": 0.12095775455236435,
+            "tokens": 17
+          },
+          {
+            "id": "freight-billing-weight-2",
+            "loss": 0.002354439115151763,
+            "tokens": 15
+          },
+          {
+            "id": "freight-price-basis-2",
+            "loss": 0.021939069032669067,
+            "tokens": 16
+          },
+          {
+            "id": "operations-unit-cost-1",
+            "loss": 0.01018658559769392,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-0",
+            "loss": 0.002145536942407489,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-service-0-full",
+            "loss": 0.0042100027203559875,
+            "tokens": 16
+          },
+          {
+            "id": "identity-service-0-partial",
+            "loss": 0.020760241895914078,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-claims-0",
+            "loss": 0.002905265660956502,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-claims-1",
+            "loss": 0.00837744027376175,
+            "tokens": 16
+          },
+          {
+            "id": "operations-time-totals-2",
+            "loss": 0.026510946452617645,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-volume-1",
+            "loss": 0.0007477045292034745,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-consignee-0-full",
+            "loss": 0.0017024438129737973,
+            "tokens": 15
+          },
+          {
+            "id": "identity-consignee-0-partial",
+            "loss": 0.01930321753025055,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-address-1",
+            "loss": 0.0019371286034584045,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-receipt-2",
+            "loss": 0.03994700685143471,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-leaders-3",
+            "loss": 0.018598370254039764,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-0",
+            "loss": 0.0006213585729710758,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-sender-3-full",
+            "loss": 0.01376296579837799,
+            "tokens": 16
+          },
+          {
+            "id": "identity-sender-3-partial",
+            "loss": 0.06310150027275085,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-receipt-0",
+            "loss": 0.0027975961565971375,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-photographs-3",
+            "loss": 0.01780884340405464,
+            "tokens": 17
+          },
+          {
+            "id": "operations-time-totals-3",
+            "loss": 0.012499876320362091,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-dispatch-0",
+            "loss": 0.0009176413877867162,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-site-0-full",
+            "loss": 0.002413996262475848,
+            "tokens": 15
+          },
+          {
+            "id": "identity-site-0-partial",
+            "loss": 0.019536413252353668,
+            "tokens": 16
+          },
+          {
+            "id": "freight-measurements-0",
+            "loss": 0.14341376721858978,
+            "tokens": 15
+          },
+          {
+            "id": "freight-disposition-0",
+            "loss": 0.00628545880317688,
+            "tokens": 16
+          },
+          {
+            "id": "operations-speed-0",
+            "loss": 0.13823305070400238,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-flow-1",
+            "loss": 0.0007524649845436215,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-route-2-full",
+            "loss": 0.0036200047470629215,
+            "tokens": 15
+          },
+          {
+            "id": "identity-route-2-partial",
+            "loss": 0.1065635085105896,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-attempts-2",
+            "loss": 0.010216936469078064,
+            "tokens": 16
+          },
+          {
+            "id": "freight-stock-availability-2",
+            "loss": 0.03515949845314026,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-0",
+            "loss": 0.00041761400643736124,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-0",
+            "loss": 0.0003067493671551347,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-linehaul-0-full",
+            "loss": 0.009271465241909027,
+            "tokens": 16
+          },
+          {
+            "id": "identity-linehaul-0-partial",
+            "loss": 0.016264669597148895,
+            "tokens": 17
+          },
+          {
+            "id": "freight-dispatch-2",
+            "loss": 0.0007197459926828742,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-lockers-0",
+            "loss": 0.03009772300720215,
+            "tokens": 16
+          },
+          {
+            "id": "operations-duration-1",
+            "loss": 0.0024108728393912315,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-distinct-by-group-3",
+            "loss": 0.013530679047107697,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-buyer-1-full",
+            "loss": 0.04674520343542099,
+            "tokens": 16
+          },
+          {
+            "id": "identity-buyer-1-partial",
+            "loss": 0.01572083681821823,
+            "tokens": 17
+          },
+          {
+            "id": "freight-price-basis-3",
+            "loss": 0.05318548157811165,
+            "tokens": 15
+          },
+          {
+            "id": "freight-price-basis-1",
+            "loss": 0.15565600991249084,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-3",
+            "loss": 0.24818135797977448,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-edits-2",
+            "loss": 0.0015876770485192537,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-range-1-full",
+            "loss": 0.10137723386287689,
+            "tokens": 16
+          },
+          {
+            "id": "identity-range-1-partial",
+            "loss": 0.0151662053540349,
+            "tokens": 17
+          },
+          {
+            "id": "carrier-instructions-0",
+            "loss": 0.0015410900814458728,
+            "tokens": 15
+          },
+          {
+            "id": "freight-disposition-3",
+            "loss": 0.003503747284412384,
+            "tokens": 16
+          },
+          {
+            "id": "operations-price-request-1",
+            "loss": 0.008877094835042953,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-weight-band-1",
+            "loss": 0.00037816367694176733,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-city-2-full",
+            "loss": 0.011649036779999733,
+            "tokens": 15
+          },
+          {
+            "id": "identity-city-2-partial",
+            "loss": 0.003521256148815155,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-collection-2",
+            "loss": 0.0031240135431289673,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-rescheduling-3",
+            "loss": 0.009193322621285915,
+            "tokens": 17
+          },
+          {
+            "id": "operations-cost-leaders-2",
+            "loss": 0.005861878395080566,
+            "tokens": 16
+          },
+          {
+            "id": "metrics-distinct-0",
+            "loss": 0.0007022857898846269,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-0-full",
+            "loss": 0.25438880920410156,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-0-partial",
+            "loss": 0.2907351851463318,
+            "tokens": 16
+          },
+          {
+            "id": "carrier-claims-3",
+            "loss": 0.010563647374510765,
+            "tokens": 17
+          },
+          {
+            "id": "freight-return-receipts-3",
+            "loss": 0.14162978529930115,
+            "tokens": 17
+          },
+          {
+            "id": "operations-delay-0",
+            "loss": 0.0011363666271790862,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-volume-band-2",
+            "loss": 0.00033377809450030327,
+            "tokens": 15
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-2-full",
+            "loss": 0.0009059270960278809,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-2-partial",
+            "loss": 0.1617594063282013,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-1",
+            "loss": 0.07271735370159149,
+            "tokens": 15
+          },
+          {
+            "id": "freight-receiving-2",
+            "loss": 0.3142676055431366,
+            "tokens": 17
+          },
+          {
+            "id": "operations-promise-0",
+            "loss": 0.002921628998592496,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-3",
+            "loss": 0.001500256359577179,
+            "tokens": 16
+          }
+        ],
+        [
+          {
+            "id": "identity-clock-3-full",
+            "loss": 0.15045256912708282,
+            "tokens": 15
+          },
+          {
+            "id": "identity-clock-3-partial",
+            "loss": 0.172145277261734,
+            "tokens": 16
+          },
+          {
+            "id": "freight-packaging-2",
+            "loss": 0.015580615028738976,
+            "tokens": 15
+          },
+          {
+            "id": "carrier-speed-0",
+            "loss": 0.02695596218109131,
+            "tokens": 16
+          },
+          {
+            "id": "operations-delay-1",
+            "loss": 0.003786985296756029,
+            "tokens": 15
+          },
+          {
+            "id": "metrics-mass-1",
+            "loss": 0.017077414318919182,
+            "tokens": 15
+          }
+        ]
+      ],
+      "elapsed": 198.1063113329874,
+      "peak_bytes": 6774603760,
+      "parameters": 2752512,
+      "adapter": "7f7c5a7a3f31ce26cbfa5638b1cab7ab43f00a39232ac6eddb12058f73e15610",
+      "config": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee"
+    },
+    "validation": [
+      {
+        "id": "courier-compare-0",
+        "answer": {
+          "coverage": "unknown name",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.24622513353824615,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "courier-compare-1",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.0017415444599464536,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "courier-compare-2",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "none"
+        },
+        "loss": 0.061023883521556854,
+        "tokens": 15,
+        "ok": false
+      },
+      {
+        "id": "unique-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.00026670299121178687,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "unique-1",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "lowest"
+        },
+        "loss": 0.0917479619383812,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "unique-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "highest"
+        },
+        "loss": 0.018858887255191803,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-0",
+        "answer": {
+          "coverage": "available",
+          "status": "late",
+          "rank": "none"
+        },
+        "loss": 0.0012268066639080644,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "trip-stat-1",
+        "answer": {
+          "coverage": "available",
+          "status": "on_time",
+          "rank": "lowest"
+        },
+        "loss": 0.1710185706615448,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "trip-stat-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.000732811342459172,
+        "tokens": 15,
+        "ok": true
+      },
+      {
+        "id": "exclusions-0",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.3209642767906189,
+        "tokens": 16,
+        "ok": false
+      },
+      {
+        "id": "exclusions-1",
+        "answer": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.0068622976541519165,
+        "tokens": 16,
+        "ok": true
+      },
+      {
+        "id": "exclusions-2",
+        "answer": {
+          "coverage": "available",
+          "status": "all",
+          "rank": "none"
+        },
+        "loss": 0.29703477025032043,
+        "tokens": 16,
+        "ok": false
+      }
+    ],
+    "dev_passed": 6
+  }
+}

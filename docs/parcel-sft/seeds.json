@@ -1,0 +1,373 @@
+{
+  "training": {
+    "available": 32,
+    "missing data": 8,
+    "unknown name": 8
+  },
+  "distinct_training_orders": 3,
+  "unique": {
+    "stock": 77,
+    "primary": 77,
+    "seed73": 77,
+    "seed109": 77
+  },
+  "common": 77,
+  "counts": {
+    "stock": {
+      "coverage": {
+        "available": 61,
+        "unknown name": 12,
+        "missing data": 4
+      },
+      "status": {
+        "all": 72,
+        "late": 3,
+        "on_time": 2
+      },
+      "rank": {
+        "none": 76,
+        "highest": 1
+      }
+    },
+    "primary": {
+      "coverage": {
+        "available": 67,
+        "missing data": 8,
+        "unknown name": 2
+      },
+      "status": {
+        "all": 73,
+        "late": 2,
+        "on_time": 2
+      },
+      "rank": {
+        "none": 74,
+        "lowest": 1,
+        "highest": 2
+      }
+    },
+    "seed73": {
+      "coverage": {
+        "available": 77
+      },
+      "status": {
+        "all": 73,
+        "late": 2,
+        "on_time": 2
+      },
+      "rank": {
+        "none": 77
+      }
+    },
+    "seed109": {
+      "coverage": {
+        "available": 75,
+        "unknown name": 2
+      },
+      "status": {
+        "all": 73,
+        "late": 2,
+        "on_time": 2
+      },
+      "rank": {
+        "none": 75,
+        "lowest": 1,
+        "highest": 1
+      }
+    }
+  },
+  "differing": 13,
+  "by_field": {
+    "coverage": 10,
+    "status": 0,
+    "rank": 3
+  },
+  "changes": {
+    "1affa531093cd78ed382e61d745fb8a76d53737581fccaa53a687fb050a0ec66": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "2dca1ad90a5869639fbe85f51ad7970a4ea18d94d23250b15637f3484336e788": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "4473eaea6db9a87aad31eaf705de0cae51bccbe2192a2bda182a5cafe076e74d": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "71d8218142f98048dafc1f3fc4ab3cb2e073bbca7b70cade6e52b540e21ef6b6": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "723b9340d4c5f75868984057933dee9d3b6fa42fd85885bb12358f661428fd5c": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "8474c9fb17c1bc409bfef737db65bfeed031370318ffb3672bede6ce1a8ce7e8": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "a359ba565ec3b2df6b68e61fb5e0ec4b7baf741ca8f2e95189af871109e57fa3": {
+      "stock": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "b5eb186290cf40b34ef317e22edba52a194e5bbde40ff811fa3f33b75e34c5fc": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "c96dd7c541ad52191e701ae6ed2f202f644c6341304e00adf5f582fde127efe0": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "cc25b36da36707a0e5dbd9492f48fe047bde5982b50a7f0d43dc696d436bd31e": {
+      "stock": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "highest"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "dae1732f5fbc5d166d383c0b40b2b6987831f8c05ca49f60af9b23ea63c172ff": {
+      "stock": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "highest"
+      },
+      "primary": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "highest"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "highest"
+      }
+    },
+    "e21117b67d8a183811433ed76871d6acee49f79f4cff0cffda47cbc88d1a034e": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "missing data",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      }
+    },
+    "f5fba2485d7806d4d9d3112a8dd9faa6f42da8cf7ce1ef40b6f9443cbbd7cc37": {
+      "stock": {
+        "coverage": "unknown name",
+        "status": "all",
+        "rank": "none"
+      },
+      "primary": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "lowest"
+      },
+      "seed73": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "none"
+      },
+      "seed109": {
+        "coverage": "available",
+        "status": "all",
+        "rank": "lowest"
+      }
+    }
+  }
+}

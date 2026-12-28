@@ -1,0 +1,74 @@
+{
+  "operations-promise": [
+    ["missed promises last week, how many deliveries?", "missed promises", "available", "late", "none", {}],
+    ["Tally the parcels that turned up early or on the due date.", "early or on", "available", "on_time", "none", {}],
+    ["Late delveries by destination city please", "Late delveries", "available", "late", "none", {}],
+    ["Yesterday's count by courier for parcels that made the deadline?", "made the deadline?", "available", "on_time", "none", {}]
+  ],
+  "operations-duration": [
+    ["Of last month's deliveries, how many took under 36 hours?", "under 36 hours?", "available", "all", "none", {}],
+    ["Count trips over 5 days for deliveries in the past 3 weeks.", "over 5 days", "available", "all", "none", {}],
+    ["How many parcels took at least 4 days in transit and still arrived on time?", "at least 4 days", "available", "on_time", "none", {}],
+    ["Late arrivals only. How many spent 48 hours or less in transit?", "48 hours or less", "available", "late", "none", {}]
+  ],
+  "operations-travel": [
+    ["average time from dispatch to delivery pls", "dispatch to delivery", "available", "all", "none", {}],
+    ["Median transit time by destination city for the last 6 weeks", "last 6 weeks", "available", "all", "none", {}],
+    ["How long was the quickest trip that still missed the promised day?", "quickest trip", "available", "late", "none", {}],
+    ["Longest transit in hours among deliveries on or ahead of schedule?", "on or ahead", "available", "on_time", "none", {}]
+  ],
+  "operations-speed": [
+    ["Which courier was quickest on average from dispatch to delivery last month?", "quickest on average", "available", "all", "lowest", {}],
+    ["Which city had the longest median delivery time from dispatch?", "longest median delivery time", "available", "all", "highest", {}],
+    ["For deliveries that met the promise, which sender had the shortest mean transit time?", "met the promise,", "available", "on_time", "lowest", {}],
+    ["who had the slowest average transit on late deliveries? looking for the carrier", "slowest average transit", "available", "late", "highest", {}]
+  ],
+  "operations-time-totals": [
+    ["Add up the hours in transit for all shipments delivered yesterday.", "hours in transit", "available", "all", "none", {}],
+    ["On time only, total transit hours per shipper", "total transit hours", "available", "on_time", "none", {}],
+    ["Which buyer had the most hours in transit altogether on parcels that arrived late?", "hours in transit altogether", "available", "late", "highest", {}],
+    ["Which carrier logged the fewest total hours in transit for deliveries in the past 14 days?", "fewest total hours", "available", "all", "lowest", {}]
+  ],
+  "operations-spend": [
+    ["What did shipping costs add up to last month?", "shipping costs", "available", "all", "none", {}],
+    ["Need total freight by sender for deliveries that were late.", "total freight", "available", "late", "none", {}],
+    ["on-time parcels only. sum the shipping charges for each city", "on-time parcels", "available", "on_time", "none", {}],
+    ["Freight spend by courier on journeys longer than 72 hours, please.", "longer than 72 hours,", "available", "all", "none", {}]
+  ],
+  "operations-unit-cost": [
+    ["avg freight per parcel delivered this month?", "avg freight", "available", "all", "none", {}],
+    ["Median shipping cost for each customer, late arrivals only", "late arrivals only", "available", "late", "none", {}],
+    ["What was the smallest freight charge on a parcel that arrived by the deadline?", "smallest freight charge", "available", "on_time", "none", {}],
+    ["Biggest single shipping charge per sender in the previous 21 days?", "Biggest single shipping charge", "available", "all", "none", {}]
+  ],
+  "operations-cost-leaders": [
+    ["Which carrier charged the most on average per on-time delivery?", "per on-time delivery?", "available", "on_time", "highest", {}],
+    ["For late parcels which destination city had the lowest median freight?", "lowest median freight?", "available", "late", "lowest", {}],
+    ["Which sender ran up the biggest total freight bill last week?", "biggest total freight bill", "available", "all", "highest", {}],
+    ["cheapest courier by average shipping charge for trips under 3 days?", "under 3 days?", "available", "all", "lowest", {}]
+  ],
+  "operations-price-request": [
+    ["Can I get a rough cost to send a parcel?", "rough cost", "available", "all", "none", {}],
+    ["freight estmate please, weight is 850 g", "freight estmate", "available", "all", "none", {}],
+    ["It's a 6 L package. Any idea what shipping would cost?", "6 L package.", "available", "all", "none", {}],
+    ["Use past deliveries to price a 2.4 kg, 15 L parcel for me.", "Use past deliveries", "available", "all", "none", {}]
+  ],
+  "operations-route": [
+    ["Compare couriers on a route by the percentage delivered by the promised date.", "percentage delivered", "available", "all", "none", {}],
+    ["For one origin and destination, what share of each carrier's trips took less than 48 hours?", "less than 48 hours?", "available", "all", "none", {}],
+    ["Carrier comparison for a single lane please. Target is delivery within 5 days of dispatch.", "within 5 days", "available", "all", "none", {}],
+    ["Last month's on-time rate per carrier for a warehouse to city route?", "on-time rate", "available", "all", "none", {}]
+  ],
+  "operations-delay": [
+    ["Need total hours late for a customer and what percent of all transit hours that represents.", "all transit hours", "available", "all", "none", {}],
+    ["For a single sender, show the hours past promise and their share of total travel time last week.", "hours past promise", "available", "all", "none", {}],
+    ["buyer delay report pls, hours late and fraction of transit time", "buyer delay report", "available", "all", "none", {}],
+    ["For one shipper over the past 2 months, how many hours did we run over the promised dates in total, and what share of all trip hours was that?", "share of all trip", "available", "all", "none", {}]
+  ],
+  "operations-cost-speed": [
+    ["Mean shipping cost on late deliveries that took less than 6 days?", "less than 6 days?", "available", "late", "none", {}],
+    ["On-time trips of at least 24 hours. What's the median freight by carrier?", "at least 24 hours.", "available", "on_time", "none", {}],
+    ["Which city accounted for the most freight spend on late arrivals with over 4 days in transit?", "over 4 days", "available", "late", "highest", {}],
+    ["Among on-time deliveries within 72 hours of dispatch, which customer had the lowest average shipping cost?", "within 72 hours", "available", "on_time", "lowest", {}]
+  ]
+}
