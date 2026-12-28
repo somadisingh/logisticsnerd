@@ -1,0 +1,443 @@
+{
+  "legacy": {
+    "midpoint": {
+      "total": {
+        "correct": 6,
+        "count": 16,
+        "loss": 1.70152,
+        "questions": 3
+      },
+      "1": {
+        "correct": 1,
+        "count": 3,
+        "loss": 2.13987,
+        "questions": 0
+      },
+      "2": {
+        "correct": 0,
+        "count": 3,
+        "loss": 1.69387,
+        "questions": 1
+      },
+      "3": {
+        "correct": 3,
+        "count": 4,
+        "loss": 0.71569,
+        "questions": 1
+      },
+      "4": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.32026,
+        "questions": 0
+      },
+      "5": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.73362,
+        "questions": 1
+      }
+    },
+    "refined": {
+      "total": {
+        "correct": 6,
+        "count": 16,
+        "loss": 1.68648,
+        "questions": 3
+      },
+      "1": {
+        "correct": 1,
+        "count": 3,
+        "loss": 2.12589,
+        "questions": 0
+      },
+      "2": {
+        "correct": 0,
+        "count": 3,
+        "loss": 1.72081,
+        "questions": 1
+      },
+      "3": {
+        "correct": 3,
+        "count": 4,
+        "loss": 0.74671,
+        "questions": 1
+      },
+      "4": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.11079,
+        "questions": 0
+      },
+      "5": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.71146,
+        "questions": 1
+      },
+      "vs_stock": {
+        "gained": [
+          "pallet-return.1"
+        ],
+        "lost": [
+          "buffer-time.1"
+        ]
+      },
+      "vs_rebuilt": {
+        "gained": [],
+        "lost": []
+      }
+    },
+    "stock": {
+      "total": {
+        "correct": 6,
+        "count": 16,
+        "loss": 2.38547,
+        "questions": 7
+      },
+      "1": {
+        "correct": 1,
+        "count": 3,
+        "loss": 2.76378,
+        "questions": 2
+      },
+      "2": {
+        "correct": 0,
+        "count": 3,
+        "loss": 2.33116,
+        "questions": 1
+      },
+      "3": {
+        "correct": 3,
+        "count": 4,
+        "loss": 1.88775,
+        "questions": 0
+      },
+      "4": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.93111,
+        "questions": 1
+      },
+      "5": {
+        "correct": 1,
+        "count": 3,
+        "loss": 2.32279,
+        "questions": 3
+      }
+    },
+    "rebuilt": {
+      "total": {
+        "correct": 6,
+        "count": 16,
+        "loss": 1.67283,
+        "questions": 2
+      },
+      "1": {
+        "correct": 1,
+        "count": 3,
+        "loss": 2.13736,
+        "questions": 0
+      },
+      "2": {
+        "correct": 0,
+        "count": 3,
+        "loss": 1.76314,
+        "questions": 1
+      },
+      "3": {
+        "correct": 3,
+        "count": 4,
+        "loss": 0.65121,
+        "questions": 0
+      },
+      "4": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.04017,
+        "questions": 0
+      },
+      "5": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.67856,
+        "questions": 1
+      }
+    },
+    "original": {
+      "total": {
+        "correct": 7,
+        "count": 16,
+        "loss": 1.69999,
+        "questions": 3
+      },
+      "1": {
+        "correct": 2,
+        "count": 3,
+        "loss": 2.09732,
+        "questions": 0
+      },
+      "2": {
+        "correct": 0,
+        "count": 3,
+        "loss": 1.64576,
+        "questions": 1
+      },
+      "3": {
+        "correct": 3,
+        "count": 4,
+        "loss": 0.99857,
+        "questions": 1
+      },
+      "4": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.67305,
+        "questions": 0
+      },
+      "5": {
+        "correct": 1,
+        "count": 3,
+        "loss": 1.60828,
+        "questions": 1
+      }
+    }
+  },
+  "development": {
+    "refined": {
+      "total": {
+        "correct": 34,
+        "count": 60,
+        "loss": 1.63934,
+        "questions": 7
+      },
+      "ask": {
+        "correct": 4,
+        "count": 20,
+        "loss": 2.04076,
+        "questions": 6
+      },
+      "ready": {
+        "correct": 16,
+        "count": 20,
+        "loss": 1.34485,
+        "questions": 1
+      },
+      "revise": {
+        "correct": 14,
+        "count": 20,
+        "loss": 1.39351,
+        "questions": 0
+      },
+      "relaxed_ask": 6,
+      "vs_stock": {
+        "gained": [
+          "allocation-ask.1",
+          "allocation-revise.1",
+          "authority-revise.1",
+          "capacity-ready.1",
+          "capacity-revise.1",
+          "container-ready.1",
+          "container-revise.1",
+          "invoice-revise.1",
+          "loan-ready.1",
+          "measure-ask.1",
+          "serial-ready.1",
+          "shortpick-revise.1",
+          "threshold-ready.1",
+          "threshold-revise.1"
+        ],
+        "lost": [
+          "authority-ready.1",
+          "cancel-ask.1",
+          "invoice-ask.1",
+          "loan-revise.1",
+          "pallet-ready.1",
+          "priority-ask.1",
+          "quote-ask.1",
+          "route-revise.1"
+        ]
+      },
+      "vs_rebuilt": {
+        "gained": [
+          "allocation-ask.1",
+          "container-revise.1",
+          "measure-ask.1",
+          "priority-revise.1",
+          "slot-ask.1"
+        ],
+        "lost": [
+          "authority-ready.1",
+          "route-revise.1",
+          "slot-ready.1"
+        ]
+      }
+    },
+    "stock": {
+      "total": {
+        "correct": 28,
+        "count": 60,
+        "loss": 3.08186,
+        "questions": 27
+      },
+      "ask": {
+        "correct": 6,
+        "count": 20,
+        "loss": 3.33929,
+        "questions": 13
+      },
+      "ready": {
+        "correct": 13,
+        "count": 20,
+        "loss": 3.03146,
+        "questions": 8
+      },
+      "revise": {
+        "correct": 9,
+        "count": 20,
+        "loss": 2.79968,
+        "questions": 6
+      },
+      "relaxed_ask": 7
+    },
+    "rebuilt": {
+      "total": {
+        "correct": 32,
+        "count": 60,
+        "loss": 1.62542,
+        "questions": 2
+      },
+      "ask": {
+        "correct": 1,
+        "count": 20,
+        "loss": 2.09703,
+        "questions": 2
+      },
+      "ready": {
+        "correct": 18,
+        "count": 20,
+        "loss": 1.28883,
+        "questions": 0
+      },
+      "revise": {
+        "correct": 13,
+        "count": 20,
+        "loss": 1.32817,
+        "questions": 0
+      },
+      "relaxed_ask": 5
+    },
+    "original": {
+      "total": {
+        "correct": 28,
+        "count": 60,
+        "loss": 1.93465,
+        "questions": 6
+      },
+      "ask": {
+        "correct": 2,
+        "count": 20,
+        "loss": 2.19275,
+        "questions": 5
+      },
+      "ready": {
+        "correct": 13,
+        "count": 20,
+        "loss": 1.78171,
+        "questions": 1
+      },
+      "revise": {
+        "correct": 13,
+        "count": 20,
+        "loss": 1.74385,
+        "questions": 0
+      },
+      "relaxed_ask": 8
+    }
+  },
+  "pairs": {
+    "refined": {
+      "total": {
+        "correct": 6,
+        "count": 16,
+        "loss": 1.36918,
+        "questions": 2
+      },
+      "missing": {
+        "correct": 2,
+        "count": 8,
+        "loss": 1.52304,
+        "questions": 2
+      },
+      "supplied": {
+        "correct": 4,
+        "count": 8,
+        "loss": 1.15534,
+        "questions": 0
+      },
+      "both": [],
+      "vs_stock": {
+        "gained": [
+          "amend-missing.1",
+          "reusable-supplied.1"
+        ],
+        "lost": [
+          "amend-supplied.1",
+          "minimum-missing.1",
+          "reusable-missing.1"
+        ]
+      },
+      "vs_rebuilt": {
+        "gained": [
+          "amend-missing.1",
+          "temperature-missing.1"
+        ],
+        "lost": []
+      }
+    },
+    "stock": {
+      "total": {
+        "correct": 7,
+        "count": 16,
+        "loss": 2.73259,
+        "questions": 9
+      },
+      "missing": {
+        "correct": 3,
+        "count": 8,
+        "loss": 2.62365,
+        "questions": 6
+      },
+      "supplied": {
+        "correct": 4,
+        "count": 8,
+        "loss": 2.88401,
+        "questions": 3
+      },
+      "both": [
+        "minimum"
+      ]
+    },
+    "rebuilt": {
+      "total": {
+        "correct": 4,
+        "count": 16,
+        "loss": 1.38324,
+        "questions": 0
+      },
+      "missing": {
+        "correct": 0,
+        "count": 8,
+        "loss": 1.59088,
+        "questions": 0
+      },
+      "supplied": {
+        "correct": 4,
+        "count": 8,
+        "loss": 1.09465,
+        "questions": 0
+      },
+      "both": []
+    }
+  }
+}

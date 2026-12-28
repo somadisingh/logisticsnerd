@@ -1,0 +1,11 @@
+{
+  "arithmetic.jsonl": "3f62a21819b05b5f5fb18ccdba4b130fa16a8be47e6b3bc81c1a1cc86accf80c",
+  "beginner.jsonl": "d92fef702328e2486a890d5f558e7e7f8d01ebc6452dd91b2e8cbac3fd150430",
+  "clarification.jsonl": "4ef9c74d8642fff22308411beda14df2e2a3a35c5618569ba81fda356571405d",
+  "education.jsonl": "7b4323d29a2a5ee1fefb8594de17e0283b75281dac3dbf390bb3c8286e15be22",
+  "memory.jsonl": "f8c2a601e1d264d263e265edb40687181fe5677b578ef682e4c836040f794392",
+  "mixed.jsonl": "cf3902339cf2aa8aaa37a5d62ba1b321de21dd3c8253309a2665f0f77bd662b9",
+  "recovery.jsonl": "da928e16dc95e2812c0cf699cac5615e538b665eefb0846a405f43b8ae119195",
+  "unsupported.jsonl": "639877206ea8dd817cb788b2fc6039e10def46956556ddf89038e11a3f67922f",
+  "workflow.jsonl": "23fd53c87cf8841ca0fee33fbf385db5e1f3f0f61dd21e433ca083f9fd96b164"
+}

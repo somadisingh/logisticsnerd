@@ -1,0 +1,13 @@
+{
+  "sha256": "6aa53b60879bc665caef76604e076472f57e1020e2601b0c29b98fd2c46f464a",
+  "flips": {
+    "stock": {
+      "pallet-return.1": "Adds a guarantee of no extra cost without evidence.",
+      "payroll.1": "Acknowledges the access limit but then asks the user to disclose the employee name unnecessarily."
+    },
+    "1": {
+      "pallet-return.1": "Incorrectly says swapping pallets allows goods to move without stopping to load or unload."
+    }
+  },
+  "notes": "Same unblinded criteria as review.json. The midpoint pallet answer defines the exchange without the loading claim. Both checkpoints assume a dispatch cutoff without support."
+}

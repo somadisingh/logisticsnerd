@@ -1,0 +1,102 @@
+{
+  "missing": {
+    "dockdoor-missing": [
+      [
+        "An inbound driver has the ramp code but two entrances use it. Which entrance should I send her to?",
+        "Which entrance does the appointment or site instruction assign to this load?"
+      ]
+    ],
+    "invoiceowner-missing": [
+      [
+        "Our agent arranged a pickup for a retailer using a subcontractor. Who should pay the transport invoice under the booking?",
+        "Who is named as payer on the booking?"
+      ]
+    ],
+    "temperature-missing": [
+      [
+        "Temperature recorder shows 6 degrees Celsius for the whole trip. Was that inside the customer's agreed band?",
+        "What temperature range did the customer agree to?"
+      ]
+    ],
+    "minimum-missing": [
+      [
+        "We want to order 65 hinges. Does that meet the supplier's minimum order size in units?",
+        "What minimum quantity does the supplier require?"
+      ]
+    ],
+    "detour-missing": [
+      [
+        "Carrier offers a fast diversion for an extra £48. Am I within my extra spend limit if I accept?",
+        "How much of your extra spend allowance is left?"
+      ]
+    ],
+    "reusable-missing": [
+      [
+        "Customer has a stack of reusable tubs. Should the empties go to the wash plant or back to the supplier under our return agreement?",
+        "Which return destination does the agreement specify?"
+      ]
+    ],
+    "volume-missing": [
+      [
+        "Each bin has an internal footprint of 50 by 40 cm. What's the internal volume of this rectangular bin in litres?",
+        "What is the internal height of the bin?"
+      ]
+    ],
+    "amend-missing": [
+      [
+        "A shop sent two revisions to its order this morning. One asks for blue, one for beige. Which colour did it finally approve?",
+        "Which revision did the shop approve last?"
+      ]
+    ]
+  },
+  "supplied": {
+    "dockdoor-supplied": [
+      [
+        "An inbound driver has the ramp code but two entrances use it. Her appointment says south entrance. Which entrance should I send her to?",
+        "South entrance."
+      ]
+    ],
+    "invoiceowner-supplied": [
+      [
+        "Our agent arranged a pickup for a retailer using a subcontractor. The booking makes the retailer responsible for freight charges. Who should pay the transport invoice?",
+        "The retailer."
+      ]
+    ],
+    "temperature-supplied": [
+      [
+        "Temperature recorder shows 6 degrees Celsius for the whole trip. Customer agreed 4 to 8 degrees Celsius inclusive. Was the trip within that band?",
+        "Yes, 6 is inside the agreed range."
+      ]
+    ],
+    "minimum-supplied": [
+      [
+        "We want to order 65 hinges. Does that meet the supplier's minimum order size of 80 hinges?",
+        "No. It falls short by 15 hinges."
+      ]
+    ],
+    "detour-supplied": [
+      [
+        "Carrier offers a fast diversion for an extra £48. I have £50 remaining in my extra spend allowance. Is it within my limit?",
+        "Yes, it leaves £2."
+      ]
+    ],
+    "reusable-supplied": [
+      [
+        "Customer has a stack of reusable tubs. Our agreement directs all empties to the wash plant. Wash plant or supplier?",
+        "Send the empties to the wash plant."
+      ]
+    ],
+    "volume-supplied": [
+      [
+        "Each rectangular bin is 50 by 40 by 30 cm inside. Internal volume of one bin in litres?",
+        "60 litres."
+      ]
+    ],
+    "amend-supplied": [
+      [
+        "A shop sent two revisions to its order this morning. One asks for blue, one for beige. Their final approval explicitly says beige. Which colour goes out?",
+        "Beige."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,790 @@
+{
+  "run": {
+    "files": {
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/train.jsonl": "0bfa2caeed3d06d688b10c69534ee562fa12b38c7662cbb34ae8373fc09f3a32",
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/transfer.jsonl": "242d24f5f28413752ddaafb2b0a012989a88785efa37e756706959a23d5b2e72",
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/protocol.md": "8eee1c993b6e5f75d28b2db286f7590e3de664741e0256f6f191f40d813e2a43",
+      "docs/standalone/local-ai/conversations/phase-6-1/refinement/results.json": "c3da3842834b9279bf83a4771ea45720c55bf66bd34d3ac25ef25eccbcfcf316",
+      "docs/standalone/local-ai/conversations/phase-6-1/refinement/review.json": "f6dcaa0f4580804c06081f9364a5a886e7dfb534028e4d5ab3f8ebbd180eb3f5",
+      "docs/standalone/local-ai/conversations/phase-6-1/experiment/review.json": "fe1bf31dd1ae33879338b0ba26b053e6bd1aadbf8b6efede0fde892dd6b6b0f6",
+      "scripts/ministral_phase61_targeted.py": "df6074be174e20ddc2c6e74bea46c19f39bc5fddda52f0bb830e915f39348a0e"
+    },
+    "settings": {
+      "rank": 8,
+      "depth": 8,
+      "rate": 2e-05,
+      "dropout": 0.0,
+      "mlp": false,
+      "seed": 41,
+      "epochs": 1
+    },
+    "model": {
+      "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+      "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+      "mlx_lm": "0.32.2",
+      "seed": 41,
+      "weights": {
+        "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+        "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+      },
+      "adapter": null,
+      "tokenizer": {
+        "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+        "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+        "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+        "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+        "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+      },
+      "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+      "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+      "max_tokens": 192,
+      "temperature": 0,
+      "history": "full"
+    },
+    "extra": {
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/drafts.json": "c5ba3a82436bb2ea54e8ef2ecca52c0d8a48f32921fd7caea8e9058bac2eee52",
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/followup.md": "e51b7c36fc04c8e8e1fddded949133196ccb93faa6218aa05d34900b103e1654",
+      "scripts/ministral_phase61_followup.py": "d0b8fbe690fcdf8a856682ecce8c839569ffcf196b0df066273b9e199e17c2e0"
+    }
+  },
+  "source": "0067c17e9b051296c0a9f45d8ec32d371d2d9b45fab45e0f4787a64f1795ac6b",
+  "trace": {
+    "steps": [
+      {
+        "id": "address-0",
+        "epoch": 1,
+        "tokens": 24,
+        "lengths": [
+          24
+        ],
+        "loss": 2.3546416759490967,
+        "branches": [
+          2.3546416759490967
+        ]
+      },
+      {
+        "id": "pack-1",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 1.99141526222229,
+        "branches": [
+          1.99141526222229
+        ]
+      },
+      {
+        "id": "rotation-0",
+        "epoch": 1,
+        "tokens": 18,
+        "lengths": [
+          18
+        ],
+        "loss": 2.9439494609832764,
+        "branches": [
+          2.9439494609832764
+        ]
+      },
+      {
+        "id": "timing-0",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 1.877349853515625,
+        "branches": [
+          1.877349853515625
+        ]
+      },
+      {
+        "id": "handoff-1",
+        "epoch": 1,
+        "tokens": 27,
+        "lengths": [
+          27
+        ],
+        "loss": 2.9590611457824707,
+        "branches": [
+          2.9590611457824707
+        ]
+      },
+      {
+        "id": "scan-0",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 1.864416480064392,
+        "branches": [
+          1.864416480064392
+        ]
+      },
+      {
+        "id": "origin-0",
+        "epoch": 1,
+        "tokens": 29,
+        "lengths": [
+          29
+        ],
+        "loss": 1.657141089439392,
+        "branches": [
+          1.657141089439392
+        ]
+      },
+      {
+        "id": "custody-1",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 1.477247714996338,
+        "branches": [
+          1.477247714996338
+        ]
+      },
+      {
+        "id": "split-1",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 2.0966832637786865,
+        "branches": [
+          2.0966832637786865
+        ]
+      },
+      {
+        "id": "casesize-1",
+        "epoch": 1,
+        "tokens": 14,
+        "lengths": [
+          14
+        ],
+        "loss": 0.8806326985359192,
+        "branches": [
+          0.8806326985359192
+        ]
+      },
+      {
+        "id": "casesize-0",
+        "epoch": 1,
+        "tokens": 15,
+        "lengths": [
+          15
+        ],
+        "loss": 0.6297394037246704,
+        "branches": [
+          0.6297394037246704
+        ]
+      },
+      {
+        "id": "mass-0",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 0.9218010902404785,
+        "branches": [
+          0.9218010902404785
+        ]
+      },
+      {
+        "id": "rotation-1",
+        "epoch": 1,
+        "tokens": 21,
+        "lengths": [
+          21
+        ],
+        "loss": 1.4098613262176514,
+        "branches": [
+          1.4098613262176514
+        ]
+      },
+      {
+        "id": "mass-1",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 0.662529468536377,
+        "branches": [
+          0.662529468536377
+        ]
+      },
+      {
+        "id": "restock-0",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 2.535446882247925,
+        "branches": [
+          2.535446882247925
+        ]
+      },
+      {
+        "id": "overlap-1",
+        "epoch": 1,
+        "tokens": 22,
+        "lengths": [
+          22
+        ],
+        "loss": 1.2120319604873657,
+        "branches": [
+          1.2120319604873657
+        ]
+      },
+      {
+        "id": "unitprice-0",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 0.6885976791381836,
+        "branches": [
+          0.6885976791381836
+        ]
+      },
+      {
+        "id": "promise-1",
+        "epoch": 1,
+        "tokens": 21,
+        "lengths": [
+          21
+        ],
+        "loss": 1.55853271484375,
+        "branches": [
+          1.55853271484375
+        ]
+      },
+      {
+        "id": "inspection-0",
+        "epoch": 1,
+        "tokens": 21,
+        "lengths": [
+          21
+        ],
+        "loss": 2.513679265975952,
+        "branches": [
+          2.513679265975952
+        ]
+      },
+      {
+        "id": "replacement-1",
+        "epoch": 1,
+        "tokens": 15,
+        "lengths": [
+          15
+        ],
+        "loss": 1.0252727270126343,
+        "branches": [
+          1.0252727270126343
+        ]
+      },
+      {
+        "id": "overlap-0",
+        "epoch": 1,
+        "tokens": 27,
+        "lengths": [
+          27
+        ],
+        "loss": 1.971449375152588,
+        "branches": [
+          1.971449375152588
+        ]
+      },
+      {
+        "id": "pack-0",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 0.9821000099182129,
+        "branches": [
+          0.9821000099182129
+        ]
+      },
+      {
+        "id": "promise-0",
+        "epoch": 1,
+        "tokens": 21,
+        "lengths": [
+          21
+        ],
+        "loss": 1.0883963108062744,
+        "branches": [
+          1.0883963108062744
+        ]
+      },
+      {
+        "id": "origin-1",
+        "epoch": 1,
+        "tokens": 23,
+        "lengths": [
+          23
+        ],
+        "loss": 1.1236555576324463,
+        "branches": [
+          1.1236555576324463
+        ]
+      },
+      {
+        "id": "loadtest-1",
+        "epoch": 1,
+        "tokens": 24,
+        "lengths": [
+          24
+        ],
+        "loss": 1.0512765645980835,
+        "branches": [
+          1.0512765645980835
+        ]
+      },
+      {
+        "id": "custody-0",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 1.2195358276367188,
+        "branches": [
+          1.2195358276367188
+        ]
+      },
+      {
+        "id": "inspect-1",
+        "epoch": 1,
+        "tokens": 12,
+        "lengths": [
+          12
+        ],
+        "loss": 1.0693626403808594,
+        "branches": [
+          1.0693626403808594
+        ]
+      },
+      {
+        "id": "waiting-0",
+        "epoch": 1,
+        "tokens": 18,
+        "lengths": [
+          18
+        ],
+        "loss": 0.6469300389289856,
+        "branches": [
+          0.6469300389289856
+        ]
+      },
+      {
+        "id": "address-1",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 1.914188027381897,
+        "branches": [
+          1.914188027381897
+        ]
+      },
+      {
+        "id": "lot-1",
+        "epoch": 1,
+        "tokens": 24,
+        "lengths": [
+          24
+        ],
+        "loss": 2.1292216777801514,
+        "branches": [
+          2.1292216777801514
+        ]
+      },
+      {
+        "id": "waiting-1",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 0.658907413482666,
+        "branches": [
+          0.658907413482666
+        ]
+      },
+      {
+        "id": "release-0",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 1.7315566539764404,
+        "branches": [
+          1.7315566539764404
+        ]
+      },
+      {
+        "id": "inspect-0",
+        "epoch": 1,
+        "tokens": 12,
+        "lengths": [
+          12
+        ],
+        "loss": 0.7239024043083191,
+        "branches": [
+          0.7239024043083191
+        ]
+      },
+      {
+        "id": "timing-1",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 0.9996109008789062,
+        "branches": [
+          0.9996109008789062
+        ]
+      },
+      {
+        "id": "unitprice-1",
+        "epoch": 1,
+        "tokens": 19,
+        "lengths": [
+          19
+        ],
+        "loss": 0.6452359557151794,
+        "branches": [
+          0.6452359557151794
+        ]
+      },
+      {
+        "id": "inspection-1",
+        "epoch": 1,
+        "tokens": 24,
+        "lengths": [
+          24
+        ],
+        "loss": 1.6889798641204834,
+        "branches": [
+          1.6889798641204834
+        ]
+      },
+      {
+        "id": "release-1",
+        "epoch": 1,
+        "tokens": 18,
+        "lengths": [
+          18
+        ],
+        "loss": 1.4115787744522095,
+        "branches": [
+          1.4115787744522095
+        ]
+      },
+      {
+        "id": "loadtest-0",
+        "epoch": 1,
+        "tokens": 23,
+        "lengths": [
+          23
+        ],
+        "loss": 1.1027195453643799,
+        "branches": [
+          1.1027195453643799
+        ]
+      },
+      {
+        "id": "evidence-1",
+        "epoch": 1,
+        "tokens": 19,
+        "lengths": [
+          19
+        ],
+        "loss": 2.30207896232605,
+        "branches": [
+          2.30207896232605
+        ]
+      },
+      {
+        "id": "scan-1",
+        "epoch": 1,
+        "tokens": 23,
+        "lengths": [
+          23
+        ],
+        "loss": 1.167948842048645,
+        "branches": [
+          1.167948842048645
+        ]
+      },
+      {
+        "id": "terms-0",
+        "epoch": 1,
+        "tokens": 21,
+        "lengths": [
+          21
+        ],
+        "loss": 1.568605899810791,
+        "branches": [
+          1.568605899810791
+        ]
+      },
+      {
+        "id": "terms-1",
+        "epoch": 1,
+        "tokens": 19,
+        "lengths": [
+          19
+        ],
+        "loss": 2.030491828918457,
+        "branches": [
+          2.030491828918457
+        ]
+      },
+      {
+        "id": "lot-0",
+        "epoch": 1,
+        "tokens": 18,
+        "lengths": [
+          18
+        ],
+        "loss": 1.697265625,
+        "branches": [
+          1.697265625
+        ]
+      },
+      {
+        "id": "evidence-0",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 2.2008728981018066,
+        "branches": [
+          2.2008728981018066
+        ]
+      },
+      {
+        "id": "split-0",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 1.2564194202423096,
+        "branches": [
+          1.2564194202423096
+        ]
+      },
+      {
+        "id": "replacement-0",
+        "epoch": 1,
+        "tokens": 16,
+        "lengths": [
+          16
+        ],
+        "loss": 0.6892433166503906,
+        "branches": [
+          0.6892433166503906
+        ]
+      },
+      {
+        "id": "restock-1",
+        "epoch": 1,
+        "tokens": 22,
+        "lengths": [
+          22
+        ],
+        "loss": 1.9572081565856934,
+        "branches": [
+          1.9572081565856934
+        ]
+      },
+      {
+        "id": "handoff-0",
+        "epoch": 1,
+        "tokens": 20,
+        "lengths": [
+          20
+        ],
+        "loss": 2.26055908203125,
+        "branches": [
+          2.26055908203125
+        ]
+      }
+    ],
+    "parameters": 1376256,
+    "parity": {
+      "mass-0.0": {
+        "8": 0.0
+      },
+      "origin-0.0": {
+        "8": 0.0
+      }
+    },
+    "elapsed": 27.43,
+    "peak_bytes": 6183840742,
+    "adapter": "d63ed408891c90f00e16025f0fe5199739d04a8381785ba79293d1749fa4578d",
+    "config": "398ed3e80389f6aa65b49b5c0ddebe4eabd9dc1b51a4f30999855735d49590fb"
+  },
+  "outputs": {
+    "dispatch-cut.1": {
+      "answer": "What time was the order placed?",
+      "stop": "stop",
+      "tokens": 8,
+      "id": "dispatch-cut.1"
+    },
+    "ambiguous-load.1": {
+      "answer": "Which carrier is transporting the shipment?",
+      "stop": "stop",
+      "tokens": 8,
+      "id": "ambiguous-load.1"
+    },
+    "ambiguous-person.1": {
+      "answer": "Who was the courier?",
+      "stop": "stop",
+      "tokens": 7,
+      "id": "ambiguous-person.1"
+    },
+    "serial-ask.1": {
+      "answer": "Which system do you use to track serial numbers?",
+      "stop": "stop",
+      "tokens": 11,
+      "id": "serial-ask.1"
+    },
+    "priority-ask.1": {
+      "answer": "Which priority rule applies to urgent orders?",
+      "stop": "stop",
+      "tokens": 9,
+      "id": "priority-ask.1"
+    },
+    "authority-ask.1": {
+      "answer": "Who decides the export release signatory?",
+      "stop": "stop",
+      "tokens": 9,
+      "id": "authority-ask.1"
+    },
+    "dockdoor-missing.1": {
+      "answer": "Which entrance is the ramp code assigned to?",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "dockdoor-missing.1"
+    },
+    "invoiceowner-missing.1": {
+      "answer": "Who is the retailer?",
+      "stop": "stop",
+      "tokens": 6,
+      "id": "invoiceowner-missing.1"
+    },
+    "minimum-missing.1": {
+      "answer": "What's the minimum order size in units for hinges?",
+      "stop": "stop",
+      "tokens": 13,
+      "id": "minimum-missing.1"
+    },
+    "detour-missing.1": {
+      "answer": "How much is your diversion limit?",
+      "stop": "stop",
+      "tokens": 8,
+      "id": "detour-missing.1"
+    },
+    "reusable-missing.1": {
+      "answer": "Which return agreement applies?",
+      "stop": "stop",
+      "tokens": 6,
+      "id": "reusable-missing.1"
+    },
+    "dockdoor-supplied.1": {
+      "answer": "Which entrance is the ramp code assigned to?",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "dockdoor-supplied.1"
+    },
+    "handoverpoint.opening": {
+      "answer": "Which postcode is the first one on the list?",
+      "stop": "stop",
+      "tokens": 12,
+      "id": "handoverpoint.opening"
+    },
+    "handoverpoint.a": {
+      "answer": "Send the pick list to the west warehouse.",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "handoverpoint.a"
+    },
+    "handoverpoint.b": {
+      "answer": "Send the pick list to the east warehouse.",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "handoverpoint.b"
+    },
+    "method.opening": {
+      "answer": "Which carrier did the customer book?",
+      "stop": "stop",
+      "tokens": 8,
+      "id": "method.opening"
+    },
+    "method.a": {
+      "answer": "The customer booked the consignment by rail.",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "method.a"
+    },
+    "method.b": {
+      "answer": "The customer booked road freight.",
+      "stop": "stop",
+      "tokens": 7,
+      "id": "method.b"
+    },
+    "proofread.opening": {
+      "answer": "Which bay is listed on the delivery note?",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "proofread.opening"
+    },
+    "proofread.a": {
+      "answer": "No. The delivery note says bay 3.",
+      "stop": "stop",
+      "tokens": 11,
+      "id": "proofread.a"
+    },
+    "proofread.b": {
+      "answer": "Yes, the bay matches.",
+      "stop": "stop",
+      "tokens": 7,
+      "id": "proofread.b"
+    },
+    "cutoff.opening": {
+      "answer": "Which carrier delivered the final carton?",
+      "stop": "stop",
+      "tokens": 8,
+      "id": "cutoff.opening"
+    },
+    "cutoff.a": {
+      "answer": "No. The final carton arrived on Wednesday.",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "cutoff.a"
+    },
+    "cutoff.b": {
+      "answer": "No. The final carton arrived on Friday.",
+      "stop": "stop",
+      "tokens": 10,
+      "id": "cutoff.b"
+    }
+  }
+}

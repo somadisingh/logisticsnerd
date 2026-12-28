@@ -1,0 +1,107 @@
+{
+  "attempted": [
+    "ambiguous-load.1",
+    "ambiguous-person.1",
+    "authority-ask.1",
+    "cutoff.a",
+    "cutoff.b",
+    "cutoff.opening",
+    "detour-missing.1",
+    "dispatch-cut.1",
+    "dockdoor-missing.1",
+    "dockdoor-supplied.1",
+    "handoverpoint.a",
+    "handoverpoint.b",
+    "handoverpoint.opening",
+    "invoiceowner-missing.1",
+    "method.a",
+    "method.b",
+    "method.opening",
+    "minimum-missing.1",
+    "priority-ask.1",
+    "proofread.a",
+    "proofread.b",
+    "proofread.opening",
+    "reusable-missing.1",
+    "serial-ask.1"
+  ],
+  "applied": [
+    "ambiguous-load.1",
+    "ambiguous-person.1",
+    "authority-ask.1",
+    "cutoff.a",
+    "cutoff.b",
+    "cutoff.opening",
+    "detour-missing.1",
+    "dispatch-cut.1",
+    "dockdoor-missing.1",
+    "dockdoor-supplied.1",
+    "handoverpoint.a",
+    "handoverpoint.b",
+    "handoverpoint.opening",
+    "invoiceowner-missing.1",
+    "method.a",
+    "method.b",
+    "method.opening",
+    "minimum-missing.1",
+    "priority-ask.1",
+    "proofread.a",
+    "proofread.b",
+    "proofread.opening",
+    "reusable-missing.1",
+    "serial-ask.1"
+  ],
+  "legacy": {
+    "total": 6,
+    "gained": [],
+    "lost": [],
+    "1": 1,
+    "2": 0,
+    "3": 3,
+    "4": 1,
+    "5": 1
+  },
+  "development": {
+    "total": 35,
+    "gained": [
+      "priority-ask.1"
+    ],
+    "lost": [],
+    "ask": 5,
+    "ready": 16,
+    "revise": 14
+  },
+  "pairs": {
+    "total": 8,
+    "gained": [
+      "detour-missing.1",
+      "minimum-missing.1"
+    ],
+    "lost": [],
+    "missing": 4,
+    "supplied": 4,
+    "both": [
+      "detour",
+      "minimum"
+    ]
+  },
+  "flows": {
+    "total": 29,
+    "gained": [
+      "cutoff.b",
+      "method.a",
+      "method.b",
+      "proofread.opening"
+    ],
+    "lost": [],
+    "opening": 7,
+    "a": 5,
+    "b": 10,
+    "direct": 7,
+    "complete": [
+      "zone",
+      "qualify",
+      "proofread"
+    ]
+  }
+}

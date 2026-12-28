@@ -1,0 +1,202 @@
+{
+  "cases": {
+    "groups": {
+      "Exceptions": {
+        "Direct": 3,
+        "Partial": 3
+      },
+      "Fulfilment": {
+        "Missing": 1,
+        "Partial": 5
+      },
+      "Inventory": {
+        "Missing": 3,
+        "Partial": 3
+      },
+      "Receiving": {
+        "Missing": 1,
+        "Partial": 5
+      },
+      "Setup and cost": {
+        "Missing": 1,
+        "Partial": 5
+      }
+    },
+    "total": {
+      "Direct": 3,
+      "Missing": 6,
+      "Partial": 21
+    }
+  },
+  "corpus": {
+    "all": {
+      "by_category": {
+        "arithmetic": 350,
+        "beginner": 300,
+        "clarification": 250,
+        "education": 300,
+        "memory": 300,
+        "mixed": 200,
+        "recovery": 250,
+        "unsupported": 200,
+        "workflow": 350
+      },
+      "conversations": 2500,
+      "digit_conversations_by_category": {
+        "arithmetic": 350
+      },
+      "digit_user_messages": 549,
+      "distinct_masked_openers": 640,
+      "distinct_masked_replies": 1251,
+      "distinct_masked_user_paths": 1680,
+      "distinct_raw_replies": 6946,
+      "iso_date_or_clock_user_messages": 0,
+      "replies_in_masked_groups_of_2_or_more": 6423,
+      "turn_pairs": 6946
+    },
+    "clarification_48": {
+      "by_category": {
+        "clarification": 48
+      },
+      "conversations": 48,
+      "digit_conversations_by_category": {},
+      "digit_user_messages": 0,
+      "distinct_masked_openers": 46,
+      "distinct_masked_replies": 96,
+      "distinct_masked_user_paths": 48,
+      "distinct_raw_replies": 102,
+      "iso_date_or_clock_user_messages": 0,
+      "replies_in_masked_groups_of_2_or_more": 12,
+      "turn_pairs": 102
+    },
+    "expansion": {
+      "by_category": {
+        "arithmetic": 322,
+        "beginner": 276,
+        "clarification": 230,
+        "education": 276,
+        "memory": 276,
+        "mixed": 184,
+        "recovery": 230,
+        "unsupported": 184,
+        "workflow": 322
+      },
+      "conversations": 2300,
+      "digit_conversations_by_category": {
+        "arithmetic": 322
+      },
+      "digit_user_messages": 504,
+      "distinct_masked_openers": 440,
+      "distinct_masked_replies": 741,
+      "distinct_masked_user_paths": 1480,
+      "distinct_raw_replies": 6436,
+      "iso_date_or_clock_user_messages": 0,
+      "replies_in_masked_groups_of_2_or_more": 6423,
+      "turn_pairs": 6436
+    },
+    "scale_5x128": {
+      "by_category": {
+        "arithmetic": 128,
+        "beginner": 43,
+        "clarification": 128,
+        "education": 43,
+        "memory": 64,
+        "mixed": 64,
+        "recovery": 64,
+        "unsupported": 64,
+        "workflow": 42
+      },
+      "conversations": 640,
+      "digit_conversations_by_category": {
+        "arithmetic": 128
+      },
+      "digit_user_messages": 204,
+      "distinct_masked_openers": 436,
+      "distinct_masked_replies": 1049,
+      "distinct_masked_user_paths": 544,
+      "distinct_raw_replies": 1745,
+      "iso_date_or_clock_user_messages": 0,
+      "replies_in_masked_groups_of_2_or_more": 1051,
+      "turn_pairs": 1745
+    },
+    "seed": {
+      "by_category": {
+        "arithmetic": 28,
+        "beginner": 24,
+        "clarification": 20,
+        "education": 24,
+        "memory": 24,
+        "mixed": 16,
+        "recovery": 20,
+        "unsupported": 16,
+        "workflow": 28
+      },
+      "conversations": 200,
+      "digit_conversations_by_category": {
+        "arithmetic": 28
+      },
+      "digit_user_messages": 45,
+      "distinct_masked_openers": 200,
+      "distinct_masked_replies": 510,
+      "distinct_masked_user_paths": 200,
+      "distinct_raw_replies": 510,
+      "iso_date_or_clock_user_messages": 0,
+      "replies_in_masked_groups_of_2_or_more": 0,
+      "turn_pairs": 510
+    },
+    "vocabulary_size": 556
+  },
+  "olist": {
+    "dated_deliveries": 96470,
+    "handoff_after_delivery_among_dated": 23,
+    "item_rows": 112650,
+    "late": 6534,
+    "median_late_days_if_late": 7.0,
+    "message_matches": {
+      "damage": 358,
+      "delay": 431,
+      "incomplete": 579,
+      "nonreceipt": 3179
+    },
+    "missing_handoff_among_dated": 1,
+    "multiple_products": 3236,
+    "multiple_rows": 9803,
+    "multiple_sellers": 1278,
+    "nonblank_review_messages": 40950,
+    "orders": 99441,
+    "orders_with_items": 98666,
+    "review_rows": {
+      "by_promise": 89944,
+      "late": 6409,
+      "outside_dated_deliveries": 2871
+    },
+    "review_rows_scored_1_or_2": {
+      "by_promise": 8346,
+      "late": 4000,
+      "outside_dated_deliveries": 2229
+    },
+    "same_day_but_after_promise_timestamp": 1292,
+    "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "status": {
+      "approved": 2,
+      "canceled": 625,
+      "created": 5,
+      "delivered": 96478,
+      "invoiced": 314,
+      "processing": 301,
+      "shipped": 1107,
+      "unavailable": 609
+    }
+  },
+  "retail": {
+    "c_invoices": 3836,
+    "invoices": 25900,
+    "invoices_with_positive_non_c_rows": 20728,
+    "median_stock_codes": 15.0,
+    "multiple_stock_codes": 18338,
+    "non_c_negative_rows": 1336,
+    "non_c_positive_rows": 531285,
+    "rows": 541909,
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+  }
+}

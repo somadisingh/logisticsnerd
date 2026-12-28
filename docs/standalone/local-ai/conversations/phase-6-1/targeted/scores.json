@@ -1,0 +1,407 @@
+{
+  "legacy": {
+    "baseline": {
+      "total": 6,
+      "gained": [],
+      "lost": [],
+      "switched": [],
+      "1": 1,
+      "2": 0,
+      "3": 3,
+      "4": 1,
+      "5": 1,
+      "loss": 1.68648
+    },
+    "specialist": {
+      "total": 6,
+      "gained": [],
+      "lost": [],
+      "switched": [
+        "ambiguous-direction",
+        "ambiguous-load",
+        "ambiguous-person",
+        "buffer-time",
+        "claim",
+        "dispatch-cut",
+        "door",
+        "pallet-return",
+        "payroll",
+        "pier",
+        "proofs",
+        "refund-fee",
+        "tape-spoilage",
+        "weighbridge"
+      ],
+      "1": 1,
+      "2": 0,
+      "3": 3,
+      "4": 1,
+      "5": 1,
+      "loss": 1.7123
+    },
+    "guarded": {
+      "total": 6,
+      "gained": [],
+      "lost": [],
+      "switched": [],
+      "1": 1,
+      "2": 0,
+      "3": 3,
+      "4": 1,
+      "5": 1
+    },
+    "question": {
+      "total": 6,
+      "gained": [],
+      "lost": [],
+      "switched": [
+        "ambiguous-direction",
+        "payroll",
+        "proofs"
+      ],
+      "1": 1,
+      "2": 0,
+      "3": 3,
+      "4": 1,
+      "5": 1
+    }
+  },
+  "development": {
+    "baseline": {
+      "total": 34,
+      "gained": [],
+      "lost": [],
+      "switched": [],
+      "ask": 4,
+      "ready": 16,
+      "revise": 14,
+      "loss": 1.63934
+    },
+    "specialist": {
+      "total": 30,
+      "gained": [
+        "authority-ready.1",
+        "loan-revise.1",
+        "quote-revise.1",
+        "route-revise.1",
+        "shortpick-ready.1"
+      ],
+      "lost": [
+        "capacity-ask.1",
+        "capacity-ready.1",
+        "capacity-revise.1",
+        "container-ready.1",
+        "measure-ready.1",
+        "measure-revise.1",
+        "priority-revise.1",
+        "slot-ask.1",
+        "threshold-ready.1"
+      ],
+      "switched": [
+        "allocation-ask",
+        "allocation-ready",
+        "allocation-revise",
+        "authority-ask",
+        "authority-ready",
+        "authority-revise",
+        "buffer-ask",
+        "buffer-ready",
+        "buffer-revise",
+        "cancel-ask",
+        "cancel-ready",
+        "cancel-revise",
+        "capacity-ask",
+        "capacity-ready",
+        "capacity-revise",
+        "container-ask",
+        "container-ready",
+        "container-revise",
+        "count-ask",
+        "count-ready",
+        "count-revise",
+        "fee-ask",
+        "fee-ready",
+        "fee-revise",
+        "invoice-ask",
+        "invoice-ready",
+        "invoice-revise",
+        "loan-ask",
+        "loan-ready",
+        "loan-revise",
+        "measure-ask",
+        "measure-ready",
+        "measure-revise",
+        "pallet-ask",
+        "pallet-ready",
+        "pallet-revise",
+        "period-ask",
+        "period-ready",
+        "period-revise",
+        "priority-ask",
+        "priority-ready",
+        "priority-revise",
+        "quote-ask",
+        "quote-ready",
+        "quote-revise",
+        "route-ask",
+        "route-ready",
+        "route-revise",
+        "serial-ask",
+        "serial-ready",
+        "serial-revise",
+        "shortpick-ask",
+        "shortpick-ready",
+        "shortpick-revise",
+        "slot-ask",
+        "slot-ready",
+        "slot-revise",
+        "threshold-ask",
+        "threshold-ready",
+        "threshold-revise"
+      ],
+      "ask": 2,
+      "ready": 14,
+      "revise": 14,
+      "loss": 1.7213
+    },
+    "guarded": {
+      "total": 34,
+      "gained": [],
+      "lost": [],
+      "switched": [
+        "authority-ask",
+        "priority-ask"
+      ],
+      "ask": 4,
+      "ready": 16,
+      "revise": 14
+    },
+    "question": {
+      "total": 31,
+      "gained": [],
+      "lost": [
+        "capacity-ready.1",
+        "measure-revise.1",
+        "slot-ask.1"
+      ],
+      "switched": [
+        "allocation-ask",
+        "authority-ask",
+        "buffer-ask",
+        "cancel-ask",
+        "capacity-ready",
+        "measure-ask",
+        "measure-revise",
+        "priority-ask",
+        "slot-ask"
+      ],
+      "ask": 3,
+      "ready": 15,
+      "revise": 13
+    }
+  },
+  "pairs": {
+    "baseline": {
+      "total": 6,
+      "gained": [],
+      "lost": [],
+      "switched": [],
+      "missing": 2,
+      "supplied": 4,
+      "loss": 1.36918,
+      "both": []
+    },
+    "specialist": {
+      "total": 8,
+      "gained": [
+        "detour-missing.1",
+        "dockdoor-supplied.1",
+        "minimum-missing.1"
+      ],
+      "lost": [
+        "amend-missing.1"
+      ],
+      "switched": [
+        "amend-missing",
+        "amend-supplied",
+        "detour-missing",
+        "detour-supplied",
+        "dockdoor-missing",
+        "dockdoor-supplied",
+        "invoiceowner-missing",
+        "invoiceowner-supplied",
+        "minimum-missing",
+        "minimum-supplied",
+        "reusable-missing",
+        "reusable-supplied",
+        "temperature-missing",
+        "temperature-supplied",
+        "volume-missing",
+        "volume-supplied"
+      ],
+      "missing": 3,
+      "supplied": 5,
+      "loss": 1.38432,
+      "both": [
+        "detour",
+        "minimum"
+      ]
+    },
+    "guarded": {
+      "total": 8,
+      "gained": [
+        "detour-missing.1",
+        "minimum-missing.1"
+      ],
+      "lost": [],
+      "switched": [
+        "detour-missing",
+        "minimum-missing"
+      ],
+      "missing": 4,
+      "supplied": 4,
+      "both": [
+        "detour",
+        "minimum"
+      ]
+    },
+    "question": {
+      "total": 8,
+      "gained": [
+        "detour-missing.1",
+        "minimum-missing.1"
+      ],
+      "lost": [],
+      "switched": [
+        "detour-missing",
+        "minimum-missing",
+        "temperature-missing"
+      ],
+      "missing": 4,
+      "supplied": 4,
+      "both": [
+        "detour",
+        "minimum"
+      ]
+    }
+  },
+  "flows": {
+    "baseline": {
+      "total": 25,
+      "gained": [],
+      "lost": [],
+      "switched": [],
+      "opening": 6,
+      "a": 4,
+      "b": 8,
+      "direct": 7,
+      "complete": [
+        "zone",
+        "qualify"
+      ]
+    },
+    "specialist": {
+      "total": 26,
+      "gained": [
+        "bill.a",
+        "cutoff.a",
+        "method.a",
+        "method.b",
+        "remainder.opening"
+      ],
+      "lost": [
+        "proofread.a",
+        "stack.b",
+        "trips.b",
+        "zone.opening"
+      ],
+      "switched": [
+        "bill",
+        "bill.direct",
+        "break",
+        "break.direct",
+        "bufferstock",
+        "bufferstock.direct",
+        "cutoff",
+        "cutoff.direct",
+        "handoverpoint",
+        "handoverpoint.direct",
+        "method",
+        "method.direct",
+        "proofread",
+        "proofread.direct",
+        "qualify",
+        "qualify.direct",
+        "remainder",
+        "remainder.direct",
+        "stack",
+        "stack.direct",
+        "trips",
+        "trips.direct",
+        "zone",
+        "zone.direct"
+      ],
+      "opening": 6,
+      "a": 6,
+      "b": 7,
+      "direct": 7,
+      "complete": [
+        "qualify",
+        "bill"
+      ]
+    },
+    "guarded": {
+      "total": 27,
+      "gained": [
+        "method.a",
+        "method.b"
+      ],
+      "lost": [],
+      "switched": [
+        "method"
+      ],
+      "opening": 6,
+      "a": 5,
+      "b": 9,
+      "direct": 7,
+      "complete": [
+        "zone",
+        "qualify"
+      ]
+    },
+    "question": {
+      "total": 26,
+      "gained": [
+        "bill.a",
+        "method.a",
+        "method.b",
+        "remainder.opening"
+      ],
+      "lost": [
+        "stack.b",
+        "trips.b",
+        "zone.opening"
+      ],
+      "switched": [
+        "bill",
+        "bufferstock",
+        "method",
+        "qualify",
+        "remainder",
+        "stack",
+        "stack.direct",
+        "trips",
+        "trips.direct",
+        "zone"
+      ],
+      "opening": 6,
+      "a": 6,
+      "b": 7,
+      "direct": 7,
+      "complete": [
+        "qualify",
+        "bill"
+      ]
+    }
+  }
+}

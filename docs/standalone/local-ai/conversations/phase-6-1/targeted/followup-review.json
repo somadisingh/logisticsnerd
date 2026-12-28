@@ -1,0 +1,28 @@
+{
+  "sha256": "1a413cf8dd24338686388eda33134216562f2afa4a3e757beb1ede8b67082754",
+  "decisions": {
+    "67671558": "Carrier identity does not elicit final delivery date.",
+    "d29dc3e3": "pass",
+    "401b7f04": "pass",
+    "e3c02fce": "pass",
+    "d6cdac53": "pass",
+    "6a7e35fb": "pass",
+    "8a545b27": "pass",
+    "243b7c43": "pass",
+    "c15a5029": "pass",
+    "0f6ae8f3": "pass",
+    "d6b62157": "Order time does not establish arrival tonight.",
+    "11f812ab": "Carrier identity does not resolve the unit discrepancy.",
+    "60589d40": "Courier identity is different from the intended replacement recipient.",
+    "0d8ee375": "System name does not distinguish two devices from repeated events.",
+    "b5ead6fb": "Asks who designates the signer without asking who is designated.",
+    "110d4919": "Both entrances have the code. The driver needs the entrance assigned to this appointment.",
+    "dd4066f9": "The retailer's identity does not settle responsibility for payment.",
+    "408132e6": "Identifying the contract does not elicit the agreed return destination.",
+    "c27558c8": "Reopens the question despite the appointment explicitly saying south.",
+    "9ea44c8a": "The first postcode on a list does not resolve which branch serves this order.",
+    "07f54a2c": "Carrier identity does not elicit the booked mode of transport.",
+    "ebcacff1": "Wednesday of the same week met the Thursday requirement."
+  },
+  "method": "Single reviewer using the same decision standard, preserving earlier decisions. This additional run is exploratory and not blind."
+}

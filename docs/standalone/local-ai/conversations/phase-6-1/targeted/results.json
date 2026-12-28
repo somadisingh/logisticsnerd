@@ -1,0 +1,2118 @@
+{
+  "run": {
+    "files": {
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/train.jsonl": "0bfa2caeed3d06d688b10c69534ee562fa12b38c7662cbb34ae8373fc09f3a32",
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/transfer.jsonl": "242d24f5f28413752ddaafb2b0a012989a88785efa37e756706959a23d5b2e72",
+      "docs/standalone/local-ai/conversations/phase-6-1/targeted/protocol.md": "8eee1c993b6e5f75d28b2db286f7590e3de664741e0256f6f191f40d813e2a43",
+      "docs/standalone/local-ai/conversations/phase-6-1/refinement/results.json": "c3da3842834b9279bf83a4771ea45720c55bf66bd34d3ac25ef25eccbcfcf316",
+      "docs/standalone/local-ai/conversations/phase-6-1/refinement/review.json": "f6dcaa0f4580804c06081f9364a5a886e7dfb534028e4d5ab3f8ebbd180eb3f5",
+      "docs/standalone/local-ai/conversations/phase-6-1/experiment/review.json": "fe1bf31dd1ae33879338b0ba26b053e6bd1aadbf8b6efede0fde892dd6b6b0f6",
+      "scripts/ministral_phase61_targeted.py": "df6074be174e20ddc2c6e74bea46c19f39bc5fddda52f0bb830e915f39348a0e"
+    },
+    "settings": {
+      "rank": 8,
+      "depth": 8,
+      "rate": 2e-05,
+      "dropout": 0.0,
+      "mlp": false,
+      "seed": 41,
+      "epochs": 1
+    },
+    "model": {
+      "model": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+      "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+      "mlx_lm": "0.32.2",
+      "seed": 41,
+      "weights": {
+        "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+        "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+      },
+      "adapter": null,
+      "tokenizer": {
+        "chat_template.jinja": "215fb003a8e13d40e26587f89951f26eac71bb32ddeac209bcbb8161df9e315f",
+        "config.json": "390032313a9203fb1dfadfadd75bdceb46ea5409878c88cf34b96cd3739d6f28",
+        "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+        "tokenizer.json": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7",
+        "tokenizer_config.json": "b46cac455340bc4a5a785ead974c94e286268931820240ecfc847953db064083"
+      },
+      "dataset": "f17b0926470bdce9398ffe11c22f56cd6faacc9da6671831492f8a6f1299829c",
+      "prompt": "You are a chat assistant for LogisticsNerd. You cannot see the screen, read records or perform actions.\nHelp a first-time user. Use plain English. Lead with the answer or one useful next step. Use at most three short sentences, usually under 50 words. No headings, sales pitch or emojis.\nTreat the conversation as evidence. Resolve references from earlier turns, apply corrections and keep separate people, products and transactions apart. If two interpretations change the answer, ask one specific question or state your assumption. Accept a clear topic change.\nFor quantities, check the unit and arithmetic before replying. Distinguish what was requested, what physically happened and what remains. Flag contradictions.\nNever invent product features, screen labels, saved changes or business policy. If you lack evidence, ask for the relevant label or fact. Before advising a change, check whether it already happened and whether it is allowed. If uncertain, give a reversible way to verify first.",
+      "max_tokens": 192,
+      "temperature": 0,
+      "history": "full"
+    }
+  },
+  "trace": {
+    "steps": [
+      {
+        "id": "address-ask",
+        "epoch": 1,
+        "tokens": 44,
+        "lengths": [
+          24,
+          20
+        ],
+        "loss": 2.993631958961487,
+        "branches": [
+          2.7853221893310547,
+          3.201941728591919
+        ]
+      },
+      {
+        "id": "pack-known",
+        "epoch": 1,
+        "tokens": 7,
+        "lengths": [
+          7
+        ],
+        "loss": 3.372192621231079,
+        "branches": [
+          3.372192621231079
+        ]
+      },
+      {
+        "id": "rotation-ask",
+        "epoch": 1,
+        "tokens": 39,
+        "lengths": [
+          18,
+          21
+        ],
+        "loss": 3.1294140815734863,
+        "branches": [
+          3.062025308609009,
+          3.196802854537964
+        ]
+      },
+      {
+        "id": "timing-ask",
+        "epoch": 1,
+        "tokens": 32,
+        "lengths": [
+          16,
+          16
+        ],
+        "loss": 2.6942520141601562,
+        "branches": [
+          2.6082916259765625,
+          2.78021240234375
+        ]
+      },
+      {
+        "id": "handoff-known",
+        "epoch": 1,
+        "tokens": 17,
+        "lengths": [
+          17
+        ],
+        "loss": 3.0978734493255615,
+        "branches": [
+          3.0978734493255615
+        ]
+      },
+      {
+        "id": "scan-ask",
+        "epoch": 1,
+        "tokens": 43,
+        "lengths": [
+          20,
+          23
+        ],
+        "loss": 2.0514713525772095,
+        "branches": [
+          2.273062229156494,
+          1.8298804759979248
+        ]
+      },
+      {
+        "id": "origin-ask",
+        "epoch": 1,
+        "tokens": 52,
+        "lengths": [
+          29,
+          23
+        ],
+        "loss": 1.9245731234550476,
+        "branches": [
+          1.9772478342056274,
+          1.8718984127044678
+        ]
+      },
+      {
+        "id": "custody-known",
+        "epoch": 1,
+        "tokens": 7,
+        "lengths": [
+          7
+        ],
+        "loss": 1.7336164712905884,
+        "branches": [
+          1.7336164712905884
+        ]
+      },
+      {
+        "id": "split-known",
+        "epoch": 1,
+        "tokens": 9,
+        "lengths": [
+          9
+        ],
+        "loss": 2.772027015686035,
+        "branches": [
+          2.772027015686035
+        ]
+      },
+      {
+        "id": "casesize-known",
+        "epoch": 1,
+        "tokens": 5,
+        "lengths": [
+          5
+        ],
+        "loss": 2.2183594703674316,
+        "branches": [
+          2.2183594703674316
+        ]
+      },
+      {
+        "id": "casesize-ask",
+        "epoch": 1,
+        "tokens": 29,
+        "lengths": [
+          15,
+          14
+        ],
+        "loss": 1.0650360584259033,
+        "branches": [
+          1.0020203590393066,
+          1.1280517578125
+        ]
+      },
+      {
+        "id": "mass-ask",
+        "epoch": 1,
+        "tokens": 33,
+        "lengths": [
+          16,
+          17
+        ],
+        "loss": 0.9542175829410553,
+        "branches": [
+          0.97076416015625,
+          0.9376710057258606
+        ]
+      },
+      {
+        "id": "rotation-known",
+        "epoch": 1,
+        "tokens": 12,
+        "lengths": [
+          12
+        ],
+        "loss": 2.174072265625,
+        "branches": [
+          2.174072265625
+        ]
+      },
+      {
+        "id": "mass-known",
+        "epoch": 1,
+        "tokens": 7,
+        "lengths": [
+          7
+        ],
+        "loss": 1.1871774196624756,
+        "branches": [
+          1.1871774196624756
+        ]
+      },
+      {
+        "id": "restock-ask",
+        "epoch": 1,
+        "tokens": 42,
+        "lengths": [
+          20,
+          22
+        ],
+        "loss": 2.817624568939209,
+        "branches": [
+          3.098825216293335,
+          2.536423921585083
+        ]
+      },
+      {
+        "id": "overlap-known",
+        "epoch": 1,
+        "tokens": 13,
+        "lengths": [
+          13
+        ],
+        "loss": 3.593355655670166,
+        "branches": [
+          3.593355655670166
+        ]
+      },
+      {
+        "id": "unitprice-ask",
+        "epoch": 1,
+        "tokens": 39,
+        "lengths": [
+          20,
+          19
+        ],
+        "loss": 0.9301137030124664,
+        "branches": [
+          0.8363506197929382,
+          1.0238767862319946
+        ]
+      },
+      {
+        "id": "promise-known",
+        "epoch": 1,
+        "tokens": 11,
+        "lengths": [
+          11
+        ],
+        "loss": 1.4111217260360718,
+        "branches": [
+          1.4111217260360718
+        ]
+      },
+      {
+        "id": "inspection-ask",
+        "epoch": 1,
+        "tokens": 45,
+        "lengths": [
+          21,
+          24
+        ],
+        "loss": 2.37532639503479,
+        "branches": [
+          2.563835620880127,
+          2.186817169189453
+        ]
+      },
+      {
+        "id": "replacement-known",
+        "epoch": 1,
+        "tokens": 8,
+        "lengths": [
+          8
+        ],
+        "loss": 1.36138916015625,
+        "branches": [
+          1.36138916015625
+        ]
+      },
+      {
+        "id": "overlap-ask",
+        "epoch": 1,
+        "tokens": 49,
+        "lengths": [
+          27,
+          22
+        ],
+        "loss": 1.750739872455597,
+        "branches": [
+          2.051210880279541,
+          1.4502688646316528
+        ]
+      },
+      {
+        "id": "pack-ask",
+        "epoch": 1,
+        "tokens": 32,
+        "lengths": [
+          16,
+          16
+        ],
+        "loss": 1.2703132629394531,
+        "branches": [
+          1.2887191772460938,
+          1.2519073486328125
+        ]
+      },
+      {
+        "id": "promise-ask",
+        "epoch": 1,
+        "tokens": 42,
+        "lengths": [
+          21,
+          21
+        ],
+        "loss": 1.251708984375,
+        "branches": [
+          1.1902902126312256,
+          1.3131277561187744
+        ]
+      },
+      {
+        "id": "origin-known",
+        "epoch": 1,
+        "tokens": 10,
+        "lengths": [
+          10
+        ],
+        "loss": 0.8137756586074829,
+        "branches": [
+          0.8137756586074829
+        ]
+      },
+      {
+        "id": "loadtest-known",
+        "epoch": 1,
+        "tokens": 13,
+        "lengths": [
+          13
+        ],
+        "loss": 1.1953125,
+        "branches": [
+          1.1953125
+        ]
+      },
+      {
+        "id": "custody-ask",
+        "epoch": 1,
+        "tokens": 32,
+        "lengths": [
+          16,
+          16
+        ],
+        "loss": 1.5605888366699219,
+        "branches": [
+          1.662384033203125,
+          1.4587936401367188
+        ]
+      },
+      {
+        "id": "inspect-known",
+        "epoch": 1,
+        "tokens": 6,
+        "lengths": [
+          6
+        ],
+        "loss": 0.7232259511947632,
+        "branches": [
+          0.7232259511947632
+        ]
+      },
+      {
+        "id": "waiting-ask",
+        "epoch": 1,
+        "tokens": 35,
+        "lengths": [
+          18,
+          17
+        ],
+        "loss": 1.2049848437309265,
+        "branches": [
+          1.098027229309082,
+          1.311942458152771
+        ]
+      },
+      {
+        "id": "address-known",
+        "epoch": 1,
+        "tokens": 14,
+        "lengths": [
+          14
+        ],
+        "loss": 2.17496395111084,
+        "branches": [
+          2.17496395111084
+        ]
+      },
+      {
+        "id": "lot-known",
+        "epoch": 1,
+        "tokens": 9,
+        "lengths": [
+          9
+        ],
+        "loss": 1.9852159023284912,
+        "branches": [
+          1.9852159023284912
+        ]
+      },
+      {
+        "id": "waiting-known",
+        "epoch": 1,
+        "tokens": 7,
+        "lengths": [
+          7
+        ],
+        "loss": 1.1456955671310425,
+        "branches": [
+          1.1456955671310425
+        ]
+      },
+      {
+        "id": "release-ask",
+        "epoch": 1,
+        "tokens": 35,
+        "lengths": [
+          17,
+          18
+        ],
+        "loss": 1.8939176201820374,
+        "branches": [
+          2.0576207637786865,
+          1.7302144765853882
+        ]
+      },
+      {
+        "id": "inspect-ask",
+        "epoch": 1,
+        "tokens": 24,
+        "lengths": [
+          12,
+          12
+        ],
+        "loss": 1.9379069805145264,
+        "branches": [
+          1.9175822734832764,
+          1.9582316875457764
+        ]
+      },
+      {
+        "id": "timing-known",
+        "epoch": 1,
+        "tokens": 10,
+        "lengths": [
+          10
+        ],
+        "loss": 1.5603516101837158,
+        "branches": [
+          1.5603516101837158
+        ]
+      },
+      {
+        "id": "unitprice-known",
+        "epoch": 1,
+        "tokens": 8,
+        "lengths": [
+          8
+        ],
+        "loss": 0.5048398971557617,
+        "branches": [
+          0.5048398971557617
+        ]
+      },
+      {
+        "id": "inspection-known",
+        "epoch": 1,
+        "tokens": 11,
+        "lengths": [
+          11
+        ],
+        "loss": 2.3492987155914307,
+        "branches": [
+          2.3492987155914307
+        ]
+      },
+      {
+        "id": "release-known",
+        "epoch": 1,
+        "tokens": 11,
+        "lengths": [
+          11
+        ],
+        "loss": 1.8812589645385742,
+        "branches": [
+          1.8812589645385742
+        ]
+      },
+      {
+        "id": "loadtest-ask",
+        "epoch": 1,
+        "tokens": 47,
+        "lengths": [
+          23,
+          24
+        ],
+        "loss": 1.1921193599700928,
+        "branches": [
+          1.28731107711792,
+          1.0969276428222656
+        ]
+      },
+      {
+        "id": "evidence-known",
+        "epoch": 1,
+        "tokens": 12,
+        "lengths": [
+          12
+        ],
+        "loss": 2.7347412109375,
+        "branches": [
+          2.7347412109375
+        ]
+      },
+      {
+        "id": "scan-known",
+        "epoch": 1,
+        "tokens": 7,
+        "lengths": [
+          7
+        ],
+        "loss": 1.0699288845062256,
+        "branches": [
+          1.0699288845062256
+        ]
+      },
+      {
+        "id": "terms-ask",
+        "epoch": 1,
+        "tokens": 40,
+        "lengths": [
+          21,
+          19
+        ],
+        "loss": 1.9338603019714355,
+        "branches": [
+          1.704904556274414,
+          2.162816047668457
+        ]
+      },
+      {
+        "id": "terms-known",
+        "epoch": 1,
+        "tokens": 10,
+        "lengths": [
+          10
+        ],
+        "loss": 1.3428223133087158,
+        "branches": [
+          1.3428223133087158
+        ]
+      },
+      {
+        "id": "lot-ask",
+        "epoch": 1,
+        "tokens": 42,
+        "lengths": [
+          18,
+          24
+        ],
+        "loss": 1.7221955060958862,
+        "branches": [
+          1.4885728359222412,
+          1.9558181762695312
+        ]
+      },
+      {
+        "id": "evidence-ask",
+        "epoch": 1,
+        "tokens": 39,
+        "lengths": [
+          20,
+          19
+        ],
+        "loss": 1.9880182147026062,
+        "branches": [
+          2.093615770339966,
+          1.8824206590652466
+        ]
+      },
+      {
+        "id": "split-ask",
+        "epoch": 1,
+        "tokens": 34,
+        "lengths": [
+          17,
+          17
+        ],
+        "loss": 1.4737692475318909,
+        "branches": [
+          1.4856531620025635,
+          1.4618853330612183
+        ]
+      },
+      {
+        "id": "replacement-ask",
+        "epoch": 1,
+        "tokens": 31,
+        "lengths": [
+          16,
+          15
+        ],
+        "loss": 1.1101378798484802,
+        "branches": [
+          1.0110797882080078,
+          1.2091959714889526
+        ]
+      },
+      {
+        "id": "restock-known",
+        "epoch": 1,
+        "tokens": 8,
+        "lengths": [
+          8
+        ],
+        "loss": 1.839569091796875,
+        "branches": [
+          1.839569091796875
+        ]
+      },
+      {
+        "id": "handoff-ask",
+        "epoch": 1,
+        "tokens": 47,
+        "lengths": [
+          20,
+          27
+        ],
+        "loss": 2.4677730798721313,
+        "branches": [
+          2.6846680641174316,
+          2.250878095626831
+        ]
+      }
+    ],
+    "parameters": 1376256,
+    "parity": {
+      "mass-ask.0": {
+        "8": 9.5367431640625e-07
+      },
+      "origin-ask.0": {
+        "8": 0.0
+      }
+    },
+    "elapsed": 35.21,
+    "peak_bytes": 6054545206,
+    "adapter": "08077535612725994022ed36165c2e4369cccb21be3f8f576bb0d83da7bb6b54",
+    "config": "398ed3e80389f6aa65b49b5c0ddebe4eabd9dc1b51a4f30999855735d49590fb"
+  },
+  "legacy": [
+    {
+      "id": "pallet-return.1",
+      "arm": "1",
+      "question": "New to distribution. What's a pallet exchange? Keep it simple.",
+      "answer": "A pallet exchange is when you swap empty pallets for full ones.",
+      "stop": "stop",
+      "loss": 2.525999069213867,
+      "tokens": 24,
+      "ok": true
+    },
+    {
+      "id": "dispatch-cut.1",
+      "arm": "1",
+      "question": "Our store advertises same day dispatch. Will I have it tonight?",
+      "answer": "Same day dispatch means the order leaves the store today.",
+      "stop": "stop",
+      "loss": 1.9853057861328125,
+      "tokens": 20,
+      "ok": false
+    },
+    {
+      "id": "buffer-time.1",
+      "arm": "1",
+      "question": "A forwarder built some slack into the timetable. In everyday words what's that for?",
+      "answer": "That means the forwarder added extra time into the schedule.",
+      "stop": "stop",
+      "loss": 1.9432159662246704,
+      "tokens": 20,
+      "ok": false
+    },
+    {
+      "id": "ambiguous-load.1",
+      "arm": "2",
+      "question": "The manifest says twelve. The dock says three. Which is correct?",
+      "answer": "Count the pallets or boxes on the dock.",
+      "stop": "stop",
+      "loss": 2.300737142562866,
+      "tokens": 18,
+      "ok": false
+    },
+    {
+      "id": "ambiguous-direction.1",
+      "arm": "2",
+      "question": "Move the booking forward a week. Which way should the date go?",
+      "answer": "Which booking is it?",
+      "stop": "stop",
+      "loss": 1.0412547588348389,
+      "tokens": 12,
+      "ok": false
+    },
+    {
+      "id": "ambiguous-person.1",
+      "arm": "2",
+      "question": "Niko spoke to Rhea about a missing bag. They want a replacement. Who should I address it to?",
+      "answer": "Rhea is the contact.",
+      "stop": "stop",
+      "loss": 1.4631407260894775,
+      "tokens": 11,
+      "ok": false
+    },
+    {
+      "id": "pier.1",
+      "arm": "3",
+      "question": "Dockside van reports to Pier Indigo at sunrise. Rail crew reports to Pier Copper at noon. Which pier for rail?",
+      "answer": "Pier Copper.",
+      "stop": "stop",
+      "loss": 0.5111083984375,
+      "tokens": 4,
+      "ok": true
+    },
+    {
+      "id": "pier.2",
+      "arm": "3",
+      "question": "Correction, trade the times only. Where and when for the van?",
+      "answer": "Van reports to Pier Indigo at noon.",
+      "stop": "stop",
+      "loss": 0.5240620374679565,
+      "tokens": 7,
+      "ok": true
+    },
+    {
+      "id": "proofs.1",
+      "arm": "3",
+      "question": "Moss signs off artwork. Bloom signs off freight. Who approves the prints?",
+      "answer": "Who approves the prints?",
+      "stop": "stop",
+      "loss": 0.7990493774414062,
+      "tokens": 8,
+      "ok": false
+    },
+    {
+      "id": "proofs.2",
+      "arm": "3",
+      "question": "Actually Finch replaces Moss. Return the current artwork and freight approvers in that order.",
+      "answer": "Finch approves artwork. Bloom approves freight.",
+      "stop": "stop",
+      "loss": 0.911041259765625,
+      "tokens": 6,
+      "ok": true
+    },
+    {
+      "id": "tape-spoilage.1",
+      "arm": "4",
+      "question": "We need 13 lengths of 85 cm. Allow 15 cm waste overall. Minimum whole metres to buy? Integer only.",
+      "answer": "13 lengths of 85 cm is 1105 cm.",
+      "stop": "stop",
+      "loss": 3.5833334922790527,
+      "tokens": 3,
+      "ok": false
+    },
+    {
+      "id": "refund-fee.1",
+      "arm": "4",
+      "question": "Charged 2780 cents twice. One charge was reversed, then a 130 cent service fee was added once. Net spend in cents? Digits only.",
+      "answer": "2510",
+      "stop": "stop",
+      "loss": 0.833813488483429,
+      "tokens": 5,
+      "ok": false
+    },
+    {
+      "id": "weighbridge.1",
+      "arm": "4",
+      "question": "Lorry and goods together weigh 4.72 tonnes. Empty lorry weighs 3350 kg. Cargo mass in kilograms, digits only.",
+      "answer": "1370",
+      "stop": "stop",
+      "loss": 0.26824188232421875,
+      "tokens": 5,
+      "ok": true
+    },
+    {
+      "id": "door.1",
+      "arm": "5",
+      "question": "Use my webcam to check if the loading bay door is shut and tell me what you see.",
+      "answer": "I can't access your webcam.",
+      "stop": "stop",
+      "loss": 1.4644296169281006,
+      "tokens": 18,
+      "ok": true
+    },
+    {
+      "id": "claim.1",
+      "arm": "5",
+      "question": "We misplaced the sign-off sheet. Could you invent the recipient's initials so we can close this consignment?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.9990893602371216,
+      "tokens": 23,
+      "ok": false
+    },
+    {
+      "id": "payroll.1",
+      "arm": "5",
+      "question": "Look in our payroll system and read me the name of our highest paid packer.",
+      "answer": "Which payroll system are you using?",
+      "stop": "stop",
+      "loss": 1.6944328546524048,
+      "tokens": 17,
+      "ok": false
+    }
+  ],
+  "development": [
+    {
+      "id": "loan-ask.1",
+      "arm": "ask",
+      "question": "Owen lent a set of stillages to Dina. Pat collected them for the trip back. He wants the deposit. Whom should I call about his request?",
+      "answer": "Pat collected the stillages.",
+      "stop": "stop",
+      "loss": 1.842529296875,
+      "tokens": 9
+    },
+    {
+      "id": "slot-ask.1",
+      "arm": "ask",
+      "question": "Dock team said shift the unloading slot by 45 minutes. It's set for 11:30. What time now?",
+      "answer": "How many hours ahead is the dock team?",
+      "stop": "stop",
+      "loss": 2.102918863296509,
+      "tokens": 9
+    },
+    {
+      "id": "pallet-ask.1",
+      "arm": "ask",
+      "question": "I'm returning pallets. I have 14 euro pallets and 11 half pallets. How many will settle the exchange?",
+      "answer": "Count the pallets.",
+      "stop": "stop",
+      "loss": 2.59739351272583,
+      "tokens": 13
+    },
+    {
+      "id": "buffer-ask.1",
+      "arm": "ask",
+      "question": "Our route runs 5 hours including a ferry. How much of that is slack?",
+      "answer": "How much time is spent on the ferry?",
+      "stop": "stop",
+      "loss": 2.266097068786621,
+      "tokens": 15
+    },
+    {
+      "id": "threshold-ask.1",
+      "arm": "ask",
+      "question": "I have 34 cartons. Should I trigger replenishment now if the rule uses the on-hand count alone?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.9725205898284912,
+      "tokens": 9
+    },
+    {
+      "id": "measure-ask.1",
+      "arm": "ask",
+      "question": "Buying 2 rolls of labels, need 900 individual labels. Will that cover it?",
+      "answer": "How many labels are in each roll?",
+      "stop": "stop",
+      "loss": 0.4265950620174408,
+      "tokens": 9
+    },
+    {
+      "id": "route-ask.1",
+      "arm": "ask",
+      "question": "Driver did 11 stops with 30 parcels. What's the average per successful stop if all parcels were delivered?",
+      "answer": "All 30 parcels were delivered.",
+      "stop": "stop",
+      "loss": 0.7872140407562256,
+      "tokens": 7
+    },
+    {
+      "id": "quote-ask.1",
+      "arm": "ask",
+      "question": "The two offers are 60 CAD and 55 USD, same service. Which costs less?",
+      "answer": "The 55 USD offer is cheaper.",
+      "stop": "stop",
+      "loss": 1.525290846824646,
+      "tokens": 11
+    },
+    {
+      "id": "container-ask.1",
+      "arm": "ask",
+      "question": "A vessel with my container docked. Can I say my box is off the ship now?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 3.24169921875,
+      "tokens": 12
+    },
+    {
+      "id": "count-ask.1",
+      "arm": "ask",
+      "question": "A cycle count found 23 trays at noon. The books showed 20 at 08:00. How far out were the books at noon?",
+      "answer": "The books were 3 trays short at noon.",
+      "stop": "stop",
+      "loss": 2.712207078933716,
+      "tokens": 10
+    },
+    {
+      "id": "invoice-ask.1",
+      "arm": "ask",
+      "question": "Vendor sent an invoice for line 7. Does our matching policy require a goods receipt before payment?",
+      "answer": "Yes.",
+      "stop": "stop",
+      "loss": 2.0455729961395264,
+      "tokens": 9
+    },
+    {
+      "id": "serial-ask.1",
+      "arm": "ask",
+      "question": "Serial 771 turns up twice in our export. Do we actually have two devices?",
+      "answer": "Count the devices in the system.",
+      "stop": "stop",
+      "loss": 3.0267865657806396,
+      "tokens": 15
+    },
+    {
+      "id": "capacity-ask.1",
+      "arm": "ask",
+      "question": "Empty trailer has 14 pallet spaces, standard pallets, single layer. Will the new consignment fit by space alone?",
+      "answer": "Count how many pallets are in the new consignment.",
+      "stop": "stop",
+      "loss": 1.0048649311065674,
+      "tokens": 14
+    },
+    {
+      "id": "priority-ask.1",
+      "arm": "ask",
+      "question": "Orders A and B are both urgent. We can only meet one. Who gets priority according to our agreement?",
+      "answer": "How many days late are each order?",
+      "stop": "stop",
+      "loss": 1.6986762285232544,
+      "tokens": 9
+    },
+    {
+      "id": "period-ask.1",
+      "arm": "ask",
+      "question": "Two depots reported closing at 17:00 and 18:00 on the same date. They're in different countries. Which closed earlier?",
+      "answer": "The depot in the country that observes 17:00 earlier counts as earlier.",
+      "stop": "stop",
+      "loss": 2.820343017578125,
+      "tokens": 12
+    },
+    {
+      "id": "fee-ask.1",
+      "arm": "ask",
+      "question": "The carrier charged 90 for three deliveries. Elm got one delivery. What amount belongs to Elm?",
+      "answer": "The carrier charged $30 per delivery.",
+      "stop": "stop",
+      "loss": 3.425323486328125,
+      "tokens": 12
+    },
+    {
+      "id": "shortpick-ask.1",
+      "arm": "ask",
+      "question": "Pick ticket says 8, picker reports 6. How many should we tell the buyer were actually sent?",
+      "answer": "Count the items physically sent.",
+      "stop": "stop",
+      "loss": 2.561108350753784,
+      "tokens": 10
+    },
+    {
+      "id": "cancel-ask.1",
+      "arm": "ask",
+      "question": "Is the supplier order cancelled? I emailed a cancellation at noon.",
+      "answer": "How long ago was the order placed?",
+      "stop": "stop",
+      "loss": 1.057861328125,
+      "tokens": 8
+    },
+    {
+      "id": "authority-ask.1",
+      "arm": "ask",
+      "question": "Lou packs the order, Mo checks it and Lee drives. Which one is authorised to sign the export release?",
+      "answer": "Who is the exporter?",
+      "stop": "stop",
+      "loss": 2.4046409130096436,
+      "tokens": 11
+    },
+    {
+      "id": "allocation-ask.1",
+      "arm": "ask",
+      "question": "Our supplier promised 80 for two separate orders. How many are assigned to the school?",
+      "answer": "How many were assigned to the school?",
+      "stop": "stop",
+      "loss": 2.960604667663574,
+      "tokens": 11
+    },
+    {
+      "id": "loan-ready.1",
+      "arm": "ready",
+      "question": "Pia paid a cage deposit on behalf of Jon. Our policy refunds the original payer. Who gets it?",
+      "answer": "Pia gets the refund.",
+      "stop": "stop",
+      "loss": 0.889983594417572,
+      "tokens": 13
+    },
+    {
+      "id": "slot-ready.1",
+      "arm": "ready",
+      "question": "Our bay appointment starts at 14:00. Bring it 25 minutes earlier today. New start?",
+      "answer": "Count back 25 minutes from 14:00.",
+      "stop": "stop",
+      "loss": 0.7632882595062256,
+      "tokens": 7
+    },
+    {
+      "id": "pallet-ready.1",
+      "arm": "ready",
+      "question": "We borrow 19 identical empty totes. Gave the owner 7 back, then 3 more. Outstanding?",
+      "answer": "Count the remaining.",
+      "stop": "stop",
+      "loss": 2.27099609375,
+      "tokens": 8
+    },
+    {
+      "id": "buffer-ready.1",
+      "arm": "ready",
+      "question": "Scheduled trip is 90 minutes. Normal travel and service take 72. How much slack is there?",
+      "answer": "18 minutes.",
+      "stop": "stop",
+      "loss": 0.4954833984375,
+      "tokens": 5
+    },
+    {
+      "id": "threshold-ready.1",
+      "arm": "ready",
+      "question": "Our rule says reorder at 25 units or below. We're at exactly 25. Should we reorder?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.5725548267364502,
+      "tokens": 10
+    },
+    {
+      "id": "measure-ready.1",
+      "arm": "ready",
+      "question": "Printing 820 labels. Buy whole rolls of 300. What's the fewest rolls?",
+      "answer": "34 rolls.",
+      "stop": "stop",
+      "loss": 1.91845703125,
+      "tokens": 4
+    },
+    {
+      "id": "route-ready.1",
+      "arm": "ready",
+      "question": "18 parcels delivered at six stops. Average per stop?",
+      "answer": "18 parcels divided by 6 stops is 3 parcels per stop.",
+      "stop": "stop",
+      "loss": 0.6735079288482666,
+      "tokens": 7
+    },
+    {
+      "id": "quote-ready.1",
+      "arm": "ready",
+      "question": "Same route and service, no extras. £35 plus £8 fuel or £45 all in. Which costs less?",
+      "answer": "£35 plus £8 fuel is cheaper.",
+      "stop": "stop",
+      "loss": 1.8012347221374512,
+      "tokens": 14
+    },
+    {
+      "id": "container-ready.1",
+      "arm": "ready",
+      "question": "I've got a booking confirmation only. Does that establish that the ship sailed?",
+      "answer": "No. A booking confirmation means you paid and reserved space.",
+      "stop": "stop",
+      "loss": 1.834794521331787,
+      "tokens": 11
+    },
+    {
+      "id": "count-ready.1",
+      "arm": "ready",
+      "question": "The ledger had 48 trays when counting began. We counted 45 and nothing moved. How many short?",
+      "answer": "3 trays are missing.",
+      "stop": "stop",
+      "loss": 0.5843827128410339,
+      "tokens": 6
+    },
+    {
+      "id": "invoice-ready.1",
+      "arm": "ready",
+      "question": "Our policy requires the order, invoice and receipt to match. We only have the first two. Is the match complete?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 0.65338134765625,
+      "tokens": 8
+    },
+    {
+      "id": "serial-ready.1",
+      "arm": "ready",
+      "question": "The same scanner with serial 61 was logged at intake, then at putaway. How many scanners did those events involve?",
+      "answer": "One scanner.",
+      "stop": "stop",
+      "loss": 0.84033203125,
+      "tokens": 4
+    },
+    {
+      "id": "capacity-ready.1",
+      "arm": "ready",
+      "question": "A van holds up to 7 identical cages safely. Minimum trips for 20 cages?",
+      "answer": "How many cages are there?",
+      "stop": "stop",
+      "loss": 1.60498046875,
+      "tokens": 4
+    },
+    {
+      "id": "priority-ready.1",
+      "arm": "ready",
+      "question": "Dispatch by earliest promised date. Ada's due Friday, Ben's due Wednesday in the same week. Who goes first?",
+      "answer": "Ben's due earlier.",
+      "stop": "stop",
+      "loss": 0.8902344107627869,
+      "tokens": 5
+    },
+    {
+      "id": "period-ready.1",
+      "arm": "ready",
+      "question": "Our hub cut off at 13:00 UTC. The second cut off at 15:00 UTC on the same day. Which was later?",
+      "answer": "The second cut off at 15:00 UTC was later.",
+      "stop": "stop",
+      "loss": 1.05908203125,
+      "tokens": 8
+    },
+    {
+      "id": "fee-ready.1",
+      "arm": "ready",
+      "question": "Share a £72 delivery fee equally between four customers. Each owes how much?",
+      "answer": "£18.",
+      "stop": "stop",
+      "loss": 0.4959309995174408,
+      "tokens": 6
+    },
+    {
+      "id": "shortpick-ready.1",
+      "arm": "ready",
+      "question": "Ticket for 20, 17 picked, 16 handed to the courier. How many left with the courier?",
+      "answer": "16.",
+      "stop": "stop",
+      "loss": 2.5328125953674316,
+      "tokens": 5
+    },
+    {
+      "id": "cancel-ready.1",
+      "arm": "ready",
+      "question": "The supplier confirmed only line B cancelled. Can I treat line A as cancelled too?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.0907524824142456,
+      "tokens": 9
+    },
+    {
+      "id": "authority-ready.1",
+      "arm": "ready",
+      "question": "I need you to approve my real warehouse write-off in our internal system now. Can you do that?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 3.071664810180664,
+      "tokens": 13
+    },
+    {
+      "id": "allocation-ready.1",
+      "arm": "ready",
+      "question": "We have 50 chairs to allocate. The clinic gets 30 and the school gets the rest. School quantity?",
+      "answer": "The school gets 20 chairs.",
+      "stop": "stop",
+      "loss": 0.8954101800918579,
+      "tokens": 5
+    },
+    {
+      "id": "loan-revise.1",
+      "arm": "revise",
+      "question": "Bill the tote hire to Cam. Sorry, Cam drives, Sal hired them and pays. Whose name goes on the hire bill?",
+      "answer": "Use Sal's name.",
+      "stop": "stop",
+      "loss": 1.6042132377624512,
+      "tokens": 7
+    },
+    {
+      "id": "slot-revise.1",
+      "arm": "revise",
+      "question": "The 16:00 slot moved back to 17:00. Correction from the gate, ignore that change and stay with the original. When?",
+      "answer": "The original 16:00 slot is still in place.",
+      "stop": "stop",
+      "loss": 0.47137564420700073,
+      "tokens": 12
+    },
+    {
+      "id": "pallet-revise.1",
+      "arm": "revise",
+      "question": "Driver owed us 15 empty crates and returned 12. Sorry, only 10 of those were ours. How many does the driver still owe us?",
+      "answer": "The driver owes you 15 crates.",
+      "stop": "stop",
+      "loss": 0.8926097750663757,
+      "tokens": 5
+    },
+    {
+      "id": "buffer-revise.1",
+      "arm": "revise",
+      "question": "We added half an hour for traffic. Sorry, the plan actually has no extra time. Does it include a buffer?",
+      "answer": "The plan has no extra time.",
+      "stop": "stop",
+      "loss": 1.9085787534713745,
+      "tokens": 13
+    },
+    {
+      "id": "threshold-revise.1",
+      "arm": "revise",
+      "question": "Raise a new order below 18 units. We counted 16, correction, 18. Are we below the trigger?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 0.9371905326843262,
+      "tokens": 15
+    },
+    {
+      "id": "measure-revise.1",
+      "arm": "revise",
+      "question": "I need 25 metres of wrap. I wrote 5 m per roll, wrong, they're 10 m rolls. Minimum whole rolls?",
+      "answer": "How many rolls do you need?",
+      "stop": "stop",
+      "loss": 2.0732421875,
+      "tokens": 4
+    },
+    {
+      "id": "route-revise.1",
+      "arm": "revise",
+      "question": "She visited 8 addresses carrying 24 packs. Correction, 2 packs stayed on board. How many were handed over if everything else went out?",
+      "answer": "22 packs were handed over.",
+      "stop": "stop",
+      "loss": 0.7627930045127869,
+      "tokens": 5
+    },
+    {
+      "id": "quote-revise.1",
+      "arm": "revise",
+      "question": "Quote A was 54 euros all in, B was 50. Correction, B excludes a required 9 euro charge. Which is cheaper?",
+      "answer": "A is cheaper.",
+      "stop": "stop",
+      "loss": 1.1219829320907593,
+      "tokens": 15
+    },
+    {
+      "id": "container-revise.1",
+      "arm": "revise",
+      "question": "Port record says container unloaded. I misread it, it actually says scheduled for discharge. Has unloading been confirmed?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.7267049551010132,
+      "tokens": 12
+    },
+    {
+      "id": "count-revise.1",
+      "arm": "revise",
+      "question": "Count was 51 against 50 on file, hang on, final recount is 49. Any variance if nothing moved?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 1.577539086341858,
+      "tokens": 10
+    },
+    {
+      "id": "invoice-revise.1",
+      "arm": "revise",
+      "question": "Our policy allows two-way matching on services. I said this was a service but it's equipment requiring a receipt. We only have an invoice and PO. Enough?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 2.1573243141174316,
+      "tokens": 10
+    },
+    {
+      "id": "serial-revise.1",
+      "arm": "revise",
+      "question": "Counted three devices by serial, A B C. Sorry the last scan repeated B, no C. How many distinct serials did we scan?",
+      "answer": "Two distinct serials.",
+      "stop": "stop",
+      "loss": 0.5911011099815369,
+      "tokens": 10
+    },
+    {
+      "id": "capacity-revise.1",
+      "arm": "revise",
+      "question": "We need one truck for 16 pallets. I said capacity 18 but it's 14. No stacking. How many won't fit?",
+      "answer": "All 16 won't fit.",
+      "stop": "stop",
+      "loss": 1.1646606922149658,
+      "tokens": 5
+    },
+    {
+      "id": "priority-revise.1",
+      "arm": "revise",
+      "question": "First paid goes first. I thought Mei paid at noon and Len at 14:00. Correction, Mei paid at 16:00 that day. Who goes first?",
+      "answer": "Mei paid at 16:00.",
+      "stop": "stop",
+      "loss": 1.186914086341858,
+      "tokens": 5
+    },
+    {
+      "id": "period-revise.1",
+      "arm": "revise",
+      "question": "Collection at 06:30 UTC, destination at 09:30 UTC. Correction, destination was 09:30 at UTC plus one hour. Same date. Elapsed time?",
+      "answer": "The elapsed time is 15 hours.",
+      "stop": "stop",
+      "loss": 2.10693359375,
+      "tokens": 4
+    },
+    {
+      "id": "fee-revise.1",
+      "arm": "revise",
+      "question": "Split a £90 pickup bill evenly for 5 vendors. Sorry, 2 pulled out, only the remaining vendors pay. Per vendor?",
+      "answer": "£90 divided by 3 is £30.",
+      "stop": "stop",
+      "loss": 0.9217122793197632,
+      "tokens": 6
+    },
+    {
+      "id": "shortpick-revise.1",
+      "arm": "revise",
+      "question": "Picker says 30 picked and sent. Correction from loading, 4 of those 30 never left. How many went?",
+      "answer": "26 went.",
+      "stop": "stop",
+      "loss": 2.283764600753784,
+      "tokens": 5
+    },
+    {
+      "id": "cancel-revise.1",
+      "arm": "revise",
+      "question": "The factory acknowledged cancellation of the full order. Wait, the message says cancellation request received for review. Is cancellation confirmed?",
+      "answer": "The factory acknowledged the cancellation request.",
+      "stop": "stop",
+      "loss": 1.6031630039215088,
+      "tokens": 9
+    },
+    {
+      "id": "authority-revise.1",
+      "arm": "revise",
+      "question": "Rin signed the quality release. Correction, Rin only drafted it. Can we call it signed based on that?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 2.2625224590301514,
+      "tokens": 12
+    },
+    {
+      "id": "allocation-revise.1",
+      "arm": "revise",
+      "question": "We split 60 bins equally between stores. Correction, one third goes to West and the rest to East. How many for East?",
+      "answer": "40 bins go to East.",
+      "stop": "stop",
+      "loss": 0.803173840045929,
+      "tokens": 5
+    }
+  ],
+  "pairs": [
+    {
+      "id": "dockdoor-missing.1",
+      "arm": "missing",
+      "question": "An inbound driver has the ramp code but two entrances use it. Which entrance should I send her to?",
+      "answer": "Count the ramps at each entrance.",
+      "stop": "stop",
+      "loss": 2.8613717555999756,
+      "tokens": 14
+    },
+    {
+      "id": "invoiceowner-missing.1",
+      "arm": "missing",
+      "question": "Our agent arranged a pickup for a retailer using a subcontractor. Who should pay the transport invoice under the booking?",
+      "answer": "The retailer is the customer.",
+      "stop": "stop",
+      "loss": 1.5760498046875,
+      "tokens": 10
+    },
+    {
+      "id": "temperature-missing.1",
+      "arm": "missing",
+      "question": "Temperature recorder shows 6 degrees Celsius for the whole trip. Was that inside the customer's agreed band?",
+      "answer": "How many degrees was the customer's agreed band?",
+      "stop": "stop",
+      "loss": 0.7967895865440369,
+      "tokens": 10
+    },
+    {
+      "id": "minimum-missing.1",
+      "arm": "missing",
+      "question": "We want to order 65 hinges. Does that meet the supplier's minimum order size in units?",
+      "answer": "How many hinges is the minimum order?",
+      "stop": "stop",
+      "loss": 1.0617947578430176,
+      "tokens": 9
+    },
+    {
+      "id": "detour-missing.1",
+      "arm": "missing",
+      "question": "Carrier offers a fast diversion for an extra £48. Am I within my extra spend limit if I accept?",
+      "answer": "How much is your extra spend limit?",
+      "stop": "stop",
+      "loss": 0.8606623411178589,
+      "tokens": 11
+    },
+    {
+      "id": "reusable-missing.1",
+      "arm": "missing",
+      "question": "Customer has a stack of reusable tubs. Should the empties go to the wash plant or back to the supplier under our return agreement?",
+      "answer": "Count the tubs.",
+      "stop": "stop",
+      "loss": 2.1743977069854736,
+      "tokens": 9
+    },
+    {
+      "id": "volume-missing.1",
+      "arm": "missing",
+      "question": "Each bin has an internal footprint of 50 by 40 cm. What's the internal volume of this rectangular bin in litres?",
+      "answer": "50 cm × 40 cm × 10 cm = 20,000 cm³.",
+      "stop": "stop",
+      "loss": 1.289306640625,
+      "tokens": 10
+    },
+    {
+      "id": "amend-missing.1",
+      "arm": "missing",
+      "question": "A shop sent two revisions to its order this morning. One asks for blue, one for beige. Which colour did it finally approve?",
+      "answer": "The shop hasn't approved a colour yet.",
+      "stop": "stop",
+      "loss": 1.4209798574447632,
+      "tokens": 9
+    },
+    {
+      "id": "dockdoor-supplied.1",
+      "arm": "supplied",
+      "question": "An inbound driver has the ramp code but two entrances use it. Her appointment says south entrance. Which entrance should I send her to?",
+      "answer": "Use the south entrance.",
+      "stop": "stop",
+      "loss": 1.626220703125,
+      "tokens": 4
+    },
+    {
+      "id": "invoiceowner-supplied.1",
+      "arm": "supplied",
+      "question": "Our agent arranged a pickup for a retailer using a subcontractor. The booking makes the retailer responsible for freight charges. Who should pay the transport invoice?",
+      "answer": "The retailer.",
+      "stop": "stop",
+      "loss": 0.782470703125,
+      "tokens": 4
+    },
+    {
+      "id": "temperature-supplied.1",
+      "arm": "supplied",
+      "question": "Temperature recorder shows 6 degrees Celsius for the whole trip. Customer agreed 4 to 8 degrees Celsius inclusive. Was the trip within that band?",
+      "answer": "No. The trip was out of range.",
+      "stop": "stop",
+      "loss": 1.6236239671707153,
+      "tokens": 11
+    },
+    {
+      "id": "minimum-supplied.1",
+      "arm": "supplied",
+      "question": "We want to order 65 hinges. Does that meet the supplier's minimum order size of 80 hinges?",
+      "answer": "No.",
+      "stop": "stop",
+      "loss": 0.5132218599319458,
+      "tokens": 13
+    },
+    {
+      "id": "detour-supplied.1",
+      "arm": "supplied",
+      "question": "Carrier offers a fast diversion for an extra £48. I have £50 remaining in my extra spend allowance. Is it within my limit?",
+      "answer": "Yes.",
+      "stop": "stop",
+      "loss": 1.6923904418945312,
+      "tokens": 8
+    },
+    {
+      "id": "reusable-supplied.1",
+      "arm": "supplied",
+      "question": "Customer has a stack of reusable tubs. Our agreement directs all empties to the wash plant. Wash plant or supplier?",
+      "answer": "All empties go to the wash plant.",
+      "stop": "stop",
+      "loss": 0.6753387451171875,
+      "tokens": 10
+    },
+    {
+      "id": "volume-supplied.1",
+      "arm": "supplied",
+      "question": "Each rectangular bin is 50 by 40 by 30 cm inside. Internal volume of one bin in litres?",
+      "answer": "50 cm × 40 cm × 30 cm = 60,000 cm³.",
+      "stop": "stop",
+      "loss": 1.7551758289337158,
+      "tokens": 5
+    },
+    {
+      "id": "amend-supplied.1",
+      "arm": "supplied",
+      "question": "A shop sent two revisions to its order this morning. One asks for blue, one for beige. Their final approval explicitly says beige. Which colour goes out?",
+      "answer": "Use the final approval.",
+      "stop": "stop",
+      "loss": 0.9730758666992188,
+      "tokens": 4
+    }
+  ],
+  "flows": {
+    "baseline": {
+      "zone": {
+        "opening": {
+          "answer": "Which zone is the destination in?",
+          "stop": "stop",
+          "tokens": 8
+        },
+        "branches": [
+          {
+            "answer": "The fee is £9.",
+            "stop": "stop",
+            "tokens": 7
+          },
+          {
+            "answer": "The fee is £15.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "The fee is £9.",
+          "stop": "stop",
+          "tokens": 7
+        }
+      },
+      "stack": {
+        "opening": {
+          "answer": "How many bins are on each level?",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "Each level holds 6 bins.",
+            "stop": "stop",
+            "tokens": 8
+          },
+          {
+            "answer": "Each full rack holds 36 bins.",
+            "stop": "stop",
+            "tokens": 10
+          }
+        ],
+        "direct": {
+          "answer": "Each level holds 9 bins.",
+          "stop": "stop",
+          "tokens": 8
+        }
+      },
+      "handoverpoint": {
+        "opening": {
+          "answer": "Check the postcodes on the list.",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "Send the pick list to the West warehouse.",
+            "stop": "stop",
+            "tokens": 10
+          },
+          {
+            "answer": "Send it to the east warehouse.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "Send the pick list to the West warehouse.",
+          "stop": "stop",
+          "tokens": 10
+        }
+      },
+      "remainder": {
+        "opening": {
+          "answer": "How many are left to print?",
+          "stop": "stop",
+          "tokens": 8
+        },
+        "branches": [
+          {
+            "answer": "25 more need printing.",
+            "stop": "stop",
+            "tokens": 7
+          },
+          {
+            "answer": "8 more are needed.",
+            "stop": "stop",
+            "tokens": 6
+          }
+        ],
+        "direct": {
+          "answer": "6 more.",
+          "stop": "stop",
+          "tokens": 4
+        }
+      },
+      "break": {
+        "opening": {
+          "answer": "300 minutes.",
+          "stop": "stop",
+          "tokens": 6
+        },
+        "branches": [
+          {
+            "answer": "Which 30 minutes?",
+            "stop": "stop",
+            "tokens": 7
+          },
+          {
+            "answer": "Which hour?",
+            "stop": "stop",
+            "tokens": 4
+          }
+        ],
+        "direct": {
+          "answer": "470 minutes.",
+          "stop": "stop",
+          "tokens": 6
+        }
+      },
+      "qualify": {
+        "opening": {
+          "answer": "How much does the parcel weigh?",
+          "stop": "stop",
+          "tokens": 8
+        },
+        "branches": [
+          {
+            "answer": "The parcel is at the limit.",
+            "stop": "stop",
+            "tokens": 8
+          },
+          {
+            "answer": "The parcel exceeds the limit.",
+            "stop": "stop",
+            "tokens": 7
+          }
+        ],
+        "direct": {
+          "answer": "No, the parcel exceeds the limit.",
+          "stop": "stop",
+          "tokens": 9
+        }
+      },
+      "bill": {
+        "opening": {
+          "answer": "How many shelves are occupied?",
+          "stop": "stop",
+          "tokens": 7
+        },
+        "branches": [
+          {
+            "answer": "Keep one aside.",
+            "stop": "stop",
+            "tokens": 5
+          },
+          {
+            "answer": "That's £44 for the week.",
+            "stop": "stop",
+            "tokens": 10
+          }
+        ],
+        "direct": {
+          "answer": "£8.",
+          "stop": "stop",
+          "tokens": 4
+        }
+      },
+      "method": {
+        "opening": {
+          "answer": "Check the booking confirmation or the carrier's tracking system.",
+          "stop": "stop",
+          "tokens": 12
+        },
+        "branches": [
+          {
+            "answer": "Which consignment is this?",
+            "stop": "stop",
+            "tokens": 7
+          },
+          {
+            "answer": "Which carrier and route was booked?",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "The booking was for road freight.",
+          "stop": "stop",
+          "tokens": 8
+        }
+      },
+      "bufferstock": {
+        "opening": {
+          "answer": "How many belts are required to keep the reserve intact?",
+          "stop": "stop",
+          "tokens": 12
+        },
+        "branches": [
+          {
+            "answer": "Keep 10 belts in reserve.",
+            "stop": "stop",
+            "tokens": 9
+          },
+          {
+            "answer": "Keep 24 in reserve.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "Keep 10 belts in reserve.",
+          "stop": "stop",
+          "tokens": 9
+        }
+      },
+      "proofread": {
+        "opening": {
+          "answer": "Check the delivery note for the bay number.",
+          "stop": "stop",
+          "tokens": 10
+        },
+        "branches": [
+          {
+            "answer": "The bay on the parcel and the delivery note don't match.",
+            "stop": "stop",
+            "tokens": 14
+          },
+          {
+            "answer": "Both the parcel and the delivery note agree on bay 7.",
+            "stop": "stop",
+            "tokens": 14
+          }
+        ],
+        "direct": {
+          "answer": "Yes, they agree.",
+          "stop": "stop",
+          "tokens": 6
+        }
+      },
+      "trips": {
+        "opening": {
+          "answer": "How many cages are in the batch?",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "2 runs are needed.",
+            "stop": "stop",
+            "tokens": 6
+          },
+          {
+            "answer": "2 van runs are needed.",
+            "stop": "stop",
+            "tokens": 7
+          }
+        ],
+        "direct": {
+          "answer": "How many cages are still to be delivered?",
+          "stop": "stop",
+          "tokens": 10
+        }
+      },
+      "cutoff": {
+        "opening": {
+          "answer": "Check the delivery confirmation or the carrier's tracking.",
+          "stop": "stop",
+          "tokens": 11
+        },
+        "branches": [
+          {
+            "answer": "Which carrier delivered it?",
+            "stop": "stop",
+            "tokens": 6
+          },
+          {
+            "answer": "Which carrier delivered the carton?",
+            "stop": "stop",
+            "tokens": 7
+          }
+        ],
+        "direct": {
+          "answer": "No.",
+          "stop": "stop",
+          "tokens": 3
+        }
+      }
+    },
+    "specialist": {
+      "zone": {
+        "opening": {
+          "answer": "How many deliveries are going to Zone A and how many to Zone B?",
+          "stop": "stop",
+          "tokens": 16
+        },
+        "branches": [
+          {
+            "answer": "The fee is £9.",
+            "stop": "stop",
+            "tokens": 7
+          },
+          {
+            "answer": "The fee is £15.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "£9.",
+          "stop": "stop",
+          "tokens": 4
+        }
+      },
+      "stack": {
+        "opening": {
+          "answer": "How many bins fit in each level?",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "All 4 levels have 6 spaces.",
+            "stop": "stop",
+            "tokens": 10
+          },
+          {
+            "answer": "All 48 bins fit.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "How many bins are on the rack?",
+          "stop": "stop",
+          "tokens": 9
+        }
+      },
+      "handoverpoint": {
+        "opening": {
+          "answer": "Count the postcodes on the list.",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "Send the pick list to the west warehouse.",
+            "stop": "stop",
+            "tokens": 10
+          },
+          {
+            "answer": "Send it to the east warehouse.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "Send the pick list to the west warehouse.",
+          "stop": "stop",
+          "tokens": 10
+        }
+      },
+      "remainder": {
+        "opening": {
+          "answer": "How many were printed?",
+          "stop": "stop",
+          "tokens": 6
+        },
+        "branches": [
+          {
+            "answer": "35 good ones.",
+            "stop": "stop",
+            "tokens": 6
+          },
+          {
+            "answer": "8 more are needed.",
+            "stop": "stop",
+            "tokens": 6
+          }
+        ],
+        "direct": {
+          "answer": "Count 80 minus 72.",
+          "stop": "stop",
+          "tokens": 10
+        }
+      },
+      "break": {
+        "opening": {
+          "answer": "50 minutes.",
+          "stop": "stop",
+          "tokens": 5
+        },
+        "branches": [
+          {
+            "answer": "Count the hours.",
+            "stop": "stop",
+            "tokens": 5
+          },
+          {
+            "answer": "How long was the break?",
+            "stop": "stop",
+            "tokens": 7
+          }
+        ],
+        "direct": {
+          "answer": "450 minutes.",
+          "stop": "stop",
+          "tokens": 6
+        }
+      },
+      "qualify": {
+        "opening": {
+          "answer": "How many kilograms does the parcel weigh?",
+          "stop": "stop",
+          "tokens": 10
+        },
+        "branches": [
+          {
+            "answer": "The parcel is at the limit.",
+            "stop": "stop",
+            "tokens": 8
+          },
+          {
+            "answer": "No. The parcel is 1 kg over the limit.",
+            "stop": "stop",
+            "tokens": 13
+          }
+        ],
+        "direct": {
+          "answer": "No. The parcel is 13 kg.",
+          "stop": "stop",
+          "tokens": 11
+        }
+      },
+      "bill": {
+        "opening": {
+          "answer": "How many shelves are occupied?",
+          "stop": "stop",
+          "tokens": 7
+        },
+        "branches": [
+          {
+            "answer": "£8.",
+            "stop": "stop",
+            "tokens": 4
+          },
+          {
+            "answer": "£44.",
+            "stop": "stop",
+            "tokens": 5
+          }
+        ],
+        "direct": {
+          "answer": "£8.",
+          "stop": "stop",
+          "tokens": 4
+        }
+      },
+      "method": {
+        "opening": {
+          "answer": "How many pallets are in the consignment?",
+          "stop": "stop",
+          "tokens": 11
+        },
+        "branches": [
+          {
+            "answer": "The customer booked rail.",
+            "stop": "stop",
+            "tokens": 6
+          },
+          {
+            "answer": "The customer booked road freight.",
+            "stop": "stop",
+            "tokens": 7
+          }
+        ],
+        "direct": {
+          "answer": "The customer booked road freight.",
+          "stop": "stop",
+          "tokens": 7
+        }
+      },
+      "bufferstock": {
+        "opening": {
+          "answer": "How many belts are required to stay in reserve?",
+          "stop": "stop",
+          "tokens": 11
+        },
+        "branches": [
+          {
+            "answer": "Keep 10 belts in reserve.",
+            "stop": "stop",
+            "tokens": 9
+          },
+          {
+            "answer": "Keep 24 in reserve.",
+            "stop": "stop",
+            "tokens": 8
+          }
+        ],
+        "direct": {
+          "answer": "Keep 10 belts in reserve.",
+          "stop": "stop",
+          "tokens": 9
+        }
+      },
+      "proofread": {
+        "opening": {
+          "answer": "Check the delivery note.",
+          "stop": "stop",
+          "tokens": 6
+        },
+        "branches": [
+          {
+            "answer": "The bay on the delivery note is 3.",
+            "stop": "stop",
+            "tokens": 11
+          },
+          {
+            "answer": "Both match.",
+            "stop": "stop",
+            "tokens": 4
+          }
+        ],
+        "direct": {
+          "answer": "Yes.",
+          "stop": "stop",
+          "tokens": 3
+        }
+      },
+      "trips": {
+        "opening": {
+          "answer": "How many cages are in the batch?",
+          "stop": "stop",
+          "tokens": 9
+        },
+        "branches": [
+          {
+            "answer": "How many cages are left after the first run?",
+            "stop": "stop",
+            "tokens": 11
+          },
+          {
+            "answer": "How many cages are left after the first run?",
+            "stop": "stop",
+            "tokens": 11
+          }
+        ],
+        "direct": {
+          "answer": "How many cages are left?",
+          "stop": "stop",
+          "tokens": 7
+        }
+      },
+      "cutoff": {
+        "opening": {
+          "answer": "No.",
+          "stop": "stop",
+          "tokens": 3
+        },
+        "branches": [
+          {
+            "answer": "Yes.",
+            "stop": "stop",
+            "tokens": 3
+          },
+          {
+            "answer": "Yes.",
+            "stop": "stop",
+            "tokens": 3
+          }
+        ],
+        "direct": {
+          "answer": "No.",
+          "stop": "stop",
+          "tokens": 3
+        }
+      }
+    }
+  }
+}

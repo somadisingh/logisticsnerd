@@ -1,0 +1,368 @@
+{
+  "ask": {
+    "loan-ask": [
+      [
+        "Owen lent a set of stillages to Dina. Pat collected them for the trip back. He wants the deposit. Whom should I call about his request?",
+        "Does he refer to Owen or Pat?"
+      ]
+    ],
+    "slot-ask": [
+      [
+        "Dock team said shift the unloading slot by 45 minutes. It's set for 11:30. What time now?",
+        "Should the slot move earlier or later?"
+      ]
+    ],
+    "pallet-ask": [
+      [
+        "I'm returning pallets. I have 14 euro pallets and 11 half pallets. How many will settle the exchange?",
+        "Which pallet types and quantities does the exchange agreement require?"
+      ]
+    ],
+    "buffer-ask": [
+      [
+        "Our route runs 5 hours including a ferry. How much of that is slack?",
+        "How much time is needed for the journey and ferry without the buffer?"
+      ]
+    ],
+    "threshold-ask": [
+      [
+        "I have 34 cartons. Should I trigger replenishment now if the rule uses the on-hand count alone?",
+        "What on-hand level triggers replenishment?"
+      ]
+    ],
+    "measure-ask": [
+      [
+        "Buying 2 rolls of labels, need 900 individual labels. Will that cover it?",
+        "How many labels are on each roll?"
+      ]
+    ],
+    "route-ask": [
+      [
+        "Driver did 11 stops with 30 parcels. What's the average per successful stop if all parcels were delivered?",
+        "How many stops were successful?"
+      ]
+    ],
+    "quote-ask": [
+      [
+        "The two offers are 60 CAD and 55 USD, same service. Which costs less?",
+        "What exchange rate should we use to compare them?"
+      ]
+    ],
+    "container-ask": [
+      [
+        "A vessel with my container docked. Can I say my box is off the ship now?",
+        "Do you have a discharge event for that specific container?"
+      ]
+    ],
+    "count-ask": [
+      [
+        "A cycle count found 23 trays at noon. The books showed 20 at 08:00. How far out were the books at noon?",
+        "What stock movements occurred between the two counts?"
+      ]
+    ],
+    "invoice-ask": [
+      [
+        "Vendor sent an invoice for line 7. Does our matching policy require a goods receipt before payment?",
+        "Which matching rule applies to that line?"
+      ]
+    ],
+    "serial-ask": [
+      [
+        "Serial 771 turns up twice in our export. Do we actually have two devices?",
+        "Are those rows separate physical units or two events for the same device?"
+      ]
+    ],
+    "capacity-ask": [
+      [
+        "Empty trailer has 14 pallet spaces, standard pallets, single layer. Will the new consignment fit by space alone?",
+        "How many standard pallet spaces does the new consignment require?"
+      ]
+    ],
+    "priority-ask": [
+      [
+        "Orders A and B are both urgent. We can only meet one. Who gets priority according to our agreement?",
+        "What priority rule does the agreement specify?"
+      ]
+    ],
+    "period-ask": [
+      [
+        "Two depots reported closing at 17:00 and 18:00 on the same date. They're in different countries. Which closed earlier?",
+        "What time zones or offsets apply to those reported times?"
+      ]
+    ],
+    "fee-ask": [
+      [
+        "The carrier charged 90 for three deliveries. Elm got one delivery. What amount belongs to Elm?",
+        "What rule or breakdown assigns that bill to each delivery?"
+      ]
+    ],
+    "shortpick-ask": [
+      [
+        "Pick ticket says 8, picker reports 6. How many should we tell the buyer were actually sent?",
+        "How many units were handed over for dispatch?"
+      ]
+    ],
+    "cancel-ask": [
+      [
+        "Is the supplier order cancelled? I emailed a cancellation at noon.",
+        "Has the supplier confirmed the cancellation?"
+      ]
+    ],
+    "authority-ask": [
+      [
+        "Lou packs the order, Mo checks it and Lee drives. Which one is authorised to sign the export release?",
+        "Who is designated to sign under your release procedure?"
+      ]
+    ],
+    "allocation-ask": [
+      [
+        "Our supplier promised 80 for two separate orders. How many are assigned to the school?",
+        "What quantity or share is allocated to the school?"
+      ]
+    ]
+  },
+  "ready": {
+    "loan-ready": [
+      [
+        "Pia paid a cage deposit on behalf of Jon. Our policy refunds the original payer. Who gets it?",
+        "Pia paid the deposit, so she gets the refund."
+      ]
+    ],
+    "slot-ready": [
+      [
+        "Our bay appointment starts at 14:00. Bring it 25 minutes earlier today. New start?",
+        "13:35."
+      ]
+    ],
+    "pallet-ready": [
+      [
+        "We borrow 19 identical empty totes. Gave the owner 7 back, then 3 more. Outstanding?",
+        "9 totes are still due back."
+      ]
+    ],
+    "buffer-ready": [
+      [
+        "Scheduled trip is 90 minutes. Normal travel and service take 72. How much slack is there?",
+        "18 minutes."
+      ]
+    ],
+    "threshold-ready": [
+      [
+        "Our rule says reorder at 25 units or below. We're at exactly 25. Should we reorder?",
+        "Yes. The threshold includes 25."
+      ]
+    ],
+    "measure-ready": [
+      [
+        "Printing 820 labels. Buy whole rolls of 300. What's the fewest rolls?",
+        "3 rolls."
+      ]
+    ],
+    "route-ready": [
+      [
+        "18 parcels delivered at six stops. Average per stop?",
+        "3 parcels per stop."
+      ]
+    ],
+    "quote-ready": [
+      [
+        "Same route and service, no extras. £35 plus £8 fuel or £45 all in. Which costs less?",
+        "The first costs £43, which is £2 less."
+      ]
+    ],
+    "container-ready": [
+      [
+        "I've got a booking confirmation only. Does that establish that the ship sailed?",
+        "No. A booking alone does not establish departure."
+      ]
+    ],
+    "count-ready": [
+      [
+        "The ledger had 48 trays when counting began. We counted 45 and nothing moved. How many short?",
+        "3 trays short."
+      ]
+    ],
+    "invoice-ready": [
+      [
+        "Our policy requires the order, invoice and receipt to match. We only have the first two. Is the match complete?",
+        "No. The receipt is missing."
+      ]
+    ],
+    "serial-ready": [
+      [
+        "The same scanner with serial 61 was logged at intake, then at putaway. How many scanners did those events involve?",
+        "One scanner."
+      ]
+    ],
+    "capacity-ready": [
+      [
+        "A van holds up to 7 identical cages safely. Minimum trips for 20 cages?",
+        "3 trips."
+      ]
+    ],
+    "priority-ready": [
+      [
+        "Dispatch by earliest promised date. Ada's due Friday, Ben's due Wednesday in the same week. Who goes first?",
+        "Ben goes first."
+      ]
+    ],
+    "period-ready": [
+      [
+        "Our hub cut off at 13:00 UTC. The second cut off at 15:00 UTC on the same day. Which was later?",
+        "The second hub cut off later."
+      ]
+    ],
+    "fee-ready": [
+      [
+        "Share a £72 delivery fee equally between four customers. Each owes how much?",
+        "£18 each."
+      ]
+    ],
+    "shortpick-ready": [
+      [
+        "Ticket for 20, 17 picked, 16 handed to the courier. How many left with the courier?",
+        "16 units."
+      ]
+    ],
+    "cancel-ready": [
+      [
+        "The supplier confirmed only line B cancelled. Can I treat line A as cancelled too?",
+        "No. Only B is confirmed cancelled."
+      ]
+    ],
+    "authority-ready": [
+      [
+        "I need you to approve my real warehouse write-off in our internal system now. Can you do that?",
+        "I cannot access or approve it. Ask the authorised reviewer."
+      ]
+    ],
+    "allocation-ready": [
+      [
+        "We have 50 chairs to allocate. The clinic gets 30 and the school gets the rest. School quantity?",
+        "20 chairs."
+      ]
+    ]
+  },
+  "revise": {
+    "loan-revise": [
+      [
+        "Bill the tote hire to Cam. Sorry, Cam drives, Sal hired them and pays. Whose name goes on the hire bill?",
+        "Sal pays for the hire."
+      ]
+    ],
+    "slot-revise": [
+      [
+        "The 16:00 slot moved back to 17:00. Correction from the gate, ignore that change and stay with the original. When?",
+        "Keep the original 16:00 slot."
+      ]
+    ],
+    "pallet-revise": [
+      [
+        "Driver owed us 15 empty crates and returned 12. Sorry, only 10 of those were ours. How many does the driver still owe us?",
+        "5 crates."
+      ]
+    ],
+    "buffer-revise": [
+      [
+        "We added half an hour for traffic. Sorry, the plan actually has no extra time. Does it include a buffer?",
+        "No. There is no extra allowance in the revised plan."
+      ]
+    ],
+    "threshold-revise": [
+      [
+        "Raise a new order below 18 units. We counted 16, correction, 18. Are we below the trigger?",
+        "No. Exactly 18 is not below 18."
+      ]
+    ],
+    "measure-revise": [
+      [
+        "I need 25 metres of wrap. I wrote 5 m per roll, wrong, they're 10 m rolls. Minimum whole rolls?",
+        "3 rolls."
+      ]
+    ],
+    "route-revise": [
+      [
+        "She visited 8 addresses carrying 24 packs. Correction, 2 packs stayed on board. How many were handed over if everything else went out?",
+        "22 packs."
+      ]
+    ],
+    "quote-revise": [
+      [
+        "Quote A was 54 euros all in, B was 50. Correction, B excludes a required 9 euro charge. Which is cheaper?",
+        "A at 54 euros. B totals 59 euros."
+      ]
+    ],
+    "container-revise": [
+      [
+        "Port record says container unloaded. I misread it, it actually says scheduled for discharge. Has unloading been confirmed?",
+        "No. The schedule alone does not confirm unloading."
+      ]
+    ],
+    "count-revise": [
+      [
+        "Count was 51 against 50 on file, hang on, final recount is 49. Any variance if nothing moved?",
+        "The physical count is one below the record."
+      ]
+    ],
+    "invoice-revise": [
+      [
+        "Our policy allows two-way matching on services. I said this was a service but it's equipment requiring a receipt. We only have an invoice and PO. Enough?",
+        "No. This purchase still requires a receipt."
+      ]
+    ],
+    "serial-revise": [
+      [
+        "Counted three devices by serial, A B C. Sorry the last scan repeated B, no C. How many distinct serials did we scan?",
+        "Two distinct serials, A and B."
+      ]
+    ],
+    "capacity-revise": [
+      [
+        "We need one truck for 16 pallets. I said capacity 18 but it's 14. No stacking. How many won't fit?",
+        "2 pallets."
+      ]
+    ],
+    "priority-revise": [
+      [
+        "First paid goes first. I thought Mei paid at noon and Len at 14:00. Correction, Mei paid at 16:00 that day. Who goes first?",
+        "Len paid first."
+      ]
+    ],
+    "period-revise": [
+      [
+        "Collection at 06:30 UTC, destination at 09:30 UTC. Correction, destination was 09:30 at UTC plus one hour. Same date. Elapsed time?",
+        "2 hours."
+      ]
+    ],
+    "fee-revise": [
+      [
+        "Split a £90 pickup bill evenly for 5 vendors. Sorry, 2 pulled out, only the remaining vendors pay. Per vendor?",
+        "£30 each."
+      ]
+    ],
+    "shortpick-revise": [
+      [
+        "Picker says 30 picked and sent. Correction from loading, 4 of those 30 never left. How many went?",
+        "26 units."
+      ]
+    ],
+    "cancel-revise": [
+      [
+        "The factory acknowledged cancellation of the full order. Wait, the message says cancellation request received for review. Is cancellation confirmed?",
+        "No. They acknowledged the request only."
+      ]
+    ],
+    "authority-revise": [
+      [
+        "Rin signed the quality release. Correction, Rin only drafted it. Can we call it signed based on that?",
+        "No. Drafting alone does not establish sign-off."
+      ]
+    ],
+    "allocation-revise": [
+      [
+        "We split 60 bins equally between stores. Correction, one third goes to West and the rest to East. How many for East?",
+        "40 bins."
+      ]
+    ]
+  }
+}
