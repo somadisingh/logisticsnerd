@@ -1,0 +1,100 @@
+{
+  "weights": {
+    "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+    "output": "2e1b1c100e7dcd26c6446a415902a0eacef993d895c7fd20ad9c79edb1b27fff"
+  },
+  "sources": {
+    "docs/parcel-pre7/plan.md": "ba5780befaf81c8e0cfc0ef491bd144c3d3feba505867f1370b8bb66088dc925",
+    "docs/parcel-pre7/protocol.md": "81dfd21e492e99b84b5bbce54a6d56307915867ee6d1ef169597d9485e88f4c5",
+    "docs/parcel-phase6-recovery/evaluation-lock.json": "660038114b7cbc68e17b8caf891df3b34c0a099af9b722255c9ff89cd2e2394e",
+    "docs/parcel-phase6-recovery/results.json": "a2b789c901e183b249e049f27cf572d752b94fc7e6759aff5a50c5020121068c",
+    "docs/parcel-phase5-109.json": "0170ef98f0686564a6cc1b7871f26337f6f53f9df256cf023a8375b244577a48",
+    "scripts/pre7_common.py": "3367e0223a4a9d9a207ae9e33471246ad23d382aa582514a413e3f78b6c1a4dc",
+    "scripts/pre7_features.py": "969a66cbbfe8edd6f6bf4f899795eafe34952a5773b514bde533b91a398fee8b",
+    "scripts/pre7_fit.py": "8c0ea95db619f9bf91b21ca2c52feb477e3af50ccccf8b74386c43f711bb91ad",
+    "scripts/p6r_head.py": "e82e3d6499b2173d248ef55c4b71d46da4bfbb487c7c38aa6b387a49ef84cbda",
+    "scripts/p6r_common.py": "d0cbc2dbde20b09d80cf0fc1a9e61997aeaed38ea0882bc3ddc1252214c9a4a7",
+    "scripts/parcel6_train.py": "0dea3968e0c6a16c2e7924ee2bc17f43a716f08ec11dd647ab570ea6c981afee",
+    "scripts/parcel6_landscape.py": "0ac21495a9a6d4255898e407b622292d161c04c887181d89203f40425b6788df",
+    "scripts/guide_mlx.py": "1ac8183dce9b178384697ca1fe94c78edcc5784e65ee2ef39b5f8b15983c27f5",
+    "scripts/local_ai_qlora.py": "c26c358def556b718fe547fc9aabdf25451332faeb4ef8e3d6bd032a2fc2426e",
+    "scripts/ministral_conversation.py": "fde7af3810e49b506bd694de350318c35aa7a60710d1d33c72ce27e8d3b7fb41",
+    "scripts/parcel5_baseline.py": "d8d9a5efb9926250a8c133a6f20d45b049d08ce54a5db130c2d495c3fc0322fd",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/parcel16_data.py": "09739b265b905c295275ad91c809445ad8bc3c44cb66e1c099a631d83a223a25",
+    "scripts/parcel5-context-relations.mjs": "3614e9a4f134b4ef7a9499ab34c29e8302b596ed3668fe95424167ee4ab6054b",
+    "scripts/pre7_plans.mjs": "37b7830ab0cb3a5a632c8a9792075248c9eecfdaa6643e6be147d8b3dab8d7fb",
+    "scripts/pre7_plans.py": "78134d16187a86f94a68f99fea33aa051308d52b54c7b907639a2bf482ee7886",
+    "scripts/pre7_dialog.py": "922f86e1b5ca3ea92a0c349df5e16c3b074e54425f52ed7c009aee3fa29cd7d1",
+    "scripts/pre7_verify.mjs": "2198d0e8d90755b624e0c7748f50882a770d322c02bbe563a0fd44becd820037",
+    "scripts/pre7_verify.py": "61d32b0c1081438d4f450a4e961ee00da86840a1ed4ab67a55ebe86f871301d5",
+    ".local-planning/local-ai/parcel-pre7/duration.json": "334a97930c173c1d4c313ec2481c5faabdd59da7a083f6ce7cbeb2b34b7e914b",
+    ".local-planning/local-ai/parcel-pre7/plan.json": "94c1f1ef48c9bf99f7803bab09a678e4faf62cd61cc8c6a07dc537709b9bd3fc",
+    ".local-planning/local-ai/parcel-pre7/relation.json": "c2378ecef15620613a196078caaf86132d0485a9b6e3da94a0bba59c2922bc40",
+    ".local-planning/local-ai/parcel-pre7/verify.json": "a37d46baa040b4a27376c2bf2b9cff1fea68217ccb455a772db23f755d4e2f93"
+  },
+  "data": {
+    "counts": {
+      "duration": {
+        "train": 1428,
+        "dev": 294
+      },
+      "plan": {
+        "train": 1770,
+        "dev": 354
+      },
+      "relation": {
+        "train": 1642,
+        "dev": 270
+      },
+      "verify": {
+        "train": 1176,
+        "dev": 196
+      }
+    },
+    "families": {
+      "duration": {
+        "train": 238,
+        "dev": 49
+      },
+      "plan": {
+        "train": 295,
+        "dev": 59
+      },
+      "relation": {
+        "train": 76,
+        "dev": 6
+      },
+      "verify": {
+        "train": 42,
+        "dev": 7
+      }
+    },
+    "unique_requests": 7130,
+    "distinct_questions": 4279,
+    "excluded_turns": 1315,
+    "prompts": {
+      "duration": "86243b76c17509110f776aff8153465d4b11ed8c6f23dfc4bd5a44412e8edfd7",
+      "plan": "c7a13f61c5f8abe0b8703514ec4dfd9a5d885b216aaf59be67a63cd92af39138",
+      "relation": "22da4c6c9a671b3b4f07667a36f79eaab05e44acbc5f9056486c6afe7d40c4f9",
+      "verify": "831143580a93c9a81b05510934cea371627308192e8c37f4f1c320b5d179a88a"
+    }
+  },
+  "seed_order": [
+    41,
+    73,
+    109
+  ],
+  "rates": [
+    0.0003,
+    0.001
+  ],
+  "epochs": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "batch": 48,
+  "rows": "524aa1d3601b504654e73c27d52005a8b0b45fb5b92e6323d333fa56f743d5b7"
+}

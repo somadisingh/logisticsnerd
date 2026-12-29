@@ -1,0 +1,1976 @@
+{
+  "source": "29cccc2aedecf3eb7539f41549beda9236b8be7c86c7e5e4cc4afc1d9fa88bab",
+  "application": {
+    "models": {
+      "previous": {
+        "chats": {
+          "incorrect": 11,
+          "passed": 19,
+          "withheld": 17
+        },
+        "opening": {
+          "passed": 40,
+          "incorrect": 3,
+          "withheld": 4
+        },
+        "followups": {
+          "incorrect": 8,
+          "passed": 24,
+          "withheld": 19
+        },
+        "review": {
+          "independent": 23,
+          "continuation": 22
+        },
+        "correct_opening_failed_later": 21
+      },
+      "supervised": {
+        "chats": {
+          "incorrect": 14,
+          "passed": 19,
+          "withheld": 14
+        },
+        "opening": {
+          "passed": 41,
+          "incorrect": 6
+        },
+        "followups": {
+          "incorrect": 8,
+          "passed": 24,
+          "withheld": 19
+        },
+        "review": {
+          "independent": 24,
+          "continuation": 24
+        },
+        "correct_opening_failed_later": 22
+      },
+      "extension": {
+        "chats": {
+          "incorrect": 11,
+          "passed": 21,
+          "withheld": 15
+        },
+        "opening": {
+          "passed": 41,
+          "incorrect": 6
+        },
+        "followups": {
+          "incorrect": 5,
+          "passed": 26,
+          "withheld": 20
+        },
+        "review": {
+          "continuation": 35,
+          "independent": 12,
+          "ambiguous": 1
+        },
+        "correct_opening_failed_later": 20
+      }
+    },
+    "contrasts": {
+      "previous": {
+        "transitions": {
+          "withheld to incorrect": [
+            "R6-041",
+            "P6-43",
+            "P6-68"
+          ],
+          "withheld to passed": [
+            "R6-073"
+          ],
+          "incorrect to withheld": [
+            "P6-06",
+            "DS-11"
+          ],
+          "incorrect to passed": [
+            "DS-23"
+          ]
+        },
+        "statistics": {
+          "gain_pp": 4.25531914893617,
+          "sign_flip_p": 0.5,
+          "bootstrap_95_pp": [
+            0.0,
+            11.11111111111111
+          ],
+          "n_cases": 47,
+          "n_families": 37,
+          "family_deltas": {
+            "fresh/count-dock-ledgers": 0,
+            "fresh/count-carton-cutoff": 0,
+            "fresh/count-account-reach": 0,
+            "fresh/freight-invoice-or-estimate": 0,
+            "fresh/freight-light-bulky": 0,
+            "fresh/weight-shipper-samples": 0,
+            "fresh/volume-origin-storage": 0,
+            "fresh/volume-long-journeys": 0,
+            "fresh/transit-promise-overrun": 0,
+            "fresh/carrier-service-standards": 0,
+            "fresh/delay-receiving-desk": 1,
+            "fresh/unavailable-insurance": 0,
+            "fresh/unavailable-operating-cost": 0,
+            "prior/ops-counterparty-reach": 0,
+            "prior/ops-promise-reconciliation": 0,
+            "prior/ops-switch-manifest-to-intake": 0,
+            "prior/cost-invoice-reconciliation": 0,
+            "prior/cost-space-and-mass": 0,
+            "prior/cost-packing-boundary": 0,
+            "prior/cost-excess-volume": 0,
+            "prior/cost-unverified-extras": 0,
+            "prior/service-missing-origin": 0,
+            "prior/service-missing-consignee": 0,
+            "prior/service-missing-consignor": 0,
+            "prior/service-late-tail": 0,
+            "everyday/ops-receiving": 0,
+            "everyday/ops-dispatch": 0,
+            "everyday/ops-network": 0,
+            "everyday/ops-route": 0,
+            "everyday/ops-carrier": 0,
+            "everyday/cost-average-charge": 0,
+            "everyday/cost-weight": 0,
+            "everyday/cost-volume": 0,
+            "everyday/service-lanes": 0,
+            "everyday/service-on-time": 0,
+            "everyday/service-transit-limits": 0,
+            "everyday/service-account-delays": 1
+          },
+          "bootstrap_draws": 20000,
+          "bootstrap_seed": 0
+        }
+      },
+      "supervised": {
+        "transitions": {
+          "withheld to passed": [
+            "R6-073"
+          ],
+          "incorrect to withheld": [
+            "P6-06",
+            "DS-11"
+          ],
+          "incorrect to passed": [
+            "DS-23"
+          ]
+        },
+        "statistics": {
+          "gain_pp": 4.25531914893617,
+          "sign_flip_p": 0.5,
+          "bootstrap_95_pp": [
+            0.0,
+            11.11111111111111
+          ],
+          "n_cases": 47,
+          "n_families": 37,
+          "family_deltas": {
+            "fresh/count-dock-ledgers": 0,
+            "fresh/count-carton-cutoff": 0,
+            "fresh/count-account-reach": 0,
+            "fresh/freight-invoice-or-estimate": 0,
+            "fresh/freight-light-bulky": 0,
+            "fresh/weight-shipper-samples": 0,
+            "fresh/volume-origin-storage": 0,
+            "fresh/volume-long-journeys": 0,
+            "fresh/transit-promise-overrun": 0,
+            "fresh/carrier-service-standards": 0,
+            "fresh/delay-receiving-desk": 1,
+            "fresh/unavailable-insurance": 0,
+            "fresh/unavailable-operating-cost": 0,
+            "prior/ops-counterparty-reach": 0,
+            "prior/ops-promise-reconciliation": 0,
+            "prior/ops-switch-manifest-to-intake": 0,
+            "prior/cost-invoice-reconciliation": 0,
+            "prior/cost-space-and-mass": 0,
+            "prior/cost-packing-boundary": 0,
+            "prior/cost-excess-volume": 0,
+            "prior/cost-unverified-extras": 0,
+            "prior/service-missing-origin": 0,
+            "prior/service-missing-consignee": 0,
+            "prior/service-missing-consignor": 0,
+            "prior/service-late-tail": 0,
+            "everyday/ops-receiving": 0,
+            "everyday/ops-dispatch": 0,
+            "everyday/ops-network": 0,
+            "everyday/ops-route": 0,
+            "everyday/ops-carrier": 0,
+            "everyday/cost-average-charge": 0,
+            "everyday/cost-weight": 0,
+            "everyday/cost-volume": 0,
+            "everyday/service-lanes": 0,
+            "everyday/service-on-time": 0,
+            "everyday/service-transit-limits": 0,
+            "everyday/service-account-delays": 1
+          },
+          "bootstrap_draws": 20000,
+          "bootstrap_seed": 0
+        }
+      }
+    },
+    "changes": [
+      {
+        "id": "R6-001",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "missing": "none",
+          "verdict": "correct"
+        },
+        "old_grade": "incorrect",
+        "new_grade": "incorrect"
+      },
+      {
+        "id": "R6-063",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "clearEvidence": "NONE"
+        },
+        "old_grade": "withheld",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "R6-073",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "missing": "none",
+          "verdict": "correct"
+        },
+        "old_grade": "withheld",
+        "new_grade": "passed"
+      },
+      {
+        "id": "R6-091",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": false,
+        "last_step": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "old_grade": "passed",
+        "new_grade": "passed"
+      },
+      {
+        "id": "P6-06",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "clearEvidence": "NONE"
+        },
+        "old_grade": "incorrect",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "P6-28",
+        "turn": 2,
+        "before": "independent",
+        "after": "ambiguous",
+        "changed_answer": true,
+        "last_step": {
+          "relation": "ambiguous"
+        },
+        "old_grade": "withheld",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "P6-37",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": false,
+        "last_step": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "old_grade": "withheld",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "P6-68",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": false,
+        "last_step": {
+          "coverage": "missing data",
+          "status": "all",
+          "rank": "none"
+        },
+        "old_grade": "passed",
+        "new_grade": "passed"
+      },
+      {
+        "id": "DO-02",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": false,
+        "last_step": {
+          "rank": "NO_SUPPORT"
+        },
+        "old_grade": "withheld",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "DO-07",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": false,
+        "last_step": {
+          "coverage": "unknown name",
+          "status": "all",
+          "rank": "none"
+        },
+        "old_grade": "withheld",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "DS-11",
+        "turn": 3,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "status": "NO_SUPPORT"
+        },
+        "old_grade": "incorrect",
+        "new_grade": "withheld"
+      },
+      {
+        "id": "DS-23",
+        "turn": 2,
+        "before": "independent",
+        "after": "continuation",
+        "changed_answer": true,
+        "last_step": {
+          "missing": "none",
+          "verdict": "correct"
+        },
+        "old_grade": "incorrect",
+        "new_grade": "passed"
+      }
+    ],
+    "live": {
+      "fresh": {
+        "all_calls": 248,
+        "replay": 218,
+        "relation_ms": [
+          588.1045,
+          605.743375,
+          524.206208,
+          605.390834,
+          602.367084,
+          603.288916,
+          519.68475,
+          605.879208,
+          605.045959,
+          519.858625,
+          603.968958,
+          603.020875,
+          604.619333,
+          520.660375
+        ]
+      },
+      "prior": {
+        "all_calls": 276,
+        "replay": 253,
+        "relation_ms": [
+          605.543666,
+          523.852875,
+          520.493625,
+          518.934917,
+          517.098292,
+          520.75175,
+          520.705167,
+          604.513792,
+          601.46925,
+          518.94825,
+          519.969792,
+          519.028917,
+          521.127834,
+          604.913042,
+          605.822875,
+          602.430208,
+          520.132625
+        ]
+      },
+      "everyday": {
+        "all_calls": 291,
+        "replay": 259,
+        "relation_ms": [
+          593.437333,
+          520.470208,
+          517.705375,
+          517.211666,
+          519.18025,
+          519.379875,
+          519.271166,
+          527.2085,
+          518.614916,
+          529.220875,
+          529.943042,
+          530.152458,
+          525.105334,
+          527.131416,
+          528.687708,
+          525.617625,
+          526.506167
+        ]
+      }
+    },
+    "withheld_followup_last_decisions": {
+      "clearEvidence = NONE": 4,
+      "coverage = missing data": 3,
+      "rank = NO_SUPPORT": 3,
+      "status = NO_SUPPORT": 2,
+      "output = unavailable": 3,
+      "coverage = unknown name": 2,
+      "relation = ambiguous": 1,
+      "measure = unsupported": 1,
+      "scope = unclear": 1
+    },
+    "median_relation_ms": 526.0618959999999
+  },
+  "tasks": {
+    "duration": {
+      "summary": {
+        "base": {
+          "confusion": {},
+          "by_label": {
+            "transit": {
+              "correct": 54
+            },
+            "mixed": {
+              "correct": 108
+            },
+            "lookback": {
+              "correct": 132
+            }
+          },
+          "by_family": {
+            "query/avg_weight/10": {
+              "correct": 6
+            },
+            "query/avg_volume/10": {
+              "correct": 6
+            },
+            "query/avg_volume/11": {
+              "correct": 6
+            },
+            "query/avg_transit/10": {
+              "correct": 6
+            },
+            "query/avg_transit/11": {
+              "correct": 6
+            },
+            "query/avg_freight/10": {
+              "correct": 6
+            },
+            "query/sum_weight/10": {
+              "correct": 6
+            },
+            "query/sum_weight/11": {
+              "correct": 6
+            },
+            "query/sum_volume/10": {
+              "correct": 6
+            },
+            "query/sum_volume/11": {
+              "correct": 6
+            },
+            "query/sum_transit/10": {
+              "correct": 6
+            },
+            "query/sum_freight/10": {
+              "correct": 6
+            },
+            "query/sum_freight/11": {
+              "correct": 6
+            },
+            "query/min_weight/10": {
+              "correct": 6
+            },
+            "query/min_weight/11": {
+              "correct": 6
+            },
+            "query/min_volume/10": {
+              "correct": 6
+            },
+            "query/min_transit/10": {
+              "correct": 6
+            },
+            "query/min_transit/11": {
+              "correct": 6
+            },
+            "query/min_freight/10": {
+              "correct": 6
+            },
+            "query/min_freight/11": {
+              "correct": 6
+            },
+            "query/max_weight/10": {
+              "correct": 6
+            },
+            "query/max_volume/10": {
+              "correct": 6
+            },
+            "query/max_volume/11": {
+              "correct": 6
+            },
+            "query/max_transit/10": {
+              "correct": 6
+            },
+            "query/max_transit/11": {
+              "correct": 6
+            },
+            "query/max_freight/10": {
+              "correct": 6
+            },
+            "query/median_weight/10": {
+              "correct": 6
+            },
+            "query/median_weight/11": {
+              "correct": 6
+            },
+            "query/median_volume/10": {
+              "correct": 6
+            },
+            "query/median_volume/11": {
+              "correct": 6
+            },
+            "query/median_transit/10": {
+              "correct": 6
+            },
+            "query/median_freight/10": {
+              "correct": 6
+            },
+            "query/median_freight/11": {
+              "correct": 6
+            },
+            "query/distinct_warehouse/10": {
+              "correct": 6
+            },
+            "query/distinct_warehouse/11": {
+              "correct": 6
+            },
+            "query/distinct_city/10": {
+              "correct": 6
+            },
+            "query/distinct_customer/10": {
+              "correct": 6
+            },
+            "query/distinct_customer/11": {
+              "correct": 6
+            },
+            "query/distinct_shipper/10": {
+              "correct": 6
+            },
+            "query/distinct_shipper/11": {
+              "correct": 6
+            },
+            "query/distinct_carrier/10": {
+              "correct": 6
+            },
+            "query/count_deliveries/10": {
+              "correct": 6
+            },
+            "query/count_deliveries/11": {
+              "correct": 6
+            },
+            "special/warehouse_flow/5": {
+              "correct": 6
+            },
+            "special/count_receipts/5": {
+              "correct": 6
+            },
+            "special/count_dispatches/5": {
+              "correct": 6
+            },
+            "special/customer_delay/5": {
+              "correct": 6
+            },
+            "special/shipper_delay/5": {
+              "correct": 6
+            },
+            "special/carrier_reliability/5": {
+              "correct": 6
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {}
+        },
+        "trained": {
+          "confusion": {},
+          "by_label": {
+            "transit": {
+              "correct": 54
+            },
+            "mixed": {
+              "correct": 108
+            },
+            "lookback": {
+              "correct": 132
+            }
+          },
+          "by_family": {
+            "query/avg_weight/10": {
+              "correct": 6
+            },
+            "query/avg_volume/10": {
+              "correct": 6
+            },
+            "query/avg_volume/11": {
+              "correct": 6
+            },
+            "query/avg_transit/10": {
+              "correct": 6
+            },
+            "query/avg_transit/11": {
+              "correct": 6
+            },
+            "query/avg_freight/10": {
+              "correct": 6
+            },
+            "query/sum_weight/10": {
+              "correct": 6
+            },
+            "query/sum_weight/11": {
+              "correct": 6
+            },
+            "query/sum_volume/10": {
+              "correct": 6
+            },
+            "query/sum_volume/11": {
+              "correct": 6
+            },
+            "query/sum_transit/10": {
+              "correct": 6
+            },
+            "query/sum_freight/10": {
+              "correct": 6
+            },
+            "query/sum_freight/11": {
+              "correct": 6
+            },
+            "query/min_weight/10": {
+              "correct": 6
+            },
+            "query/min_weight/11": {
+              "correct": 6
+            },
+            "query/min_volume/10": {
+              "correct": 6
+            },
+            "query/min_transit/10": {
+              "correct": 6
+            },
+            "query/min_transit/11": {
+              "correct": 6
+            },
+            "query/min_freight/10": {
+              "correct": 6
+            },
+            "query/min_freight/11": {
+              "correct": 6
+            },
+            "query/max_weight/10": {
+              "correct": 6
+            },
+            "query/max_volume/10": {
+              "correct": 6
+            },
+            "query/max_volume/11": {
+              "correct": 6
+            },
+            "query/max_transit/10": {
+              "correct": 6
+            },
+            "query/max_transit/11": {
+              "correct": 6
+            },
+            "query/max_freight/10": {
+              "correct": 6
+            },
+            "query/median_weight/10": {
+              "correct": 6
+            },
+            "query/median_weight/11": {
+              "correct": 6
+            },
+            "query/median_volume/10": {
+              "correct": 6
+            },
+            "query/median_volume/11": {
+              "correct": 6
+            },
+            "query/median_transit/10": {
+              "correct": 6
+            },
+            "query/median_freight/10": {
+              "correct": 6
+            },
+            "query/median_freight/11": {
+              "correct": 6
+            },
+            "query/distinct_warehouse/10": {
+              "correct": 6
+            },
+            "query/distinct_warehouse/11": {
+              "correct": 6
+            },
+            "query/distinct_city/10": {
+              "correct": 6
+            },
+            "query/distinct_customer/10": {
+              "correct": 6
+            },
+            "query/distinct_customer/11": {
+              "correct": 6
+            },
+            "query/distinct_shipper/10": {
+              "correct": 6
+            },
+            "query/distinct_shipper/11": {
+              "correct": 6
+            },
+            "query/distinct_carrier/10": {
+              "correct": 6
+            },
+            "query/count_deliveries/10": {
+              "correct": 6
+            },
+            "query/count_deliveries/11": {
+              "correct": 6
+            },
+            "special/warehouse_flow/5": {
+              "correct": 6
+            },
+            "special/count_receipts/5": {
+              "correct": 6
+            },
+            "special/count_dispatches/5": {
+              "correct": 6
+            },
+            "special/customer_delay/5": {
+              "correct": 6
+            },
+            "special/shipper_delay/5": {
+              "correct": 6
+            },
+            "special/carrier_reliability/5": {
+              "correct": 6
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {}
+        }
+      },
+      "family_changes": {
+        "unchanged": 49
+      },
+      "checkpoints": [
+        {
+          "rate": 0.0003,
+          "epoch": 1,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 0.00012477634300012141,
+          "training_loss": 0.000483748260497426
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 2,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 0.00010053157166112214,
+          "training_loss": 0.0005502714096413305
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 4,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 0.00010007149467128329,
+          "training_loss": 0.00045717760804109275
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 8,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 9.170068854776521e-05,
+          "training_loss": 0.0003940081999947627
+        },
+        {
+          "rate": 0.001,
+          "epoch": 1,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 7.329187186163229e-05,
+          "training_loss": 0.0006982366321608424
+        },
+        {
+          "rate": 0.001,
+          "epoch": 2,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 5.460443996222845e-05,
+          "training_loss": 0.000946084406071653
+        },
+        {
+          "rate": 0.001,
+          "epoch": 4,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 8.226805039157625e-05,
+          "training_loss": 0.001698215395056953
+        },
+        {
+          "rate": 0.001,
+          "epoch": 8,
+          "correct": 294,
+          "guard_errors": 0,
+          "development_nll": 8.908979604408766e-05,
+          "training_loss": 0.0004761155384282271
+        }
+      ],
+      "selected_seed_hits": [
+        294,
+        294,
+        294
+      ],
+      "selected_seed_guard_errors": [
+        0,
+        0,
+        0
+      ],
+      "updates": 1440
+    },
+    "plan": {
+      "summary": {
+        "base": {
+          "confusion": {},
+          "by_label": {
+            "supported": {
+              "wrong": 89,
+              "correct": 206
+            },
+            "unsupported": {
+              "correct": 23,
+              "wrong": 36
+            }
+          },
+          "by_family": {
+            "query/avg_weight/10": {
+              "wrong": 4,
+              "correct": 2
+            },
+            "query/avg_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/avg_volume/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/avg_volume/11": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/avg_transit/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/avg_transit/11": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/avg_freight/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/avg_freight/11": {
+              "wrong": 4,
+              "correct": 2
+            },
+            "query/sum_weight/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/sum_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_volume/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_volume/11": {
+              "correct": 3,
+              "wrong": 3
+            },
+            "query/sum_transit/10": {
+              "correct": 6
+            },
+            "query/sum_transit/11": {
+              "wrong": 4,
+              "correct": 2
+            },
+            "query/sum_freight/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/sum_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_weight/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/min_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_volume/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_volume/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_transit/10": {
+              "correct": 6
+            },
+            "query/min_transit/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_freight/10": {
+              "wrong": 6
+            },
+            "query/min_freight/11": {
+              "correct": 6
+            },
+            "query/max_weight/10": {
+              "wrong": 3,
+              "correct": 3
+            },
+            "query/max_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_volume/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/max_volume/11": {
+              "correct": 6
+            },
+            "query/max_transit/10": {
+              "correct": 6
+            },
+            "query/max_transit/11": {
+              "wrong": 2,
+              "correct": 4
+            },
+            "query/max_freight/10": {
+              "correct": 6
+            },
+            "query/max_freight/11": {
+              "wrong": 2,
+              "correct": 4
+            },
+            "query/median_weight/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/median_weight/11": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/median_volume/10": {
+              "wrong": 3,
+              "correct": 3
+            },
+            "query/median_volume/11": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/median_transit/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/median_transit/11": {
+              "correct": 6
+            },
+            "query/median_freight/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/median_freight/11": {
+              "wrong": 1,
+              "correct": 5
+            },
+            "query/distinct_warehouse/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_warehouse/11": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/distinct_city/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_city/11": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/distinct_customer/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/distinct_customer/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_shipper/10": {
+              "wrong": 4,
+              "correct": 2
+            },
+            "query/distinct_shipper/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_carrier/10": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/distinct_carrier/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/count_deliveries/10": {
+              "correct": 3,
+              "wrong": 3
+            },
+            "query/count_deliveries/11": {
+              "wrong": 2,
+              "correct": 4
+            },
+            "special/warehouse_flow/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/count_receipts/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/count_dispatches/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/customer_delay/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/shipper_delay/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/freight_quote/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/carrier_reliability/5": {
+              "correct": 5,
+              "wrong": 1
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {
+            "unsupported": 66,
+            "exact": 206,
+            "wrong_plan": 23
+          }
+        },
+        "trained": {
+          "confusion": {},
+          "by_label": {
+            "supported": {
+              "correct": 268,
+              "wrong": 27
+            },
+            "unsupported": {
+              "correct": 20,
+              "wrong": 39
+            }
+          },
+          "by_family": {
+            "query/avg_weight/10": {
+              "correct": 6
+            },
+            "query/avg_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/avg_volume/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/avg_volume/11": {
+              "correct": 3,
+              "wrong": 3
+            },
+            "query/avg_transit/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/avg_transit/11": {
+              "correct": 4,
+              "wrong": 2
+            },
+            "query/avg_freight/10": {
+              "correct": 6
+            },
+            "query/avg_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_weight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_volume/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_volume/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_transit/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_transit/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_freight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/sum_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_weight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_volume/10": {
+              "correct": 6
+            },
+            "query/min_volume/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/min_transit/10": {
+              "correct": 6
+            },
+            "query/min_transit/11": {
+              "correct": 6
+            },
+            "query/min_freight/10": {
+              "wrong": 6
+            },
+            "query/min_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_weight/10": {
+              "correct": 6
+            },
+            "query/max_weight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_volume/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_volume/11": {
+              "correct": 6
+            },
+            "query/max_transit/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_transit/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_freight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/max_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_weight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_weight/11": {
+              "correct": 6
+            },
+            "query/median_volume/10": {
+              "wrong": 2,
+              "correct": 4
+            },
+            "query/median_volume/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_transit/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_transit/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_freight/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/median_freight/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_warehouse/10": {
+              "correct": 6
+            },
+            "query/distinct_warehouse/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_city/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_city/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_customer/10": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_customer/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_shipper/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/distinct_shipper/11": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "query/distinct_carrier/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/distinct_carrier/11": {
+              "correct": 6
+            },
+            "query/count_deliveries/10": {
+              "wrong": 5,
+              "correct": 1
+            },
+            "query/count_deliveries/11": {
+              "correct": 6
+            },
+            "special/warehouse_flow/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/count_receipts/5": {
+              "correct": 6
+            },
+            "special/count_dispatches/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/customer_delay/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/shipper_delay/5": {
+              "correct": 6
+            },
+            "special/freight_quote/5": {
+              "correct": 5,
+              "wrong": 1
+            },
+            "special/carrier_reliability/5": {
+              "correct": 6
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {
+            "exact": 268,
+            "unsupported": 19,
+            "wrong_plan": 8
+          }
+        }
+      },
+      "family_changes": {
+        "better": 33,
+        "unchanged": 18,
+        "worse": 8
+      },
+      "checkpoints": [
+        {
+          "rate": 0.0003,
+          "epoch": 1,
+          "correct": 248,
+          "guard_errors": 30.333333333333332,
+          "development_nll": 0.27893155813217163,
+          "training_loss": 0.27092891931533813
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 2,
+          "correct": 229.66666666666666,
+          "guard_errors": 19.333333333333332,
+          "development_nll": 0.2606235941251119,
+          "training_loss": 0.24827962617079416
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 4,
+          "correct": 247.33333333333334,
+          "guard_errors": 25.333333333333332,
+          "development_nll": 0.2594252328077952,
+          "training_loss": 0.23066303630669913
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 8,
+          "correct": 237,
+          "guard_errors": 18.666666666666668,
+          "development_nll": 0.24581039448579153,
+          "training_loss": 0.21517578264077505
+        },
+        {
+          "rate": 0.001,
+          "epoch": 1,
+          "correct": 247,
+          "guard_errors": 30.666666666666668,
+          "development_nll": 0.3466218411922455,
+          "training_loss": 0.33352136611938477
+        },
+        {
+          "rate": 0.001,
+          "epoch": 2,
+          "correct": 248,
+          "guard_errors": 24.666666666666668,
+          "development_nll": 0.26919281482696533,
+          "training_loss": 0.25926164786020917
+        },
+        {
+          "rate": 0.001,
+          "epoch": 4,
+          "correct": 235,
+          "guard_errors": 23.333333333333332,
+          "development_nll": 0.31371509035428363,
+          "training_loss": 0.28668928643067676
+        },
+        {
+          "rate": 0.001,
+          "epoch": 8,
+          "correct": 279.3333333333333,
+          "guard_errors": 38,
+          "development_nll": 0.31964029868443805,
+          "training_loss": 0.2673300852378209
+        }
+      ],
+      "selected_seed_hits": [
+        273,
+        276,
+        289
+      ],
+      "selected_seed_guard_errors": [
+        31,
+        41,
+        42
+      ],
+      "updates": 1776
+    },
+    "relation": {
+      "summary": {
+        "base": {
+          "confusion": {
+            "continuation": {
+              "independent": 35,
+              "continuation": 55
+            },
+            "independent": {
+              "independent": 89,
+              "continuation": 1
+            },
+            "ambiguous": {
+              "independent": 80,
+              "continuation": 10
+            }
+          },
+          "by_label": {
+            "continuation": {
+              "wrong": 35,
+              "correct": 55
+            },
+            "independent": {
+              "correct": 89,
+              "wrong": 1
+            },
+            "ambiguous": {
+              "wrong": 90
+            }
+          },
+          "by_family": {
+            "quote-final-city": {
+              "wrong": 25,
+              "correct": 20
+            },
+            "account-high-cost": {
+              "correct": 25,
+              "wrong": 20
+            },
+            "depot-directions": {
+              "correct": 22,
+              "wrong": 23
+            },
+            "duration-by-weight": {
+              "correct": 26,
+              "wrong": 19
+            },
+            "promise-by-route": {
+              "correct": 30,
+              "wrong": 15
+            },
+            "second-revision": {
+              "wrong": 24,
+              "correct": 21
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {}
+        },
+        "trained": {
+          "confusion": {
+            "continuation": {
+              "independent": 2,
+              "continuation": 83,
+              "ambiguous": 5
+            },
+            "independent": {
+              "independent": 90
+            },
+            "ambiguous": {
+              "independent": 17,
+              "ambiguous": 67,
+              "continuation": 6
+            }
+          },
+          "by_label": {
+            "continuation": {
+              "wrong": 7,
+              "correct": 83
+            },
+            "independent": {
+              "correct": 90
+            },
+            "ambiguous": {
+              "wrong": 23,
+              "correct": 67
+            }
+          },
+          "by_family": {
+            "quote-final-city": {
+              "wrong": 5,
+              "correct": 40
+            },
+            "account-high-cost": {
+              "correct": 44,
+              "wrong": 1
+            },
+            "depot-directions": {
+              "correct": 35,
+              "wrong": 10
+            },
+            "duration-by-weight": {
+              "correct": 45
+            },
+            "promise-by-route": {
+              "correct": 41,
+              "wrong": 4
+            },
+            "second-revision": {
+              "wrong": 10,
+              "correct": 35
+            }
+          },
+          "paired": {},
+          "verifier_profile": {},
+          "supported_plans": {}
+        }
+      },
+      "family_changes": {
+        "better": 6
+      },
+      "checkpoints": [
+        {
+          "rate": 0.0003,
+          "epoch": 1,
+          "correct": 191.33333333333334,
+          "guard_errors": 0,
+          "development_nll": 1.7420225938161213,
+          "training_loss": 1.9534840981165569
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 2,
+          "correct": 197,
+          "guard_errors": 0,
+          "development_nll": 1.6836822032928467,
+          "training_loss": 1.525749643643697
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 4,
+          "correct": 220.33333333333334,
+          "guard_errors": 0,
+          "development_nll": 1.1607850392659504,
+          "training_loss": 0.9714259505271912
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 8,
+          "correct": 225.66666666666666,
+          "guard_errors": 0,
+          "development_nll": 1.2027974526087444,
+          "training_loss": 0.5388941963513693
+        },
+        {
+          "rate": 0.001,
+          "epoch": 1,
+          "correct": 211.33333333333334,
+          "guard_errors": 0,
+          "development_nll": 1.1840324799219768,
+          "training_loss": 1.1772108872731526
+        },
+        {
+          "rate": 0.001,
+          "epoch": 2,
+          "correct": 222,
+          "guard_errors": 0.3333333333333333,
+          "development_nll": 1.0602816939353943,
+          "training_loss": 0.673058013121287
+        },
+        {
+          "rate": 0.001,
+          "epoch": 4,
+          "correct": 227,
+          "guard_errors": 0.3333333333333333,
+          "development_nll": 1.301553209622701,
+          "training_loss": 0.4368448754151662
+        },
+        {
+          "rate": 0.001,
+          "epoch": 8,
+          "correct": 240.66666666666666,
+          "guard_errors": 0.3333333333333333,
+          "development_nll": 0.8553632696469625,
+          "training_loss": 0.3022047777970632
+        }
+      ],
+      "selected_seed_hits": [
+        243,
+        242,
+        237
+      ],
+      "selected_seed_guard_errors": [
+        0,
+        0,
+        1
+      ],
+      "updates": 1680
+    },
+    "verify": {
+      "summary": {
+        "base": {
+          "confusion": {
+            "correct": {
+              "correct": 98
+            },
+            "filter": {
+              "correct": 28
+            },
+            "period": {
+              "correct": 14
+            },
+            "grouping": {
+              "correct": 14
+            },
+            "rank": {
+              "correct": 14
+            },
+            "measure": {
+              "correct": 14
+            },
+            "event": {
+              "correct": 14
+            }
+          },
+          "by_label": {
+            "correct": {
+              "correct": 98
+            },
+            "filter": {
+              "wrong": 28
+            },
+            "period": {
+              "wrong": 14
+            },
+            "grouping": {
+              "wrong": 14
+            },
+            "rank": {
+              "wrong": 14
+            },
+            "measure": {
+              "wrong": 14
+            },
+            "event": {
+              "wrong": 14
+            }
+          },
+          "by_family": {
+            "p7-verify-bound-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-deadline-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-calendar-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-group-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-rank-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-statistic-6": {
+              "correct": 14,
+              "wrong": 14
+            },
+            "p7-verify-ledger-6": {
+              "correct": 14,
+              "wrong": 14
+            }
+          },
+          "paired": {
+            "both_exact": 0,
+            "both_binary": 0,
+            "pairs": 98
+          },
+          "verifier_profile": {
+            "p7-verify-bound-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-deadline-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-calendar-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-group-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-rank-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-statistic-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            },
+            "p7-verify-ledger-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 14
+            }
+          },
+          "supported_plans": {}
+        },
+        "trained": {
+          "confusion": {
+            "correct": {
+              "correct": 81,
+              "filter": 17
+            },
+            "filter": {
+              "filter": 26,
+              "correct": 2
+            },
+            "period": {
+              "period": 12,
+              "correct": 2
+            },
+            "grouping": {
+              "grouping": 14
+            },
+            "rank": {
+              "rank": 12,
+              "correct": 2
+            },
+            "measure": {
+              "measure": 11,
+              "correct": 3
+            },
+            "event": {
+              "event": 14
+            }
+          },
+          "by_label": {
+            "correct": {
+              "correct": 81,
+              "wrong": 17
+            },
+            "filter": {
+              "correct": 26,
+              "wrong": 2
+            },
+            "period": {
+              "correct": 12,
+              "wrong": 2
+            },
+            "grouping": {
+              "correct": 14
+            },
+            "rank": {
+              "correct": 12,
+              "wrong": 2
+            },
+            "measure": {
+              "correct": 11,
+              "wrong": 3
+            },
+            "event": {
+              "correct": 14
+            }
+          },
+          "by_family": {
+            "p7-verify-bound-6": {
+              "correct": 22,
+              "wrong": 6
+            },
+            "p7-verify-deadline-6": {
+              "wrong": 13,
+              "correct": 15
+            },
+            "p7-verify-calendar-6": {
+              "correct": 26,
+              "wrong": 2
+            },
+            "p7-verify-group-6": {
+              "correct": 28
+            },
+            "p7-verify-rank-6": {
+              "correct": 26,
+              "wrong": 2
+            },
+            "p7-verify-statistic-6": {
+              "correct": 25,
+              "wrong": 3
+            },
+            "p7-verify-ledger-6": {
+              "correct": 28
+            }
+          },
+          "paired": {
+            "both_exact": 72,
+            "both_binary": 72,
+            "pairs": 98
+          },
+          "verifier_profile": {
+            "p7-verify-bound-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 2,
+              "false_alarm": 4
+            },
+            "p7-verify-deadline-6": {
+              "valid": 14,
+              "false_alarm": 13,
+              "faulty": 14
+            },
+            "p7-verify-calendar-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 2
+            },
+            "p7-verify-group-6": {
+              "valid": 14,
+              "faulty": 14
+            },
+            "p7-verify-rank-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 2
+            },
+            "p7-verify-statistic-6": {
+              "valid": 14,
+              "faulty": 14,
+              "missed_fault": 3
+            },
+            "p7-verify-ledger-6": {
+              "valid": 14,
+              "faulty": 14
+            }
+          },
+          "supported_plans": {}
+        }
+      },
+      "family_changes": {
+        "better": 7
+      },
+      "checkpoints": [
+        {
+          "rate": 0.0003,
+          "epoch": 1,
+          "correct": 147,
+          "guard_errors": 29.333333333333332,
+          "development_nll": 0.717005173365275,
+          "training_loss": 0.8476234078407288
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 2,
+          "correct": 151.66666666666666,
+          "guard_errors": 25.333333333333332,
+          "development_nll": 0.44827627142270404,
+          "training_loss": 0.4992515742778778
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 4,
+          "correct": 161.66666666666666,
+          "guard_errors": 21.333333333333332,
+          "development_nll": 0.3462126851081848,
+          "training_loss": 0.37140998244285583
+        },
+        {
+          "rate": 0.0003,
+          "epoch": 8,
+          "correct": 159.66666666666666,
+          "guard_errors": 23.333333333333332,
+          "development_nll": 0.3373824954032898,
+          "training_loss": 0.3137537936369578
+        },
+        {
+          "rate": 0.001,
+          "epoch": 1,
+          "correct": 144.33333333333334,
+          "guard_errors": 26,
+          "development_nll": 0.5126660962899526,
+          "training_loss": 0.48807937900225323
+        },
+        {
+          "rate": 0.001,
+          "epoch": 2,
+          "correct": 163.33333333333334,
+          "guard_errors": 24.666666666666668,
+          "development_nll": 0.3791312078634898,
+          "training_loss": 0.39786388476689655
+        },
+        {
+          "rate": 0.001,
+          "epoch": 4,
+          "correct": 160.66666666666666,
+          "guard_errors": 20.333333333333332,
+          "development_nll": 0.36111530661582947,
+          "training_loss": 0.33326605955759686
+        },
+        {
+          "rate": 0.001,
+          "epoch": 8,
+          "correct": 166.66666666666666,
+          "guard_errors": 18,
+          "development_nll": 0.29573701818784076,
+          "training_loss": 0.32743075489997864
+        }
+      ],
+      "selected_seed_hits": [
+        170,
+        166,
+        164
+      ],
+      "selected_seed_guard_errors": [
+        15,
+        17,
+        22
+      ],
+      "updates": 1200
+    }
+  }
+}

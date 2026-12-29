@@ -1,0 +1,20 @@
+{
+  "lock": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+  "sha": "47fdd70de25de6f68f58c53d9ed82d05fbd0a026b1d5b1dcd33f5e5422310c9a",
+  "task": "relation",
+  "rows": 1912,
+  "examples": 1912,
+  "fields": {
+    "relation": 1912
+  },
+  "nodes": 1912,
+  "vocabulary": [
+    1259,
+    2589,
+    34843
+  ],
+  "shared_tokens": 80,
+  "checks": 10,
+  "matching": 10,
+  "max_abs": 0.125
+}

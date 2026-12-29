@@ -1,0 +1,292 @@
+{
+  "task": "duration",
+  "ids": [
+    "duration/query/sum_volume/10/5",
+    "duration/query/avg_freight/10/3",
+    "duration/query/distinct_shipper/11/4",
+    "duration/query/sum_weight/11/6",
+    "duration/query/max_weight/10/6",
+    "duration/query/distinct_customer/11/1",
+    "duration/query/max_volume/11/3",
+    "duration/special/customer_delay/5/3",
+    "duration/query/avg_transit/11/4",
+    "duration/query/sum_freight/10/4",
+    "duration/special/count_receipts/5/1",
+    "duration/query/max_freight/10/5",
+    "duration/query/distinct_city/10/2",
+    "duration/query/avg_volume/10/6",
+    "duration/query/distinct_shipper/10/6",
+    "duration/query/sum_volume/11/6",
+    "duration/special/count_dispatches/5/5",
+    "duration/query/max_volume/10/4",
+    "duration/query/median_weight/11/6",
+    "duration/query/min_weight/10/6",
+    "duration/query/sum_weight/10/4",
+    "duration/special/shipper_delay/5/1",
+    "duration/query/median_freight/10/2",
+    "duration/query/min_freight/11/4"
+  ],
+  "targets": [
+    {
+      "8 days": "lookback",
+      "10 days": "transit"
+    },
+    {
+      "13 days": "transit"
+    },
+    {
+      "101 days": "lookback"
+    },
+    {
+      "119 days": "lookback"
+    },
+    {
+      "19 days": "transit"
+    },
+    {
+      "55 days": "lookback"
+    },
+    {
+      "84 days": "lookback"
+    },
+    {
+      "72 days": "lookback"
+    },
+    {
+      "134 days": "lookback"
+    },
+    {
+      "25 days": "lookback",
+      "14 hours": "transit"
+    },
+    {
+      "117 days": "lookback"
+    },
+    {
+      "3 days": "transit"
+    },
+    {
+      "36 days": "transit"
+    },
+    {
+      "74 days": "lookback",
+      "21 days": "transit"
+    },
+    {
+      "68 hours": "transit",
+      "27 days": "lookback"
+    },
+    {
+      "8 days": "lookback"
+    },
+    {
+      "137 days": "lookback"
+    },
+    {
+      "16 days": "lookback",
+      "3 days": "transit"
+    },
+    {
+      "13 days": "lookback"
+    },
+    {
+      "40 days": "lookback",
+      "49 hours": "transit"
+    },
+    {
+      "59 days": "lookback",
+      "30 days": "transit"
+    },
+    {
+      "148 days": "lookback"
+    },
+    {
+      "17 days": "transit",
+      "154 days": "lookback"
+    },
+    {
+      "147 days": "lookback"
+    }
+  ],
+  "zero_parity": true,
+  "fit": "df237559ac7baade01f2c0a26ac4b7ad48f48310ea9a80d3ee9a3d2b2cc695f0",
+  "base": {
+    "predictions": [
+      {
+        "8 days": "lookback",
+        "10 days": "transit"
+      },
+      {
+        "13 days": "transit"
+      },
+      {
+        "101 days": "lookback"
+      },
+      {
+        "119 days": "lookback"
+      },
+      {
+        "19 days": "transit"
+      },
+      {
+        "55 days": "lookback"
+      },
+      {
+        "84 days": "lookback"
+      },
+      {
+        "72 days": "lookback"
+      },
+      {
+        "134 days": "lookback"
+      },
+      {
+        "25 days": "lookback",
+        "14 hours": "transit"
+      },
+      {
+        "117 days": "lookback"
+      },
+      {
+        "3 days": "transit"
+      },
+      {
+        "36 days": "transit"
+      },
+      {
+        "74 days": "lookback",
+        "21 days": "transit"
+      },
+      {
+        "68 hours": "transit",
+        "27 days": "lookback"
+      },
+      {
+        "8 days": "lookback"
+      },
+      {
+        "137 days": "lookback"
+      },
+      {
+        "16 days": "lookback",
+        "3 days": "transit"
+      },
+      {
+        "13 days": "lookback"
+      },
+      {
+        "40 days": "lookback",
+        "49 hours": "transit"
+      },
+      {
+        "59 days": "lookback",
+        "30 days": "transit"
+      },
+      {
+        "148 days": "lookback"
+      },
+      {
+        "17 days": "transit",
+        "154 days": "lookback"
+      },
+      {
+        "147 days": "lookback"
+      }
+    ],
+    "correct": 24,
+    "guard": {
+      "n": 0,
+      "errors": 0
+    }
+  },
+  "trained": {
+    "predictions": [
+      {
+        "8 days": "lookback",
+        "10 days": "transit"
+      },
+      {
+        "13 days": "transit"
+      },
+      {
+        "101 days": "lookback"
+      },
+      {
+        "119 days": "lookback"
+      },
+      {
+        "19 days": "transit"
+      },
+      {
+        "55 days": "lookback"
+      },
+      {
+        "84 days": "lookback"
+      },
+      {
+        "72 days": "lookback"
+      },
+      {
+        "134 days": "lookback"
+      },
+      {
+        "25 days": "lookback",
+        "14 hours": "transit"
+      },
+      {
+        "117 days": "lookback"
+      },
+      {
+        "3 days": "transit"
+      },
+      {
+        "36 days": "transit"
+      },
+      {
+        "74 days": "lookback",
+        "21 days": "transit"
+      },
+      {
+        "68 hours": "transit",
+        "27 days": "lookback"
+      },
+      {
+        "8 days": "lookback"
+      },
+      {
+        "137 days": "lookback"
+      },
+      {
+        "16 days": "lookback",
+        "3 days": "transit"
+      },
+      {
+        "13 days": "lookback"
+      },
+      {
+        "40 days": "lookback",
+        "49 hours": "transit"
+      },
+      {
+        "59 days": "lookback",
+        "30 days": "transit"
+      },
+      {
+        "148 days": "lookback"
+      },
+      {
+        "17 days": "transit",
+        "154 days": "lookback"
+      },
+      {
+        "147 days": "lookback"
+      }
+    ],
+    "correct": 24,
+    "guard": {
+      "n": 0,
+      "errors": 0
+    }
+  },
+  "eligible": false
+}

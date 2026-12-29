@@ -1,0 +1,223 @@
+{
+  "admitted": [
+    "relation"
+  ],
+  "weights": {
+    "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+    "output": "2e1b1c100e7dcd26c6446a415902a0eacef993d895c7fd20ad9c79edb1b27fff",
+    "relation": "4cb43436c09079c50a333e3ccba5df667dba2bed6877392839547c9b65c4c3ee"
+  },
+  "panels": {
+    "fresh": {
+      "cases": 14,
+      "turns": 29,
+      "exposure": {
+        "R6-001": [
+          "relation"
+        ],
+        "R6-007": [
+          "relation"
+        ],
+        "R6-009": [
+          "relation"
+        ],
+        "R6-019": [
+          "relation"
+        ],
+        "R6-023": [
+          "relation"
+        ],
+        "R6-034": [
+          "relation"
+        ],
+        "R6-039": [
+          "relation"
+        ],
+        "R6-041": [
+          "relation"
+        ],
+        "R6-049": [
+          "relation"
+        ],
+        "R6-051": [
+          "relation"
+        ],
+        "R6-063": [
+          "relation"
+        ],
+        "R6-073": [
+          "relation"
+        ],
+        "R6-087": [
+          "relation"
+        ],
+        "R6-091": [
+          "relation"
+        ]
+      }
+    },
+    "prior": {
+      "cases": 17,
+      "turns": 35,
+      "exposure": {
+        "P6-06": [
+          "relation"
+        ],
+        "P6-09": [
+          "relation"
+        ],
+        "P6-21": [
+          "relation"
+        ],
+        "P6-22": [
+          "relation"
+        ],
+        "P6-25": [
+          "relation"
+        ],
+        "P6-26": [
+          "relation"
+        ],
+        "P6-28": [
+          "relation"
+        ],
+        "P6-36": [
+          "relation"
+        ],
+        "P6-37": [
+          "relation"
+        ],
+        "P6-43": [
+          "relation"
+        ],
+        "P6-45": [
+          "relation"
+        ],
+        "P6-47": [
+          "relation"
+        ],
+        "P6-48": [
+          "relation"
+        ],
+        "P6-49": [
+          "relation"
+        ],
+        "P6-53": [
+          "relation"
+        ],
+        "P6-59": [
+          "relation"
+        ],
+        "P6-68": [
+          "relation"
+        ]
+      }
+    },
+    "everyday": {
+      "cases": 16,
+      "turns": 34,
+      "exposure": {
+        "DO-02": [
+          "relation"
+        ],
+        "DO-06": [
+          "relation"
+        ],
+        "DO-07": [
+          "relation"
+        ],
+        "DO-14": [
+          "relation"
+        ],
+        "DO-15": [
+          "relation"
+        ],
+        "DO-18": [
+          "relation"
+        ],
+        "DO-19": [
+          "relation"
+        ],
+        "DO-22": [
+          "relation"
+        ],
+        "DC-14": [
+          "relation"
+        ],
+        "DC-16": [
+          "relation"
+        ],
+        "DC-20": [
+          "relation"
+        ],
+        "DC-23": [
+          "relation"
+        ],
+        "DS-03": [
+          "relation"
+        ],
+        "DS-11": [
+          "relation"
+        ],
+        "DS-20": [
+          "relation"
+        ],
+        "DS-23": [
+          "relation"
+        ]
+      }
+    }
+  },
+  "prompts": {
+    "duration": "86243b76c17509110f776aff8153465d4b11ed8c6f23dfc4bd5a44412e8edfd7",
+    "plan": "c7a13f61c5f8abe0b8703514ec4dfd9a5d885b216aaf59be67a63cd92af39138",
+    "relation": "22da4c6c9a671b3b4f07667a36f79eaab05e44acbc5f9056486c6afe7d40c4f9",
+    "verify": "831143580a93c9a81b05510934cea371627308192e8c37f4f1c320b5d179a88a"
+  },
+  "output_task": "9efbd35258baf867eb9e288bc0402a2f091be4f538053231eca91a43bf4d4aa3",
+  "sources": {
+    "docs/parcel-pre7/duration-features.json": "593af97614116d32abacc9ff263d1fc55428882d7ee160c8c83044d5712d45eb",
+    "docs/parcel-pre7/duration-fit.json": "df237559ac7baade01f2c0a26ac4b7ad48f48310ea9a80d3ee9a3d2b2cc695f0",
+    "docs/parcel-pre7/duration-decoder.json": "feb2a34266aa727ec3285f9f225c67062a778c655275ecb802fb48bde257f918",
+    "docs/parcel-pre7/plan-features.json": "decaa5d9e7ae783e9e04a708ea06a6e2020f64d95830c080e84f2eeab80f7e47",
+    "docs/parcel-pre7/plan-fit.json": "8666c229fa8696cc646c95143e1f42253ac0a3efab8b65e228730ad6559f79f8",
+    "docs/parcel-pre7/plan-decoder.json": "6cbe41b18b7688416eeb7f9bfc20aca28365f48b535e90a468fe5644df7cc065",
+    "docs/parcel-pre7/relation-features.json": "0e56c0f6984696cef4c0abde8e22e90f53fa9b5a8b886108031869ccdad41131",
+    "docs/parcel-pre7/relation-fit.json": "e590cd945cfe9eec1f23fe81879232cdc0c409f6f0eeacdce97f109d4bc07e62",
+    "docs/parcel-pre7/relation-decoder.json": "ca51c1d310d3cb5ceac351a94cabbb4b8959726d3daf2aef6614f42d7990d491",
+    "docs/parcel-pre7/verify-features.json": "60fac344a9d8d4a326fd750e68af2b4f700a83f363e5137de609f5bc45565886",
+    "docs/parcel-pre7/verify-fit.json": "e880f81945f1c82de55bda34f7db6e420cf2e93d32156e61345c4c7758ca8ea5",
+    "docs/parcel-pre7/verify-decoder.json": "71d7b7682e97ddc34f7185987cafb45ba5231dd5603dbef11a95313db86f46ec",
+    "docs/parcel-pre7/training-lock.json": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+    "docs/parcel-phase6-recovery/postgres.json": "44a25543e7e97f927729c3bf7e947e5f0104d4d17926c2990a2c9322343dd34d",
+    "scripts/parcel-guide-controls.json": "46eaee06cf09844a79910ac0f2eab84f16b48621006ad231b5ef12589d73c6d1",
+    "scripts/pre7_model.py": "8838f200c7637d8eae7429a31cb7b06c0e633d139ed1b9a1d4a373192fd08354",
+    "scripts/pre7_eval.py": "775e35f7bde02cf7c898b485d4976fce653265510468fdb1ddbb18ef4df2941d",
+    "scripts/pre7_score.py": "a49bd8024cd140f53190ae37c63d814a9527ddcf6734f4f0ce148cddbde30c0d",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/parcel6_score.py": "cf82b8cb84e577fbea045679ff3f6f79cee282bf6de90f692cdb9267e9456a3e",
+    "scripts/parcel16_batch_score.py": "f3901c8a755cb214f7d94dc1f04d8affd5b81f5ddfabb91f52b902be44f5b2a2",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/benchmark-parcel-phase33.py": "28d832281c34ac4d909a8c8f98287df0ae96b031474a04b5864bdd98ddf8a30a",
+    "scripts/check-semantics.py": "31f9c1993275efb74b629dfc87df2259e3cae2dad674aeca20e98fdbeaba6ac3",
+    "scripts/evaluate-semantics.mjs": "4a1370f7d124e68cad0133421018e1e8e66ded6a952bc6d231441bc8971eadc8",
+    "scripts/p6r_model.py": "6b011d5ae71a669fe64cda1cac2197f10286c41810c6b1cdc1387186fdd77501",
+    "scripts/parcel5_split_model.py": "d528bf709fd9e161bf44615ed9d20e8aec959aa94920e20dc6b701c4c2e01255",
+    "scripts/parcel5_context_model.py": "fae056d5c46d59374c8fe973773888d23a1c6cf5bc131c8d0065d50673c06cec",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c",
+    "scripts/guide_services.py": "77743a60a8511d5418fd1f1da9a83de591bff7bdad43e830b1caf888d4a6e393",
+    ".local-planning/local-ai/parcel-pre7/evaluation/fresh.json": "fc8e4600275f8d83c9ec91f63fbd3d1b84576bb32bf20db2dfb1529f4ee7b121",
+    ".local-planning/local-ai/parcel-pre7/evaluation/fresh-keys.json": "2c3c4c4024e6ab437d75b7ef4b13707cc6a3bcb1aabd47034572ff5c82673ff5",
+    ".local-planning/local-ai/parcel-pre7/evaluation/fresh-replay.json": "78ba9f3f086a9d7837bc1301a8d4d24bb02fb50b7a11879467ff89bc830f4f62",
+    "docs/parcel-phase6-recovery/fresh.json": "2b44f5aaa763eef4641cb2343a8aa147764750ad4cf2c5e3c401d8071af27e03",
+    ".local-planning/local-ai/parcel-pre7/evaluation/prior.json": "805ee53ffa879304cee2ec19f4f7c45cd22a76f7902cc40edccdb70c98ca729d",
+    ".local-planning/local-ai/parcel-pre7/evaluation/prior-keys.json": "876986a9289d85806fafb63357c7e07b8af8f14690d86fef61a28b76072e51d2",
+    ".local-planning/local-ai/parcel-pre7/evaluation/prior-replay.json": "e5c9318af6ee29b9912bc68df26e369fbd56fe57352f570874117c6f7a853987",
+    "docs/parcel-phase6-recovery/prior.json": "02e2339ba299e46ff0feeb92a4577541c6a63c3b72fc5b6fb6d708d533bf2154",
+    ".local-planning/local-ai/parcel-pre7/evaluation/everyday.json": "21be9c5bd3826896ca06e6a280a479b5ee4f0dc1d275c52c85083815270b8689",
+    ".local-planning/local-ai/parcel-pre7/evaluation/everyday-keys.json": "7bbb2177327146d79335ad8f3c77b76a5c730a8507858a6b0a964f4a6f19f6b5",
+    ".local-planning/local-ai/parcel-pre7/evaluation/everyday-replay.json": "62ef36757f20b55d2425484f50f66abdb4966bd8c93312b6ad4b56474152f4a5",
+    "docs/parcel-phase6-recovery/everyday.json": "847457a2a044df02b46c41550c69f53a888a567ef2d4deaa5658d9ef708bee49"
+  }
+}

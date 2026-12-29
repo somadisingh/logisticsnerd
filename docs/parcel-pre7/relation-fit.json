@@ -1,0 +1,146 @@
+{
+  "task": "relation",
+  "lock": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+  "model": "4cb43436c09079c50a333e3ccba5df667dba2bed6877392839547c9b65c4c3ee",
+  "features": "0e56c0f6984696cef4c0abde8e22e90f53fa9b5a8b886108031869ccdad41131",
+  "base": {
+    "score": 0.5333333333333333,
+    "correct": 144,
+    "examples": 270,
+    "nll": 4.829174041748047,
+    "guard": {
+      "n": 90,
+      "errors": 1
+    },
+    "fields": {
+      "relation": [
+        144,
+        270
+      ]
+    }
+  },
+  "grid": [
+    {
+      "rate": 0.001,
+      "epoch": 8,
+      "score": 0.891358024691358,
+      "worst": 0.8777777777777778,
+      "nll": 0.8553632696469625,
+      "improved": 3,
+      "paths": [
+        "relation-0.001-41-8.npz",
+        "relation-0.001-73-8.npz",
+        "relation-0.001-109-8.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 4,
+      "score": 0.8407407407407407,
+      "worst": 0.8370370370370369,
+      "nll": 1.301553209622701,
+      "improved": 3,
+      "paths": [
+        "relation-0.001-41-4.npz",
+        "relation-0.001-73-4.npz",
+        "relation-0.001-109-4.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 8,
+      "score": 0.8358024691358025,
+      "worst": 0.8333333333333334,
+      "nll": 1.2027974526087444,
+      "improved": 3,
+      "paths": [
+        "relation-0.0003-41-8.npz",
+        "relation-0.0003-73-8.npz",
+        "relation-0.0003-109-8.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 2,
+      "score": 0.8222222222222222,
+      "worst": 0.8074074074074074,
+      "nll": 1.0602816939353943,
+      "improved": 3,
+      "paths": [
+        "relation-0.001-41-2.npz",
+        "relation-0.001-73-2.npz",
+        "relation-0.001-109-2.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 4,
+      "score": 0.8160493827160493,
+      "worst": 0.8148148148148148,
+      "nll": 1.1607850392659504,
+      "improved": 3,
+      "paths": [
+        "relation-0.0003-41-4.npz",
+        "relation-0.0003-73-4.npz",
+        "relation-0.0003-109-4.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 1,
+      "score": 0.782716049382716,
+      "worst": 0.762962962962963,
+      "nll": 1.1840324799219768,
+      "improved": 3,
+      "paths": [
+        "relation-0.001-41-1.npz",
+        "relation-0.001-73-1.npz",
+        "relation-0.001-109-1.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 2,
+      "score": 0.7296296296296296,
+      "worst": 0.7148148148148148,
+      "nll": 1.6836822032928467,
+      "improved": 3,
+      "paths": [
+        "relation-0.0003-41-2.npz",
+        "relation-0.0003-73-2.npz",
+        "relation-0.0003-109-2.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 1,
+      "score": 0.7086419753086419,
+      "worst": 0.7037037037037037,
+      "nll": 1.7420225938161213,
+      "improved": 3,
+      "paths": [
+        "relation-0.0003-41-1.npz",
+        "relation-0.0003-73-1.npz",
+        "relation-0.0003-109-1.npz"
+      ]
+    }
+  ],
+  "trained": {
+    "score": 0.8888888888888888,
+    "correct": 240,
+    "examples": 270,
+    "nll": 0.850773811340332,
+    "guard": {
+      "n": 90,
+      "errors": 0
+    },
+    "fields": {
+      "relation": [
+        240,
+        270
+      ]
+    }
+  },
+  "trace": "6211ba422cc18322e4d4af12c93aacc688741ffd880fa571870da79e46a8ee01",
+  "eligible": true
+}

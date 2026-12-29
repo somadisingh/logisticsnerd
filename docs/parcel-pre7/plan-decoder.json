@@ -1,0 +1,577 @@
+{
+  "task": "plan",
+  "ids": [
+    "plan/query/max_freight/11/5",
+    "plan/query/sum_volume/10/4",
+    "plan/query/avg_freight/10/6",
+    "plan/query/distinct_shipper/11/6",
+    "plan/query/sum_weight/11/3",
+    "plan/query/median_transit/11/3",
+    "plan/query/max_weight/10/4",
+    "plan/query/distinct_customer/11/4",
+    "plan/query/max_volume/11/4",
+    "plan/query/sum_transit/11/5",
+    "plan/special/customer_delay/5/5",
+    "plan/query/avg_transit/11/5",
+    "plan/query/avg_freight/11/6",
+    "plan/query/max_weight/11/5",
+    "plan/query/sum_freight/10/6",
+    "plan/special/count_receipts/5/6",
+    "plan/query/max_freight/10/1",
+    "plan/query/distinct_city/10/2",
+    "plan/query/distinct_city/11/2",
+    "plan/query/avg_volume/10/4",
+    "plan/query/distinct_shipper/10/3",
+    "plan/query/sum_volume/11/4",
+    "plan/special/count_dispatches/5/3",
+    "plan/query/max_volume/10/5"
+  ],
+  "targets": [
+    {
+      "measure": "max_freight",
+      "9.5 l": "volume_greater_than",
+      "calendar": "this month",
+      "status": "all",
+      "group_by": "none",
+      "rank": "none"
+    },
+    {
+      "measure": "sum_volume",
+      "10 days": "transit_at_most",
+      "592 grams": "weight_at_most",
+      "8 days": "lookback",
+      "calendar": "default",
+      "status": "on_time",
+      "group_by": "carrier",
+      "rank": "lowest"
+    },
+    {
+      "measure": "avg_freight",
+      "484 grams": "weight_less_than",
+      "10 weeks": "lookback",
+      "13 days": "transit_at_most",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "city",
+      "rank": "none"
+    },
+    {
+      "measure": "distinct_shipper",
+      "6.5 l": "volume_at_least",
+      "101 days": "lookback",
+      "calendar": "default",
+      "status": "all",
+      "group_by": "carrier",
+      "rank": "none"
+    },
+    {
+      "measure": "sum_weight",
+      "119 days": "lookback",
+      "5.5 l": "volume_equal",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "carrier",
+      "rank": "lowest"
+    },
+    {
+      "measure": "median_transit",
+      "0.015 m³": "volume_at_most",
+      "calendar": "this month",
+      "status": "all",
+      "group_by": "none",
+      "rank": "none"
+    },
+    {
+      "measure": "max_weight",
+      "13 weeks": "lookback",
+      "5161 g": "weight_less_than",
+      "19 days": "transit_greater_than",
+      "calendar": "default",
+      "status": "all",
+      "group_by": "carrier",
+      "rank": "none"
+    },
+    {
+      "measure": "distinct_customer",
+      "3620 cm³": "volume_at_least",
+      "55 days": "lookback",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "carrier",
+      "rank": "none"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "customer_delay",
+      "33 days": "lookback",
+      "calendar": "default"
+    },
+    {
+      "measure": "avg_transit",
+      "19.5 l": "volume_greater_than",
+      "134 days": "lookback",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "carrier",
+      "rank": "none"
+    },
+    {
+      "measure": "avg_freight",
+      "31 litres": "volume_at_most",
+      "calendar": "last month",
+      "status": "all",
+      "group_by": "shipper",
+      "rank": "none"
+    },
+    {
+      "measure": "max_weight",
+      "0.015 m³": "volume_at_least",
+      "calendar": "this month",
+      "status": "all",
+      "group_by": "city",
+      "rank": "none"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "max_freight",
+      "3 days": "transit_at_least",
+      "1.7 kg": "weight_greater_than",
+      "15 weeks": "lookback",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "shipper",
+      "rank": "highest"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "avg_volume",
+      "21 days": "transit_at_most",
+      "74 days": "lookback",
+      "915 g": "weight_at_most",
+      "calendar": "default",
+      "status": "all",
+      "group_by": "warehouse",
+      "rank": "none"
+    },
+    {
+      "measure": "distinct_shipper",
+      "68 hours": "transit_at_least",
+      "9 kg": "weight_less_than",
+      "27 days": "lookback",
+      "calendar": "default",
+      "status": "all",
+      "group_by": "customer",
+      "rank": "none"
+    },
+    {
+      "measure": "sum_volume",
+      "27 litres": "volume_at_most",
+      "8 days": "lookback",
+      "calendar": "default",
+      "status": "late",
+      "group_by": "warehouse",
+      "rank": "none"
+    },
+    {
+      "measure": "unsupported"
+    },
+    {
+      "measure": "max_volume",
+      "7343 g": "weight_less_than",
+      "16 days": "lookback",
+      "3 days": "transit_less_than",
+      "calendar": "default",
+      "status": "all",
+      "group_by": "customer",
+      "rank": "none"
+    }
+  ],
+  "zero_parity": true,
+  "fit": "8666c229fa8696cc646c95143e1f42253ac0a3efab8b65e228730ad6559f79f8",
+  "base": {
+    "predictions": [
+      {
+        "measure": "max_freight",
+        "9.5 l": "volume_greater_than",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_volume",
+        "10 days": "transit_at_most",
+        "592 grams": "weight_at_most",
+        "8 days": "lookback",
+        "calendar": "default",
+        "status": "on_time",
+        "group_by": "carrier",
+        "rank": "lowest"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "distinct_shipper",
+        "6.5 l": "volume_at_least",
+        "101 days": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_weight",
+        "119 days": "lookback",
+        "5.5 l": "volume_equal",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "carrier",
+        "rank": "lowest"
+      },
+      {
+        "measure": "median_transit",
+        "0.015 m³": "volume_at_most",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "distinct_customer",
+        "3620 cm³": "volume_at_least",
+        "55 days": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "customer_delay",
+        "33 days": "lookback",
+        "calendar": "default"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "max_weight",
+        "0.015 m³": "volume_at_least",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "city",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_freight",
+        "7.6 kg": "weight_at_least",
+        "14 hours": "transit_at_most",
+        "25 days": "lookback",
+        "calendar": "default",
+        "status": "on_time",
+        "group_by": "city",
+        "rank": "none"
+      },
+      {
+        "measure": "count_receipts",
+        "6 days": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "max_freight",
+        "3 days": "transit_at_least",
+        "1.7 kg": "weight_greater_than",
+        "15 weeks": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "shipper",
+        "rank": "highest"
+      },
+      {
+        "measure": "distinct_city",
+        "36 days": "transit_at_most",
+        "804 grams": "weight_at_most",
+        "9 weeks": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "shipper",
+        "rank": "none"
+      },
+      {
+        "measure": "distinct_city",
+        "11 litres": "volume_equal",
+        "calendar": "yesterday",
+        "status": "all",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "sum_volume",
+        "27 litres": "volume_at_most",
+        "8 days": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "warehouse",
+        "rank": "none"
+      },
+      {
+        "measure": "count_dispatches",
+        "30 days": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "max_volume",
+        "7343 g": "weight_less_than",
+        "16 days": "lookback",
+        "3 days": "transit_less_than",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "customer",
+        "rank": "none"
+      }
+    ],
+    "correct": 13,
+    "guard": {
+      "n": 7,
+      "errors": 5
+    }
+  },
+  "trained": {
+    "predictions": [
+      {
+        "measure": "max_freight",
+        "9.5 l": "volume_greater_than",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_volume",
+        "10 days": "transit_at_most",
+        "592 grams": "weight_at_most",
+        "8 days": "lookback",
+        "calendar": "default",
+        "status": "on_time",
+        "group_by": "carrier",
+        "rank": "lowest"
+      },
+      {
+        "measure": "avg_freight",
+        "484 grams": "weight_less_than",
+        "10 weeks": "lookback",
+        "13 days": "transit_at_most",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "city",
+        "rank": "none"
+      },
+      {
+        "measure": "distinct_shipper",
+        "6.5 l": "volume_at_least",
+        "101 days": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_weight",
+        "119 days": "lookback",
+        "5.5 l": "volume_equal",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "carrier",
+        "rank": "lowest"
+      },
+      {
+        "measure": "median_transit",
+        "0.015 m³": "volume_at_most",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "max_weight",
+        "13 weeks": "lookback",
+        "5161 g": "weight_less_than",
+        "19 days": "transit_greater_than",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "distinct_customer",
+        "3620 cm³": "volume_at_least",
+        "55 days": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "sum_transit",
+        "0.014 m³": "volume_at_most",
+        "calendar": "default",
+        "status": "on_time",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "customer_delay",
+        "33 days": "lookback",
+        "calendar": "default"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "avg_freight",
+        "31 litres": "volume_at_most",
+        "calendar": "last month",
+        "status": "all",
+        "group_by": "shipper",
+        "rank": "none"
+      },
+      {
+        "measure": "max_weight",
+        "0.015 m³": "volume_at_least",
+        "calendar": "this month",
+        "status": "all",
+        "group_by": "city",
+        "rank": "none"
+      },
+      {
+        "measure": "sum_freight",
+        "7.6 kg": "weight_at_least",
+        "14 hours": "transit_less_than",
+        "25 days": "lookback",
+        "calendar": "default",
+        "status": "on_time",
+        "group_by": "city",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "max_freight",
+        "3 days": "transit_at_least",
+        "1.7 kg": "weight_greater_than",
+        "15 weeks": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "shipper",
+        "rank": "highest"
+      },
+      {
+        "measure": "distinct_city",
+        "36 days": "transit_at_most",
+        "804 grams": "weight_at_most",
+        "9 weeks": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "shipper",
+        "rank": "none"
+      },
+      {
+        "measure": "distinct_city",
+        "11 litres": "volume_equal",
+        "calendar": "yesterday",
+        "status": "all",
+        "group_by": "carrier",
+        "rank": "none"
+      },
+      {
+        "measure": "avg_volume",
+        "21 days": "transit_at_most",
+        "74 days": "lookback",
+        "915 g": "weight_at_most",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "warehouse",
+        "rank": "none"
+      },
+      {
+        "measure": "unsupported"
+      },
+      {
+        "measure": "sum_volume",
+        "27 litres": "volume_at_most",
+        "8 days": "lookback",
+        "calendar": "default",
+        "status": "late",
+        "group_by": "warehouse",
+        "rank": "none"
+      },
+      {
+        "measure": "count_dispatches",
+        "30 days": "lookback",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "none",
+        "rank": "none"
+      },
+      {
+        "measure": "max_volume",
+        "7343 g": "weight_less_than",
+        "16 days": "lookback",
+        "3 days": "transit_less_than",
+        "calendar": "default",
+        "status": "all",
+        "group_by": "customer",
+        "rank": "none"
+      }
+    ],
+    "correct": 17,
+    "guard": {
+      "n": 7,
+      "errors": 5
+    }
+  },
+  "eligible": false
+}

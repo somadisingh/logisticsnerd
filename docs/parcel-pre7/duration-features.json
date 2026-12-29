@@ -1,0 +1,19 @@
+{
+  "lock": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+  "sha": "7d75f4551bbb551d983ca3abe313f684a82788a9d89c4cd8d563a93e3cdbbd08",
+  "task": "duration",
+  "rows": 1722,
+  "examples": 1722,
+  "fields": {
+    "literal": 2328
+  },
+  "nodes": 2328,
+  "vocabulary": [
+    5207,
+    22406
+  ],
+  "shared_tokens": 94,
+  "checks": 10,
+  "matching": 10,
+  "max_abs": 0.125
+}

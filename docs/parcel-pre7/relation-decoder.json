@@ -1,0 +1,268 @@
+{
+  "task": "relation",
+  "ids": [
+    "pre7-c-promise-by-route-3-5",
+    "pre7-c-second-revision-4-6",
+    "pre7-c-depot-directions-1-8",
+    "pre7-c-account-high-cost-4-3",
+    "pre7-c-duration-by-weight-2-9",
+    "pre7-c-quote-final-city-4-6",
+    "pre7-c-promise-by-route-3-2",
+    "pre7-c-second-revision-1-5",
+    "pre7-c-depot-directions-2-7",
+    "pre7-c-account-high-cost-3-4",
+    "pre7-c-duration-by-weight-5-9",
+    "pre7-c-quote-final-city-5-8",
+    "pre7-c-promise-by-route-4-8",
+    "pre7-c-second-revision-3-9",
+    "pre7-c-depot-directions-5-7",
+    "pre7-c-account-high-cost-2-6",
+    "pre7-c-duration-by-weight-4-8",
+    "pre7-c-quote-final-city-4-8",
+    "pre7-c-promise-by-route-2-2",
+    "pre7-c-second-revision-4-3",
+    "pre7-c-depot-directions-1-1",
+    "pre7-c-account-high-cost-5-9",
+    "pre7-c-duration-by-weight-3-8",
+    "pre7-c-quote-final-city-5-3"
+  ],
+  "targets": [
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "continuation"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "continuation"
+    },
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "independent"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "continuation"
+    },
+    {
+      "relation": "continuation"
+    },
+    {
+      "relation": "continuation"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "ambiguous"
+    },
+    {
+      "relation": "continuation"
+    }
+  ],
+  "zero_parity": true,
+  "fit": "e590cd945cfe9eec1f23fe81879232cdc0c409f6f0eeacdce97f109d4bc07e62",
+  "base": {
+    "predictions": [
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      }
+    ],
+    "correct": 9,
+    "guard": {
+      "n": 6,
+      "errors": 0
+    }
+  },
+  "trained": {
+    "predictions": [
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "independent"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "continuation"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "ambiguous"
+      },
+      {
+        "relation": "independent"
+      }
+    ],
+    "correct": 20,
+    "guard": {
+      "n": 6,
+      "errors": 0
+    }
+  },
+  "eligible": true
+}

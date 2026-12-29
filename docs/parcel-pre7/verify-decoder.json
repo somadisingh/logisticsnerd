@@ -1,0 +1,340 @@
+{
+  "task": "verify",
+  "ids": [
+    "p7-verify-deadline-6-1-00",
+    "p7-verify-deadline-6-1-01",
+    "p7-verify-rank-6-3-11",
+    "p7-verify-rank-6-3-10",
+    "p7-verify-statistic-6-6-10",
+    "p7-verify-statistic-6-6-11",
+    "p7-verify-ledger-6-0-01",
+    "p7-verify-ledger-6-0-00",
+    "p7-verify-bound-6-5-00",
+    "p7-verify-bound-6-5-01",
+    "p7-verify-group-6-0-00",
+    "p7-verify-group-6-0-01",
+    "p7-verify-calendar-6-2-00",
+    "p7-verify-calendar-6-2-01",
+    "p7-verify-deadline-6-1-11",
+    "p7-verify-deadline-6-1-10",
+    "p7-verify-rank-6-5-11",
+    "p7-verify-rank-6-5-10",
+    "p7-verify-statistic-6-5-01",
+    "p7-verify-statistic-6-5-00",
+    "p7-verify-ledger-6-5-00",
+    "p7-verify-ledger-6-5-01",
+    "p7-verify-bound-6-3-11",
+    "p7-verify-bound-6-3-10"
+  ],
+  "targets": [
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "filter"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "rank"
+    },
+    {
+      "missing": "none",
+      "verdict": "measure"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "event"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "filter"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "grouping"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "period"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "filter"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "rank"
+    },
+    {
+      "missing": "none",
+      "verdict": "measure"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "event"
+    },
+    {
+      "missing": "none",
+      "verdict": "correct"
+    },
+    {
+      "missing": "none",
+      "verdict": "filter"
+    }
+  ],
+  "zero_parity": true,
+  "fit": "e880f81945f1c82de55bda34f7db6e420cf2e93d32156e61345c4c7758ca8ea5",
+  "base": {
+    "predictions": [
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      }
+    ],
+    "correct": 12,
+    "guard": {
+      "n": 12,
+      "errors": 0
+    }
+  },
+  "trained": {
+    "predictions": [
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "rank"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "event"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "grouping"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "period"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "rank"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "correct"
+      },
+      {
+        "missing": "none",
+        "verdict": "event"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      },
+      {
+        "missing": "none",
+        "verdict": "filter"
+      }
+    ],
+    "correct": 19,
+    "guard": {
+      "n": 12,
+      "errors": 3
+    }
+  },
+  "eligible": false
+}

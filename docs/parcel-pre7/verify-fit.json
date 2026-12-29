@@ -1,0 +1,146 @@
+{
+  "task": "verify",
+  "lock": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+  "model": "e9bf451da7279ffae64c5411869d1bb458bff2d882b3ca880258e222850dd75e",
+  "features": "60fac344a9d8d4a326fd750e68af2b4f700a83f363e5137de609f5bc45565886",
+  "base": {
+    "score": 0.5,
+    "correct": 98,
+    "examples": 196,
+    "nll": 4.350217819213867,
+    "guard": {
+      "n": 98,
+      "errors": 0
+    },
+    "fields": {
+      "verdict": [
+        98,
+        196
+      ]
+    }
+  },
+  "grid": [
+    {
+      "rate": 0.001,
+      "epoch": 8,
+      "score": 0.8503401360544218,
+      "worst": 0.8367346938775511,
+      "nll": 0.29573701818784076,
+      "improved": 3,
+      "paths": [
+        "verify-0.001-41-8.npz",
+        "verify-0.001-73-8.npz",
+        "verify-0.001-109-8.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 2,
+      "score": 0.8333333333333334,
+      "worst": 0.8163265306122449,
+      "nll": 0.3791312078634898,
+      "improved": 3,
+      "paths": [
+        "verify-0.001-41-2.npz",
+        "verify-0.001-73-2.npz",
+        "verify-0.001-109-2.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 4,
+      "score": 0.8248299319727891,
+      "worst": 0.8163265306122449,
+      "nll": 0.3462126851081848,
+      "improved": 3,
+      "paths": [
+        "verify-0.0003-41-4.npz",
+        "verify-0.0003-73-4.npz",
+        "verify-0.0003-109-4.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 4,
+      "score": 0.8197278911564626,
+      "worst": 0.7806122448979592,
+      "nll": 0.36111530661582947,
+      "improved": 3,
+      "paths": [
+        "verify-0.001-41-4.npz",
+        "verify-0.001-73-4.npz",
+        "verify-0.001-109-4.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 8,
+      "score": 0.814625850340136,
+      "worst": 0.7959183673469388,
+      "nll": 0.3373824954032898,
+      "improved": 3,
+      "paths": [
+        "verify-0.0003-41-8.npz",
+        "verify-0.0003-73-8.npz",
+        "verify-0.0003-109-8.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 2,
+      "score": 0.7738095238095238,
+      "worst": 0.7602040816326532,
+      "nll": 0.44827627142270404,
+      "improved": 3,
+      "paths": [
+        "verify-0.0003-41-2.npz",
+        "verify-0.0003-73-2.npz",
+        "verify-0.0003-109-2.npz"
+      ]
+    },
+    {
+      "rate": 0.0003,
+      "epoch": 1,
+      "score": 0.75,
+      "worst": 0.7397959183673468,
+      "nll": 0.717005173365275,
+      "improved": 3,
+      "paths": [
+        "verify-0.0003-41-1.npz",
+        "verify-0.0003-73-1.npz",
+        "verify-0.0003-109-1.npz"
+      ]
+    },
+    {
+      "rate": 0.001,
+      "epoch": 1,
+      "score": 0.7363945578231292,
+      "worst": 0.7244897959183673,
+      "nll": 0.5126660962899526,
+      "improved": 3,
+      "paths": [
+        "verify-0.001-41-1.npz",
+        "verify-0.001-73-1.npz",
+        "verify-0.001-109-1.npz"
+      ]
+    }
+  ],
+  "trained": {
+    "score": 0.8673469387755103,
+    "correct": 170,
+    "examples": 196,
+    "nll": 0.27627262473106384,
+    "guard": {
+      "n": 98,
+      "errors": 17
+    },
+    "fields": {
+      "verdict": [
+        170,
+        196
+      ]
+    }
+  },
+  "trace": "d9fbedc4e8452f766c6da7662eb2e0987ac1d143ab605dd79c6825f69ed9af4e",
+  "eligible": false
+}

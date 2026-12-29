@@ -1,0 +1,29 @@
+# Pre7 supervised protocol
+
+The [plan and self-audit](plan.md) precede this protocol. No application examples or outcomes are used for fitting or model selection. Existing panels are known regression data. Use separate held-out families of synthetic **decision records** for development only. The only application tests will be the existing panels and browser checks.
+
+## Learning
+
+Train four independent residual projections. Planning includes measure, grouping, calendar and numeric comparison fields in one constrained sequence. Time classification, disputed-context review and plan verification each have a separate projection. Keep the prior supervised output adapter, packaged coverage tensors and base model fixed. Never train on test answers. Use the actual prompt, schema, current input and canonical ordered target JSON. Preserve the existing grammar for inference.
+
+For each field, enumerate its legal values in branches still compatible with the preceding gold fields. Compare token paths and record every position at which an alternative can first diverge from the target. Learn only at those positions, omitting forced tokens and the verifier's missing-data field. This conditional loss is a proxy. Gold prefixes can overstate free-running quality. Identify task by the exact system prompt only, with unchanged task schemas and the original selector for everything else. Use separate user and assistant spans. Record skipped fully forced targets. No handwritten score adjustment, label rules at inference, keyword features or manually chosen token IDs.
+
+Use training-only mean and scale with a floor of 0.1. Fit centered token-row deltas starting at zero, with an intercept. Use masked cross entropy plus 0.05 forward KL from frozen probabilities, 0.05 L2 on non-intercept weights. Average by example so longer output sequences do not dominate. Train eight passes with Adam, bias correction, 0.9 and 0.999 moments, epsilon 1e-8, gradient norm cap 10 and minibatches of 48 examples. Shuffle with seeds 41, 73 and 109 at each of two rates, 0.0003 and 0.001. Save passes 1, 2, 4 and 8. Keep a separate trace per task. Check analytic gradients numerically and compare cached activations with unbatched single-prompt decisions.
+
+## Selection and admission
+
+A proxy example is correct if all scored branches choose the target. Score accuracy per family, then average the family scores. Rank the eight settings for each task by mean score across shuffles, worst shuffle, lower mean validation cross entropy, earlier epoch and lower rate in that order. Average the selected weights across the three shuffles. Do not tune or reselect on the ensemble.
+
+Admit a component only if the averaged model improves over its zero update, and at least two of the three chosen seeds improve. For verification require at least 95% of valid plans accepted on the development proxy. For disputed reference require no increase in the fraction of independent requests changed to continuations. For planning require no more than five percentage points of extra real unsupported requests routed to a measure. These are pilot gates and do not permit promotion.
+
+Run the original constrained decoder on a deterministic sample of up to 24 development inputs per task, spread over families. Compare base, zero residual and selected weights. Require exact zero-update parity, no decline in the number of correct live responses, and no newly rejected valid plan on the verification sample. Require the same independent-context and unsupported safeguards on this sample. The verification diagnostic uses complete JSON including missing decisions. Select once. If a component fails, leave it out. If all fail, stop after isolated comparisons and retain both existing baselines. Do not retry a weaker setting.
+
+## Application evidence
+
+Freeze the component list before running the application. Use the existing 96, 72 prior, 72 everyday, 670 regression and 24 browser tests. Compare the combined candidate against both original controls using previously verified traces and identical grade keys. Reuse only unchanged structured decisions for a matching request digest and weight hash. No replay at any adapted pre7 stage. Re-execute SQL and middleware, preserve the audit and score approvals. Do not compare replay-assisted end-to-end latency to live baselines. Preserve failures. Keep the original grades, with a separate deadline diagnostic. Report gains, losses, newly wrong cases and turns. No changes to the packaged product. No claim of blind transfer, production readiness or independent human approval.
+
+## Scope refinement before fitting
+
+The latest instruction limits tests to material that exercises the expected benefit. It supersedes the earlier request for full historical and browser sweeps. For application evaluation, use existing trajectories with calls to an admitted pre7 task on the frozen supervised path. Determine exposure from structured requests or recorded stage decisions, without filtering on successes, failures, labels or model scores. Include all relevant trajectories from the most recent 96 and earlier 72 + 72 conversation panels. Preserve entire conversations and retain both previously correct and previously failed examples. Omit an unrelated broad historical or browser sweep. If no task would be reached, no new evaluation is needed for that item. Do not extrapolate subset rates to the full panels. Score changes to the already graded deadline endpoints separately.
+
+The exact existing verifier, duration, context and proposal decisions can be tested with their grouped development records. The application panels lack deliberately mismatched plans for the same request. Use the independent development examples to test that distinction, including both sides of the same question per family for the live verifier check. No additional conversation panels. Report these development checks separately from application outcomes.

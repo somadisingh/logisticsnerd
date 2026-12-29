@@ -1,0 +1,27 @@
+{
+  "lock": "8e97280ff1e2d035de373ff85dff717cdce2e2b38ad896c295f76682941a8cd5",
+  "sha": "536613b3d60558e9ae4dbf0fbb5f828f227f559bbc053752fd462128677ce031",
+  "task": "verify",
+  "rows": 1372,
+  "examples": 1372,
+  "fields": {
+    "verdict": 1372
+  },
+  "nodes": 1372,
+  "vocabulary": [
+    6679,
+    7615,
+    8903,
+    9262,
+    9568,
+    12200,
+    16844,
+    56411,
+    60122,
+    78341
+  ],
+  "shared_tokens": 335,
+  "checks": 10,
+  "matching": 10,
+  "max_abs": 0.0625
+}

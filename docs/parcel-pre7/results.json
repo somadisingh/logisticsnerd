@@ -1,0 +1,50 @@
+{
+  "lock": "51d87c6ed3159271d645032a522fc53acce8517b16e71efe27c08c2fd0b06533",
+  "admitted": [
+    "relation"
+  ],
+  "verdict": {
+    "improved_and_corroborated": true,
+    "net_vs_supervised": {
+      "fresh": 1,
+      "prior": 0,
+      "everyday": 1
+    },
+    "regressions": {
+      "fresh vs previous": {
+        "new_incorrect": [
+          "R6-041"
+        ],
+        "new_wrong_turns": [
+          [
+            "R6-041",
+            1
+          ]
+        ]
+      },
+      "prior vs previous": {
+        "new_incorrect": [
+          "P6-43",
+          "P6-68"
+        ],
+        "new_wrong_turns": [
+          [
+            "P6-43",
+            1
+          ],
+          [
+            "P6-68",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "reports": {
+    "changes.md": "856ff74403d54e7067323df16f18b1d566c4adf831903e990f9b1268b379ead4",
+    "results.md": "52a3f024f69474c0e6c8cac4780cbc09fd5a0f7f4905cd593114e3a3be2c1e71",
+    "fresh.json": "ca0c9e1cd4276196a40adf60b0ae39ed365edd6cf45f8db2b66622a275a4a44e",
+    "prior.json": "2aa6965a87712875a0f47934a7b1213f452c350778299cc275110e0186c03586",
+    "everyday.json": "3fafe562887e4a67dd8ee7e07fdf9b64459c89bcebf0540172bc7dfabdfd1fee"
+  }
+}
