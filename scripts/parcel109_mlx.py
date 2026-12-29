@@ -26,6 +26,19 @@ def main():
     activate = specialize(model, paths['coverage'])
     activate(False)
 
+    variant = os.environ.get('LOGISTICS_PARCEL_VARIANT', '109')
+    net = model.language_model
+    original_head = net.lm_head
+    if variant == 'pre7':
+        from parcel_pre7_frozen import load_heads
+        route, heads = load_heads(original_head, paths['coverage'])
+    elif variant == '109':
+        def route(body):
+            return 'coverage' if uses_coverage(body['format']) else 'stock'
+        heads = {}
+    else:
+        raise ValueError('Unknown parcel variant')
+
     class Selector(guide.Selector):
         def do_POST(self):
             if self.path != '/api/chat' or self.headers.get('Origin') or self.headers.get_content_type() != 'application/json':
@@ -36,25 +49,28 @@ def main():
                     return self.send_error(413)
                 raw = self.rfile.read(size)
                 body = json.loads(raw)
-                enabled = uses_coverage(body['format'])
-            except (ValueError, TypeError, KeyError):
+                task = route(body)
+                enabled = task == 'coverage'
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
                 return self.send_error(400)
             # HTTPServer processes requests serially. Restore stock even on failure.
             original = self.rfile
             try:
                 self.rfile = io.BytesIO(raw)
                 activate(enabled)
+                net.lm_head = heads.get(task, original_head)
                 if enabled:
                     guide.topic_cache.cache_clear()
                 return super().do_POST()
             finally:
                 self.rfile = original
+                net.lm_head = original_head
                 activate(False)
                 if enabled:
                     guide.topic_cache.cache_clear()
 
     with HTTPServer(('127.0.0.1', int(os.environ['LOGISTICS_GUIDE_OLLAMA_PORT'])), Selector) as server:
-        print('Parcel control 109 verified and loaded for coverage only', flush=True)
+        print('Verified parcel model', variant, 'coverage and heads', sorted(heads), flush=True)
         server.serve_forever()
 
 
