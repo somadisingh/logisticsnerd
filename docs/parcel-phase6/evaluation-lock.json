@@ -1,0 +1,169 @@
+{
+  "tag": "parcel-phase5-109-baseline",
+  "weights": {
+    "previous": {
+      "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a"
+    },
+    "dpo": {
+      "coverage": "6c9cfaab03b87c5cf8177ff5da288f7aba2df868ac9a033bad479e7cffe105c3"
+    },
+    "simpo": {
+      "coverage": "10a9d358e74fd48f9f66c5d45b6d099a8764704928c69e68fa787e11274e2bf0"
+    },
+    "split": {
+      "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+      "reference": "1a4fc7fe0268b29e564157d06ab1491010680df7eb216d9b00ebe50e2903ec80"
+    }
+  },
+  "runs": [
+    [
+      "fresh",
+      "previous"
+    ],
+    [
+      "fresh",
+      "dpo"
+    ],
+    [
+      "fresh",
+      "simpo"
+    ],
+    [
+      "fresh",
+      "split"
+    ],
+    [
+      "everyday",
+      "dpo"
+    ],
+    [
+      "everyday",
+      "simpo"
+    ],
+    [
+      "regression",
+      "dpo"
+    ],
+    [
+      "regression",
+      "simpo"
+    ],
+    [
+      "browser",
+      "previous"
+    ],
+    [
+      "browser",
+      "dpo"
+    ],
+    [
+      "browser",
+      "simpo"
+    ]
+  ],
+  "sources": {
+    "docs/parcel-phase6/training.json": "d9d8b5927e7f4af0a1c3f69c5a0be29b029dd69a873aa202472981125776abb7",
+    "docs/parcel-phase6/training-lock.json": "ec9abbaacb369ff6d24974c4c5d3d630399d00ae2192d26b373134c646037a2c",
+    "docs/parcel-phase6/protocol.md": "1b20a19605e8e4251769aad3f979f79bd6b094787020d92e2cecaece597d032e",
+    "docs/parcel-phase6/historical-lock.json": "b812b8d972a06f51c02bd10b66bf6e1298a252f9942ab0fad1ebd4719b8f0bbe",
+    "docs/parcel-phase6/fresh-lock.json": "1699029459370ffc33f5be8dbe18a4a1dc62abb1b5d085393031da9875c87a13",
+    "docs/parcel-phase6/postgres.json": "466d564902518a15f7b97e70781d81fd5b48baa6e223fff2d7015d5e596f3e0a",
+    "scripts/parcel6_inputs.py": "2047fd7dfa1725027f0fa64619b9e25beb9939a8f8b73a0f45e51488d6bf72ec",
+    "scripts/parcel6_model.py": "7857466dc1ec78f1ee4ef846e7e5e6793f95350bfef004f673b8ae8a65f702a6",
+    "scripts/parcel6_panel.py": "59dafed1cb87086ea863b5dfac0016d04f8c98b25dfeb9ff34bedf47f5b9743e",
+    "scripts/parcel6_score.py": "cf82b8cb84e577fbea045679ff3f6f79cee282bf6de90f692cdb9267e9456a3e",
+    "scripts/parcel6_eval.py": "3e25e5d6fe547c2038f6fa9a36ebe0e242a89f2e8559ff56e93d5f7e472313fb",
+    "scripts/parcel5_daily_keys.py": "07ef75c7a11d80c527a84b2bfe29b81b32fe3ab16415728fab33a8371287f3a1",
+    "scripts/parcel5_baseline.py": "d8d9a5efb9926250a8c133a6f20d45b049d08ce54a5db130c2d495c3fc0322fd",
+    "scripts/parcel5_context_conversations.py": "a9e06ec8e104d504eec1c380819d4bb033f840eed7266efbd7fafedd2b6e63b1",
+    "scripts/parcel5_split_eval.py": "320204c21295424f55d366976e51859644f7d568a75a30ff0fbb7f14aa8ffcfb",
+    "scripts/parcel5_split_model.py": "d528bf709fd9e161bf44615ed9d20e8aec959aa94920e20dc6b701c4c2e01255",
+    "scripts/parcel5_context_eval.py": "e5442ae6fd71899fa96268e584f4b2f571f5370c091be6250f99cd2cea574b73",
+    "scripts/parcel5_context_model.py": "fae056d5c46d59374c8fe973773888d23a1c6cf5bc131c8d0065d50673c06cec",
+    "scripts/parcel5_context_score.py": "dddeae71d1fb6b8edc618211923510394206dca161841355906d0f6f4d267c6b",
+    "scripts/parcel_sft_model.py": "91ca095828f112717ded8e99ade2fc6dbe67692f92c5723868aba954f1c5530c",
+    "scripts/parcel_sft_eval.py": "0e56748482520247e08b85e99093829160bc6c8e8f8f582f3148da1bd175a573",
+    "scripts/parcel_sft_score.py": "47c31299a0308a10e4fd4dc44af3952afc876c797c99e637c6a7215a47ac6e11",
+    "scripts/parcel16_batch_score.py": "f3901c8a755cb214f7d94dc1f04d8affd5b81f5ddfabb91f52b902be44f5b2a2",
+    "scripts/parcel16_stats.py": "895c54b2f4df7f7dc4ef3b176542749e21ce37fa550e4f18795f15143819ca75",
+    "scripts/check-parcel-phase31-keys.py": "300e89b2cc7cf20d1ff03653cb10f76a65eb5f61d4e6f555392a9a10f151c670",
+    "scripts/benchmark-parcel-phase33.py": "28d832281c34ac4d909a8c8f98287df0ae96b031474a04b5864bdd98ddf8a30a",
+    "scripts/evaluate-semantics.mjs": "4a1370f7d124e68cad0133421018e1e8e66ded6a952bc6d231441bc8971eadc8",
+    "scripts/check-semantics.py": "31f9c1993275efb74b629dfc87df2259e3cae2dad674aeca20e98fdbeaba6ac3",
+    "scripts/test-parcel-chat.mjs": "7bde6eed1efecd192a1030b8f9ae55908119a7c12d14da4559d5ba122f050509",
+    "scripts/guide_mlx.py": "1ac8183dce9b178384697ca1fe94c78edcc5784e65ee2ef39b5f8b15983c27f5",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/ministral_phase6.py": "9e4a9dc2625f5b08ca7ae18e214e248463c788b27177c2d0fd82aa17b60011c1",
+    "scripts/ministral_eval.py": "2a305c38fcb4321b0393296246e3d7a590bab1ad5c5b306eafbd0a802ffcfe8d",
+    "scripts/guide_services.py": "77743a60a8511d5418fd1f1da9a83de591bff7bdad43e830b1caf888d4a6e393",
+    "scripts/parcel6-run.sh": "69b919efbb605a6be358797cbbd11719522ae5ca5999b33392552e22c8e054af",
+    ".local-planning/local-ai/parcel-phase6/dpo/adapter_config.json": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee",
+    ".local-planning/local-ai/parcel-phase6/dpo/trace.json": "9c3110edd4494a61e2508cfbea188f51deb464216fe63195597949ee52967b67",
+    ".local-planning/local-ai/parcel-phase6/simpo/adapter_config.json": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee",
+    ".local-planning/local-ai/parcel-phase6/simpo/trace.json": "cf132838b9ae485533e88a86dca1c7d5a53ccdd795b67e400013321c4be24822",
+    ".local-planning/local-ai/parcel-sft16-split/relation/adapter_config.json": "621de5eb26c31eb5a134146b8cc1170bdfdc3dd534ec412b30de21ec8b1be3ee",
+    ".local-planning/local-ai/parcel-sft16-split/relation/trace.json": "992d6a019186439651b94b34773a884900eb28a0659ae45ae8874ea04876dd5a",
+    "docs/parcel-sft16-context/training.json": "169c1599ee58fcaf39a31d7b3a389e1fa04407bc01a7f78c46d9bb90ce6c816b",
+    "docs/parcel-sft16-context/regression.json": "22552fd80d29e5af8fcf4d92063de48649528715f5a8aaa4f134efcbd6ecc657",
+    "docs/parcel-sft16-daily/results.json": "243fb35d857b751146cdc207bfe1d09a04c95a29806cbd446d3d85ca117ad1a5",
+    "scripts/parcel-guide-controls.json": "46eaee06cf09844a79910ac0f2eab84f16b48621006ad231b5ef12589d73c6d1",
+    "docs/parcel-phase5-109.json": "0170ef98f0686564a6cc1b7871f26337f6f53f9df256cf023a8375b244577a48",
+    ".local-planning/local-ai/parcel-phase6/evaluation/regression.json": "e90b8f96a5687283fee9f4582eefa7c85437fe78a8ff623e44f91e7ba98a409c",
+    ".local-planning/local-ai/parcel-phase6/evaluation/regression-keys.json": "c505ac82e372a969e2a6124c7014866ce790ec693c443d3cbbf68f9f9f30b9b6",
+    ".local-planning/local-ai/parcel-phase6/evaluation/everyday.json": "92f619667d476f3595aadc9d7018ed134e5bae13524bb038e2a13ca459fef82d",
+    ".local-planning/local-ai/parcel-phase6/evaluation/everyday-keys.json": "49dac94ffb874f40e2af6797185d018bc0312e5a47d13b071e0d4180d64f35bc",
+    ".local-planning/local-ai/parcel-phase6/evaluation/fresh.json": "6b05fe2055ce32d9fd746d793bbc714b96bfcf20251beae9c271577e2ee6f7ab",
+    ".local-planning/local-ai/parcel-phase6/evaluation/fresh-keys.json": "1067622d406c01621ae585f87f9dd4d3e23a3814891a2cf82072307b8a15e1c6",
+    ".local-planning/local-ai/parcel-phase6/evaluation/regression-stock.jsonl": "1c1523f29e695c5465e190f77503a0ed2a83c4a90cffc95ee9087e794760a4b0",
+    ".local-planning/local-ai/parcel-phase6/evaluation/everyday-stock.jsonl": "6bde10982745e096722c9f0f1ea4ad856d3ba91a3ab514eadc6f0103efc41181"
+  },
+  "suites": {
+    "regression": {
+      "cases": 670,
+      "turns": 915,
+      "keys": "4f725d24474eb8080bfd062c8c5efdb0db45dcc8e2334f1743465ce48a4df14b"
+    },
+    "everyday": {
+      "cases": 72,
+      "turns": 126,
+      "keys": "ce97fd3d3e8b7a0ef0ddfc69ee6caa22744c063e2f3acb9df3f86596727753d5"
+    },
+    "fresh": {
+      "cases": 72,
+      "turns": 127,
+      "keys": "65c9ad0d1fae56ee94265a5c0d0711b00dc8fa346d61ecb64ac224dd69d48745",
+      "overlap": {
+        "prior": 10110,
+        "distinct_prior": 9328,
+        "preference_entries": 564,
+        "shared_roots": 3,
+        "max_prior": 0.6666666666666666,
+        "max_within": 0.5172413793103449
+      },
+      "pairs": "4acdef91b8e73d28fc7af9645f2e18a6911c1bcbce4feb705a0fde34f86b4e4e",
+      "families": {
+        "ops-ledger-reconciliation": 4,
+        "ops-counterparty-reach": 4,
+        "ops-promise-reconciliation": 4,
+        "ops-corrected-dock": 4,
+        "ops-manifest-recovery": 4,
+        "ops-switch-manifest-to-intake": 4,
+        "cost-invoice-reconciliation": 4,
+        "cost-claim-statistic": 4,
+        "cost-space-and-mass": 4,
+        "cost-packing-boundary": 4,
+        "cost-excess-volume": 4,
+        "cost-unverified-extras": 4,
+        "service-missing-origin": 4,
+        "service-missing-consignee": 4,
+        "service-missing-consignor": 4,
+        "service-adjusted-clock": 4,
+        "service-late-tail": 4,
+        "service-eligible-denominator": 4
+      },
+      "postgres": "41ceca5caf5d86ee0f77901d2cf1fd147e26ab5af995459a69fdf7d587dc4e1a",
+      "numeric": 111,
+      "panel": "59dafed1cb87086ea863b5dfac0016d04f8c98b25dfeb9ff34bedf47f5b9743e"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "lock": "8775980aa9a2baf1fc4dbe7b3d9c063d1ee3829c64e7eb611d27ed89de940f96",
+  "browser": {
+    "previous": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ],
+      "receipt": {
+        "weights": {
+          "coverage": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a"
+        },
+        "calls": "043550a6ee87baa3c07357fd233f8c11cb6f0dada90dde25999e1084216d3b60",
+        "log": "ab43c2fbed9bfdc8fcfca951318fce23733d6295b39767e9f9f5c984f81688c4",
+        "sources": {
+          "stock": 178,
+          "adapted": 24
+        },
+        "stages": {
+          "stock": 169,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "coverage_median_ms": 956.3836455000001,
+        "live_model_seconds": 152.711848007
+      }
+    },
+    "dpo": {
+      "checked": 24,
+      "passed": 13,
+      "failed": [
+        "How much does it cost to ship an item weighing 1 kg with a volume of 10 L to Rio de Janeiro?",
+        "Show the delay for customer Sol Stores last month in hours and as a fraction of total transit time.",
+        "Which carriers reliably delivered from warehouse SP01 to Rio de Janeiro within 7 days?",
+        "Which carriers delivered from IB01 to Belo Horizonte within 14 days over the last 90 days?",
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead.",
+        "How many parcels were dispatched by warehouse last week?"
+      ],
+      "receipt": {
+        "weights": {
+          "coverage": "6c9cfaab03b87c5cf8177ff5da288f7aba2df868ac9a033bad479e7cffe105c3"
+        },
+        "calls": "f1d25ac0397ea1ebeee0449f469149036fe339046aaccf91943f930b37ba8268",
+        "log": "2853f1c1a9bf7766e443d581c8544457e596e92307b80759b4a62dd53520d62b",
+        "sources": {
+          "stock": 161,
+          "adapted": 24
+        },
+        "stages": {
+          "stock": 152,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "coverage_median_ms": 956.5540005,
+        "live_model_seconds": 139.131482834
+      }
+    },
+    "simpo": {
+      "checked": 24,
+      "passed": 13,
+      "failed": [
+        "How much does it cost to ship an item weighing 1 kg with a volume of 10 L to Rio de Janeiro?",
+        "Show the delay for customer Sol Stores last month in hours and as a fraction of total transit time.",
+        "Which carriers reliably delivered from warehouse SP01 to Rio de Janeiro within 7 days?",
+        "Which carriers delivered from IB01 to Belo Horizonte within 14 days over the last 90 days?",
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead.",
+        "How many parcels were dispatched by warehouse last week?"
+      ],
+      "receipt": {
+        "weights": {
+          "coverage": "10a9d358e74fd48f9f66c5d45b6d099a8764704928c69e68fa787e11274e2bf0"
+        },
+        "calls": "2459ee96f4fbe281f996de5dbe06e76f801b5ccc9b337534cd8b58d03532eef6",
+        "log": "75dd9feb233d7dc2d92d6429041d637261ea9f9fd660f5e94782eed4aadca7a1",
+        "sources": {
+          "stock": 161,
+          "adapted": 24
+        },
+        "stages": {
+          "stock": 152,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "coverage_median_ms": 997.1811045,
+        "live_model_seconds": 161.680795507
+      }
+    }
+  },
+  "reports": {
+    "fresh.json": "10da5e851a45261644712c7b214eec80be7ce4711e6fddfd6ba2eac007f41ff7",
+    "everyday.json": "4a9f4e14a4705cedf1d52e86e2361954f918f5c0e3bfa835fadd848c4b6534c4",
+    "regression.json": "05e15a68a6d58af532434d1d9c183b39c5a1481bc938ca28a3ac9b8f07a11358",
+    "results.md": "5b29d7587f1fbc792da382eef3dec8c1c115da5e488e8275866316174a7775c1",
+    "conversations.md": "c657a449cf10c0de97dae43041f7bbf87e6f581e7a0c5a8033f6ebb4cd35eaee"
+  }
+}

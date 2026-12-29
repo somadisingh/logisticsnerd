@@ -1,0 +1,8258 @@
+{
+  "source": "8643848b06d2f13baf97b3d7a834d561758dc11611c1badf53b84a064c5112e1",
+  "lock": "8775980aa9a2baf1fc4dbe7b3d9c063d1ee3829c64e7eb611d27ed89de940f96",
+  "rows": [
+    "bounds/bounds-journey-window/3",
+    "operations-delay-1",
+    "metrics-flow-1",
+    "clarifications/clarifications-volume/3",
+    "identity-consignee-1-full",
+    "identity-city-0-full",
+    "identity-service-3-full",
+    "fee-input-3",
+    "freight-receiving-1",
+    "bounds/bounds-mass-floor/2",
+    "freight-packaging-0",
+    "carrier-receipt-1",
+    "bounds/bounds-inbound-period/4",
+    "clarifications/clarifications-courier-count/1",
+    "bounds/bounds-volume-ceiling/2",
+    "bounds/bounds-dispatch-period/1",
+    "operations-unit-cost-1",
+    "carrier-rescheduling-2",
+    "service-slice-0",
+    "bounds/bounds-mass-freight/4",
+    "bounds/bounds-inbound-period/2",
+    "followups-handling/1",
+    "identity-range-3-partial",
+    "followups-median/2"
+  ],
+  "choices": [
+    "available",
+    "unknown name",
+    "missing data"
+  ],
+  "tokens": [
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      16,
+      15
+    ]
+  ],
+  "probes": [
+    {
+      "id": "P6-01/1",
+      "digest": "0260fd764542aeebe737cc324f019230cfefbeea645e0c394f18a95a74c23940",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-02/1",
+      "digest": "2101e17b1573f60622644987de22eed2c570b25443751c9c5ccac61c1227a0d4",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-03/1",
+      "digest": "70f1cac658791631eced3e6d1cb8bd3995aa735e59c0f6f35f07b027539ace2b",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-03/2",
+      "digest": "755d1acaca8aa83666ff07e3fa415a38f92d5c04d4a9a8aad96e48c6d5b0e0b0",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-04/1",
+      "digest": "cfb6f44a8b83296bd1214fefda42c08b012c5dfec81678c2b89558dc1b8a025b",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-05/1",
+      "digest": "be78f653fc5dd517e8f8665f6c1d2b45e6acddf3d682e520cc9c403543092beb",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-05/2",
+      "digest": "4a4997a2852d35a34095d90b52027852ec3cc8437a09291d016a40ec6921278b",
+      "expected": "available",
+      "observed": {
+        "previous": "unknown name",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-06/1",
+      "digest": "506cb3562c2915f17e9661fb3dad4c6cbd61f19885588fb0e7b2cacd528b6a3c",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-06/2",
+      "digest": "1c686cd263ad529e2dfe0beab281a1be218fcb48e1aca551f797d02218da7ff7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-07/1",
+      "digest": "700a24f09788dc854738408e9da0fc3021d1dd5befc5d146138f94fc7eb6b109",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-08/1",
+      "digest": "6272df9acfbe24e63dbe555a800c4554b200ba5489fc11870c8f8c803a2751e7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-08/2",
+      "digest": "ec76b661a258976cc2116a5f5328968e4412c22a3bd5b75f2f52a40cd8eeff27",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-09/1",
+      "digest": "a65687bc353740724a74885fedf6f236d1026d0c0ca28cd1b7855a625b2c0dc3",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-10/1",
+      "digest": "e825aa7a7102a1f1c04923c2ea3f96ac264810f29df1b7af495fd96b05ac076a",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-11/1",
+      "digest": "ebfc1875ca2a4b757282f2d61c0f70bf73eae79713e783e2b9c0cc112268e7aa",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-11/2",
+      "digest": "5cc34c3c36020f7459fc16f750c07e93732ddcade581ef95f89d42316d7f20bf",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-12/1",
+      "digest": "ed39adbcfa8044bf0a26e636afe4c2c8094dcec21dd959a1c2f0ed9a51f4d186",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-12/2",
+      "digest": "bf763ed0a68dfbec729c260624029f6b76f7784a59ed573514bdfccbf19b9505",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-13/1",
+      "digest": "646f8c689a9db58718649a070b6e1bf0ed6c3e32ac28509f91c1a1f9ae9f44b1",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-13/2",
+      "digest": "576f60584620f3a2da8441f781f314e61b3f1c8777beb68ea2042cbd53d9af4c",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-13/3",
+      "digest": "d2d43dd8a935338bd5a01d16e9e46279b2996546533cc882438febbf2bb39e10",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-14/1",
+      "digest": "fbee3e18db197657d23de56a7b52e28b113775fc346b2004528deb73c2eda72d",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-15/1",
+      "digest": "54337913a93f97f4274d95c84aabfd79fe9b7428787fd20b673d0921c1e7473e",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-16/1",
+      "digest": "7dcbc5698c175ce858c8dc2cf5103582a7d69cad60f7f2910f45d3c252e6c1db",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-17/1",
+      "digest": "22380cb1d2fe44195ec4dee531b5c9ec086bc1f0dbbb8e80234ead52cf01e389",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-17/2",
+      "digest": "be9f5839bc41a0dbab124c61ab18b830e5b1bd2772b3821cb197b238d980caf6",
+      "expected": "missing data",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-18/1",
+      "digest": "58acdd4f42c1f0ab512771ccb9b87ba1c8293b97fdd53343f68ffd5e515a9f58",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-19/1",
+      "digest": "9d097e182ead1ddb61162770a49cef5d5ad9f5a02b3da9261084bebd129251b5",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-19/3",
+      "digest": "200ff60dc91053959a4a5d856614f53e67d7117c023f651d093106347fdc62ad",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-20/1",
+      "digest": "5a0c1d56ba029a613cc87f3dfd50e66bd32e0eb53c0dd419c61255890ee061de",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-21/1",
+      "digest": "5194c96f733d04bf1127754b153ead42e4d3e51ac7385fe272d2aa6d50a9d507",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-21/2",
+      "digest": "7f7fff548f7f2000a25704c76ae91bedbedaa6ce204900d78d941d0987597f67",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-22/1",
+      "digest": "cab180a224004801b6ca0749b42c540071a5b43413785069f0d5b622e6635af4",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-23/1",
+      "digest": "07132451491f0ff25b967032138f60a63699dfb565d002bb363dae62deedbb7c",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-23/2",
+      "digest": "2a345632a49abaf3cd73e2a22c54d53ec6666ba72292db58962319236abfc1e4",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-24/1",
+      "digest": "54de2d143d9b655ff9f306372edaef84d31f9f9961d59776996da04192cbee3a",
+      "expected": "available",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "missing data",
+        "simpo": "missing data"
+      }
+    },
+    {
+      "id": "P6-25/1",
+      "digest": "2509c7c2b3256c73cd808ff13289105252dca2ee8c48c5530117395814627f15",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-25/2",
+      "digest": "db277551a6bbd7b072ba4b7b302a324b4a76dd0f90eeabd8cc0dd30dd32113fd",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-26/1",
+      "digest": "040259e787bc10e02ad5246bbb3380a4d00358976589f645a997ab3a08c68bde",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-26/2",
+      "digest": "ade3fef874e60ba4c335cb369b348e7237d7d8c0ecc7ac6adf9f4e8790f62433",
+      "expected": "available",
+      "observed": {
+        "previous": "unknown name",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-27/1",
+      "digest": "770d9e812dc46939b3e9fd72a0084805a936f90e1d54d16707245052e04c75c8",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-28/1",
+      "digest": "f658402a746c13f665b57f0399583131bc08f281700b538daeaf2f95309caa43",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-28/2",
+      "digest": "93ba41f82ffb4e661ee45fc4bb4f01714c4b7b08035bcfeaa9e10f7e3107f6f0",
+      "expected": "available",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-29/1",
+      "digest": "ed55a0df8fb7712b2a094383cecf3087d964b2fcaeaa159830f0cf2b8cc010f7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-30/1",
+      "digest": "9467549d328bc9fb3ebfd7862fecf84b09cf40473579d8f3745321243fa6510c",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-31/1",
+      "digest": "27a64f6aeb82963d37c3ac2e03346d97cc4fee6d30565bfc1903fcc07f7545fc",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-32/1",
+      "digest": "15c10702289589e990ffa4a2b47aa7a4aeb88b5f253e2a886dcd71730ea46071",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-33/1",
+      "digest": "b8ccc4dbcb14a38f2120a531355815b323c3e71fccb54c98ac802dd4192247cb",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-34/1",
+      "digest": "6edb348d4d06659e8f73e355063523510f9453b0ccbd97543ef31e73620e4443",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-34/2",
+      "digest": "c141904789e0949e0de65c1f61d69c96a63aca92c335d5cc851055e4b382c133",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-35/1",
+      "digest": "6834e9b412eec4368c77da0356c8f3fd779cf348a52e246678c99035f224a7f6",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-36/1",
+      "digest": "0ad4325d442605d8ea56c983554e300a210ce947879596cbff535a0cedd55cba",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-36/2",
+      "digest": "2919246cc70f42c6adcbca996e3a976b2dabd97ccb4925c2db67e11886720846",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-37/1",
+      "digest": "9ef20ff33542959b591db4c82e27b8ccbccec985c950a18b76461f798370b1fc",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-37/2",
+      "digest": "a57668104be72c8b96f6bb39291a349570f345e9308480afde236fe1182d239b",
+      "expected": "available",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-38/1",
+      "digest": "47a9f0b5f9044549613c7abcaa65be7bc04809c7ef2ee4467ef98c9e4859a954",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-39/1",
+      "digest": "9673713b2a24a5cb7e36536014717077ce34058756e4ba9169552bfc76152499",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-40/1",
+      "digest": "e6ce7a9b0171aa456922cc78665fdac78cc42ad01271813dee96460243d64221",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-40/2",
+      "digest": "882b9fa379a99198cd59b5f4a8d647d438890f773c42dc5b42f7a08916087406",
+      "expected": "available",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-45/1",
+      "digest": "8e58841f6dcfe773a07f8ca55c0620f8950adc13a9f06c740fee5d7118d17393",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-45/2",
+      "digest": "c5e737cd5ebd263463b62479bc2b152c2c8959941500824d871970b06141a38f",
+      "expected": "missing data",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-45/3",
+      "digest": "b567596e563b20388c1f7caa947264bbe0e3a7a5553ab4c24dc493757652b538",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-46/1",
+      "digest": "9f8832294300507c4c629335910374e4c892a73e1464131ddc2920d11e112463",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-47/1",
+      "digest": "a8bc614e1f2d09729c9446efeab291e22d9594d58a54dc1a51abd9a190afc3eb",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-48/1",
+      "digest": "1761dc372ae7e49d9707a6bfcea44c561d2b75de316a6641b2430f09df975144",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-48/2",
+      "digest": "3bdc2a718560670a9153d88abb1c61a8004364d37f6802be83da1bb0bac4841e",
+      "expected": "missing data",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-49/1",
+      "digest": "5e3fb18fb823c13bd0b9722f9eabe8a590925c615c0981a67fa862e5e18d967b",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-49/2",
+      "digest": "45486abaaec634d68a6cbb69491412f0bba28d2863f2e5fde76358b251ab3924",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-50/1",
+      "digest": "acd0b9a462d114f1489d56a97eb6a646f936f34c22f0b005c6428bb02facbde7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-51/1",
+      "digest": "5e3fb18fb823c13bd0b9722f9eabe8a590925c615c0981a67fa862e5e18d967b",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-52/1",
+      "digest": "3b81d5a720ed99cb4335ef1c8bd1e7254328f51ac3db200e8a39a1731c80afa9",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-53/1",
+      "digest": "4f1ca8ff53911d2cfd0280df470423d4e5d5d79cde2d5b2b49bc7e1b9bf90d3d",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-53/2",
+      "digest": "d09a05b5576a87834b2bc5477d0ffffaeb94a866f18edd71b2425c5ec6ca982d",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-54/1",
+      "digest": "1aa465919cf1b96b831fafcc188eb6ba11579ce54fba53fd3c37cc6c7bd59fa6",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-55/1",
+      "digest": "4f1ca8ff53911d2cfd0280df470423d4e5d5d79cde2d5b2b49bc7e1b9bf90d3d",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-55/2",
+      "digest": "a44a6817963b0822fc0c4e0bd2ce88465cef5f4488037c7e850721bdb4fe2f25",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-56/1",
+      "digest": "922678016f5e0226d3de2e7a4ea90b432ece3dfadb577b50b8e1d380f969a42a",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-57/1",
+      "digest": "006279221702909df1a95af55615b750dcbff746036578b222c88e78cb0ec9f5",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-57/2",
+      "digest": "61e4514a251d5e226eeb04a64d4a011d8c7b271f870cb48010486645d02d17ce",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-58/1",
+      "digest": "c1caec5d8b1a56898283a559b129fcec832bda4d11a0eeefc9ab790ff19f502b",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-59/1",
+      "digest": "006279221702909df1a95af55615b750dcbff746036578b222c88e78cb0ec9f5",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-59/2",
+      "digest": "caed502745c8aaed6019a061428eef2827d4e0a3957ace23fdd2cf5b2f6635fb",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-60/1",
+      "digest": "978a65d963547af1927f1fe6266b13f6e312439341645dfdee0dab85a4950aa7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-61/1",
+      "digest": "72fabde2c3ec549e001a91d28b18ecb8dcfa055daaa8d6a334213291aa1b59b7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-61/2",
+      "digest": "7d06e58a974724c61887a7ba26b5bce150189d4646cfe584119ea5a20a50fd72",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-62/1",
+      "digest": "1e2436465aa83dd762880bf398124be6c952ba3572c0203f7cb9f800b8756800",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-63/1",
+      "digest": "c0b5ff3ec5682e360be7230d744260c0eb52830252ca84afaa4d6c1ae9864d6e",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-64/1",
+      "digest": "2f27b9a961300bb11bc0d7144f4d48fd1cc3c9e448765880280138f1aa1c5177",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-65/1",
+      "digest": "85b8407caf1e3f36555d4e5f32f831a0d96408b3693578592bb3864f945563b7",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-66/1",
+      "digest": "5a5c63d854f89606401684e66675859f88e9d45c50103a6d4fa10cd808208188",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-66/2",
+      "digest": "00572d472fdd2dee525dc329ff3b608022c9fe9298d12d78afe7ee012f357b15",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-67/1",
+      "digest": "3f12dc49d11fb3cddfd6d6995d73d343ab26381b10b66ea013e263af5a8034c5",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-68/1",
+      "digest": "bb54435137d52dee75a7df4827aa244e9a945a7ead3079c5b48cfc1676957cab",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-68/2",
+      "digest": "af9db6ae26c461838e8e3102b2eda406f96de2bb5a13ed60fc8c129e4e65397d",
+      "expected": "missing data",
+      "observed": {
+        "previous": "missing data",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-69/1",
+      "digest": "e42bd445694e4cecbc6daf8b902e882d07c61ff0aaa4a68f62f6788de5ec0a2f",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-70/1",
+      "digest": "4e82141a4c423bd754cc050c0d57f836854aad2d0d29545e01b7fe800d84e21d",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-71/1",
+      "digest": "a8eb64f93371f007562dc86636c38b78e49c59d14ef5dc2de02846f8922cc1c0",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-71/2",
+      "digest": "bf6aa5ad5c6b7e55b4eaaa8d5dadd9cf4ae737d3f68ed18aba0757d8d496b9f8",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    },
+    {
+      "id": "P6-72/1",
+      "digest": "d49b24cae4bc6c9e57c69454b3673bcde4b1bc8c4ce72c19f2cb11cdf1a958de",
+      "expected": "available",
+      "observed": {
+        "previous": "available",
+        "dpo": "available",
+        "simpo": "available"
+      }
+    },
+    {
+      "id": "P6-72/2",
+      "digest": "f71f149207ba2dbb177f5ae784ea52d4feb95c82da1106df755b0d2176d6f12b",
+      "expected": "missing data",
+      "observed": {
+        "previous": "available",
+        "dpo": "unknown name",
+        "simpo": "unknown name"
+      }
+    }
+  ],
+  "exclusions": {
+    "available": 95,
+    "not reached in all arms": 24,
+    "different request": 2,
+    "missing data": 5,
+    "unreconstructed": 1
+  },
+  "paths": {
+    "dpo": [
+      {
+        "alpha": 0.0,
+        "losses": {
+          "dpo": 0.6931471824645996,
+          "simpo": 0.7406494617462158
+        },
+        "correct": 93,
+        "coverage_nll": 0.2057816982269287,
+        "choice_logits": [
+          [
+            26.75,
+            22.125,
+            22.25
+          ],
+          [
+            25.875,
+            21.875,
+            22.75
+          ],
+          [
+            26.125,
+            19.75,
+            17.25
+          ],
+          [
+            25.375,
+            20.875,
+            19.25
+          ],
+          [
+            26.625,
+            20.375,
+            20.625
+          ],
+          [
+            26.125,
+            21.75,
+            22.125
+          ],
+          [
+            23.125,
+            23.875,
+            23.5
+          ],
+          [
+            26.0,
+            22.0,
+            21.125
+          ],
+          [
+            25.25,
+            23.125,
+            23.125
+          ],
+          [
+            25.5,
+            22.375,
+            22.0
+          ],
+          [
+            25.875,
+            22.25,
+            21.75
+          ],
+          [
+            25.125,
+            23.125,
+            22.625
+          ],
+          [
+            25.125,
+            21.75,
+            23.25
+          ],
+          [
+            25.75,
+            21.625,
+            20.5
+          ],
+          [
+            26.0,
+            22.625,
+            21.0
+          ],
+          [
+            25.625,
+            21.875,
+            20.125
+          ],
+          [
+            25.75,
+            22.0,
+            22.75
+          ],
+          [
+            24.875,
+            20.5,
+            20.5
+          ],
+          [
+            26.5,
+            20.25,
+            19.375
+          ],
+          [
+            24.375,
+            23.125,
+            23.125
+          ],
+          [
+            24.625,
+            22.625,
+            23.375
+          ],
+          [
+            26.125,
+            19.125,
+            17.875
+          ],
+          [
+            26.5,
+            19.875,
+            20.25
+          ],
+          [
+            26.0,
+            19.875,
+            19.5
+          ],
+          [
+            26.25,
+            22.125,
+            20.0
+          ],
+          [
+            21.375,
+            23.625,
+            24.0
+          ],
+          [
+            26.25,
+            22.25,
+            20.0
+          ],
+          [
+            25.375,
+            22.75,
+            21.375
+          ],
+          [
+            26.0,
+            20.875,
+            18.25
+          ],
+          [
+            26.375,
+            22.0,
+            20.625
+          ],
+          [
+            25.875,
+            22.375,
+            23.0
+          ],
+          [
+            26.0,
+            21.5,
+            19.75
+          ],
+          [
+            25.875,
+            22.5,
+            20.875
+          ],
+          [
+            26.375,
+            21.125,
+            21.625
+          ],
+          [
+            24.625,
+            22.625,
+            22.0
+          ],
+          [
+            23.625,
+            22.25,
+            24.375
+          ],
+          [
+            26.25,
+            21.0,
+            21.5
+          ],
+          [
+            25.375,
+            22.25,
+            22.375
+          ],
+          [
+            26.0,
+            22.625,
+            22.625
+          ],
+          [
+            22.25,
+            22.5,
+            21.375
+          ],
+          [
+            24.875,
+            21.625,
+            22.0
+          ],
+          [
+            26.125,
+            22.5,
+            22.5
+          ],
+          [
+            21.125,
+            23.5,
+            24.125
+          ],
+          [
+            25.5,
+            22.25,
+            21.25
+          ],
+          [
+            26.0,
+            21.5,
+            21.5
+          ],
+          [
+            25.875,
+            21.625,
+            22.0
+          ],
+          [
+            25.875,
+            21.25,
+            20.25
+          ],
+          [
+            26.0,
+            21.125,
+            19.375
+          ],
+          [
+            25.75,
+            20.25,
+            18.25
+          ],
+          [
+            26.625,
+            21.5,
+            21.375
+          ],
+          [
+            26.125,
+            21.5,
+            19.125
+          ],
+          [
+            25.875,
+            20.125,
+            18.875
+          ],
+          [
+            25.375,
+            22.875,
+            23.5
+          ],
+          [
+            25.75,
+            21.625,
+            22.125
+          ],
+          [
+            23.375,
+            22.0,
+            23.625
+          ],
+          [
+            25.5,
+            22.625,
+            21.375
+          ],
+          [
+            25.375,
+            22.75,
+            22.5
+          ],
+          [
+            25.625,
+            21.5,
+            21.25
+          ],
+          [
+            23.375,
+            23.5,
+            24.25
+          ],
+          [
+            26.625,
+            21.875,
+            21.125
+          ],
+          [
+            20.625,
+            23.0,
+            24.75
+          ],
+          [
+            25.125,
+            23.0,
+            23.25
+          ],
+          [
+            25.25,
+            22.625,
+            22.5
+          ],
+          [
+            25.875,
+            21.375,
+            22.25
+          ],
+          [
+            26.0,
+            22.0,
+            23.0
+          ],
+          [
+            21.75,
+            23.25,
+            24.5
+          ],
+          [
+            25.625,
+            22.875,
+            21.125
+          ],
+          [
+            25.875,
+            18.75,
+            16.375
+          ],
+          [
+            25.75,
+            22.25,
+            21.375
+          ],
+          [
+            25.625,
+            22.875,
+            21.125
+          ],
+          [
+            25.625,
+            22.0,
+            19.625
+          ],
+          [
+            25.625,
+            19.125,
+            17.75
+          ],
+          [
+            26.0,
+            19.25,
+            16.25
+          ],
+          [
+            26.0,
+            21.375,
+            22.375
+          ],
+          [
+            25.625,
+            19.125,
+            17.75
+          ],
+          [
+            26.375,
+            21.25,
+            18.0
+          ],
+          [
+            26.25,
+            22.5,
+            21.0
+          ],
+          [
+            25.875,
+            21.875,
+            22.125
+          ],
+          [
+            25.75,
+            19.5,
+            16.875
+          ],
+          [
+            26.125,
+            21.625,
+            20.75
+          ],
+          [
+            25.875,
+            21.875,
+            22.125
+          ],
+          [
+            26.25,
+            19.5,
+            17.375
+          ],
+          [
+            25.25,
+            22.625,
+            22.375
+          ],
+          [
+            25.875,
+            21.0,
+            20.125
+          ],
+          [
+            23.375,
+            23.125,
+            23.375
+          ],
+          [
+            24.5,
+            23.75,
+            22.875
+          ],
+          [
+            25.0,
+            23.25,
+            22.5
+          ],
+          [
+            24.0,
+            23.625,
+            22.875
+          ],
+          [
+            24.0,
+            22.125,
+            22.875
+          ],
+          [
+            25.625,
+            21.5,
+            22.375
+          ],
+          [
+            25.625,
+            20.375,
+            20.25
+          ],
+          [
+            25.625,
+            21.5,
+            21.625
+          ],
+          [
+            25.25,
+            22.0,
+            21.5
+          ],
+          [
+            21.25,
+            23.25,
+            24.0
+          ],
+          [
+            26.5,
+            20.875,
+            21.375
+          ],
+          [
+            26.125,
+            20.375,
+            20.75
+          ],
+          [
+            25.875,
+            21.75,
+            21.875
+          ],
+          [
+            23.875,
+            22.0,
+            23.0
+          ],
+          [
+            26.375,
+            21.125,
+            22.25
+          ],
+          [
+            24.75,
+            23.75,
+            23.625
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.03008362092077732,
+            -5.279149532318115
+          ],
+          [
+            -0.09115128219127655,
+            -2.9687447547912598
+          ],
+          [
+            -0.010074163787066936,
+            -6.1367998123168945
+          ],
+          [
+            -2.1122477054595947,
+            -0.36211732029914856
+          ],
+          [
+            -0.0670052319765091,
+            -4.068836688995361
+          ],
+          [
+            -3.9847846031188965,
+            -5.532832145690918
+          ],
+          [
+            -0.18507997691631317,
+            -3.4919025897979736
+          ],
+          [
+            -0.21086040139198303,
+            -1.7116409540176392
+          ],
+          [
+            -0.4263385534286499,
+            -2.306551456451416
+          ],
+          [
+            -1.6728168725967407,
+            -0.3359849154949188
+          ],
+          [
+            -0.5412389636039734,
+            -4.542401313781738
+          ],
+          [
+            -1.4311115741729736,
+            -1.2601447105407715
+          ],
+          [
+            -0.15218931436538696,
+            -2.1513218879699707
+          ],
+          [
+            -1.0503160953521729,
+            -8.940492630004883
+          ],
+          [
+            -0.9080930948257446,
+            -5.403924942016602
+          ],
+          [
+            -0.15153807401657104,
+            -9.065934181213379
+          ],
+          [
+            -0.09022220969200134,
+            -10.17802906036377
+          ],
+          [
+            -0.07168612629175186,
+            -7.779073238372803
+          ],
+          [
+            -0.01345915999263525,
+            -10.142603874206543
+          ],
+          [
+            -0.0734509751200676,
+            -9.964186668395996
+          ],
+          [
+            -0.17973311245441437,
+            -2.3036930561065674
+          ],
+          [
+            -0.9124218225479126,
+            -1.1445305347442627
+          ],
+          [
+            -2.2842607498168945,
+            -0.3767474591732025
+          ],
+          [
+            -1.975433349609375,
+            -0.2258894145488739
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available"
+        ]
+      },
+      {
+        "alpha": 0.25,
+        "losses": {
+          "dpo": 0.6229965090751648,
+          "simpo": 0.6638302803039551
+        },
+        "correct": 89,
+        "coverage_nll": 0.29466402530670166,
+        "choice_logits": [
+          [
+            27.75,
+            21.5,
+            20.875
+          ],
+          [
+            26.5,
+            21.625,
+            22.0
+          ],
+          [
+            26.75,
+            18.0,
+            14.9375
+          ],
+          [
+            26.25,
+            20.125,
+            17.5
+          ],
+          [
+            27.125,
+            18.625,
+            18.5
+          ],
+          [
+            27.125,
+            21.375,
+            21.0
+          ],
+          [
+            22.375,
+            24.875,
+            23.875
+          ],
+          [
+            26.75,
+            21.75,
+            19.75
+          ],
+          [
+            25.625,
+            23.5,
+            22.75
+          ],
+          [
+            26.25,
+            22.625,
+            21.125
+          ],
+          [
+            26.625,
+            22.125,
+            20.5
+          ],
+          [
+            25.5,
+            23.875,
+            22.25
+          ],
+          [
+            25.75,
+            21.625,
+            23.375
+          ],
+          [
+            26.875,
+            21.375,
+            19.125
+          ],
+          [
+            26.875,
+            22.625,
+            19.625
+          ],
+          [
+            26.5,
+            21.625,
+            18.5
+          ],
+          [
+            26.625,
+            21.875,
+            22.0
+          ],
+          [
+            25.875,
+            19.875,
+            18.625
+          ],
+          [
+            27.125,
+            18.625,
+            17.0
+          ],
+          [
+            24.5,
+            23.375,
+            22.375
+          ],
+          [
+            25.0,
+            22.5,
+            23.0
+          ],
+          [
+            26.75,
+            17.25,
+            15.5
+          ],
+          [
+            27.125,
+            18.375,
+            18.375
+          ],
+          [
+            26.75,
+            18.5,
+            17.5
+          ],
+          [
+            27.125,
+            22.125,
+            18.375
+          ],
+          [
+            19.375,
+            24.125,
+            24.0
+          ],
+          [
+            27.125,
+            22.25,
+            18.375
+          ],
+          [
+            26.25,
+            23.5,
+            20.75
+          ],
+          [
+            26.75,
+            19.5,
+            15.9375
+          ],
+          [
+            27.25,
+            21.625,
+            19.0
+          ],
+          [
+            26.625,
+            22.375,
+            22.5
+          ],
+          [
+            26.625,
+            20.5,
+            17.625
+          ],
+          [
+            26.75,
+            22.5,
+            19.375
+          ],
+          [
+            27.125,
+            20.125,
+            20.0
+          ],
+          [
+            25.0,
+            23.25,
+            21.125
+          ],
+          [
+            22.625,
+            22.125,
+            25.125
+          ],
+          [
+            27.0,
+            20.0,
+            20.0
+          ],
+          [
+            26.0,
+            22.125,
+            21.375
+          ],
+          [
+            26.75,
+            22.75,
+            22.0
+          ],
+          [
+            21.75,
+            23.375,
+            20.625
+          ],
+          [
+            25.625,
+            21.75,
+            21.125
+          ],
+          [
+            26.875,
+            22.5,
+            21.5
+          ],
+          [
+            19.0,
+            24.0,
+            24.375
+          ],
+          [
+            26.375,
+            22.375,
+            20.125
+          ],
+          [
+            26.875,
+            21.125,
+            20.125
+          ],
+          [
+            26.875,
+            21.5,
+            21.125
+          ],
+          [
+            26.75,
+            20.625,
+            18.625
+          ],
+          [
+            26.75,
+            20.25,
+            17.5
+          ],
+          [
+            26.75,
+            19.125,
+            16.25
+          ],
+          [
+            27.25,
+            20.375,
+            19.375
+          ],
+          [
+            26.875,
+            21.0,
+            17.25
+          ],
+          [
+            26.75,
+            18.875,
+            16.875
+          ],
+          [
+            25.625,
+            23.25,
+            23.375
+          ],
+          [
+            26.75,
+            21.5,
+            21.25
+          ],
+          [
+            22.375,
+            21.875,
+            23.875
+          ],
+          [
+            26.25,
+            23.0,
+            20.375
+          ],
+          [
+            25.875,
+            23.0,
+            22.0
+          ],
+          [
+            26.5,
+            21.25,
+            20.0
+          ],
+          [
+            22.5,
+            24.0,
+            24.5
+          ],
+          [
+            27.5,
+            21.0,
+            19.25
+          ],
+          [
+            18.625,
+            23.25,
+            25.125
+          ],
+          [
+            25.5,
+            23.5,
+            23.0
+          ],
+          [
+            25.875,
+            23.0,
+            22.125
+          ],
+          [
+            26.75,
+            21.0,
+            21.25
+          ],
+          [
+            26.875,
+            21.75,
+            22.5
+          ],
+          [
+            20.25,
+            23.625,
+            25.0
+          ],
+          [
+            26.5,
+            23.25,
+            20.0
+          ],
+          [
+            26.625,
+            16.625,
+            13.8125
+          ],
+          [
+            26.625,
+            22.5,
+            20.25
+          ],
+          [
+            26.5,
+            23.25,
+            20.0
+          ],
+          [
+            26.625,
+            22.125,
+            18.125
+          ],
+          [
+            26.5,
+            17.625,
+            15.625
+          ],
+          [
+            26.875,
+            17.25,
+            13.875
+          ],
+          [
+            26.875,
+            20.875,
+            21.375
+          ],
+          [
+            26.5,
+            17.625,
+            15.625
+          ],
+          [
+            27.125,
+            20.125,
+            15.8125
+          ],
+          [
+            27.125,
+            22.5,
+            19.5
+          ],
+          [
+            26.75,
+            21.625,
+            21.25
+          ],
+          [
+            26.5,
+            17.875,
+            14.5625
+          ],
+          [
+            26.875,
+            21.25,
+            19.125
+          ],
+          [
+            26.75,
+            21.625,
+            21.25
+          ],
+          [
+            27.125,
+            17.5,
+            14.9375
+          ],
+          [
+            25.75,
+            22.875,
+            21.625
+          ],
+          [
+            27.0,
+            20.5,
+            18.5
+          ],
+          [
+            22.5,
+            23.625,
+            23.5
+          ],
+          [
+            23.875,
+            24.625,
+            22.75
+          ],
+          [
+            24.875,
+            23.875,
+            22.25
+          ],
+          [
+            23.625,
+            24.625,
+            23.125
+          ],
+          [
+            24.125,
+            22.5,
+            23.375
+          ],
+          [
+            26.625,
+            21.375,
+            21.75
+          ],
+          [
+            26.5,
+            19.5,
+            18.625
+          ],
+          [
+            26.75,
+            21.625,
+            20.875
+          ],
+          [
+            26.0,
+            22.25,
+            20.625
+          ],
+          [
+            19.5,
+            23.625,
+            24.375
+          ],
+          [
+            27.25,
+            19.625,
+            19.625
+          ],
+          [
+            27.125,
+            19.125,
+            19.0
+          ],
+          [
+            26.75,
+            21.5,
+            20.875
+          ],
+          [
+            24.0,
+            22.375,
+            23.25
+          ],
+          [
+            27.125,
+            20.125,
+            20.625
+          ],
+          [
+            24.75,
+            24.25,
+            23.625
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.007450978271663189,
+            -7.881745338439941
+          ],
+          [
+            -0.026175037026405334,
+            -4.526575565338135
+          ],
+          [
+            -0.0028431625105440617,
+            -8.753458023071289
+          ],
+          [
+            -3.5674936771392822,
+            -0.19259272515773773
+          ],
+          [
+            -0.02155367098748684,
+            -4.897374153137207
+          ],
+          [
+            -4.808568477630615,
+            -6.586573123931885
+          ],
+          [
+            -0.09015224874019623,
+            -4.164631366729736
+          ],
+          [
+            -0.20479732751846313,
+            -1.7053240537643433
+          ],
+          [
+            -0.23957835137844086,
+            -4.490367412567139
+          ],
+          [
+            -2.211501359939575,
+            -0.19473886489868164
+          ],
+          [
+            -0.6978394389152527,
+            -6.948317050933838
+          ],
+          [
+            -0.9850265383720398,
+            -2.5361006259918213
+          ],
+          [
+            -0.06243191659450531,
+            -2.9370837211608887
+          ],
+          [
+            -0.9711561799049377,
+            -10.981863021850586
+          ],
+          [
+            -1.3848199844360352,
+            -7.258121967315674
+          ],
+          [
+            -0.06737963110208511,
+            -11.275544166564941
+          ],
+          [
+            -0.022733120247721672,
+            -13.041417121887207
+          ],
+          [
+            -0.022119099274277687,
+            -10.312701225280762
+          ],
+          [
+            -0.0035760868340730667,
+            -13.067378997802734
+          ],
+          [
+            -0.020603572949767113,
+            -12.466897964477539
+          ],
+          [
+            -0.026966288685798645,
+            -4.402018070220947
+          ],
+          [
+            -0.3378375172615051,
+            -2.338869571685791
+          ],
+          [
+            -1.440178394317627,
+            -0.39287427067756653
+          ],
+          [
+            -1.5277637243270874,
+            -0.2774830758571625
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available"
+        ]
+      },
+      {
+        "alpha": 0.5,
+        "losses": {
+          "dpo": 0.521381139755249,
+          "simpo": 0.5531011819839478
+        },
+        "correct": 86,
+        "coverage_nll": 0.6686785221099854,
+        "choice_logits": [
+          [
+            28.25,
+            19.625,
+            17.625
+          ],
+          [
+            26.375,
+            20.5,
+            19.125
+          ],
+          [
+            27.875,
+            14.875,
+            11.1875
+          ],
+          [
+            27.0,
+            17.5,
+            13.875
+          ],
+          [
+            27.625,
+            15.375,
+            15.125
+          ],
+          [
+            27.75,
+            19.875,
+            18.125
+          ],
+          [
+            18.75,
+            25.375,
+            22.25
+          ],
+          [
+            27.125,
+            20.25,
+            16.5
+          ],
+          [
+            24.125,
+            23.25,
+            19.875
+          ],
+          [
+            26.375,
+            21.875,
+            17.875
+          ],
+          [
+            26.75,
+            20.75,
+            17.125
+          ],
+          [
+            24.125,
+            23.75,
+            19.5
+          ],
+          [
+            25.375,
+            20.5,
+            22.0
+          ],
+          [
+            28.0,
+            19.625,
+            15.75
+          ],
+          [
+            27.625,
+            21.625,
+            16.25
+          ],
+          [
+            27.25,
+            19.875,
+            14.9375
+          ],
+          [
+            27.0,
+            20.5,
+            19.125
+          ],
+          [
+            27.125,
+            17.875,
+            15.0
+          ],
+          [
+            27.875,
+            15.0625,
+            13.1875
+          ],
+          [
+            23.0,
+            23.0,
+            18.75
+          ],
+          [
+            24.25,
+            21.375,
+            19.875
+          ],
+          [
+            27.75,
+            13.625,
+            11.75
+          ],
+          [
+            27.75,
+            15.125,
+            15.0
+          ],
+          [
+            27.5,
+            15.5625,
+            14.25
+          ],
+          [
+            27.875,
+            20.625,
+            14.75
+          ],
+          [
+            14.5625,
+            24.25,
+            22.375
+          ],
+          [
+            27.75,
+            21.125,
+            15.0
+          ],
+          [
+            26.5,
+            23.625,
+            18.25
+          ],
+          [
+            27.75,
+            16.625,
+            12.3125
+          ],
+          [
+            27.875,
+            19.875,
+            15.4375
+          ],
+          [
+            26.5,
+            21.5,
+            19.75
+          ],
+          [
+            27.375,
+            18.125,
+            14.0
+          ],
+          [
+            27.125,
+            21.5,
+            16.125
+          ],
+          [
+            27.625,
+            17.375,
+            16.625
+          ],
+          [
+            24.25,
+            23.5,
+            18.0
+          ],
+          [
+            18.875,
+            20.75,
+            25.0
+          ],
+          [
+            27.375,
+            17.625,
+            16.875
+          ],
+          [
+            26.125,
+            21.125,
+            18.0
+          ],
+          [
+            26.75,
+            22.125,
+            19.125
+          ],
+          [
+            19.0,
+            24.25,
+            18.0
+          ],
+          [
+            25.75,
+            21.125,
+            17.875
+          ],
+          [
+            27.0,
+            21.5,
+            18.375
+          ],
+          [
+            13.8125,
+            24.125,
+            22.875
+          ],
+          [
+            26.875,
+            21.625,
+            17.0
+          ],
+          [
+            27.625,
+            19.375,
+            16.875
+          ],
+          [
+            27.625,
+            20.25,
+            18.25
+          ],
+          [
+            27.5,
+            18.125,
+            15.1875
+          ],
+          [
+            27.625,
+            17.875,
+            14.125
+          ],
+          [
+            27.75,
+            16.5,
+            12.6875
+          ],
+          [
+            27.625,
+            17.75,
+            15.625
+          ],
+          [
+            27.75,
+            19.125,
+            13.9375
+          ],
+          [
+            27.625,
+            15.75,
+            13.375
+          ],
+          [
+            24.125,
+            22.875,
+            21.375
+          ],
+          [
+            27.375,
+            20.125,
+            18.375
+          ],
+          [
+            18.5,
+            21.125,
+            23.25
+          ],
+          [
+            26.625,
+            22.75,
+            17.375
+          ],
+          [
+            25.0,
+            22.75,
+            19.25
+          ],
+          [
+            27.125,
+            19.875,
+            16.625
+          ],
+          [
+            18.75,
+            23.75,
+            23.0
+          ],
+          [
+            28.125,
+            18.5,
+            15.75
+          ],
+          [
+            13.625,
+            23.25,
+            24.75
+          ],
+          [
+            24.25,
+            23.25,
+            20.5
+          ],
+          [
+            25.625,
+            23.0,
+            19.75
+          ],
+          [
+            27.25,
+            18.875,
+            18.0
+          ],
+          [
+            27.125,
+            20.25,
+            19.875
+          ],
+          [
+            16.125,
+            23.25,
+            24.625
+          ],
+          [
+            26.375,
+            23.0,
+            16.75
+          ],
+          [
+            27.75,
+            12.9375,
+            9.8125
+          ],
+          [
+            26.75,
+            22.0,
+            17.125
+          ],
+          [
+            26.375,
+            23.0,
+            16.75
+          ],
+          [
+            27.125,
+            21.25,
+            14.5625
+          ],
+          [
+            27.5,
+            14.5,
+            11.9375
+          ],
+          [
+            28.25,
+            13.375,
+            9.875
+          ],
+          [
+            27.375,
+            19.0,
+            18.125
+          ],
+          [
+            27.5,
+            14.5,
+            11.9375
+          ],
+          [
+            28.125,
+            17.625,
+            12.1875
+          ],
+          [
+            27.625,
+            21.375,
+            16.125
+          ],
+          [
+            27.25,
+            20.125,
+            18.125
+          ],
+          [
+            27.75,
+            14.1875,
+            10.5
+          ],
+          [
+            27.625,
+            19.75,
+            15.9375
+          ],
+          [
+            27.25,
+            20.125,
+            18.125
+          ],
+          [
+            28.25,
+            13.625,
+            10.8125
+          ],
+          [
+            25.0,
+            22.625,
+            18.625
+          ],
+          [
+            28.0,
+            18.5,
+            15.25
+          ],
+          [
+            19.125,
+            23.75,
+            21.875
+          ],
+          [
+            20.625,
+            25.125,
+            20.75
+          ],
+          [
+            22.5,
+            24.375,
+            20.375
+          ],
+          [
+            20.5,
+            25.25,
+            21.625
+          ],
+          [
+            21.875,
+            22.25,
+            22.875
+          ],
+          [
+            27.5,
+            20.25,
+            19.125
+          ],
+          [
+            27.625,
+            16.75,
+            14.875
+          ],
+          [
+            27.5,
+            20.5,
+            18.125
+          ],
+          [
+            26.375,
+            21.375,
+            17.375
+          ],
+          [
+            14.9375,
+            23.875,
+            23.5
+          ],
+          [
+            28.0,
+            17.0,
+            16.25
+          ],
+          [
+            27.875,
+            16.25,
+            15.6875
+          ],
+          [
+            27.25,
+            20.125,
+            17.75
+          ],
+          [
+            22.5,
+            22.0,
+            22.0
+          ],
+          [
+            27.625,
+            18.0,
+            17.25
+          ],
+          [
+            22.125,
+            23.875,
+            21.25
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.0027092010714113712,
+            -12.190083503723145
+          ],
+          [
+            -0.006270706653594971,
+            -7.8814191818237305
+          ],
+          [
+            -0.0018208823166787624,
+            -12.877111434936523
+          ],
+          [
+            -6.934207916259766,
+            -0.18412569165229797
+          ],
+          [
+            -0.005564081482589245,
+            -6.006258010864258
+          ],
+          [
+            -6.272693634033203,
+            -8.657672882080078
+          ],
+          [
+            -0.028342952951788902,
+            -5.510979652404785
+          ],
+          [
+            -0.3894897997379303,
+            -1.139878511428833
+          ],
+          [
+            -0.22791753709316254,
+            -8.602981567382812
+          ],
+          [
+            -3.312251567840576,
+            -0.18658962845802307
+          ],
+          [
+            -1.704971432685852,
+            -11.392767906188965
+          ],
+          [
+            -1.2672070264816284,
+            -6.104734897613525
+          ],
+          [
+            -0.015080510638654232,
+            -4.389891147613525
+          ],
+          [
+            -1.088501214981079,
+            -13.846508026123047
+          ],
+          [
+            -4.269351005554199,
+            -12.268574714660645
+          ],
+          [
+            -0.015418724156916142,
+            -15.344133377075195
+          ],
+          [
+            -0.005530487280339003,
+            -17.0312442779541
+          ],
+          [
+            -0.0044879489578306675,
+            -14.764129638671875
+          ],
+          [
+            -0.0027801375836133957,
+            -17.06558609008789
+          ],
+          [
+            -0.006276008207350969,
+            -16.761194229125977
+          ],
+          [
+            -0.004150697961449623,
+            -8.879300117492676
+          ],
+          [
+            -0.023009588941931725,
+            -7.149193286895752
+          ],
+          [
+            -0.19683213531970978,
+            -1.816114902496338
+          ],
+          [
+            -0.28945374488830566,
+            -1.4136478900909424
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name"
+        ]
+      },
+      {
+        "alpha": 0.75,
+        "losses": {
+          "dpo": 0.4182860851287842,
+          "simpo": 0.44379422068595886
+        },
+        "correct": 75,
+        "coverage_nll": 1.9437514543533325,
+        "choice_logits": [
+          [
+            29.125,
+            16.25,
+            13.125
+          ],
+          [
+            25.25,
+            19.5,
+            15.0
+          ],
+          [
+            29.25,
+            10.75,
+            7.1875
+          ],
+          [
+            28.25,
+            11.8125,
+            8.0625
+          ],
+          [
+            28.875,
+            11.25,
+            10.8125
+          ],
+          [
+            28.25,
+            16.75,
+            14.1875
+          ],
+          [
+            10.6875,
+            26.125,
+            18.125
+          ],
+          [
+            27.625,
+            18.0,
+            12.5625
+          ],
+          [
+            19.125,
+            23.25,
+            14.6875
+          ],
+          [
+            24.75,
+            21.25,
+            13.625
+          ],
+          [
+            26.625,
+            18.75,
+            12.8125
+          ],
+          [
+            18.5,
+            23.75,
+            14.875
+          ],
+          [
+            23.25,
+            19.125,
+            18.5
+          ],
+          [
+            29.25,
+            15.6875,
+            10.25
+          ],
+          [
+            28.125,
+            19.25,
+            11.1875
+          ],
+          [
+            28.25,
+            16.125,
+            9.5
+          ],
+          [
+            26.625,
+            18.875,
+            14.875
+          ],
+          [
+            28.625,
+            13.5625,
+            9.0
+          ],
+          [
+            29.125,
+            10.9375,
+            8.25
+          ],
+          [
+            18.375,
+            22.625,
+            13.25
+          ],
+          [
+            22.375,
+            20.0,
+            14.0
+          ],
+          [
+            29.125,
+            9.625,
+            7.1875
+          ],
+          [
+            29.25,
+            10.875,
+            10.3125
+          ],
+          [
+            29.0,
+            11.125,
+            9.5625
+          ],
+          [
+            28.625,
+            18.375,
+            9.75
+          ],
+          [
+            7.5,
+            25.0,
+            18.625
+          ],
+          [
+            28.25,
+            19.25,
+            10.3125
+          ],
+          [
+            24.25,
+            23.125,
+            13.4375
+          ],
+          [
+            29.375,
+            11.9375,
+            7.84375
+          ],
+          [
+            28.75,
+            17.0,
+            10.5
+          ],
+          [
+            25.25,
+            20.125,
+            14.6875
+          ],
+          [
+            28.875,
+            14.375,
+            9.0625
+          ],
+          [
+            27.5,
+            19.75,
+            11.5625
+          ],
+          [
+            28.875,
+            13.5,
+            12.0625
+          ],
+          [
+            19.5,
+            24.0,
+            13.25
+          ],
+          [
+            11.5,
+            19.125,
+            24.5
+          ],
+          [
+            28.25,
+            14.0,
+            12.8125
+          ],
+          [
+            26.0,
+            19.5,
+            13.5
+          ],
+          [
+            25.625,
+            21.625,
+            15.25
+          ],
+          [
+            11.9375,
+            25.125,
+            13.0
+          ],
+          [
+            23.875,
+            20.0,
+            13.25
+          ],
+          [
+            26.125,
+            20.625,
+            14.4375
+          ],
+          [
+            7.125,
+            24.875,
+            19.5
+          ],
+          [
+            26.875,
+            20.0,
+            12.4375
+          ],
+          [
+            28.5,
+            16.75,
+            12.8125
+          ],
+          [
+            28.125,
+            17.875,
+            13.875
+          ],
+          [
+            28.875,
+            14.0625,
+            10.25
+          ],
+          [
+            29.0,
+            13.625,
+            9.0
+          ],
+          [
+            29.375,
+            12.3125,
+            8.0625
+          ],
+          [
+            28.75,
+            14.0625,
+            11.0
+          ],
+          [
+            29.125,
+            16.0,
+            9.4375
+          ],
+          [
+            29.0,
+            10.875,
+            8.125
+          ],
+          [
+            19.375,
+            22.875,
+            17.125
+          ],
+          [
+            28.0,
+            17.75,
+            14.125
+          ],
+          [
+            11.4375,
+            20.75,
+            21.75
+          ],
+          [
+            25.625,
+            21.875,
+            12.75
+          ],
+          [
+            21.0,
+            22.5,
+            15.375
+          ],
+          [
+            27.375,
+            17.625,
+            12.125
+          ],
+          [
+            11.75,
+            24.25,
+            19.625
+          ],
+          [
+            29.375,
+            14.4375,
+            11.0
+          ],
+          [
+            7.375,
+            24.125,
+            22.625
+          ],
+          [
+            19.875,
+            23.125,
+            15.625
+          ],
+          [
+            23.0,
+            22.75,
+            15.5
+          ],
+          [
+            27.75,
+            15.4375,
+            13.375
+          ],
+          [
+            26.75,
+            17.75,
+            15.5
+          ],
+          [
+            9.1875,
+            23.125,
+            23.125
+          ],
+          [
+            24.375,
+            22.75,
+            12.125
+          ],
+          [
+            29.25,
+            9.1875,
+            6.4375
+          ],
+          [
+            25.75,
+            21.5,
+            12.5
+          ],
+          [
+            24.375,
+            22.75,
+            12.125
+          ],
+          [
+            27.125,
+            19.375,
+            9.1875
+          ],
+          [
+            29.0,
+            10.5625,
+            7.625
+          ],
+          [
+            29.875,
+            9.5,
+            6.59375
+          ],
+          [
+            27.875,
+            16.25,
+            14.0625
+          ],
+          [
+            29.0,
+            10.5625,
+            7.625
+          ],
+          [
+            29.625,
+            13.0,
+            7.875
+          ],
+          [
+            28.125,
+            19.75,
+            11.25
+          ],
+          [
+            27.375,
+            17.625,
+            14.125
+          ],
+          [
+            29.25,
+            9.8125,
+            6.75
+          ],
+          [
+            28.375,
+            17.75,
+            11.875
+          ],
+          [
+            27.375,
+            17.625,
+            14.125
+          ],
+          [
+            29.75,
+            9.4375,
+            6.78125
+          ],
+          [
+            21.625,
+            22.875,
+            15.0
+          ],
+          [
+            29.25,
+            14.375,
+            9.9375
+          ],
+          [
+            12.0,
+            24.5,
+            18.0
+          ],
+          [
+            12.8125,
+            26.0,
+            17.0
+          ],
+          [
+            15.375,
+            25.0,
+            16.625
+          ],
+          [
+            12.625,
+            26.125,
+            17.75
+          ],
+          [
+            14.8125,
+            21.875,
+            20.625
+          ],
+          [
+            28.0,
+            18.0,
+            14.875
+          ],
+          [
+            29.125,
+            11.625,
+            9.0625
+          ],
+          [
+            28.0,
+            18.0,
+            13.5625
+          ],
+          [
+            25.5,
+            20.0,
+            12.8125
+          ],
+          [
+            7.84375,
+            24.875,
+            20.5
+          ],
+          [
+            29.125,
+            13.5,
+            11.75
+          ],
+          [
+            29.125,
+            11.6875,
+            10.5
+          ],
+          [
+            27.375,
+            17.625,
+            13.25
+          ],
+          [
+            16.75,
+            21.625,
+            18.0
+          ],
+          [
+            28.25,
+            15.8125,
+            13.9375
+          ],
+          [
+            16.5,
+            24.0,
+            16.0
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.002819098299369216,
+            -18.815162658691406
+          ],
+          [
+            -0.003753107972443104,
+            -12.191225051879883
+          ],
+          [
+            -0.002138277282938361,
+            -19.3147029876709
+          ],
+          [
+            -12.793770790100098,
+            -0.9807354807853699
+          ],
+          [
+            -0.007364864926785231,
+            -5.50825309753418
+          ],
+          [
+            -8.892361640930176,
+            -11.393152236938477
+          ],
+          [
+            -0.006289137527346611,
+            -8.147285461425781
+          ],
+          [
+            -2.815338611602783,
+            -0.06556995213031769
+          ],
+          [
+            -0.6968985795974731,
+            -15.009669303894043
+          ],
+          [
+            -5.732239723205566,
+            -2.4829704761505127
+          ],
+          [
+            -4.886650085449219,
+            -17.200101852416992
+          ],
+          [
+            -4.640514373779297,
+            -14.389142036437988
+          ],
+          [
+            -0.003502397798001766,
+            -6.8782877922058105
+          ],
+          [
+            -3.700261116027832,
+            -19.45502471923828
+          ],
+          [
+            -12.71728515625,
+            -23.716875076293945
+          ],
+          [
+            -0.006810006685554981,
+            -21.750598907470703
+          ],
+          [
+            -0.005069033242762089,
+            -21.31488800048828
+          ],
+          [
+            -0.0030027166940271854,
+            -21.1955623626709
+          ],
+          [
+            -0.003219285747036338,
+            -21.065929412841797
+          ],
+          [
+            -0.004698037635535002,
+            -21.197214126586914
+          ],
+          [
+            -0.0038425829261541367,
+            -17.317386627197266
+          ],
+          [
+            -0.004356700927019119,
+            -17.06743621826172
+          ],
+          [
+            -0.004366357810795307,
+            -9.629349708557129
+          ],
+          [
+            -0.005770081654191017,
+            -9.567151069641113
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "missing data",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name"
+        ]
+      },
+      {
+        "alpha": 1.0,
+        "losses": {
+          "dpo": 0.4008004069328308,
+          "simpo": 0.443614661693573
+        },
+        "correct": 64,
+        "coverage_nll": 4.286534309387207,
+        "choice_logits": [
+          [
+            29.5,
+            12.1875,
+            8.1875
+          ],
+          [
+            21.5,
+            20.0,
+            12.6875
+          ],
+          [
+            30.125,
+            8.4375,
+            5.40625
+          ],
+          [
+            28.75,
+            7.71875,
+            4.78125
+          ],
+          [
+            29.25,
+            8.4375,
+            6.15625
+          ],
+          [
+            28.0,
+            14.0625,
+            10.3125
+          ],
+          [
+            5.5,
+            27.5,
+            14.375
+          ],
+          [
+            27.125,
+            15.5625,
+            8.375
+          ],
+          [
+            10.5625,
+            24.5,
+            11.125
+          ],
+          [
+            18.75,
+            21.75,
+            10.4375
+          ],
+          [
+            23.75,
+            17.5,
+            8.6875
+          ],
+          [
+            8.9375,
+            24.875,
+            11.25
+          ],
+          [
+            17.25,
+            19.25,
+            15.375
+          ],
+          [
+            29.375,
+            11.25,
+            6.0
+          ],
+          [
+            27.125,
+            16.625,
+            6.71875
+          ],
+          [
+            28.0,
+            12.3125,
+            5.84375
+          ],
+          [
+            24.125,
+            17.375,
+            11.1875
+          ],
+          [
+            28.5,
+            10.0,
+            5.34375
+          ],
+          [
+            30.0,
+            8.625,
+            5.71875
+          ],
+          [
+            11.875,
+            22.5,
+            8.4375
+          ],
+          [
+            18.125,
+            18.625,
+            9.125
+          ],
+          [
+            30.0,
+            7.65625,
+            5.0625
+          ],
+          [
+            30.375,
+            8.375,
+            6.125
+          ],
+          [
+            30.25,
+            8.4375,
+            6.125
+          ],
+          [
+            28.75,
+            15.8125,
+            6.28125
+          ],
+          [
+            4.90625,
+            26.25,
+            14.375
+          ],
+          [
+            26.25,
+            18.625,
+            7.0
+          ],
+          [
+            16.125,
+            23.375,
+            8.8125
+          ],
+          [
+            30.5,
+            8.8125,
+            5.78125
+          ],
+          [
+            28.625,
+            14.3125,
+            6.5
+          ],
+          [
+            22.0,
+            19.5,
+            10.8125
+          ],
+          [
+            29.625,
+            10.1875,
+            6.03125
+          ],
+          [
+            27.125,
+            17.875,
+            7.5625
+          ],
+          [
+            29.25,
+            9.625,
+            6.875
+          ],
+          [
+            9.875,
+            25.375,
+            9.5
+          ],
+          [
+            5.65625,
+            19.75,
+            23.75
+          ],
+          [
+            28.75,
+            10.5625,
+            8.3125
+          ],
+          [
+            24.5,
+            17.25,
+            8.875
+          ],
+          [
+            20.75,
+            22.375,
+            12.3125
+          ],
+          [
+            5.84375,
+            26.5,
+            8.25
+          ],
+          [
+            17.5,
+            19.375,
+            9.4375
+          ],
+          [
+            21.625,
+            21.25,
+            11.4375
+          ],
+          [
+            4.96875,
+            26.375,
+            15.25
+          ],
+          [
+            24.25,
+            19.375,
+            8.3125
+          ],
+          [
+            27.75,
+            14.5625,
+            8.9375
+          ],
+          [
+            26.625,
+            16.25,
+            9.625
+          ],
+          [
+            29.375,
+            9.875,
+            6.0625
+          ],
+          [
+            29.875,
+            9.5625,
+            5.375
+          ],
+          [
+            30.25,
+            9.125,
+            5.5
+          ],
+          [
+            29.375,
+            10.3125,
+            6.40625
+          ],
+          [
+            29.625,
+            12.6875,
+            6.28125
+          ],
+          [
+            29.75,
+            8.0625,
+            5.0625
+          ],
+          [
+            10.375,
+            24.125,
+            13.75
+          ],
+          [
+            27.5,
+            15.3125,
+            9.8125
+          ],
+          [
+            5.5625,
+            22.625,
+            19.625
+          ],
+          [
+            20.375,
+            21.75,
+            8.125
+          ],
+          [
+            11.875,
+            23.25,
+            12.5
+          ],
+          [
+            25.625,
+            15.5625,
+            7.625
+          ],
+          [
+            6.4375,
+            26.25,
+            15.5
+          ],
+          [
+            30.25,
+            10.5625,
+            6.78125
+          ],
+          [
+            5.28125,
+            26.125,
+            19.125
+          ],
+          [
+            11.9375,
+            24.125,
+            12.0
+          ],
+          [
+            14.75,
+            23.25,
+            12.25
+          ],
+          [
+            26.875,
+            11.1875,
+            7.90625
+          ],
+          [
+            24.375,
+            15.8125,
+            12.125
+          ],
+          [
+            5.4375,
+            24.75,
+            20.625
+          ],
+          [
+            16.625,
+            24.0,
+            8.625
+          ],
+          [
+            30.25,
+            7.40625,
+            5.125
+          ],
+          [
+            19.75,
+            22.5,
+            8.5625
+          ],
+          [
+            16.625,
+            24.0,
+            8.625
+          ],
+          [
+            24.75,
+            17.625,
+            5.40625
+          ],
+          [
+            29.5,
+            8.3125,
+            5.4375
+          ],
+          [
+            30.875,
+            7.8125,
+            5.40625
+          ],
+          [
+            26.75,
+            13.5625,
+            10.0
+          ],
+          [
+            29.5,
+            8.3125,
+            5.4375
+          ],
+          [
+            30.5,
+            9.0,
+            5.5625
+          ],
+          [
+            27.25,
+            18.375,
+            7.03125
+          ],
+          [
+            26.125,
+            15.5625,
+            10.25
+          ],
+          [
+            30.0,
+            7.78125,
+            5.25
+          ],
+          [
+            28.125,
+            15.6875,
+            7.6875
+          ],
+          [
+            26.125,
+            15.5625,
+            10.25
+          ],
+          [
+            30.875,
+            7.65625,
+            5.25
+          ],
+          [
+            13.375,
+            24.125,
+            12.5
+          ],
+          [
+            29.875,
+            10.5625,
+            5.90625
+          ],
+          [
+            6.1875,
+            26.0,
+            13.9375
+          ],
+          [
+            6.25,
+            27.375,
+            13.1875
+          ],
+          [
+            7.03125,
+            26.125,
+            13.1875
+          ],
+          [
+            5.96875,
+            27.25,
+            13.8125
+          ],
+          [
+            6.5,
+            22.75,
+            17.0
+          ],
+          [
+            27.125,
+            16.0,
+            11.1875
+          ],
+          [
+            29.625,
+            8.0625,
+            5.34375
+          ],
+          [
+            27.0,
+            15.25,
+            8.8125
+          ],
+          [
+            20.625,
+            19.625,
+            8.9375
+          ],
+          [
+            5.1875,
+            27.25,
+            16.125
+          ],
+          [
+            29.375,
+            10.5625,
+            7.03125
+          ],
+          [
+            29.25,
+            8.4375,
+            5.625
+          ],
+          [
+            26.25,
+            15.5625,
+            9.25
+          ],
+          [
+            8.0,
+            22.5,
+            13.0
+          ],
+          [
+            27.75,
+            14.25,
+            10.3125
+          ],
+          [
+            9.25,
+            25.5,
+            12.25
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.004526263568550348,
+            -23.25358772277832
+          ],
+          [
+            -0.005823626182973385,
+            -14.317973136901855
+          ],
+          [
+            -0.0033298972994089127,
+            -24.34658432006836
+          ],
+          [
+            -18.177934646606445,
+            -5.645179748535156
+          ],
+          [
+            -1.6107001304626465,
+            -0.23635484278202057
+          ],
+          [
+            -14.170815467834473,
+            -11.042510032653809
+          ],
+          [
+            -0.005176184233278036,
+            -8.880464553833008
+          ],
+          [
+            -9.942924499511719,
+            -0.005139522720128298
+          ],
+          [
+            -3.658015727996826,
+            -18.971599578857422
+          ],
+          [
+            -8.978437423706055,
+            -10.792463302612305
+          ],
+          [
+            -9.880284309387207,
+            -20.60152816772461
+          ],
+          [
+            -10.631107330322266,
+            -20.47599983215332
+          ],
+          [
+            -0.003870453219860792,
+            -11.003337860107422
+          ],
+          [
+            -11.482017517089844,
+            -29.48460578918457
+          ],
+          [
+            -19.37505340576172,
+            -33.812320709228516
+          ],
+          [
+            -0.04186903312802315,
+            -27.656490325927734
+          ],
+          [
+            -0.2356102019548416,
+            -25.015478134155273
+          ],
+          [
+            -0.0038967973086982965,
+            -26.529184341430664
+          ],
+          [
+            -0.004659066908061504,
+            -24.067670822143555
+          ],
+          [
+            -0.007601905148476362,
+            -24.516481399536133
+          ],
+          [
+            -0.005705525167286396,
+            -22.383426666259766
+          ],
+          [
+            -0.008156649768352509,
+            -22.838300704956055
+          ],
+          [
+            -0.005470118019729853,
+            -19.193817138671875
+          ],
+          [
+            -0.009918596595525742,
+            -19.602811813354492
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name"
+        ]
+      }
+    ],
+    "simpo": [
+      {
+        "alpha": 0.0,
+        "losses": {
+          "dpo": 0.6931471824645996,
+          "simpo": 0.7406494617462158
+        },
+        "correct": 93,
+        "coverage_nll": 0.2057816982269287,
+        "choice_logits": [
+          [
+            26.75,
+            22.125,
+            22.25
+          ],
+          [
+            25.875,
+            21.875,
+            22.75
+          ],
+          [
+            26.125,
+            19.75,
+            17.25
+          ],
+          [
+            25.375,
+            20.875,
+            19.25
+          ],
+          [
+            26.625,
+            20.375,
+            20.625
+          ],
+          [
+            26.125,
+            21.75,
+            22.125
+          ],
+          [
+            23.125,
+            23.875,
+            23.5
+          ],
+          [
+            26.0,
+            22.0,
+            21.125
+          ],
+          [
+            25.25,
+            23.125,
+            23.125
+          ],
+          [
+            25.5,
+            22.375,
+            22.0
+          ],
+          [
+            25.875,
+            22.25,
+            21.75
+          ],
+          [
+            25.125,
+            23.125,
+            22.625
+          ],
+          [
+            25.125,
+            21.75,
+            23.25
+          ],
+          [
+            25.75,
+            21.625,
+            20.5
+          ],
+          [
+            26.0,
+            22.625,
+            21.0
+          ],
+          [
+            25.625,
+            21.875,
+            20.125
+          ],
+          [
+            25.75,
+            22.0,
+            22.75
+          ],
+          [
+            24.875,
+            20.5,
+            20.5
+          ],
+          [
+            26.5,
+            20.25,
+            19.375
+          ],
+          [
+            24.375,
+            23.125,
+            23.125
+          ],
+          [
+            24.625,
+            22.625,
+            23.375
+          ],
+          [
+            26.125,
+            19.125,
+            17.875
+          ],
+          [
+            26.5,
+            19.875,
+            20.25
+          ],
+          [
+            26.0,
+            19.875,
+            19.5
+          ],
+          [
+            26.25,
+            22.125,
+            20.0
+          ],
+          [
+            21.375,
+            23.625,
+            24.0
+          ],
+          [
+            26.25,
+            22.25,
+            20.0
+          ],
+          [
+            25.375,
+            22.75,
+            21.375
+          ],
+          [
+            26.0,
+            20.875,
+            18.25
+          ],
+          [
+            26.375,
+            22.0,
+            20.625
+          ],
+          [
+            25.875,
+            22.375,
+            23.0
+          ],
+          [
+            26.0,
+            21.5,
+            19.75
+          ],
+          [
+            25.875,
+            22.5,
+            20.875
+          ],
+          [
+            26.375,
+            21.125,
+            21.625
+          ],
+          [
+            24.625,
+            22.625,
+            22.0
+          ],
+          [
+            23.625,
+            22.25,
+            24.375
+          ],
+          [
+            26.25,
+            21.0,
+            21.5
+          ],
+          [
+            25.375,
+            22.25,
+            22.375
+          ],
+          [
+            26.0,
+            22.625,
+            22.625
+          ],
+          [
+            22.25,
+            22.5,
+            21.375
+          ],
+          [
+            24.875,
+            21.625,
+            22.0
+          ],
+          [
+            26.125,
+            22.5,
+            22.5
+          ],
+          [
+            21.125,
+            23.5,
+            24.125
+          ],
+          [
+            25.5,
+            22.25,
+            21.25
+          ],
+          [
+            26.0,
+            21.5,
+            21.5
+          ],
+          [
+            25.875,
+            21.625,
+            22.0
+          ],
+          [
+            25.875,
+            21.25,
+            20.25
+          ],
+          [
+            26.0,
+            21.125,
+            19.375
+          ],
+          [
+            25.75,
+            20.25,
+            18.25
+          ],
+          [
+            26.625,
+            21.5,
+            21.375
+          ],
+          [
+            26.125,
+            21.5,
+            19.125
+          ],
+          [
+            25.875,
+            20.125,
+            18.875
+          ],
+          [
+            25.375,
+            22.875,
+            23.5
+          ],
+          [
+            25.75,
+            21.625,
+            22.125
+          ],
+          [
+            23.375,
+            22.0,
+            23.625
+          ],
+          [
+            25.5,
+            22.625,
+            21.375
+          ],
+          [
+            25.375,
+            22.75,
+            22.5
+          ],
+          [
+            25.625,
+            21.5,
+            21.25
+          ],
+          [
+            23.375,
+            23.5,
+            24.25
+          ],
+          [
+            26.625,
+            21.875,
+            21.125
+          ],
+          [
+            20.625,
+            23.0,
+            24.75
+          ],
+          [
+            25.125,
+            23.0,
+            23.25
+          ],
+          [
+            25.25,
+            22.625,
+            22.5
+          ],
+          [
+            25.875,
+            21.375,
+            22.25
+          ],
+          [
+            26.0,
+            22.0,
+            23.0
+          ],
+          [
+            21.75,
+            23.25,
+            24.5
+          ],
+          [
+            25.625,
+            22.875,
+            21.125
+          ],
+          [
+            25.875,
+            18.75,
+            16.375
+          ],
+          [
+            25.75,
+            22.25,
+            21.375
+          ],
+          [
+            25.625,
+            22.875,
+            21.125
+          ],
+          [
+            25.625,
+            22.0,
+            19.625
+          ],
+          [
+            25.625,
+            19.125,
+            17.75
+          ],
+          [
+            26.0,
+            19.25,
+            16.25
+          ],
+          [
+            26.0,
+            21.375,
+            22.375
+          ],
+          [
+            25.625,
+            19.125,
+            17.75
+          ],
+          [
+            26.375,
+            21.25,
+            18.0
+          ],
+          [
+            26.25,
+            22.5,
+            21.0
+          ],
+          [
+            25.875,
+            21.875,
+            22.125
+          ],
+          [
+            25.75,
+            19.5,
+            16.875
+          ],
+          [
+            26.125,
+            21.625,
+            20.75
+          ],
+          [
+            25.875,
+            21.875,
+            22.125
+          ],
+          [
+            26.25,
+            19.5,
+            17.375
+          ],
+          [
+            25.25,
+            22.625,
+            22.375
+          ],
+          [
+            25.875,
+            21.0,
+            20.125
+          ],
+          [
+            23.375,
+            23.125,
+            23.375
+          ],
+          [
+            24.5,
+            23.75,
+            22.875
+          ],
+          [
+            25.0,
+            23.25,
+            22.5
+          ],
+          [
+            24.0,
+            23.625,
+            22.875
+          ],
+          [
+            24.0,
+            22.125,
+            22.875
+          ],
+          [
+            25.625,
+            21.5,
+            22.375
+          ],
+          [
+            25.625,
+            20.375,
+            20.25
+          ],
+          [
+            25.625,
+            21.5,
+            21.625
+          ],
+          [
+            25.25,
+            22.0,
+            21.5
+          ],
+          [
+            21.25,
+            23.25,
+            24.0
+          ],
+          [
+            26.5,
+            20.875,
+            21.375
+          ],
+          [
+            26.125,
+            20.375,
+            20.75
+          ],
+          [
+            25.875,
+            21.75,
+            21.875
+          ],
+          [
+            23.875,
+            22.0,
+            23.0
+          ],
+          [
+            26.375,
+            21.125,
+            22.25
+          ],
+          [
+            24.75,
+            23.75,
+            23.625
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.03008362092077732,
+            -5.279149532318115
+          ],
+          [
+            -0.09115128219127655,
+            -2.9687447547912598
+          ],
+          [
+            -0.010074163787066936,
+            -6.1367998123168945
+          ],
+          [
+            -2.1122477054595947,
+            -0.36211732029914856
+          ],
+          [
+            -0.0670052319765091,
+            -4.068836688995361
+          ],
+          [
+            -3.9847846031188965,
+            -5.532832145690918
+          ],
+          [
+            -0.18507997691631317,
+            -3.4919025897979736
+          ],
+          [
+            -0.21086040139198303,
+            -1.7116409540176392
+          ],
+          [
+            -0.4263385534286499,
+            -2.306551456451416
+          ],
+          [
+            -1.6728168725967407,
+            -0.3359849154949188
+          ],
+          [
+            -0.5412389636039734,
+            -4.542401313781738
+          ],
+          [
+            -1.4311115741729736,
+            -1.2601447105407715
+          ],
+          [
+            -0.15218931436538696,
+            -2.1513218879699707
+          ],
+          [
+            -1.0503160953521729,
+            -8.940492630004883
+          ],
+          [
+            -0.9080930948257446,
+            -5.403924942016602
+          ],
+          [
+            -0.15153807401657104,
+            -9.065934181213379
+          ],
+          [
+            -0.09022220969200134,
+            -10.17802906036377
+          ],
+          [
+            -0.07168612629175186,
+            -7.779073238372803
+          ],
+          [
+            -0.01345915999263525,
+            -10.142603874206543
+          ],
+          [
+            -0.0734509751200676,
+            -9.964186668395996
+          ],
+          [
+            -0.17973311245441437,
+            -2.3036930561065674
+          ],
+          [
+            -0.9124218225479126,
+            -1.1445305347442627
+          ],
+          [
+            -2.2842607498168945,
+            -0.3767474591732025
+          ],
+          [
+            -1.975433349609375,
+            -0.2258894145488739
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available"
+        ]
+      },
+      {
+        "alpha": 0.25,
+        "losses": {
+          "dpo": 0.6321890950202942,
+          "simpo": 0.6724777221679688
+        },
+        "correct": 89,
+        "coverage_nll": 0.2885250747203827,
+        "choice_logits": [
+          [
+            27.625,
+            21.625,
+            20.875
+          ],
+          [
+            26.375,
+            21.75,
+            21.875
+          ],
+          [
+            26.5,
+            18.25,
+            15.125
+          ],
+          [
+            26.0,
+            20.25,
+            17.625
+          ],
+          [
+            26.875,
+            18.75,
+            18.5
+          ],
+          [
+            26.875,
+            21.375,
+            21.0
+          ],
+          [
+            22.375,
+            24.75,
+            23.625
+          ],
+          [
+            26.625,
+            21.75,
+            19.75
+          ],
+          [
+            25.5,
+            23.5,
+            22.625
+          ],
+          [
+            26.125,
+            22.5,
+            21.0
+          ],
+          [
+            26.375,
+            22.0,
+            20.375
+          ],
+          [
+            25.5,
+            23.75,
+            22.25
+          ],
+          [
+            25.625,
+            21.75,
+            23.25
+          ],
+          [
+            26.625,
+            21.375,
+            19.125
+          ],
+          [
+            26.75,
+            22.625,
+            19.625
+          ],
+          [
+            26.375,
+            21.625,
+            18.625
+          ],
+          [
+            26.375,
+            21.875,
+            22.0
+          ],
+          [
+            25.75,
+            20.0,
+            18.75
+          ],
+          [
+            26.75,
+            18.625,
+            17.125
+          ],
+          [
+            24.5,
+            23.375,
+            22.375
+          ],
+          [
+            24.875,
+            22.5,
+            22.875
+          ],
+          [
+            26.5,
+            17.375,
+            15.6875
+          ],
+          [
+            26.875,
+            18.375,
+            18.375
+          ],
+          [
+            26.5,
+            18.625,
+            17.625
+          ],
+          [
+            26.875,
+            22.0,
+            18.5
+          ],
+          [
+            19.5,
+            24.125,
+            23.75
+          ],
+          [
+            26.875,
+            22.125,
+            18.5
+          ],
+          [
+            26.125,
+            23.375,
+            20.75
+          ],
+          [
+            26.375,
+            19.625,
+            16.125
+          ],
+          [
+            27.0,
+            21.5,
+            19.0
+          ],
+          [
+            26.5,
+            22.375,
+            22.375
+          ],
+          [
+            26.5,
+            20.5,
+            17.75
+          ],
+          [
+            26.5,
+            22.375,
+            19.5
+          ],
+          [
+            26.875,
+            20.125,
+            20.0
+          ],
+          [
+            25.0,
+            23.25,
+            21.125
+          ],
+          [
+            22.75,
+            22.25,
+            25.0
+          ],
+          [
+            26.75,
+            20.125,
+            20.0
+          ],
+          [
+            25.875,
+            22.125,
+            21.375
+          ],
+          [
+            26.625,
+            22.75,
+            21.875
+          ],
+          [
+            21.75,
+            23.25,
+            20.5
+          ],
+          [
+            25.375,
+            21.75,
+            21.125
+          ],
+          [
+            26.625,
+            22.5,
+            21.5
+          ],
+          [
+            19.125,
+            24.0,
+            24.25
+          ],
+          [
+            26.125,
+            22.375,
+            20.125
+          ],
+          [
+            26.75,
+            21.125,
+            20.125
+          ],
+          [
+            26.625,
+            21.5,
+            21.125
+          ],
+          [
+            26.5,
+            20.625,
+            18.625
+          ],
+          [
+            26.625,
+            20.375,
+            17.625
+          ],
+          [
+            26.5,
+            19.25,
+            16.375
+          ],
+          [
+            27.125,
+            20.5,
+            19.5
+          ],
+          [
+            26.625,
+            21.0,
+            17.5
+          ],
+          [
+            26.5,
+            18.875,
+            17.0
+          ],
+          [
+            25.625,
+            23.25,
+            23.25
+          ],
+          [
+            26.5,
+            21.375,
+            21.25
+          ],
+          [
+            22.375,
+            22.0,
+            23.75
+          ],
+          [
+            26.125,
+            23.0,
+            20.375
+          ],
+          [
+            25.75,
+            23.0,
+            21.875
+          ],
+          [
+            26.375,
+            21.375,
+            20.0
+          ],
+          [
+            22.5,
+            24.0,
+            24.375
+          ],
+          [
+            27.25,
+            21.125,
+            19.375
+          ],
+          [
+            18.75,
+            23.25,
+            24.875
+          ],
+          [
+            25.5,
+            23.5,
+            22.875
+          ],
+          [
+            25.75,
+            23.0,
+            22.125
+          ],
+          [
+            26.625,
+            20.875,
+            21.25
+          ],
+          [
+            26.75,
+            21.75,
+            22.5
+          ],
+          [
+            20.25,
+            23.625,
+            24.875
+          ],
+          [
+            26.25,
+            23.25,
+            20.125
+          ],
+          [
+            26.375,
+            16.875,
+            13.9375
+          ],
+          [
+            26.375,
+            22.375,
+            20.25
+          ],
+          [
+            26.25,
+            23.25,
+            20.125
+          ],
+          [
+            26.375,
+            22.125,
+            18.125
+          ],
+          [
+            26.125,
+            17.625,
+            15.6875
+          ],
+          [
+            26.625,
+            17.5,
+            14.125
+          ],
+          [
+            26.625,
+            20.875,
+            21.375
+          ],
+          [
+            26.125,
+            17.625,
+            15.6875
+          ],
+          [
+            26.875,
+            20.125,
+            15.9375
+          ],
+          [
+            27.0,
+            22.375,
+            19.5
+          ],
+          [
+            26.625,
+            21.625,
+            21.125
+          ],
+          [
+            26.25,
+            18.125,
+            14.75
+          ],
+          [
+            26.75,
+            21.375,
+            19.125
+          ],
+          [
+            26.625,
+            21.625,
+            21.125
+          ],
+          [
+            26.75,
+            17.75,
+            15.125
+          ],
+          [
+            25.625,
+            22.875,
+            21.625
+          ],
+          [
+            26.75,
+            20.5,
+            18.625
+          ],
+          [
+            22.625,
+            23.625,
+            23.5
+          ],
+          [
+            23.875,
+            24.5,
+            22.625
+          ],
+          [
+            24.75,
+            23.875,
+            22.25
+          ],
+          [
+            23.5,
+            24.5,
+            23.0
+          ],
+          [
+            24.0,
+            22.5,
+            23.25
+          ],
+          [
+            26.5,
+            21.375,
+            21.625
+          ],
+          [
+            26.375,
+            19.5,
+            18.625
+          ],
+          [
+            26.5,
+            21.5,
+            20.75
+          ],
+          [
+            25.875,
+            22.125,
+            20.5
+          ],
+          [
+            19.5,
+            23.625,
+            24.25
+          ],
+          [
+            27.125,
+            19.75,
+            19.625
+          ],
+          [
+            26.875,
+            19.25,
+            19.0
+          ],
+          [
+            26.625,
+            21.5,
+            20.875
+          ],
+          [
+            24.0,
+            22.25,
+            23.0
+          ],
+          [
+            27.0,
+            20.25,
+            20.75
+          ],
+          [
+            24.625,
+            24.25,
+            23.5
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.009656080976128578,
+            -7.633674621582031
+          ],
+          [
+            -0.02962898463010788,
+            -4.405294418334961
+          ],
+          [
+            -0.003313353518024087,
+            -8.50401782989502
+          ],
+          [
+            -3.486635446548462,
+            -0.23668605089187622
+          ],
+          [
+            -0.024327319115400314,
+            -4.775247097015381
+          ],
+          [
+            -4.814892768859863,
+            -6.347896099090576
+          ],
+          [
+            -0.09447550028562546,
+            -4.044683456420898
+          ],
+          [
+            -0.22920455038547516,
+            -1.6047494411468506
+          ],
+          [
+            -0.298138827085495,
+            -4.299196720123291
+          ],
+          [
+            -2.1124608516693115,
+            -0.21810747683048248
+          ],
+          [
+            -0.6985650062561035,
+            -6.699046611785889
+          ],
+          [
+            -1.0915493965148926,
+            -2.3690576553344727
+          ],
+          [
+            -0.06407596915960312,
+            -2.938617706298828
+          ],
+          [
+            -0.8503696322441101,
+            -10.736175537109375
+          ],
+          [
+            -1.3016281127929688,
+            -6.924670219421387
+          ],
+          [
+            -0.07825332134962082,
+            -10.780403137207031
+          ],
+          [
+            -0.024054886773228645,
+            -12.354208946228027
+          ],
+          [
+            -0.025294721126556396,
+            -9.813897132873535
+          ],
+          [
+            -0.004017770290374756,
+            -12.318087577819824
+          ],
+          [
+            -0.023211834952235222,
+            -11.970189094543457
+          ],
+          [
+            -0.0303658340126276,
+            -4.280287265777588
+          ],
+          [
+            -0.34144940972328186,
+            -2.34104323387146
+          ],
+          [
+            -1.3505122661590576,
+            -0.4271504878997803
+          ],
+          [
+            -1.4320076704025269,
+            -0.3069417178630829
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available"
+        ]
+      },
+      {
+        "alpha": 0.5,
+        "losses": {
+          "dpo": 0.5467026233673096,
+          "simpo": 0.575401782989502
+        },
+        "correct": 85,
+        "coverage_nll": 0.6499832272529602,
+        "choice_logits": [
+          [
+            27.75,
+            20.0,
+            17.875
+          ],
+          [
+            26.0,
+            20.75,
+            19.375
+          ],
+          [
+            27.0,
+            15.625,
+            11.875
+          ],
+          [
+            26.25,
+            18.125,
+            14.4375
+          ],
+          [
+            27.0,
+            16.25,
+            15.625
+          ],
+          [
+            27.125,
+            20.0,
+            18.25
+          ],
+          [
+            18.875,
+            25.25,
+            22.125
+          ],
+          [
+            26.5,
+            20.5,
+            17.0
+          ],
+          [
+            24.125,
+            23.375,
+            20.0
+          ],
+          [
+            25.875,
+            22.0,
+            18.25
+          ],
+          [
+            26.25,
+            20.875,
+            17.5
+          ],
+          [
+            24.0,
+            23.875,
+            19.875
+          ],
+          [
+            25.125,
+            20.625,
+            21.75
+          ],
+          [
+            27.25,
+            20.0,
+            16.375
+          ],
+          [
+            27.0,
+            21.75,
+            16.75
+          ],
+          [
+            26.625,
+            20.25,
+            15.5625
+          ],
+          [
+            26.625,
+            20.75,
+            19.125
+          ],
+          [
+            26.5,
+            18.375,
+            15.5
+          ],
+          [
+            27.0,
+            16.0,
+            13.9375
+          ],
+          [
+            23.0,
+            23.125,
+            18.875
+          ],
+          [
+            24.25,
+            21.5,
+            19.875
+          ],
+          [
+            27.0,
+            14.5625,
+            12.5
+          ],
+          [
+            27.0,
+            15.9375,
+            15.5
+          ],
+          [
+            26.75,
+            16.375,
+            14.8125
+          ],
+          [
+            27.125,
+            20.875,
+            15.4375
+          ],
+          [
+            14.9375,
+            24.25,
+            22.0
+          ],
+          [
+            27.0,
+            21.25,
+            15.6875
+          ],
+          [
+            26.0,
+            23.5,
+            18.625
+          ],
+          [
+            26.875,
+            17.5,
+            13.0625
+          ],
+          [
+            27.25,
+            20.25,
+            16.0
+          ],
+          [
+            26.25,
+            21.75,
+            19.875
+          ],
+          [
+            26.625,
+            18.625,
+            14.5625
+          ],
+          [
+            26.5,
+            21.5,
+            16.5
+          ],
+          [
+            27.0,
+            17.875,
+            17.0
+          ],
+          [
+            24.0,
+            23.375,
+            18.25
+          ],
+          [
+            19.0,
+            21.125,
+            24.625
+          ],
+          [
+            26.75,
+            18.125,
+            17.125
+          ],
+          [
+            25.875,
+            21.25,
+            18.25
+          ],
+          [
+            26.375,
+            22.375,
+            19.5
+          ],
+          [
+            19.125,
+            24.0,
+            18.0
+          ],
+          [
+            25.25,
+            21.25,
+            18.125
+          ],
+          [
+            26.5,
+            21.625,
+            18.75
+          ],
+          [
+            14.5,
+            24.125,
+            22.625
+          ],
+          [
+            26.375,
+            21.75,
+            17.375
+          ],
+          [
+            26.875,
+            19.75,
+            17.375
+          ],
+          [
+            27.0,
+            20.5,
+            18.5
+          ],
+          [
+            26.75,
+            18.75,
+            15.6875
+          ],
+          [
+            27.0,
+            18.5,
+            14.75
+          ],
+          [
+            27.0,
+            17.0,
+            13.375
+          ],
+          [
+            27.0,
+            18.25,
+            16.0
+          ],
+          [
+            27.0,
+            19.5,
+            14.6875
+          ],
+          [
+            26.75,
+            16.375,
+            14.0
+          ],
+          [
+            24.125,
+            23.0,
+            21.375
+          ],
+          [
+            26.75,
+            20.25,
+            18.625
+          ],
+          [
+            18.75,
+            21.375,
+            23.0
+          ],
+          [
+            26.125,
+            22.75,
+            17.875
+          ],
+          [
+            24.625,
+            22.75,
+            19.625
+          ],
+          [
+            26.5,
+            20.125,
+            17.125
+          ],
+          [
+            19.25,
+            23.875,
+            22.875
+          ],
+          [
+            27.375,
+            19.125,
+            16.25
+          ],
+          [
+            14.1875,
+            23.25,
+            24.25
+          ],
+          [
+            24.25,
+            23.25,
+            20.5
+          ],
+          [
+            25.375,
+            23.0,
+            19.875
+          ],
+          [
+            26.75,
+            19.25,
+            18.25
+          ],
+          [
+            26.75,
+            20.5,
+            20.0
+          ],
+          [
+            16.375,
+            23.25,
+            24.25
+          ],
+          [
+            26.0,
+            23.0,
+            17.375
+          ],
+          [
+            27.0,
+            13.875,
+            10.625
+          ],
+          [
+            26.375,
+            22.0,
+            17.625
+          ],
+          [
+            26.0,
+            23.0,
+            17.375
+          ],
+          [
+            26.625,
+            21.25,
+            15.1875
+          ],
+          [
+            26.75,
+            15.25,
+            12.6875
+          ],
+          [
+            27.375,
+            14.625,
+            10.8125
+          ],
+          [
+            26.75,
+            19.25,
+            18.5
+          ],
+          [
+            26.75,
+            15.25,
+            12.6875
+          ],
+          [
+            27.375,
+            18.125,
+            12.875
+          ],
+          [
+            27.125,
+            21.625,
+            16.625
+          ],
+          [
+            26.625,
+            20.5,
+            18.5
+          ],
+          [
+            26.875,
+            15.25,
+            11.4375
+          ],
+          [
+            27.0,
+            20.0,
+            16.375
+          ],
+          [
+            26.625,
+            20.5,
+            18.5
+          ],
+          [
+            27.375,
+            14.75,
+            11.8125
+          ],
+          [
+            24.75,
+            22.625,
+            18.875
+          ],
+          [
+            27.25,
+            18.875,
+            15.8125
+          ],
+          [
+            19.375,
+            23.75,
+            21.75
+          ],
+          [
+            20.625,
+            25.0,
+            20.875
+          ],
+          [
+            22.625,
+            24.25,
+            20.375
+          ],
+          [
+            20.5,
+            25.125,
+            21.625
+          ],
+          [
+            21.875,
+            22.5,
+            22.875
+          ],
+          [
+            26.875,
+            20.5,
+            19.25
+          ],
+          [
+            26.875,
+            17.25,
+            15.3125
+          ],
+          [
+            26.875,
+            20.75,
+            18.5
+          ],
+          [
+            25.875,
+            21.5,
+            17.75
+          ],
+          [
+            15.3125,
+            23.875,
+            23.125
+          ],
+          [
+            27.25,
+            17.625,
+            16.625
+          ],
+          [
+            27.125,
+            17.0,
+            16.125
+          ],
+          [
+            26.75,
+            20.25,
+            18.0
+          ],
+          [
+            22.625,
+            22.125,
+            21.75
+          ],
+          [
+            27.0,
+            18.5,
+            17.75
+          ],
+          [
+            22.375,
+            24.0,
+            21.125
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.003539794124662876,
+            -11.003111839294434
+          ],
+          [
+            -0.010701017454266548,
+            -7.135900974273682
+          ],
+          [
+            -0.001911615370772779,
+            -11.5647611618042
+          ],
+          [
+            -6.506928443908691,
+            -0.25699445605278015
+          ],
+          [
+            -0.009026865474879742,
+            -5.259849548339844
+          ],
+          [
+            -5.781372547149658,
+            -8.0436429977417
+          ],
+          [
+            -0.038772836327552795,
+            -4.907397747039795
+          ],
+          [
+            -0.4314459264278412,
+            -1.0568856000900269
+          ],
+          [
+            -0.3513866364955902,
+            -7.976497173309326
+          ],
+          [
+            -3.229027509689331,
+            -0.22697511315345764
+          ],
+          [
+            -2.021322011947632,
+            -10.771479606628418
+          ],
+          [
+            -1.5569583177566528,
+            -6.009393215179443
+          ],
+          [
+            -0.01898929849267006,
+            -4.143784523010254
+          ],
+          [
+            -0.96697998046875,
+            -12.97595500946045
+          ],
+          [
+            -4.14274263381958,
+            -11.641953468322754
+          ],
+          [
+            -0.019256945699453354,
+            -13.357844352722168
+          ],
+          [
+            -0.008122111670672894,
+            -15.460627555847168
+          ],
+          [
+            -0.005651197861880064,
+            -13.07900333404541
+          ],
+          [
+            -0.0028219176456332207,
+            -15.440788269042969
+          ],
+          [
+            -0.00809013657271862,
+            -15.138400077819824
+          ],
+          [
+            -0.004576771054416895,
+            -8.504603385925293
+          ],
+          [
+            -0.029058150947093964,
+            -6.781567573547363
+          ],
+          [
+            -0.1821424663066864,
+            -1.9245353937149048
+          ],
+          [
+            -0.26203200221061707,
+            -1.511531114578247
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name"
+        ]
+      },
+      {
+        "alpha": 0.75,
+        "losses": {
+          "dpo": 0.4564620852470398,
+          "simpo": 0.47504326701164246
+        },
+        "correct": 75,
+        "coverage_nll": 1.7758867740631104,
+        "choice_logits": [
+          [
+            27.75,
+            17.375,
+            13.9375
+          ],
+          [
+            24.5,
+            19.875,
+            15.375
+          ],
+          [
+            27.75,
+            12.1875,
+            8.1875
+          ],
+          [
+            26.75,
+            14.0625,
+            9.6875
+          ],
+          [
+            27.25,
+            12.75,
+            11.875
+          ],
+          [
+            27.0,
+            17.5,
+            14.75
+          ],
+          [
+            11.6875,
+            25.875,
+            18.375
+          ],
+          [
+            26.25,
+            18.5,
+            13.1875
+          ],
+          [
+            19.75,
+            23.375,
+            15.25
+          ],
+          [
+            24.25,
+            21.375,
+            14.25
+          ],
+          [
+            25.375,
+            19.25,
+            13.4375
+          ],
+          [
+            18.875,
+            23.875,
+            15.4375
+          ],
+          [
+            23.375,
+            19.75,
+            18.375
+          ],
+          [
+            27.625,
+            17.0,
+            11.5625
+          ],
+          [
+            26.75,
+            19.875,
+            12.3125
+          ],
+          [
+            26.75,
+            17.25,
+            10.8125
+          ],
+          [
+            25.875,
+            19.25,
+            15.3125
+          ],
+          [
+            27.0,
+            14.6875,
+            9.9375
+          ],
+          [
+            27.625,
+            12.5,
+            9.5625
+          ],
+          [
+            19.75,
+            22.375,
+            13.5625
+          ],
+          [
+            22.625,
+            20.25,
+            14.3125
+          ],
+          [
+            27.625,
+            11.0625,
+            8.4375
+          ],
+          [
+            27.625,
+            12.5,
+            11.75
+          ],
+          [
+            27.375,
+            12.875,
+            11.0
+          ],
+          [
+            27.25,
+            19.0,
+            11.0625
+          ],
+          [
+            8.5,
+            24.625,
+            18.25
+          ],
+          [
+            27.0,
+            19.75,
+            11.375
+          ],
+          [
+            24.25,
+            23.25,
+            14.5625
+          ],
+          [
+            27.625,
+            13.75,
+            9.0
+          ],
+          [
+            27.25,
+            18.125,
+            11.625
+          ],
+          [
+            25.0,
+            20.5,
+            15.4375
+          ],
+          [
+            27.125,
+            16.0,
+            10.5
+          ],
+          [
+            26.125,
+            20.125,
+            12.5625
+          ],
+          [
+            27.125,
+            14.875,
+            13.1875
+          ],
+          [
+            19.875,
+            23.75,
+            13.75
+          ],
+          [
+            12.4375,
+            19.875,
+            23.75
+          ],
+          [
+            26.75,
+            15.3125,
+            13.625
+          ],
+          [
+            25.25,
+            19.875,
+            14.0625
+          ],
+          [
+            24.875,
+            21.75,
+            15.75
+          ],
+          [
+            12.6875,
+            24.625,
+            13.4375
+          ],
+          [
+            23.625,
+            20.125,
+            13.75
+          ],
+          [
+            25.25,
+            20.625,
+            14.875
+          ],
+          [
+            8.0,
+            24.625,
+            19.0
+          ],
+          [
+            25.625,
+            20.375,
+            13.4375
+          ],
+          [
+            26.875,
+            17.625,
+            13.75
+          ],
+          [
+            26.75,
+            18.625,
+            14.625
+          ],
+          [
+            27.125,
+            15.6875,
+            11.5625
+          ],
+          [
+            27.375,
+            15.3125,
+            10.4375
+          ],
+          [
+            27.75,
+            13.9375,
+            9.375
+          ],
+          [
+            27.25,
+            15.375,
+            12.0
+          ],
+          [
+            27.625,
+            17.25,
+            10.6875
+          ],
+          [
+            27.5,
+            12.75,
+            9.625
+          ],
+          [
+            19.875,
+            23.0,
+            17.25
+          ],
+          [
+            26.625,
+            18.375,
+            14.75
+          ],
+          [
+            12.1875,
+            21.25,
+            21.125
+          ],
+          [
+            24.875,
+            22.125,
+            13.6875
+          ],
+          [
+            21.125,
+            22.625,
+            15.8125
+          ],
+          [
+            26.125,
+            18.0,
+            12.8125
+          ],
+          [
+            13.0,
+            24.25,
+            19.25
+          ],
+          [
+            27.75,
+            15.9375,
+            12.125
+          ],
+          [
+            8.1875,
+            24.0,
+            21.75
+          ],
+          [
+            20.625,
+            23.125,
+            15.75
+          ],
+          [
+            23.125,
+            22.625,
+            15.875
+          ],
+          [
+            26.5,
+            16.375,
+            14.0
+          ],
+          [
+            26.125,
+            18.375,
+            15.9375
+          ],
+          [
+            10.125,
+            23.25,
+            22.5
+          ],
+          [
+            23.875,
+            22.75,
+            13.125
+          ],
+          [
+            27.75,
+            10.4375,
+            7.28125
+          ],
+          [
+            25.125,
+            21.25,
+            13.3125
+          ],
+          [
+            23.875,
+            22.75,
+            13.125
+          ],
+          [
+            26.25,
+            19.5,
+            10.375
+          ],
+          [
+            27.375,
+            12.0,
+            8.75
+          ],
+          [
+            28.25,
+            10.875,
+            7.40625
+          ],
+          [
+            26.625,
+            17.0,
+            14.6875
+          ],
+          [
+            27.375,
+            12.0,
+            8.75
+          ],
+          [
+            28.0,
+            14.8125,
+            9.0
+          ],
+          [
+            26.875,
+            20.125,
+            12.3125
+          ],
+          [
+            26.125,
+            18.375,
+            14.6875
+          ],
+          [
+            27.625,
+            11.4375,
+            7.71875
+          ],
+          [
+            27.0,
+            18.25,
+            12.8125
+          ],
+          [
+            26.125,
+            18.375,
+            14.6875
+          ],
+          [
+            28.25,
+            10.8125,
+            7.8125
+          ],
+          [
+            21.625,
+            22.875,
+            15.3125
+          ],
+          [
+            27.75,
+            15.9375,
+            11.4375
+          ],
+          [
+            12.875,
+            24.25,
+            17.875
+          ],
+          [
+            13.5,
+            25.5,
+            17.25
+          ],
+          [
+            16.25,
+            24.625,
+            16.875
+          ],
+          [
+            13.4375,
+            25.625,
+            18.125
+          ],
+          [
+            15.6875,
+            22.25,
+            20.625
+          ],
+          [
+            26.875,
+            18.625,
+            15.5
+          ],
+          [
+            27.625,
+            13.1875,
+            10.3125
+          ],
+          [
+            26.75,
+            18.75,
+            14.4375
+          ],
+          [
+            24.75,
+            20.25,
+            13.5625
+          ],
+          [
+            8.875,
+            24.625,
+            20.125
+          ],
+          [
+            27.5,
+            14.875,
+            12.8125
+          ],
+          [
+            27.625,
+            13.375,
+            11.8125
+          ],
+          [
+            26.125,
+            18.125,
+            13.9375
+          ],
+          [
+            18.375,
+            22.125,
+            17.75
+          ],
+          [
+            26.75,
+            16.625,
+            14.375
+          ],
+          [
+            17.5,
+            24.125,
+            16.375
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.0028014362324029207,
+            -15.815159797668457
+          ],
+          [
+            -0.0072144572623074055,
+            -10.507307052612305
+          ],
+          [
+            -0.001975767780095339,
+            -16.37722396850586
+          ],
+          [
+            -11.605871200561523,
+            -1.605735182762146
+          ],
+          [
+            -0.01419163215905428,
+            -4.515130043029785
+          ],
+          [
+            -7.89809513092041,
+            -10.025649070739746
+          ],
+          [
+            -0.009964808821678162,
+            -6.534977912902832
+          ],
+          [
+            -2.581942319869995,
+            -0.08237729966640472
+          ],
+          [
+            -1.4094539880752563,
+            -14.097112655639648
+          ],
+          [
+            -5.880812168121338,
+            -1.8185505867004395
+          ],
+          [
+            -5.507753372192383,
+            -16.445556640625
+          ],
+          [
+            -4.889863014221191,
+            -13.574180603027344
+          ],
+          [
+            -0.004447533283382654,
+            -6.129399299621582
+          ],
+          [
+            -2.729290008544922,
+            -17.2978572845459
+          ],
+          [
+            -11.713143348693848,
+            -21.587785720825195
+          ],
+          [
+            -0.010088950395584106,
+            -17.183738708496094
+          ],
+          [
+            -0.006985421292483807,
+            -18.71045684814453
+          ],
+          [
+            -0.002762670861557126,
+            -17.630136489868164
+          ],
+          [
+            -0.0029088181909173727,
+            -18.6905517578125
+          ],
+          [
+            -0.004250674042850733,
+            -18.69478416442871
+          ],
+          [
+            -0.0037918263114988804,
+            -16.0042724609375
+          ],
+          [
+            -0.00430715037509799,
+            -15.692747116088867
+          ],
+          [
+            -0.004823408089578152,
+            -9.504133224487305
+          ],
+          [
+            -0.005348076578229666,
+            -8.816980361938477
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name"
+        ]
+      },
+      {
+        "alpha": 1.0,
+        "losses": {
+          "dpo": 0.4353904724121094,
+          "simpo": 0.46902430057525635
+        },
+        "correct": 65,
+        "coverage_nll": 4.047849655151367,
+        "choice_logits": [
+          [
+            27.875,
+            14.5625,
+            9.875
+          ],
+          [
+            21.5,
+            20.375,
+            12.8125
+          ],
+          [
+            28.0,
+            9.75,
+            6.03125
+          ],
+          [
+            26.75,
+            9.625,
+            5.71875
+          ],
+          [
+            27.375,
+            9.875,
+            7.6875
+          ],
+          [
+            26.375,
+            15.5,
+            11.5
+          ],
+          [
+            6.03125,
+            26.75,
+            14.625
+          ],
+          [
+            25.25,
+            17.25,
+            9.875
+          ],
+          [
+            11.5625,
+            24.25,
+            11.4375
+          ],
+          [
+            18.375,
+            22.25,
+            11.125
+          ],
+          [
+            22.75,
+            18.625,
+            9.9375
+          ],
+          [
+            9.4375,
+            24.625,
+            11.6875
+          ],
+          [
+            18.75,
+            20.0,
+            14.8125
+          ],
+          [
+            27.5,
+            13.5625,
+            7.1875
+          ],
+          [
+            25.625,
+            17.875,
+            8.0625
+          ],
+          [
+            26.125,
+            14.5625,
+            6.90625
+          ],
+          [
+            23.125,
+            18.25,
+            12.125
+          ],
+          [
+            27.125,
+            11.625,
+            6.125
+          ],
+          [
+            27.875,
+            9.9375,
+            6.59375
+          ],
+          [
+            13.8125,
+            22.5,
+            9.0
+          ],
+          [
+            19.5,
+            18.75,
+            9.75
+          ],
+          [
+            28.0,
+            8.75,
+            5.8125
+          ],
+          [
+            28.25,
+            9.625,
+            7.4375
+          ],
+          [
+            28.0,
+            9.875,
+            7.3125
+          ],
+          [
+            26.875,
+            17.375,
+            7.40625
+          ],
+          [
+            5.4375,
+            25.375,
+            14.25
+          ],
+          [
+            24.875,
+            19.5,
+            7.875
+          ],
+          [
+            17.25,
+            23.625,
+            10.125
+          ],
+          [
+            28.125,
+            10.375,
+            6.4375
+          ],
+          [
+            26.625,
+            16.25,
+            7.75
+          ],
+          [
+            21.75,
+            20.375,
+            11.6875
+          ],
+          [
+            27.125,
+            12.75,
+            7.0
+          ],
+          [
+            24.75,
+            19.5,
+            8.9375
+          ],
+          [
+            27.375,
+            11.8125,
+            8.5625
+          ],
+          [
+            10.5625,
+            25.0,
+            9.9375
+          ],
+          [
+            6.0625,
+            20.375,
+            22.625
+          ],
+          [
+            26.75,
+            12.4375,
+            9.875
+          ],
+          [
+            24.125,
+            18.125,
+            10.0
+          ],
+          [
+            20.375,
+            22.75,
+            13.125
+          ],
+          [
+            6.28125,
+            25.625,
+            8.5625
+          ],
+          [
+            18.0,
+            20.0,
+            10.0625
+          ],
+          [
+            21.5,
+            21.25,
+            12.0625
+          ],
+          [
+            5.40625,
+            25.625,
+            15.125
+          ],
+          [
+            22.875,
+            20.25,
+            9.75
+          ],
+          [
+            25.625,
+            16.625,
+            10.625
+          ],
+          [
+            25.25,
+            17.375,
+            11.0625
+          ],
+          [
+            27.25,
+            12.375,
+            7.4375
+          ],
+          [
+            27.75,
+            11.75,
+            6.5625
+          ],
+          [
+            28.125,
+            10.9375,
+            6.34375
+          ],
+          [
+            27.625,
+            12.375,
+            7.65625
+          ],
+          [
+            27.625,
+            14.9375,
+            7.375
+          ],
+          [
+            27.75,
+            9.6875,
+            6.09375
+          ],
+          [
+            11.3125,
+            24.375,
+            14.125
+          ],
+          [
+            25.625,
+            16.5,
+            11.0625
+          ],
+          [
+            6.1875,
+            22.75,
+            18.625
+          ],
+          [
+            20.5,
+            22.25,
+            9.3125
+          ],
+          [
+            12.375,
+            23.625,
+            13.1875
+          ],
+          [
+            24.25,
+            16.5,
+            9.0
+          ],
+          [
+            7.15625,
+            25.625,
+            15.25
+          ],
+          [
+            28.0,
+            12.75,
+            8.1875
+          ],
+          [
+            5.78125,
+            25.375,
+            18.375
+          ],
+          [
+            12.625,
+            24.25,
+            12.5
+          ],
+          [
+            15.5625,
+            23.5,
+            12.6875
+          ],
+          [
+            25.5,
+            13.0625,
+            9.5
+          ],
+          [
+            24.125,
+            16.875,
+            12.8125
+          ],
+          [
+            5.9375,
+            24.5,
+            19.625
+          ],
+          [
+            17.25,
+            24.0,
+            9.5
+          ],
+          [
+            28.25,
+            8.375,
+            5.625
+          ],
+          [
+            20.25,
+            22.25,
+            9.3125
+          ],
+          [
+            17.25,
+            24.0,
+            9.5
+          ],
+          [
+            23.875,
+            18.25,
+            6.28125
+          ],
+          [
+            27.375,
+            9.6875,
+            6.21875
+          ],
+          [
+            28.75,
+            8.75,
+            5.84375
+          ],
+          [
+            25.125,
+            15.3125,
+            11.4375
+          ],
+          [
+            27.375,
+            9.6875,
+            6.21875
+          ],
+          [
+            28.25,
+            11.0625,
+            6.34375
+          ],
+          [
+            25.5,
+            19.625,
+            8.4375
+          ],
+          [
+            24.625,
+            17.125,
+            11.5
+          ],
+          [
+            28.0,
+            8.9375,
+            5.71875
+          ],
+          [
+            26.125,
+            17.125,
+            9.125
+          ],
+          [
+            24.625,
+            17.125,
+            11.5
+          ],
+          [
+            28.75,
+            8.5625,
+            5.8125
+          ],
+          [
+            13.6875,
+            24.25,
+            13.125
+          ],
+          [
+            27.875,
+            12.8125,
+            7.15625
+          ],
+          [
+            6.71875,
+            25.0,
+            13.75
+          ],
+          [
+            6.625,
+            26.5,
+            13.625
+          ],
+          [
+            7.5,
+            25.625,
+            13.6875
+          ],
+          [
+            6.40625,
+            26.5,
+            14.1875
+          ],
+          [
+            7.125,
+            23.125,
+            17.25
+          ],
+          [
+            26.0,
+            17.0,
+            12.0625
+          ],
+          [
+            27.75,
+            9.5,
+            6.09375
+          ],
+          [
+            25.625,
+            16.875,
+            10.375
+          ],
+          [
+            20.875,
+            20.0,
+            9.8125
+          ],
+          [
+            5.71875,
+            26.375,
+            15.8125
+          ],
+          [
+            27.25,
+            12.5,
+            8.8125
+          ],
+          [
+            27.25,
+            10.25,
+            7.0625
+          ],
+          [
+            24.75,
+            16.625,
+            10.625
+          ],
+          [
+            9.5625,
+            22.5,
+            12.75
+          ],
+          [
+            25.5,
+            16.125,
+            11.875
+          ],
+          [
+            10.4375,
+            25.125,
+            12.5
+          ]
+        ],
+        "training_logps": [
+          [
+            -0.0035301512107253075,
+            -20.096885681152344
+          ],
+          [
+            -0.02679864875972271,
+            -12.089112281799316
+          ],
+          [
+            -0.0024361300747841597,
+            -21.189985275268555
+          ],
+          [
+            -17.13700294494629,
+            -6.386529922485352
+          ],
+          [
+            -2.133761167526245,
+            -0.1347951591014862
+          ],
+          [
+            -11.563051223754883,
+            -8.813592910766602
+          ],
+          [
+            -0.005164272151887417,
+            -6.882342338562012
+          ],
+          [
+            -10.25395679473877,
+            -0.004182626027613878
+          ],
+          [
+            -4.887296676635742,
+            -18.418861389160156
+          ],
+          [
+            -9.078705787658691,
+            -10.016794204711914
+          ],
+          [
+            -9.629273414611816,
+            -19.442638397216797
+          ],
+          [
+            -10.254408836364746,
+            -19.723773956298828
+          ],
+          [
+            -0.0028021889738738537,
+            -9.00267219543457
+          ],
+          [
+            -10.699405670166016,
+            -27.265836715698242
+          ],
+          [
+            -18.517301559448242,
+            -31.329730987548828
+          ],
+          [
+            -0.03861260786652565,
+            -21.952295303344727
+          ],
+          [
+            -0.1488906741142273,
+            -21.677364349365234
+          ],
+          [
+            -0.0032764854840934277,
+            -22.005449295043945
+          ],
+          [
+            -0.0037071467377245426,
+            -21.253828048706055
+          ],
+          [
+            -0.005462364759296179,
+            -21.508563995361328
+          ],
+          [
+            -0.004711945075541735,
+            -20.97473907470703
+          ],
+          [
+            -0.00497441366314888,
+            -21.66192626953125
+          ],
+          [
+            -0.004439766984432936,
+            -18.566925048828125
+          ],
+          [
+            -0.007051742170006037,
+            -18.66228675842285
+          ]
+        ],
+        "choices": [
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "missing data",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "available",
+          "available",
+          "unknown name",
+          "available",
+          "unknown name"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "cases": 72,
+  "turns": 127,
+  "keys": "65c9ad0d1fae56ee94265a5c0d0711b00dc8fa346d61ecb64ac224dd69d48745",
+  "overlap": {
+    "prior": 10110,
+    "distinct_prior": 9328,
+    "preference_entries": 564,
+    "shared_roots": 3,
+    "max_prior": 0.6666666666666666,
+    "max_within": 0.5172413793103449
+  },
+  "pairs": "4acdef91b8e73d28fc7af9645f2e18a6911c1bcbce4feb705a0fde34f86b4e4e",
+  "families": {
+    "ops-ledger-reconciliation": 4,
+    "ops-counterparty-reach": 4,
+    "ops-promise-reconciliation": 4,
+    "ops-corrected-dock": 4,
+    "ops-manifest-recovery": 4,
+    "ops-switch-manifest-to-intake": 4,
+    "cost-invoice-reconciliation": 4,
+    "cost-claim-statistic": 4,
+    "cost-space-and-mass": 4,
+    "cost-packing-boundary": 4,
+    "cost-excess-volume": 4,
+    "cost-unverified-extras": 4,
+    "service-missing-origin": 4,
+    "service-missing-consignee": 4,
+    "service-missing-consignor": 4,
+    "service-adjusted-clock": 4,
+    "service-late-tail": 4,
+    "service-eligible-denominator": 4
+  },
+  "postgres": "41ceca5caf5d86ee0f77901d2cf1fd147e26ab5af995459a69fdf7d587dc4e1a",
+  "numeric": 111,
+  "panel": "59dafed1cb87086ea863b5dfac0016d04f8c98b25dfeb9ff34bedf47f5b9743e"
+}

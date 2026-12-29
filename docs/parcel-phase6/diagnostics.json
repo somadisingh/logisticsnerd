@@ -1,0 +1,483 @@
+{
+  "training": "d9d8b5927e7f4af0a1c3f69c5a0be29b029dd69a873aa202472981125776abb7",
+  "landscape": "10b5bc37fc29766df185f2c8041944e02f478b3845951392c91b2b28cde3c2a2",
+  "loss_r": 0.9600949800972741,
+  "difference_r": 0.9835528640637273,
+  "displacement_cosine": 0.9790515918139725,
+  "arms": {
+    "dpo": {
+      "noise": {
+        "thirds": [
+          {
+            "loss": 0.577497375765066,
+            "sd": 0.08582644070123606,
+            "update": 0.005482124566132653
+          },
+          {
+            "loss": 0.4226174003433907,
+            "sd": 0.17593377760262913,
+            "update": 0.003777128034110727
+          },
+          {
+            "loss": 0.4197032067111169,
+            "sd": 0.2587483235165783,
+            "update": 0.0025007996370951676
+          }
+        ],
+        "min": 0.16916061441103616,
+        "max": 1.2639464537302652,
+        "norm_range": [
+          0.0018464180175215006,
+          0.00828984659165144
+        ],
+        "difficulty_r": 0.4880191820250021,
+        "within_blocks_r": 0.5660347975329945,
+        "update_r": 0.32578554095664614,
+        "hardest_reference_count": 106,
+        "by_difficulty": [
+          {
+            "misranked": 0,
+            "batches": 23,
+            "mean_loss": 0.40330856606580207
+          },
+          {
+            "misranked": 1,
+            "batches": 37,
+            "mean_loss": 0.45043703980811006
+          },
+          {
+            "misranked": 2,
+            "batches": 17,
+            "mean_loss": 0.45761971044189786
+          },
+          {
+            "misranked": 3,
+            "batches": 6,
+            "mean_loss": 0.622232067088286
+          },
+          {
+            "misranked": 4,
+            "batches": 3,
+            "mean_loss": 0.8544330795605977
+          },
+          {
+            "misranked": 5,
+            "batches": 1,
+            "mean_loss": 1.1562272906303406
+          }
+        ],
+        "peaks": [
+          {
+            "step": 72,
+            "loss": 1.2639464537302652,
+            "misranked": 4,
+            "update": 0.0020575919188559055
+          },
+          {
+            "step": 74,
+            "loss": 1.1562272906303406,
+            "misranked": 5,
+            "update": 0.0027873986400663853
+          },
+          {
+            "step": 57,
+            "loss": 0.7977387110392252,
+            "misranked": 1,
+            "update": 0.002616738434880972
+          },
+          {
+            "step": 44,
+            "loss": 0.7576553076505661,
+            "misranked": 3,
+            "update": 0.0033858828246593475
+          },
+          {
+            "step": 62,
+            "loss": 0.738577127456665,
+            "misranked": 0,
+            "update": 0.0031861455645412207
+          }
+        ]
+      },
+      "points": [
+        {
+          "alpha": 0.0,
+          "train_loss": 0.6931471824645996,
+          "nll": 0.2057817206633823,
+          "accuracy": 0.93,
+          "unknown": 2,
+          "mean_chosen": -0.7760665430687368,
+          "mean_rejected": -4.403063880900542
+        },
+        {
+          "alpha": 0.25,
+          "train_loss": 0.6229965090751648,
+          "nll": 0.2946640666591028,
+          "accuracy": 0.89,
+          "unknown": 6,
+          "mean_chosen": -0.7812727410152244,
+          "mean_rejected": -5.901252144947648
+        },
+        {
+          "alpha": 0.5,
+          "train_loss": 0.521381139755249,
+          "nll": 0.6686785400357469,
+          "accuracy": 0.86,
+          "unknown": 11,
+          "mean_chosen": -1.0864299559616484,
+          "mean_rejected": -8.81100502361854
+        },
+        {
+          "alpha": 0.75,
+          "train_loss": 0.4182860851287842,
+          "nll": 1.9437514921625447,
+          "accuracy": 0.75,
+          "unknown": 23,
+          "mean_chosen": -2.3725967401696835,
+          "mean_rejected": -13.985569775725404
+        },
+        {
+          "alpha": 1.0,
+          "train_loss": 0.4008004069328308,
+          "nll": 4.2865344289973635,
+          "accuracy": 0.64,
+          "unknown": 35,
+          "mean_chosen": -4.510537699049261,
+          "mean_rejected": -18.528054602774017
+        }
+      ],
+      "weight_distance": 0.24782800941669286,
+      "first_errors": {
+        "fresh": {
+          "lost": 9,
+          "available_to_unknown": 9
+        },
+        "everyday": {
+          "lost": 22,
+          "available_to_unknown": 21
+        },
+        "regression": {
+          "lost": 111,
+          "available_to_unknown": 105
+        }
+      },
+      "endpoint_agreement": {
+        "previous": 100,
+        "dpo": 99
+      },
+      "cases": 68,
+      "families": 17,
+      "case_r": -0.4499497014293548,
+      "family_r": -0.7928224966799187,
+      "family_means": {
+        "ops-ledger-reconciliation": [
+          0.02713036830003189,
+          0
+        ],
+        "ops-counterparty-reach": [
+          6.975282063895625,
+          0
+        ],
+        "ops-promise-reconciliation": [
+          0.46776452864864365,
+          0
+        ],
+        "ops-corrected-dock": [
+          0.8972624192322727,
+          -0.25
+        ],
+        "ops-manifest-recovery": [
+          2.297374283554238,
+          0
+        ],
+        "ops-switch-manifest-to-intake": [
+          6.124285118995603,
+          -0.25
+        ],
+        "cost-invoice-reconciliation": [
+          5.4461273063300535,
+          0
+        ],
+        "cost-claim-statistic": [
+          -0.02843890876123036,
+          0
+        ],
+        "cost-space-and-mass": [
+          1.68494965766438,
+          0
+        ],
+        "cost-packing-boundary": [
+          7.497455247747992,
+          -0.25
+        ],
+        "cost-unverified-extras": [
+          4.11908312825033,
+          0
+        ],
+        "service-missing-origin": [
+          3.4241584267266187,
+          -0.25
+        ],
+        "service-missing-consignee": [
+          -0.01739912821731924,
+          0
+        ],
+        "service-missing-consignor": [
+          2.6426418354342394,
+          -0.25
+        ],
+        "service-adjusted-clock": [
+          17.36263911054798,
+          -1
+        ],
+        "service-late-tail": [
+          5.317796161441868,
+          0
+        ],
+        "service-eligible-denominator": [
+          3.194749684959774,
+          0
+        ]
+      },
+      "path_loss_accuracy_r": 0.9211971929680002,
+      "path_loss_nll_r": -0.8323765032276941
+    },
+    "simpo": {
+      "noise": {
+        "thirds": [
+          {
+            "loss": 0.6173656711290623,
+            "sd": 0.1392891588901913,
+            "update": 0.005166836147164476
+          },
+          {
+            "loss": 0.4940168448220724,
+            "sd": 0.2923444914674616,
+            "update": 0.0033453597911986812
+          },
+          {
+            "loss": 0.5115190180039954,
+            "sd": 0.383910586891309,
+            "update": 0.0022949620856550232
+          }
+        ],
+        "min": 0.11747098217407861,
+        "max": 1.7609163920084634,
+        "norm_range": [
+          0.001636969274841249,
+          0.008291119709610939
+        ],
+        "difficulty_r": 0.6260343113915073,
+        "within_blocks_r": 0.6560146041623998,
+        "update_r": 0.18088263112061528,
+        "hardest_reference_count": 106,
+        "by_difficulty": [
+          {
+            "misranked": 0,
+            "batches": 23,
+            "mean_loss": 0.39528017966211704
+          },
+          {
+            "misranked": 1,
+            "batches": 37,
+            "mean_loss": 0.4908260678251584
+          },
+          {
+            "misranked": 2,
+            "batches": 17,
+            "mean_loss": 0.5651108770101678
+          },
+          {
+            "misranked": 3,
+            "batches": 6,
+            "mean_loss": 0.8294335231184958
+          },
+          {
+            "misranked": 4,
+            "batches": 3,
+            "mean_loss": 1.2107786072625053
+          },
+          {
+            "misranked": 5,
+            "batches": 1,
+            "mean_loss": 1.596313973267873
+          }
+        ],
+        "peaks": [
+          {
+            "step": 72,
+            "loss": 1.7609163920084634,
+            "misranked": 4,
+            "update": 0.0018984818598255515
+          },
+          {
+            "step": 74,
+            "loss": 1.596313973267873,
+            "misranked": 5,
+            "update": 0.002590307965874672
+          },
+          {
+            "step": 44,
+            "loss": 1.0993035087982812,
+            "misranked": 3,
+            "update": 0.0029113113414496183
+          },
+          {
+            "step": 57,
+            "loss": 0.9908734858036041,
+            "misranked": 1,
+            "update": 0.002521268557757139
+          },
+          {
+            "step": 50,
+            "loss": 0.9826559623082478,
+            "misranked": 4,
+            "update": 0.003568565007299185
+          }
+        ]
+      },
+      "points": [
+        {
+          "alpha": 0.0,
+          "train_loss": 0.7406494617462158,
+          "nll": 0.2057817206633823,
+          "accuracy": 0.93,
+          "unknown": 2,
+          "mean_chosen": -0.7760665430687368,
+          "mean_rejected": -4.403063880900542
+        },
+        {
+          "alpha": 0.25,
+          "train_loss": 0.6724777221679688,
+          "nll": 0.28852507611234524,
+          "accuracy": 0.89,
+          "unknown": 6,
+          "mean_chosen": -0.767420396451295,
+          "mean_rejected": -5.680388730640213
+        },
+        {
+          "alpha": 0.5,
+          "train_loss": 0.575401782989502,
+          "nll": 0.649983285781423,
+          "accuracy": 0.85,
+          "unknown": 12,
+          "mean_chosen": -1.066369047286571,
+          "mean_rejected": -8.090561812122663
+        },
+        {
+          "alpha": 0.75,
+          "train_loss": 0.47504326701164246,
+          "nll": 1.775886899600805,
+          "accuracy": 0.75,
+          "unknown": 24,
+          "mean_chosen": -2.2625869659532327,
+          "mean_rejected": -12.389241843794784
+        },
+        {
+          "alpha": 1.0,
+          "train_loss": 0.46902430057525635,
+          "nll": 4.047849869359335,
+          "accuracy": 0.65,
+          "unknown": 34,
+          "mean_chosen": -4.35066760891156,
+          "mean_rejected": -16.627546341022633
+        }
+      ],
+      "weight_distance": 0.21745024368251994,
+      "first_errors": {
+        "fresh": {
+          "lost": 9,
+          "available_to_unknown": 9
+        },
+        "everyday": {
+          "lost": 23,
+          "available_to_unknown": 22
+        },
+        "regression": {
+          "lost": 112,
+          "available_to_unknown": 108
+        }
+      },
+      "endpoint_agreement": {
+        "previous": 100,
+        "simpo": 99
+      },
+      "cases": 68,
+      "families": 17,
+      "case_r": -0.44639700879071254,
+      "family_r": -0.7800446135630362,
+      "family_means": {
+        "ops-ledger-reconciliation": [
+          0.047066413798140735,
+          0
+        ],
+        "ops-counterparty-reach": [
+          6.778672732891191,
+          0
+        ],
+        "ops-promise-reconciliation": [
+          0.30892717820941484,
+          0
+        ],
+        "ops-corrected-dock": [
+          0.6868817589428082,
+          -0.25
+        ],
+        "ops-manifest-recovery": [
+          2.095424179437378,
+          0
+        ],
+        "ops-switch-manifest-to-intake": [
+          5.648776921302291,
+          -0.25
+        ],
+        "cost-invoice-reconciliation": [
+          5.250170470195607,
+          0
+        ],
+        "cost-claim-statistic": [
+          -0.012738028400170753,
+          0
+        ],
+        "cost-space-and-mass": [
+          1.599013633986831,
+          0
+        ],
+        "cost-packing-boundary": [
+          7.30918563991199,
+          -0.25
+        ],
+        "cost-unverified-extras": [
+          4.024386169749045,
+          0
+        ],
+        "service-missing-origin": [
+          3.0194267597127697,
+          -0.25
+        ],
+        "service-missing-consignee": [
+          -0.01671936026073881,
+          0
+        ],
+        "service-missing-consignor": [
+          2.5959314930128743,
+          -0.25
+        ],
+        "service-adjusted-clock": [
+          16.31967356496356,
+          -1
+        ],
+        "service-late-tail": [
+          5.189341696172085,
+          0
+        ],
+        "service-eligible-denominator": [
+          2.9213555064172763,
+          0
+        ]
+      },
+      "path_loss_accuracy_r": 0.926272872764046,
+      "path_loss_nll_r": -0.8082065693373698
+    }
+  }
+}

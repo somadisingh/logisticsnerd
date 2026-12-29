@@ -1,0 +1,20 @@
+# Phase 6 protocol
+
+This experiment follows the [nine-phase plan](../logistics-planner-roadmap.md). The primary question is whether direct preference optimization improves complete fresh conversations over frozen previous 109. Compare a simpler reference-free preference method, SimPO, on exactly the same pairs and schedule. Include split 109 as a secondary fresh comparator. Keep corrected 3.3 as historical context only. Make no changes to the application, inference prompts, grammar, authorization, verification, database, base weights, default adapter or earlier scores.
+
+## Data and training
+
+Use reviewed training-only preference pairs. Require a separate review and fingerprint of the ordered payload before fitting. Retain exactly one changed inventory field per contrast. Only the original coverage task can train the coverage adapter. A separate review set documents fine-grained plan variants and response preferences including interrupted saves. They are outside the inventory interface. No train-time or inference-time lookup of expected answers, scenario IDs, keywords, family names or question patterns.
+
+Initialize both policies from the verified 109 LoRA tensors on the same local 4-bit Ministral base. Keep the final 16 layers' existing rank-8 Q, V and O adapters trainable. Freeze everything else. One pass, shuffled once with seed 109, batches of six pairs with a possible smaller last batch, bias-corrected Adam at 5e-6. No checkpoint search. Use compact JSON with the original field order. Sum causal log probabilities over each assistant completion including EOS. Exclude all prompt and right padding tokens. Check the cached frozen-prefix calculation against full forward passes.
+
+- DPO minimizes softplus of minus 0.1 times the difference between policy and frozen 109 log odds of chosen versus rejected. Compute all reference scores before any updates. Initial loss must be log(2).
+- SimPO minimizes softplus of 0.5 minus twice the difference in mean token log probabilities. It has no reference term. Both arms use both completions.
+
+## Evaluation
+
+Seal the fresh prompts, expected keys, family assignments, protocol, code and model fingerprints before scoring. Validate numerical keys on the December 19, 2026 replay of 6,718 Olist deliveries. Check number-masked word-set Jaccard similarity against earlier materials and training, with a rejection threshold of 0.80. Shared branch openings are intentional. These are authored conversations in the same domain. No model selection or revisions based on the panel. After inspection it becomes regression material.
+
+Run the original application in isolated temporary databases. Only unlabelled requests go to inference. Start fresh per conversation and continue with each arm's own returned state. The frozen task grammar alone determines the adapter. Run coverage live for every arm. Run the fresh control live. For subsequent arms allow reuse of identical structured stock requests by byte digest only, excluding coverage and disputed reference decisions. Check every model trace against the application. Report actual live coverage times separately from replay-assisted wall time. Compare the 24 live browser checks on the same code. Retest both candidates on the historical 670 and everyday 72 by ID against the verified baseline records.
+
+The primary score requires every turn to pass the frozen trajectory scorer, including numeric scope and missing inputs. Report openings, continuations, conversation lengths, withheld and wrong answers, lost passes, new errors, guide and safety controls, verification, invariants, and full trajectories. Compare by family using the existing two-sided sign-flip test and 20,000 whole-family bootstrap draws. These are descriptive comparisons from one training seed. Any lost success, new wrong calculation, missing verification, unsafe action or access breach blocks promotion. Independent human review is separate from automated checks and independent agent review. No automatic promotion under any outcome.

@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 835" width="1060" height="835" role="img" aria-label="Phase 6 training and fixed-input loss diagnostics">
+<rect width="1060" height="835" fill="#fbfbf8"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}.hover{opacity:0}.hover:hover{opacity:1}</style>
+<text x="42" y="38" font-size="13" fill="#006b70" text-anchor="start" font-weight="700">PARCEL   /   PHASE 6     •     FROZEN 109</text>
+<text x="42" y="81" font-size="32" fill="#122c39" text-anchor="start" font-weight="700">Lower preference loss came with more false refusals</text>
+<line x1="793" y1="33" x2="818" y2="33" stroke="#006b70" stroke-width="4"/>
+<text x="827" y="38" font-size="15" fill="#006b70" text-anchor="start" font-weight="600">DPO</text>
+<line x1="905" y1="33" x2="930" y2="33" stroke="#ba4519" stroke-width="4"/>
+<text x="939" y="38" font-size="15" fill="#ba4519" text-anchor="start" font-weight="600">SimPO</text>
+<text x="42" y="123" font-size="19" fill="#122c39" text-anchor="start" font-weight="700">Loss by training batch</text>
+<text x="42" y="148" font-size="15" fill="#415565" text-anchor="start" font-weight="400">The two methods saw the same pairs in the same order. Both peaked on batch 72.</text>
+<line x1="84" y1="347.0" x2="1002" y2="347.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="352.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0</text>
+<line x1="84" y1="304.5" x2="1002" y2="304.5" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="309.5" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.5</text>
+<line x1="84" y1="262.0" x2="1002" y2="262.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="267.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">1</text>
+<line x1="84" y1="219.5" x2="1002" y2="219.5" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="224.5" font-size="13" fill="#415565" text-anchor="end" font-weight="400">1.5</text>
+<line x1="84" y1="177.0" x2="1002" y2="177.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="182.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">2</text>
+<text x="84.0" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">1</text>
+<text x="180.06976744186045" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">10</text>
+<text x="286.81395348837214" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">20</text>
+<text x="393.5581395348837" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">30</text>
+<text x="500.30232558139534" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">40</text>
+<text x="607.046511627907" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">50</text>
+<text x="713.7906976744187" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">60</text>
+<text x="841.8837209302326" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">72</text>
+<text x="927.2790697674419" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">80</text>
+<text x="1002.0" y="368" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">87</text>
+<polyline points="84.0,288.1 94.7,288.0 105.3,288.6 116.0,289.7 126.7,288.5 137.4,293.1 148.0,291.0 158.7,291.5 169.4,288.6 180.1,295.5 190.7,296.3 201.4,295.8 212.1,298.2 222.8,301.2 233.4,296.0 244.1,292.5 254.8,299.1 265.5,303.2 276.1,301.6 286.8,307.6 297.5,293.8 308.2,303.6 318.8,308.1 329.5,304.2 340.2,310.8 350.9,301.5 361.5,302.4 372.2,311.8 382.9,309.3 393.6,291.6 404.2,315.6 414.9,293.4 425.6,310.7 436.3,309.8 446.9,314.4 457.6,324.1 468.3,320.0 479.0,326.4 489.6,290.2 500.3,325.1 511.0,326.6 521.7,321.8 532.3,324.9 543.0,282.6 553.7,317.1 564.3,303.4 575.0,296.0 585.7,332.6 596.4,302.0 607.0,290.1 617.7,332.5 628.4,306.6 639.1,306.6 649.7,318.8 660.4,317.0 671.1,330.3 681.8,279.2 692.4,311.7 703.1,308.4 713.8,301.3 724.5,328.2 735.1,284.2 745.8,310.5 756.5,305.0 767.2,301.2 777.8,332.3 788.5,331.9 799.2,326.1 809.9,331.0 820.5,326.8 831.2,322.9 841.9,239.6 852.6,331.5 863.2,248.7 873.9,306.4 884.6,328.3 895.3,307.3 905.9,324.7 916.6,320.8 927.3,301.7 938.0,307.0 948.6,309.8 959.3,316.7 970.0,310.6 980.7,331.3 991.3,327.7 1002.0,306.4" stroke="#006b70" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hover" cx="84.0" cy="288.08248949050903" r="5" fill="#006b70"><title>1 · 0.6931</title></circle>
+<circle class="hover" cx="94.67441860465117" cy="288.0172799229622" r="5" fill="#006b70"><title>2 · 0.6939</title></circle>
+<circle class="hover" cx="105.34883720930233" cy="288.5854811668396" r="5" fill="#006b70"><title>3 · 0.6872</title></circle>
+<circle class="hover" cx="116.02325581395348" cy="289.6861757040024" r="5" fill="#006b70"><title>4 · 0.6743</title></circle>
+<circle class="hover" cx="126.69767441860465" cy="288.4511423309644" r="5" fill="#006b70"><title>5 · 0.6888</title></circle>
+<circle class="hover" cx="137.37209302325581" cy="293.0556643207868" r="5" fill="#006b70"><title>6 · 0.6346</title></circle>
+<circle class="hover" cx="148.04651162790697" cy="290.96755139033" r="5" fill="#006b70"><title>7 · 0.6592</title></circle>
+<circle class="hover" cx="158.72093023255815" cy="291.4987088441849" r="5" fill="#006b70"><title>8 · 0.6530</title></circle>
+<circle class="hover" cx="169.3953488372093" cy="288.6126910845439" r="5" fill="#006b70"><title>9 · 0.6869</title></circle>
+<circle class="hover" cx="180.06976744186045" cy="295.5381082693736" r="5" fill="#006b70"><title>10 · 0.6054</title></circle>
+<circle class="hover" cx="190.74418604651163" cy="296.32367473840714" r="5" fill="#006b70"><title>11 · 0.5962</title></circle>
+<circle class="hover" cx="201.4186046511628" cy="295.77327342828113" r="5" fill="#006b70"><title>12 · 0.6027</title></circle>
+<circle class="hover" cx="212.09302325581396" cy="298.20443026224774" r="5" fill="#006b70"><title>13 · 0.5741</title></circle>
+<circle class="hover" cx="222.7674418604651" cy="301.2401110132535" r="5" fill="#006b70"><title>14 · 0.5384</title></circle>
+<circle class="hover" cx="233.4418604651163" cy="296.01349147160846" r="5" fill="#006b70"><title>15 · 0.5998</title></circle>
+<circle class="hover" cx="244.11627906976744" cy="292.54589718580246" r="5" fill="#006b70"><title>16 · 0.6406</title></circle>
+<circle class="hover" cx="254.7906976744186" cy="299.06786046425503" r="5" fill="#006b70"><title>17 · 0.5639</title></circle>
+<circle class="hover" cx="265.4651162790698" cy="303.1917166908582" r="5" fill="#006b70"><title>18 · 0.5154</title></circle>
+<circle class="hover" cx="276.1395348837209" cy="301.58142052094144" r="5" fill="#006b70"><title>19 · 0.5343</title></circle>
+<circle class="hover" cx="286.81395348837214" cy="307.59877678751945" r="5" fill="#006b70"><title>20 · 0.4635</title></circle>
+<circle class="hover" cx="297.48837209302326" cy="293.840404967467" r="5" fill="#006b70"><title>21 · 0.6254</title></circle>
+<circle class="hover" cx="308.1627906976744" cy="303.5541285773118" r="5" fill="#006b70"><title>22 · 0.5111</title></circle>
+<circle class="hover" cx="318.8372093023256" cy="308.09452943007153" r="5" fill="#006b70"><title>23 · 0.4577</title></circle>
+<circle class="hover" cx="329.51162790697674" cy="304.1756924688816" r="5" fill="#006b70"><title>24 · 0.5038</title></circle>
+<circle class="hover" cx="340.1860465116279" cy="310.75851328174275" r="5" fill="#006b70"><title>25 · 0.4264</title></circle>
+<circle class="hover" cx="350.86046511627904" cy="301.4784426689148" r="5" fill="#006b70"><title>26 · 0.5355</title></circle>
+<circle class="hover" cx="361.5348837209302" cy="302.3976412117481" r="5" fill="#006b70"><title>27 · 0.5247</title></circle>
+<circle class="hover" cx="372.2093023255814" cy="311.792661567529" r="5" fill="#006b70"><title>28 · 0.4142</title></circle>
+<circle class="hover" cx="382.8837209302326" cy="309.3410094777743" r="5" fill="#006b70"><title>29 · 0.4430</title></circle>
+<circle class="hover" cx="393.5581395348837" cy="291.630570213" r="5" fill="#006b70"><title>30 · 0.6514</title></circle>
+<circle class="hover" cx="404.2325581395349" cy="315.6330386499564" r="5" fill="#006b70"><title>31 · 0.3690</title></circle>
+<circle class="hover" cx="414.90697674418607" cy="293.42755796511966" r="5" fill="#006b70"><title>32 · 0.6303</title></circle>
+<circle class="hover" cx="425.5813953488372" cy="310.7485620379448" r="5" fill="#006b70"><title>33 · 0.4265</title></circle>
+<circle class="hover" cx="436.25581395348837" cy="309.84657572706544" r="5" fill="#006b70"><title>34 · 0.4371</title></circle>
+<circle class="hover" cx="446.93023255813955" cy="314.39997188250226" r="5" fill="#006b70"><title>35 · 0.3835</title></circle>
+<circle class="hover" cx="457.6046511627907" cy="324.11289415756863" r="5" fill="#006b70"><title>36 · 0.2693</title></circle>
+<circle class="hover" cx="468.27906976744185" cy="320.03586661815643" r="5" fill="#006b70"><title>37 · 0.3172</title></circle>
+<circle class="hover" cx="478.95348837209303" cy="326.3951065838337" r="5" fill="#006b70"><title>38 · 0.2424</title></circle>
+<circle class="hover" cx="489.6279069767442" cy="290.209064801534" r="5" fill="#006b70"><title>39 · 0.6681</title></circle>
+<circle class="hover" cx="500.30232558139534" cy="325.08795899152756" r="5" fill="#006b70"><title>40 · 0.2578</title></circle>
+<circle class="hover" cx="510.9767441860465" cy="326.5847577850024" r="5" fill="#006b70"><title>41 · 0.2402</title></circle>
+<circle class="hover" cx="521.6511627906978" cy="321.81151344875497" r="5" fill="#006b70"><title>42 · 0.2963</title></circle>
+<circle class="hover" cx="532.3255813953488" cy="324.87894656260806" r="5" fill="#006b70"><title>43 · 0.2602</title></circle>
+<circle class="hover" cx="543.0" cy="282.5992988497019" r="5" fill="#006b70"><title>44 · 0.7577</title></circle>
+<circle class="hover" cx="553.6744186046512" cy="317.112019777298" r="5" fill="#006b70"><title>45 · 0.3516</title></circle>
+<circle class="hover" cx="564.3488372093022" cy="303.36664748191833" r="5" fill="#006b70"><title>46 · 0.5133</title></circle>
+<circle class="hover" cx="575.0232558139535" cy="296.0095392614603" r="5" fill="#006b70"><title>47 · 0.5999</title></circle>
+<circle class="hover" cx="585.6976744186047" cy="332.6213477750619" r="5" fill="#006b70"><title>48 · 0.1692</title></circle>
+<circle class="hover" cx="596.3720930232558" cy="301.9898449828227" r="5" fill="#006b70"><title>49 · 0.5295</title></circle>
+<circle class="hover" cx="607.046511627907" cy="290.12745531400043" r="5" fill="#006b70"><title>50 · 0.6691</title></circle>
+<circle class="hover" cx="617.7209302325581" cy="332.4934888581435" r="5" fill="#006b70"><title>51 · 0.1707</title></circle>
+<circle class="hover" cx="628.3953488372093" cy="306.5524134238561" r="5" fill="#006b70"><title>52 · 0.4759</title></circle>
+<circle class="hover" cx="639.0697674418604" cy="306.57561624546844" r="5" fill="#006b70"><title>53 · 0.4756</title></circle>
+<circle class="hover" cx="649.7441860465116" cy="318.82802120844525" r="5" fill="#006b70"><title>54 · 0.3314</title></circle>
+<circle class="hover" cx="660.4186046511628" cy="316.9777877579133" r="5" fill="#006b70"><title>55 · 0.3532</title></circle>
+<circle class="hover" cx="671.0930232558139" cy="330.27566988766193" r="5" fill="#006b70"><title>56 · 0.1968</title></circle>
+<circle class="hover" cx="681.7674418604652" cy="279.1922095616659" r="5" fill="#006b70"><title>57 · 0.7977</title></circle>
+<circle class="hover" cx="692.4418604651163" cy="311.7243623435497" r="5" fill="#006b70"><title>58 · 0.4150</title></circle>
+<circle class="hover" cx="703.1162790697674" cy="308.4321104933818" r="5" fill="#006b70"><title>59 · 0.4537</title></circle>
+<circle class="hover" cx="713.7906976744187" cy="301.25626267989475" r="5" fill="#006b70"><title>60 · 0.5382</title></circle>
+<circle class="hover" cx="724.4651162790698" cy="328.2101146578789" r="5" fill="#006b70"><title>61 · 0.2211</title></circle>
+<circle class="hover" cx="735.1395348837209" cy="284.2209441661835" r="5" fill="#006b70"><title>62 · 0.7386</title></circle>
+<circle class="hover" cx="745.8139534883721" cy="310.47308315336704" r="5" fill="#006b70"><title>63 · 0.4297</title></circle>
+<circle class="hover" cx="756.4883720930233" cy="305.02641953031224" r="5" fill="#006b70"><title>64 · 0.4938</title></circle>
+<circle class="hover" cx="767.1627906976744" cy="301.16385501623154" r="5" fill="#006b70"><title>65 · 0.5392</title></circle>
+<circle class="hover" cx="777.8372093023256" cy="332.32039379080135" r="5" fill="#006b70"><title>66 · 0.1727</title></circle>
+<circle class="hover" cx="788.5116279069767" cy="331.8933321734269" r="5" fill="#006b70"><title>67 · 0.1777</title></circle>
+<circle class="hover" cx="799.1860465116279" cy="326.09983582794666" r="5" fill="#006b70"><title>68 · 0.2459</title></circle>
+<circle class="hover" cx="809.8604651162791" cy="331.0448985000451" r="5" fill="#006b70"><title>69 · 0.1877</title></circle>
+<circle class="hover" cx="820.5348837209302" cy="326.79814800123376" r="5" fill="#006b70"><title>70 · 0.2377</title></circle>
+<circle class="hover" cx="831.2093023255813" cy="322.9312766293685" r="5" fill="#006b70"><title>71 · 0.2832</title></circle>
+<circle class="hover" cx="841.8837209302326" cy="239.56455143292746" r="5" fill="#006b70"><title>72 · 1.2639</title></circle>
+<circle class="hover" cx="852.5581395348837" cy="331.5007946590583" r="5" fill="#006b70"><title>73 · 0.1823</title></circle>
+<circle class="hover" cx="863.2325581395348" cy="248.72068029642105" r="5" fill="#006b70"><title>74 · 1.1562</title></circle>
+<circle class="hover" cx="873.9069767441861" cy="306.4268901149432" r="5" fill="#006b70"><title>75 · 0.4773</title></circle>
+<circle class="hover" cx="884.5813953488372" cy="328.2522505968809" r="5" fill="#006b70"><title>76 · 0.2206</title></circle>
+<circle class="hover" cx="895.2558139534884" cy="307.28091962138814" r="5" fill="#006b70"><title>77 · 0.4673</title></circle>
+<circle class="hover" cx="905.9302325581396" cy="324.69462689757347" r="5" fill="#006b70"><title>78 · 0.2624</title></circle>
+<circle class="hover" cx="916.6046511627907" cy="320.8422753910224" r="5" fill="#006b70"><title>79 · 0.3077</title></circle>
+<circle class="hover" cx="927.2790697674419" cy="301.7070975104968" r="5" fill="#006b70"><title>80 · 0.5329</title></circle>
+<circle class="hover" cx="937.953488372093" cy="306.972418397665" r="5" fill="#006b70"><title>81 · 0.4709</title></circle>
+<circle class="hover" cx="948.6279069767442" cy="309.8472064932187" r="5" fill="#006b70"><title>82 · 0.4371</title></circle>
+<circle class="hover" cx="959.3023255813954" cy="316.7325552503268" r="5" fill="#006b70"><title>83 · 0.3561</title></circle>
+<circle class="hover" cx="969.9767441860465" cy="310.5581289231777" r="5" fill="#006b70"><title>84 · 0.4287</title></circle>
+<circle class="hover" cx="980.6511627906976" cy="331.32113734384376" r="5" fill="#006b70"><title>85 · 0.1845</title></circle>
+<circle class="hover" cx="991.3255813953489" cy="327.74947382013005" r="5" fill="#006b70"><title>86 · 0.2265</title></circle>
+<circle class="hover" cx="1002.0" cy="306.3899140879512" r="5" fill="#006b70"><title>87 · 0.4778</title></circle>
+<polyline points="84.0,279.7 94.7,280.4 105.3,283.0 116.0,296.4 126.7,284.6 137.4,297.6 148.0,285.7 158.7,274.0 169.4,272.2 180.1,294.6 190.7,291.0 201.4,296.7 212.1,301.9 222.8,308.1 233.4,296.2 244.1,281.8 254.8,287.3 265.5,306.7 276.1,301.1 286.8,314.4 297.5,283.3 308.2,297.1 318.8,313.0 329.5,297.7 340.2,316.3 350.9,287.5 361.5,298.8 372.2,308.8 382.9,305.3 393.6,265.2 404.2,315.3 414.9,271.5 425.6,310.1 436.3,304.5 446.9,312.1 457.6,325.0 468.3,322.4 479.0,331.0 489.6,272.3 500.3,326.3 511.0,329.7 521.7,319.3 532.3,329.2 543.0,253.6 553.7,319.0 564.3,293.6 575.0,286.1 585.7,337.0 596.4,283.9 607.0,263.5 617.7,333.3 628.4,295.1 639.1,293.4 649.7,319.9 660.4,319.3 671.1,332.7 681.8,262.8 692.4,318.5 703.1,308.6 713.8,282.2 724.5,324.9 735.1,270.6 745.8,301.7 756.5,297.0 767.2,288.7 777.8,335.0 788.5,331.5 799.2,331.7 809.9,333.9 820.5,326.4 831.2,321.5 841.9,197.3 852.6,333.7 863.2,211.3 873.9,292.2 884.6,328.6 895.3,292.8 905.9,322.4 916.6,318.5 927.3,281.2 938.0,300.6 948.6,304.5 959.3,311.5 970.0,298.1 980.7,331.4 991.3,329.3 1002.0,295.0" stroke="#ba4519" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hover" cx="84.0" cy="279.65970438718796" r="5" fill="#ba4519"><title>1 · 0.7922</title></circle>
+<circle class="hover" cx="94.67441860465117" cy="280.4176336725553" r="5" fill="#ba4519"><title>2 · 0.7833</title></circle>
+<circle class="hover" cx="105.34883720930233" cy="282.9855358799299" r="5" fill="#ba4519"><title>3 · 0.7531</title></circle>
+<circle class="hover" cx="116.02325581395348" cy="296.39503490924835" r="5" fill="#ba4519"><title>4 · 0.5954</title></circle>
+<circle class="hover" cx="126.69767441860465" cy="284.63428429762524" r="5" fill="#ba4519"><title>5 · 0.7337</title></circle>
+<circle class="hover" cx="137.37209302325581" cy="297.5744257569313" r="5" fill="#ba4519"><title>6 · 0.5815</title></circle>
+<circle class="hover" cx="148.04651162790697" cy="285.68982205788296" r="5" fill="#ba4519"><title>7 · 0.7213</title></circle>
+<circle class="hover" cx="158.72093023255815" cy="273.9727539022764" r="5" fill="#ba4519"><title>8 · 0.8591</title></circle>
+<circle class="hover" cx="169.3953488372093" cy="272.19801100095117" r="5" fill="#ba4519"><title>9 · 0.8800</title></circle>
+<circle class="hover" cx="180.06976744186045" cy="294.6298522949219" r="5" fill="#ba4519"><title>10 · 0.6161</title></circle>
+<circle class="hover" cx="190.74418604651163" cy="290.9968115091324" r="5" fill="#ba4519"><title>11 · 0.6589</title></circle>
+<circle class="hover" cx="201.4186046511628" cy="296.7131901482741" r="5" fill="#ba4519"><title>12 · 0.5916</title></circle>
+<circle class="hover" cx="212.09302325581396" cy="301.9306386709213" r="5" fill="#ba4519"><title>13 · 0.5302</title></circle>
+<circle class="hover" cx="222.7674418604651" cy="308.0575933009386" r="5" fill="#ba4519"><title>14 · 0.4581</title></circle>
+<circle class="hover" cx="233.4418604651163" cy="296.2006153861682" r="5" fill="#ba4519"><title>15 · 0.5976</title></circle>
+<circle class="hover" cx="244.11627906976744" cy="281.8297746976217" r="5" fill="#ba4519"><title>16 · 0.7667</title></circle>
+<circle class="hover" cx="254.7906976744186" cy="287.3417859474818" r="5" fill="#ba4519"><title>17 · 0.7019</title></circle>
+<circle class="hover" cx="265.4651162790698" cy="306.7150852282842" r="5" fill="#ba4519"><title>18 · 0.4739</title></circle>
+<circle class="hover" cx="276.1395348837209" cy="301.0775979558627" r="5" fill="#ba4519"><title>19 · 0.5403</title></circle>
+<circle class="hover" cx="286.81395348837214" cy="314.4163253605366" r="5" fill="#ba4519"><title>20 · 0.3833</title></circle>
+<circle class="hover" cx="297.48837209302326" cy="283.3399242858092" r="5" fill="#ba4519"><title>21 · 0.7489</title></circle>
+<circle class="hover" cx="308.1627906976744" cy="297.1200942695141" r="5" fill="#ba4519"><title>22 · 0.5868</title></circle>
+<circle class="hover" cx="318.8372093023256" cy="312.9551213681698" r="5" fill="#ba4519"><title>23 · 0.4005</title></circle>
+<circle class="hover" cx="329.51162790697674" cy="297.6684420009454" r="5" fill="#ba4519"><title>24 · 0.5804</title></circle>
+<circle class="hover" cx="340.1860465116279" cy="316.3496050437291" r="5" fill="#ba4519"><title>25 · 0.3606</title></circle>
+<circle class="hover" cx="350.86046511627904" cy="287.45288776357967" r="5" fill="#ba4519"><title>26 · 0.7006</title></circle>
+<circle class="hover" cx="361.5348837209302" cy="298.8438303967317" r="5" fill="#ba4519"><title>27 · 0.5665</title></circle>
+<circle class="hover" cx="372.2093023255814" cy="308.75544823209447" r="5" fill="#ba4519"><title>28 · 0.4499</title></circle>
+<circle class="hover" cx="382.8837209302326" cy="305.2717909415563" r="5" fill="#ba4519"><title>29 · 0.4909</title></circle>
+<circle class="hover" cx="393.5581395348837" cy="265.20107236504555" r="5" fill="#ba4519"><title>30 · 0.9623</title></circle>
+<circle class="hover" cx="404.2325581395349" cy="315.29855104287464" r="5" fill="#ba4519"><title>31 · 0.3730</title></circle>
+<circle class="hover" cx="414.90697674418607" cy="271.4551052649816" r="5" fill="#ba4519"><title>32 · 0.8888</title></circle>
+<circle class="hover" cx="425.5813953488372" cy="310.0630906422933" r="5" fill="#ba4519"><title>33 · 0.4346</title></circle>
+<circle class="hover" cx="436.25581395348837" cy="304.46221862733364" r="5" fill="#ba4519"><title>34 · 0.5004</title></circle>
+<circle class="hover" cx="446.93023255813955" cy="312.1413671672344" r="5" fill="#ba4519"><title>35 · 0.4101</title></circle>
+<circle class="hover" cx="457.6046511627907" cy="324.9869409898917" r="5" fill="#ba4519"><title>36 · 0.2590</title></circle>
+<circle class="hover" cx="468.27906976744185" cy="322.3862938284874" r="5" fill="#ba4519"><title>37 · 0.2896</title></circle>
+<circle class="hover" cx="478.95348837209303" cy="330.9661789685488" r="5" fill="#ba4519"><title>38 · 0.1886</title></circle>
+<circle class="hover" cx="489.6279069767442" cy="272.34410387277603" r="5" fill="#ba4519"><title>39 · 0.8783</title></circle>
+<circle class="hover" cx="500.30232558139534" cy="326.3377410620451" r="5" fill="#ba4519"><title>40 · 0.2431</title></circle>
+<circle class="hover" cx="510.9767441860465" cy="329.6652849962314" r="5" fill="#ba4519"><title>41 · 0.2039</title></circle>
+<circle class="hover" cx="521.6511627906978" cy="319.2999541958173" r="5" fill="#ba4519"><title>42 · 0.3259</title></circle>
+<circle class="hover" cx="532.3255813953488" cy="329.1882387499015" r="5" fill="#ba4519"><title>43 · 0.2096</title></circle>
+<circle class="hover" cx="543.0" cy="253.5592017521461" r="5" fill="#ba4519"><title>44 · 1.0993</title></circle>
+<circle class="hover" cx="553.6744186046512" cy="319.0157986879349" r="5" fill="#ba4519"><title>45 · 0.3292</title></circle>
+<circle class="hover" cx="564.3488372093022" cy="293.5553417305152" r="5" fill="#ba4519"><title>46 · 0.6288</title></circle>
+<circle class="hover" cx="575.0232558139535" cy="286.1127450640003" r="5" fill="#ba4519"><title>47 · 0.7163</title></circle>
+<circle class="hover" cx="585.6976744186047" cy="337.0149665152033" r="5" fill="#ba4519"><title>48 · 0.1175</title></circle>
+<circle class="hover" cx="596.3720930232558" cy="283.8508229156335" r="5" fill="#ba4519"><title>49 · 0.7429</title></circle>
+<circle class="hover" cx="607.046511627907" cy="263.47424320379895" r="5" fill="#ba4519"><title>50 · 0.9827</title></circle>
+<circle class="hover" cx="617.7209302325581" cy="333.33903468648595" r="5" fill="#ba4519"><title>51 · 0.1607</title></circle>
+<circle class="hover" cx="628.3953488372093" cy="295.0718133350213" r="5" fill="#ba4519"><title>52 · 0.6109</title></circle>
+<circle class="hover" cx="639.0697674418604" cy="293.3668579111497" r="5" fill="#ba4519"><title>53 · 0.6310</title></circle>
+<circle class="hover" cx="649.7441860465116" cy="319.8822497278452" r="5" fill="#ba4519"><title>54 · 0.3190</title></circle>
+<circle class="hover" cx="660.4186046511628" cy="319.2521713376045" r="5" fill="#ba4519"><title>55 · 0.3264</title></circle>
+<circle class="hover" cx="671.0930232558139" cy="332.6578642378251" r="5" fill="#ba4519"><title>56 · 0.1687</title></circle>
+<circle class="hover" cx="681.7674418604652" cy="262.77575370669365" r="5" fill="#ba4519"><title>57 · 0.9909</title></circle>
+<circle class="hover" cx="692.4418604651163" cy="318.5234709282716" r="5" fill="#ba4519"><title>58 · 0.3350</title></circle>
+<circle class="hover" cx="703.1162790697674" cy="308.62924497077864" r="5" fill="#ba4519"><title>59 · 0.4514</title></circle>
+<circle class="hover" cx="713.7906976744187" cy="282.2112556497256" r="5" fill="#ba4519"><title>60 · 0.7622</title></circle>
+<circle class="hover" cx="724.4651162790698" cy="324.89586789906025" r="5" fill="#ba4519"><title>61 · 0.2600</title></circle>
+<circle class="hover" cx="735.1395348837209" cy="270.5832234720389" r="5" fill="#ba4519"><title>62 · 0.8990</title></circle>
+<circle class="hover" cx="745.8139534883721" cy="301.72511276602745" r="5" fill="#ba4519"><title>63 · 0.5326</title></circle>
+<circle class="hover" cx="756.4883720930233" cy="296.95981127023697" r="5" fill="#ba4519"><title>64 · 0.5887</title></circle>
+<circle class="hover" cx="767.1627906976744" cy="288.7124688749512" r="5" fill="#ba4519"><title>65 · 0.6857</title></circle>
+<circle class="hover" cx="777.8372093023256" cy="335.0403366064032" r="5" fill="#ba4519"><title>66 · 0.1407</title></circle>
+<circle class="hover" cx="788.5116279069767" cy="331.5025693749388" r="5" fill="#ba4519"><title>67 · 0.1823</title></circle>
+<circle class="hover" cx="799.1860465116279" cy="331.7318982581298" r="5" fill="#ba4519"><title>68 · 0.1796</title></circle>
+<circle class="hover" cx="809.8604651162791" cy="333.890203555425" r="5" fill="#ba4519"><title>69 · 0.1542</title></circle>
+<circle class="hover" cx="820.5348837209302" cy="326.3515022347371" r="5" fill="#ba4519"><title>70 · 0.2429</title></circle>
+<circle class="hover" cx="831.2093023255813" cy="321.53631427139044" r="5" fill="#ba4519"><title>71 · 0.2996</title></circle>
+<circle class="hover" cx="841.8837209302326" cy="197.3221066792806" r="5" fill="#ba4519"><title>72 · 1.7609</title></circle>
+<circle class="hover" cx="852.5581395348837" cy="333.66579583038884" r="5" fill="#ba4519"><title>73 · 0.1569</title></circle>
+<circle class="hover" cx="863.2325581395348" cy="211.3133122722308" r="5" fill="#ba4519"><title>74 · 1.5963</title></circle>
+<circle class="hover" cx="873.9069767441861" cy="292.2423872053623" r="5" fill="#ba4519"><title>75 · 0.6442</title></circle>
+<circle class="hover" cx="884.5813953488372" cy="328.5644405782223" r="5" fill="#ba4519"><title>76 · 0.2169</title></circle>
+<circle class="hover" cx="895.2558139534884" cy="292.83913167317706" r="5" fill="#ba4519"><title>77 · 0.6372</title></circle>
+<circle class="hover" cx="905.9302325581396" cy="322.39309673011303" r="5" fill="#ba4519"><title>78 · 0.2895</title></circle>
+<circle class="hover" cx="916.6046511627907" cy="318.463073802491" r="5" fill="#ba4519"><title>79 · 0.3357</title></circle>
+<circle class="hover" cx="927.2790697674419" cy="281.1549824178219" r="5" fill="#ba4519"><title>80 · 0.7746</title></circle>
+<circle class="hover" cx="937.953488372093" cy="300.56717598934966" r="5" fill="#ba4519"><title>81 · 0.5463</title></circle>
+<circle class="hover" cx="948.6279069767442" cy="304.4687384441495" r="5" fill="#ba4519"><title>82 · 0.5004</title></circle>
+<circle class="hover" cx="959.3023255813954" cy="311.5440784841776" r="5" fill="#ba4519"><title>83 · 0.4171</title></circle>
+<circle class="hover" cx="969.9767441860465" cy="298.14941829194623" r="5" fill="#ba4519"><title>84 · 0.5747</title></circle>
+<circle class="hover" cx="980.6511627906976" cy="331.3801416332523" r="5" fill="#ba4519"><title>85 · 0.1838</title></circle>
+<circle class="hover" cx="991.3255813953489" cy="329.29147245486575" r="5" fill="#ba4519"><title>86 · 0.2083</title></circle>
+<circle class="hover" cx="1002.0" cy="294.9764589294791" r="5" fill="#ba4519"><title>87 · 0.6120</title></circle>
+<text x="42" y="408" font-size="20" fill="#122c39" text-anchor="start" font-weight="700">What changed between 109 and the saved adapters?</text>
+<text x="42" y="434" font-size="15" fill="#415565" text-anchor="start" font-weight="400">Each point blends the same fraction of the final adapter into 109. These are diagnostic weights.</text>
+<text x="44" y="478" font-size="17" fill="#122c39" text-anchor="start" font-weight="600">Preference loss  ·  24 fixed training pairs</text>
+<line x1="84" y1="664.0" x2="495" y2="664.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="669.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.3</text>
+<line x1="84" y1="631.8" x2="495" y2="631.8" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="636.8" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.4</text>
+<line x1="84" y1="599.6" x2="495" y2="599.6" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="604.6" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.5</text>
+<line x1="84" y1="567.4" x2="495" y2="567.4" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="572.4" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.6</text>
+<line x1="84" y1="535.2" x2="495" y2="535.2" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="540.2" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.7</text>
+<line x1="84" y1="503.0" x2="495" y2="503.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="74" y="508.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">0.8</text>
+<text x="84.0" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">109</text>
+<text x="186.75" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">25%</text>
+<text x="289.5" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">50%</text>
+<text x="392.25" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">75%</text>
+<text x="495.0" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">100%</text>
+<polyline points="84.0,537.4 186.8,560.0 289.5,592.7 392.2,625.9 495.0,631.5" stroke="#006b70" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84.0" cy="537.406607246399" r="4" fill="#006b70"><title>1 · 0.6931</title></circle>
+<circle cx="186.75" cy="559.995124077797" r="4" fill="#006b70"><title>2 · 0.6230</title></circle>
+<circle cx="289.5" cy="592.7152729988098" r="4" fill="#006b70"><title>3 · 0.5214</title></circle>
+<circle cx="392.25" cy="625.9118805885315" r="4" fill="#006b70"><title>4 · 0.4183</title></circle>
+<circle cx="495.0" cy="631.5422689676285" r="4" fill="#006b70"><title>5 · 0.4008</title></circle>
+<polyline points="84.0,522.1 186.8,544.1 289.5,575.3 392.2,607.6 495.0,609.6" stroke="#ba4519" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84.0" cy="522.1108733177185" r="4" fill="#ba4519"><title>1 · 0.7406</title></circle>
+<circle cx="186.75" cy="544.0621734619141" r="4" fill="#ba4519"><title>2 · 0.6725</title></circle>
+<circle cx="289.5" cy="575.3206258773804" r="4" fill="#ba4519"><title>3 · 0.5754</title></circle>
+<circle cx="392.25" cy="607.6360680222512" r="4" fill="#ba4519"><title>4 · 0.4750</title></circle>
+<circle cx="495.0" cy="609.5741752147675" r="4" fill="#ba4519"><title>5 · 0.4690</title></circle>
+<text x="544" y="478" font-size="17" fill="#122c39" text-anchor="start" font-weight="600">Correct coverage decisions  ·  100 calls</text>
+<line x1="584" y1="664.0" x2="995" y2="664.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="574" y="669.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">60</text>
+<line x1="584" y1="623.75" x2="995" y2="623.75" stroke="#dfe6e7" stroke-width="1"/>
+<text x="574" y="628.75" font-size="13" fill="#415565" text-anchor="end" font-weight="400">70</text>
+<line x1="584" y1="583.5" x2="995" y2="583.5" stroke="#dfe6e7" stroke-width="1"/>
+<text x="574" y="588.5" font-size="13" fill="#415565" text-anchor="end" font-weight="400">80</text>
+<line x1="584" y1="543.25" x2="995" y2="543.25" stroke="#dfe6e7" stroke-width="1"/>
+<text x="574" y="548.25" font-size="13" fill="#415565" text-anchor="end" font-weight="400">90</text>
+<line x1="584" y1="503.0" x2="995" y2="503.0" stroke="#dfe6e7" stroke-width="1"/>
+<text x="574" y="508.0" font-size="13" fill="#415565" text-anchor="end" font-weight="400">100</text>
+<text x="584.0" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">109</text>
+<text x="686.75" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">25%</text>
+<text x="789.5" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">50%</text>
+<text x="892.25" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">75%</text>
+<text x="995.0" y="685" font-size="13" fill="#415565" text-anchor="middle" font-weight="400">100%</text>
+<polyline points="584.0,531.2 686.8,547.3 789.5,559.4 892.2,603.6 995.0,647.9" stroke="#006b70" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="584.0" cy="531.175" r="4" fill="#006b70"><title>1 · 93.0000</title></circle>
+<circle cx="686.75" cy="547.275" r="4" fill="#006b70"><title>2 · 89.0000</title></circle>
+<circle cx="789.5" cy="559.35" r="4" fill="#006b70"><title>3 · 86.0000</title></circle>
+<circle cx="892.25" cy="603.625" r="4" fill="#006b70"><title>4 · 75.0000</title></circle>
+<circle cx="995.0" cy="647.9" r="4" fill="#006b70"><title>5 · 64.0000</title></circle>
+<polyline points="584.0,531.2 686.8,547.3 789.5,563.4 892.2,603.6 995.0,643.9" stroke="#ba4519" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="584.0" cy="531.175" r="4" fill="#ba4519"><title>1 · 93.0000</title></circle>
+<circle cx="686.75" cy="547.275" r="4" fill="#ba4519"><title>2 · 89.0000</title></circle>
+<circle cx="789.5" cy="563.375" r="4" fill="#ba4519"><title>3 · 85.0000</title></circle>
+<circle cx="892.25" cy="603.625" r="4" fill="#ba4519"><title>4 · 75.0000</title></circle>
+<circle cx="995.0" cy="643.875" r="4" fill="#ba4519"><title>5 · 65.0000</title></circle>
+<line x1="42" y1="719" x2="1018" y2="719" stroke="#dfe6e7" stroke-width="1"/>
+<text x="42" y="750" font-size="16" fill="#122c39" text-anchor="start" font-weight="700">Fresh conversations passed</text>
+<text x="335" y="750" font-size="16" fill="#122c39" text-anchor="start" font-weight="700">Previous 109   32/72</text>
+<text x="557" y="750" font-size="16" fill="#006b70" text-anchor="start" font-weight="700">DPO   23/72</text>
+<text x="779" y="750" font-size="16" fill="#ba4519" text-anchor="start" font-weight="700">SimPO   23/72</text>
+<text x="42" y="784" font-size="14" fill="#415565" text-anchor="start" font-weight="400">The two objectives use different scales. Compare changes within each method. Coverage is one model decision.</text>
+<text x="42" y="806" font-size="14" fill="#415565" text-anchor="start" font-weight="400">The diagnostic matched 100/100 live decisions for 109 and 99/100 for each candidate. Full conversations use live results.</text>
+</svg>

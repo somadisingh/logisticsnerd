@@ -1,0 +1,12 @@
+{
+  "regression": {
+    "cases": 670,
+    "turns": 915,
+    "keys": "4f725d24474eb8080bfd062c8c5efdb0db45dcc8e2334f1743465ce48a4df14b"
+  },
+  "everyday": {
+    "cases": 72,
+    "turns": 126,
+    "keys": "ce97fd3d3e8b7a0ef0ddfc69ee6caa22744c063e2f3acb9df3f86596727753d5"
+  }
+}
