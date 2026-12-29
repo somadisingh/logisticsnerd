@@ -1,0 +1,291 @@
+{
+  "lock": "660038114b7cbc68e17b8caf891df3b34c0a099af9b722255c9ff89cd2e2394e",
+  "browser": {
+    "previous": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ],
+      "receipt": {
+        "stages": {
+          "stock": 148,
+          "output": 21,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "sources": {
+          "stock": 178,
+          "adapted": 24
+        },
+        "live_model_seconds": 152.132615832,
+        "output_median_ms": 964.580209,
+        "calls": "3c551f47fc5520fb97b8f75cec72dd1c4116e887fb9366b330d7583ae2ebafbe",
+        "log": "844d0f65f204dda63daaf785d87d7dfeaf2c934dd843942f7e9cf1693bbf9604",
+        "lock": "660038114b7cbc68e17b8caf891df3b34c0a099af9b722255c9ff89cd2e2394e",
+        "mode": "previous",
+        "suite": "browser"
+      }
+    },
+    "supervised": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ],
+      "receipt": {
+        "stages": {
+          "stock": 148,
+          "output": 21,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "sources": {
+          "stock": 157,
+          "adapted": 45
+        },
+        "live_model_seconds": 152.308394675,
+        "output_median_ms": 965.686541,
+        "calls": "9ded0ff27002555d570cab9021c5fe6f5f179b91e9535371268e8fb0ee2ae916",
+        "log": "db10ecafeeb864b4b796a5becef98e06921716eba3c16e2d78974979349d843e",
+        "lock": "660038114b7cbc68e17b8caf891df3b34c0a099af9b722255c9ff89cd2e2394e",
+        "mode": "supervised",
+        "suite": "browser"
+      }
+    },
+    "preference": {
+      "checked": 24,
+      "passed": 18,
+      "failed": [
+        "How many distinct carriers are there?",
+        "Count shipments by warehouse.",
+        "What was the customer delay last month?",
+        "Sol Stores",
+        "Only those above 5 kg",
+        "Actually, over 2 kg instead."
+      ],
+      "receipt": {
+        "stages": {
+          "stock": 148,
+          "output": 21,
+          "coverage": 24,
+          "reference_review": 9
+        },
+        "sources": {
+          "stock": 157,
+          "adapted": 45
+        },
+        "live_model_seconds": 152.221322078,
+        "output_median_ms": 964.065083,
+        "calls": "ace184beeb2a9103b56ed7a2d309b8b89c7dc58a01fd55d680c723a5513e6e2b",
+        "log": "ce9efb5f20a36fbac2f854fcb1190596b27253d84b34f3fbdf35a37c1405a3ed",
+        "lock": "660038114b7cbc68e17b8caf891df3b34c0a099af9b722255c9ff89cd2e2394e",
+        "mode": "preference",
+        "suite": "browser"
+      }
+    }
+  },
+  "verdict": {
+    "gates": {
+      "three_more_vs_previous": true,
+      "two_families_vs_previous": true,
+      "three_more_vs_supervised": false,
+      "two_families_vs_supervised": false,
+      "two_seeds": true,
+      "no_new_error_flags": false
+    },
+    "issues": {
+      "supervised": {
+        "fresh": {
+          "new_incorrect": [
+            "R6-028",
+            "R6-033",
+            "R6-041",
+            "R6-042",
+            "R6-044"
+          ],
+          "new_wrong_turns": [
+            [
+              "R6-027",
+              1
+            ],
+            [
+              "R6-028",
+              1
+            ],
+            [
+              "R6-033",
+              1
+            ],
+            [
+              "R6-041",
+              1
+            ],
+            [
+              "R6-042",
+              1
+            ],
+            [
+              "R6-044",
+              1
+            ],
+            [
+              "R6-093",
+              2
+            ]
+          ]
+        },
+        "prior": {
+          "lost_turns": [
+            [
+              "P6-17",
+              1
+            ]
+          ],
+          "new_incorrect": [
+            "P6-41",
+            "P6-43",
+            "P6-44",
+            "P6-68"
+          ],
+          "new_wrong_turns": [
+            [
+              "P6-41",
+              1
+            ],
+            [
+              "P6-43",
+              1
+            ],
+            [
+              "P6-44",
+              1
+            ],
+            [
+              "P6-68",
+              1
+            ]
+          ]
+        },
+        "regression": {
+          "losses": [
+            "F33-unsupported-35",
+            "N-conditions-6"
+          ],
+          "new_incorrect": [
+            "F3",
+            "F33-unsupported-35",
+            "F9",
+            "U-aggregates-24",
+            "Y-analytics-33"
+          ]
+        }
+      },
+      "preference": {
+        "fresh": {
+          "new_incorrect": [
+            "R6-028",
+            "R6-041",
+            "R6-042",
+            "R6-044"
+          ],
+          "new_wrong_turns": [
+            [
+              "R6-028",
+              1
+            ],
+            [
+              "R6-041",
+              2
+            ],
+            [
+              "R6-042",
+              1
+            ],
+            [
+              "R6-044",
+              1
+            ],
+            [
+              "R6-093",
+              2
+            ]
+          ]
+        },
+        "prior": {
+          "lost_turns": [
+            [
+              "P6-17",
+              1
+            ]
+          ],
+          "new_incorrect": [
+            "P6-33",
+            "P6-41",
+            "P6-43",
+            "P6-44",
+            "P6-68"
+          ],
+          "new_wrong_turns": [
+            [
+              "P6-33",
+              2
+            ],
+            [
+              "P6-41",
+              1
+            ],
+            [
+              "P6-43",
+              1
+            ],
+            [
+              "P6-44",
+              1
+            ],
+            [
+              "P6-68",
+              1
+            ]
+          ]
+        },
+        "regression": {
+          "losses": [
+            "F33-switch-67",
+            "F33-unsupported-35",
+            "U-reports-11"
+          ],
+          "new_incorrect": [
+            "F3",
+            "F33-unsupported-35",
+            "F9",
+            "U-aggregates-24",
+            "Y-analytics-33"
+          ]
+        }
+      }
+    },
+    "continue_research": false
+  },
+  "reports": {
+    "fresh.json": "2b44f5aaa763eef4641cb2343a8aa147764750ad4cf2c5e3c401d8071af27e03",
+    "prior.json": "02e2339ba299e46ff0feeb92a4577541c6a63c3b72fc5b6fb6d708d533bf2154",
+    "everyday.json": "847457a2a044df02b46c41550c69f53a888a567ef2d4deaa5658d9ef708bee49",
+    "regression.json": "a6bd7b3ede1e28b50d96a1072d919c38ef7870929a584d7699438e870d8a5efc",
+    "results.md": "dca1e9dc01fbea76104197c2f596599de79dd03f5da66de194ed8875c2e8a4d2",
+    "conversations.md": "ae50bd7402a4fed7052438bd2e040a28bb8b01a98541dc67f721529a0bbc2252",
+    "changes.md": "a75d39a7e768b500b077bf9ba1c4dc2ed427f1a403287d2a88384d630c8e0f4b",
+    "learning.md": "07c11dc591a119d9e5459f7f4773967f043cba988fe6937e776fcca138310938",
+    "learning.json": "8cf89b750bcae3ec293ef56f9e7d3bc12287da983387c09c0caab7e57c851e94"
+  }
+}

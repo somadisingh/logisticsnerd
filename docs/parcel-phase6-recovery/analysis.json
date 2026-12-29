@@ -1,0 +1,1009 @@
+{
+  "matched_epochs": [
+    {
+      "rate": 0.001,
+      "epoch": 1,
+      "anchored_minus_supervised": {
+        "correct": 0.66666667,
+        "utility": -0.00493827,
+        "nll": 0.02789857,
+        "rms_delta": 1.34137157,
+        "pair_wins": -1.0
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 2,
+      "anchored_minus_supervised": {
+        "correct": 1.0,
+        "utility": 0.00987654,
+        "nll": 0.08596815,
+        "rms_delta": 1.42764284,
+        "pair_wins": 0.66666667
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 3,
+      "anchored_minus_supervised": {
+        "correct": 2,
+        "utility": 0.01975309,
+        "nll": 0.06513895,
+        "rms_delta": 1.33323014,
+        "pair_wins": 0.33333333
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 4,
+      "anchored_minus_supervised": {
+        "correct": -0.66666667,
+        "utility": -0.00493827,
+        "nll": 0.11562184,
+        "rms_delta": 1.4636333,
+        "pair_wins": 0.66666667
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 5,
+      "anchored_minus_supervised": {
+        "correct": -0.66666667,
+        "utility": 0.0,
+        "nll": 0.10684744,
+        "rms_delta": 1.71314091,
+        "pair_wins": 0.0
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 6,
+      "anchored_minus_supervised": {
+        "correct": -0.33333333,
+        "utility": -0.00246914,
+        "nll": 0.09499685,
+        "rms_delta": 1.76122954,
+        "pair_wins": 0.33333333
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 7,
+      "anchored_minus_supervised": {
+        "correct": 1.66666667,
+        "utility": 0.01975309,
+        "nll": 0.07504062,
+        "rms_delta": 1.83084583,
+        "pair_wins": 1.66666667
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 8,
+      "anchored_minus_supervised": {
+        "correct": -1.33333333,
+        "utility": -0.00740741,
+        "nll": 0.08784365,
+        "rms_delta": 1.75940863,
+        "pair_wins": 0.0
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 9,
+      "anchored_minus_supervised": {
+        "correct": 2.0,
+        "utility": 0.02222222,
+        "nll": 0.08004058,
+        "rms_delta": 1.77086462,
+        "pair_wins": 2.0
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 10,
+      "anchored_minus_supervised": {
+        "correct": 0,
+        "utility": 0.0,
+        "nll": 0.08366911,
+        "rms_delta": 1.6639936,
+        "pair_wins": 0.0
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 11,
+      "anchored_minus_supervised": {
+        "correct": 2.66666667,
+        "utility": 0.02962963,
+        "nll": 0.06896139,
+        "rms_delta": 1.61997301,
+        "pair_wins": 2.66666667
+      }
+    },
+    {
+      "rate": 0.001,
+      "epoch": 12,
+      "anchored_minus_supervised": {
+        "correct": 0.66666667,
+        "utility": 0.00740741,
+        "nll": 0.07605432,
+        "rms_delta": 1.58417509,
+        "pair_wins": 0.66666667
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 1,
+      "anchored_minus_supervised": {
+        "correct": -1.33333333,
+        "utility": -0.01975309,
+        "nll": 0.23724686,
+        "rms_delta": 1.42815725,
+        "pair_wins": -1.33333333
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 2,
+      "anchored_minus_supervised": {
+        "correct": -1.66666667,
+        "utility": -0.01975309,
+        "nll": -0.00984296,
+        "rms_delta": 0.99531243,
+        "pair_wins": -1.33333333
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 3,
+      "anchored_minus_supervised": {
+        "correct": -0.33333333,
+        "utility": -0.00987654,
+        "nll": 0.17673844,
+        "rms_delta": 2.26632637,
+        "pair_wins": -0.33333333
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 4,
+      "anchored_minus_supervised": {
+        "correct": 3.33333333,
+        "utility": 0.03703704,
+        "nll": 0.07406197,
+        "rms_delta": 2.23792939,
+        "pair_wins": 4.0
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 5,
+      "anchored_minus_supervised": {
+        "correct": 3,
+        "utility": 0.02716049,
+        "nll": 0.0254331,
+        "rms_delta": 2.07993954,
+        "pair_wins": 1.66666667
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 6,
+      "anchored_minus_supervised": {
+        "correct": 2.33333333,
+        "utility": 0.02716049,
+        "nll": 0.048996,
+        "rms_delta": 1.04896996,
+        "pair_wins": 2.0
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 7,
+      "anchored_minus_supervised": {
+        "correct": 1,
+        "utility": 0.02962963,
+        "nll": -0.09619398,
+        "rms_delta": 0.37996194,
+        "pair_wins": 0.66666667
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 8,
+      "anchored_minus_supervised": {
+        "correct": -1,
+        "utility": -0.00740741,
+        "nll": 0.00179292,
+        "rms_delta": 1.19922578,
+        "pair_wins": 0.66666667
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 9,
+      "anchored_minus_supervised": {
+        "correct": 3.0,
+        "utility": 0.02962963,
+        "nll": -0.14758936,
+        "rms_delta": 0.4404904,
+        "pair_wins": 3.33333333
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 10,
+      "anchored_minus_supervised": {
+        "correct": 3,
+        "utility": 0.02222222,
+        "nll": -0.06290605,
+        "rms_delta": 1.06129169,
+        "pair_wins": 3.33333333
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 11,
+      "anchored_minus_supervised": {
+        "correct": 6.0,
+        "utility": 0.04938272,
+        "nll": -0.01115568,
+        "rms_delta": 0.47829387,
+        "pair_wins": 5.0
+      }
+    },
+    {
+      "rate": 0.004,
+      "epoch": 12,
+      "anchored_minus_supervised": {
+        "correct": -5.33333333,
+        "utility": -0.03703704,
+        "nll": 0.05214252,
+        "rms_delta": 1.22312928,
+        "pair_wins": -3.33333333
+      }
+    }
+  ],
+  "source": "2b44f5aaa763eef4641cb2343a8aa147764750ad4cf2c5e3c401d8071af27e03",
+  "arms": {
+    "previous": {
+      "numeric_openings": 81,
+      "correct_type": 63,
+      "misroutes": {
+        "R6-025": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-026": [
+          "weight",
+          "carrier performance"
+        ],
+        "R6-027": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-028": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-029": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-032": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-033": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-036": [
+          "weight",
+          "count"
+        ],
+        "R6-038": [
+          "volume",
+          "unavailable"
+        ],
+        "R6-041": [
+          "volume",
+          "count"
+        ],
+        "R6-042": [
+          "volume",
+          "unavailable"
+        ],
+        "R6-044": [
+          "volume",
+          "unavailable"
+        ],
+        "R6-046": [
+          "volume",
+          "unavailable"
+        ],
+        "R6-051": [
+          "transit duration",
+          "late hours and fraction of transit time"
+        ],
+        "R6-052": [
+          "transit duration",
+          "late hours and fraction of transit time"
+        ],
+        "R6-067": [
+          "carrier performance",
+          "count"
+        ],
+        "R6-070": [
+          "carrier performance",
+          "late hours and fraction of transit time"
+        ],
+        "R6-095": [
+          "count",
+          "late hours and fraction of transit time"
+        ]
+      },
+      "correct_type_failed_opening": {
+        "incorrect": 7,
+        "withheld": 10
+      },
+      "passing_numeric_openings": 46,
+      "failed_after_passing_opening": 12,
+      "passed_turns": 82,
+      "incorrect_turns": {
+        "R6-001/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Parcels shipped by warehouse**\nIB01 · 1,451\nSP01 · 5,267\n\nDispatches · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Parcels shipped by warehouse**\nIB01 · 239\nSP01 · 829\n\nDispatches · Nov 23, 2026 – Dec 18, 2026\nSão Paulo time"
+        },
+        "R6-010/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 1\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-021/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nSwift Parcel · 162.92 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-022/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nPico Express · 98.02 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time <= 936 hours · volume > 12 L · weight < 2 kg\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-027/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n3,507\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time > 96 hours\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 196.07 kg\nPico Express · 170.80 kg\nSwift Parcel · 208.17 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-034/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Lowest minimum weight by shipper**\nAtlas Supply · 0.05 kg\nNova Trade · 0.05 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time",
+          "reference": "**Minimum weight by shipper**\nAtlas Supply · 0.05 kg\nCedar Textiles · 0.20 kg\nNova Trade · 0.05 kg\nVale Goods · 0.20 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-035/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum weight by shipper**\nCedar Textiles · 14.05 kg\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · on time · transit time < 1776 hours · volume < 8 L\nSão Paulo time",
+          "reference": "**Maximum weight by shipper**\nAtlas Supply · 7.10 kg\nCedar Textiles · 14.05 kg\nNova Trade · 5.83 kg\nVale Goods · 8.80 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-036/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries by shipper**\nAtlas Supply · 632\nCedar Textiles · 112\nNova Trade · 602\nVale Goods · 106\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time",
+          "reference": "**Minimum weight by shipper**\nAtlas Supply · 0.05 kg\nCedar Textiles · 0.20 kg\nNova Trade · 0.05 kg\nVale Goods · 0.20 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-039/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total volume**\n3,198.63 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight > 1.25 kg\nSão Paulo time",
+          "reference": "**Total volume**\n3,275.64 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight >= 1.25 kg\nSão Paulo time"
+        },
+        "R6-049/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 27 late deliveries out of 466.\n\n**4,097.56 hours late** across 59,676.32 hours in transit. The delay fraction was 0.06866 (**6.87%**).\n\nDeliveries · Nov 19, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time"
+        },
+        "R6-051/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Mean transit time**\n453.44 hours\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply · late\nSão Paulo time"
+        },
+        "R6-052/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Total transit time**\n35,368.61 hours\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply · late\nSão Paulo time"
+        },
+        "R6-053/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest mean transit time by customer**\nSol Stores · 304.87 hours\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Highest mean transit time by customer**\nSol Stores · 324.67 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · volume < 16 L · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-055/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Mean transit time by customer**\nAzul Market · 111.61 hours\nCoral House · 285.64 hours\nLima Home · 129.09 hours\nSerra Goods · 207.57 hours\nSol Stores · 320.69 hours\nVerde Shop · 161.69 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight >= 1.1 kg\nSão Paulo time",
+          "reference": "**Mean transit time by customer**\nAzul Market · 111.96 hours\nCoral House · 287.99 hours\nLima Home · 128.87 hours\nSerra Goods · 200.65 hours\nSol Stores · 325.46 hours\nVerde Shop · 160.95 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-064/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "From SP01 to Rio de Janeiro, delivered within 2064 hours of dispatch\n\nLuna Freight  437/437 (**100.0%**)\nSwift Parcel  400/400 (**100.0%**)\nPico Express  370/370 (**100.0%**)\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time",
+          "reference": "From SP01 to Rio de Janeiro, delivered by the promised date\n\nPico Express  161/176 (**91.5%**)\nLuna Freight  196/215 (**91.2%**)\nSwift Parcel  147/171 (**86.0%**)\n\nDeliveries · Sep 24, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time"
+        },
+        "R6-067/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries by carrier**\nLuna Freight · 33\nPico Express · 30\nSwift Parcel · 20\n\nDeliveries · Oct 21, 2026 – Dec 18, 2026 · city Belo Horizonte · transit time <= 168 hours · warehouse SP01\nSão Paulo time",
+          "reference": "From SP01 to Belo Horizonte, delivered within 168 hours of dispatch\n\nLuna Freight  33/52 (**63.5%**)\nPico Express  30/59 (**50.8%**)\nSwift Parcel  20/45 (**44.4%**)\n\nDeliveries · Oct 21, 2026 – Dec 18, 2026 · city Belo Horizonte · warehouse SP01\nSão Paulo time"
+        },
+        "R6-067/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries by carrier**\nLuna Freight · 11\nPico Express · 3\nSwift Parcel · 6\n\nDeliveries · Oct 21, 2026 – Dec 18, 2026 · city Belo Horizonte · transit time <= 168 hours · warehouse IB01\nSão Paulo time",
+          "reference": "From IB01 to Belo Horizonte, delivered within 168 hours of dispatch\n\nLuna Freight  11/16 (**68.8%**)\nSwift Parcel  6/16 (**37.5%**)\nPico Express  3/16 (**18.8%**)\n\nDeliveries · Oct 21, 2026 – Dec 18, 2026 · city Belo Horizonte · warehouse IB01\nSão Paulo time"
+        },
+        "R6-093/3": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n2,191\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · carrier Swift Parcel\nSão Paulo time",
+          "reference": "**Deliveries**\n0\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · carrier Swift Parcel · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-095/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Serra Goods** had 1 late delivery out of 29.\n\n**72.20 hours late** across 5,469.31 hours in transit. The delay fraction was 0.01320 (**1.32%**).\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · customer Serra Goods · warehouse IB01\nSão Paulo time",
+          "reference": "**Deliveries**\n1\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-096/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n528\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "reference": null
+        }
+      },
+      "deadline_mismatch": [
+        "R6-061/2",
+        "R6-062/2",
+        "R6-065/1",
+        "R6-065/2"
+      ],
+      "other_nonverbatim": [
+        "R6-008/1"
+      ],
+      "stricter_pass_count": 43
+    },
+    "supervised": {
+      "numeric_openings": 81,
+      "correct_type": 78,
+      "misroutes": {
+        "R6-033": [
+          "weight",
+          "volume"
+        ],
+        "R6-051": [
+          "transit duration",
+          "late hours and fraction of transit time"
+        ],
+        "R6-070": [
+          "carrier performance",
+          "late hours and fraction of transit time"
+        ]
+      },
+      "correct_type_failed_opening": {
+        "incorrect": 12,
+        "withheld": 15
+      },
+      "passing_numeric_openings": 51,
+      "failed_after_passing_opening": 12,
+      "passed_turns": 89,
+      "incorrect_turns": {
+        "R6-001/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Parcels shipped by warehouse**\nIB01 · 1,451\nSP01 · 5,267\n\nDispatches · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Parcels shipped by warehouse**\nIB01 · 239\nSP01 · 829\n\nDispatches · Nov 23, 2026 – Dec 18, 2026\nSão Paulo time"
+        },
+        "R6-010/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 1\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-021/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nSwift Parcel · 162.92 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-022/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nPico Express · 98.02 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time <= 936 hours · volume > 12 L · weight < 2 kg\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-027/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total weight by carrier**\nLuna Freight · 1,209.24 kg\nPico Express · 1,128.02 kg\nSwift Parcel · 1,057.08 kg\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time <= 1224 hours · volume <= 15 L\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 331.93 kg\nPico Express · 281.57 kg\nSwift Parcel · 348.22 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-027/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total weight by carrier**\nLuna Freight · 689.41 kg\nPico Express · 600.60 kg\nSwift Parcel · 577.39 kg\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 196.07 kg\nPico Express · 170.80 kg\nSwift Parcel · 208.17 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-028/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total weight by carrier**\nLuna Freight · 135.87 kg\nPico Express · 110.77 kg\nSwift Parcel · 140.06 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time <= 96 hours · volume <= 15.000 L\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 196.07 kg\nPico Express · 170.80 kg\nSwift Parcel · 208.17 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-033/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum volume by shipper**\nNova Trade · 7.92 L\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time",
+          "reference": "**Maximum weight by shipper**\nAtlas Supply · 7.10 kg\nCedar Textiles · 14.05 kg\nNova Trade · 5.83 kg\nVale Goods · 8.80 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-034/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Lowest minimum weight by shipper**\nAtlas Supply · 0.05 kg\nNova Trade · 0.05 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time",
+          "reference": "**Minimum weight by shipper**\nAtlas Supply · 0.05 kg\nCedar Textiles · 0.20 kg\nNova Trade · 0.05 kg\nVale Goods · 0.20 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-035/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum weight by shipper**\nCedar Textiles · 14.05 kg\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · on time · transit time < 1776 hours · volume < 8 L\nSão Paulo time",
+          "reference": "**Maximum weight by shipper**\nAtlas Supply · 7.10 kg\nCedar Textiles · 14.05 kg\nNova Trade · 5.83 kg\nVale Goods · 8.80 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-039/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total volume**\n3,198.63 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight > 1.25 kg\nSão Paulo time",
+          "reference": "**Total volume**\n3,275.64 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight >= 1.25 kg\nSão Paulo time"
+        },
+        "R6-041/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum volume by warehouse**\nSP01 · 77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time",
+          "reference": "**Maximum volume**\n77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-042/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Median volume**\n5.67 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight < 2.5 kg\nSão Paulo time",
+          "reference": "**Median volume**\n5.72 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-044/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum volume by warehouse**\nSP01 · 77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time >= 120 hours · weight <= 2.5 kg\nSão Paulo time",
+          "reference": "**Maximum volume**\n77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-049/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 27 late deliveries out of 466.\n\n**4,097.56 hours late** across 59,676.32 hours in transit. The delay fraction was 0.06866 (**6.87%**).\n\nDeliveries · Nov 19, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time"
+        },
+        "R6-051/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Mean transit time**\n453.44 hours\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply · late\nSão Paulo time"
+        },
+        "R6-053/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest mean transit time by customer**\nSol Stores · 304.87 hours\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Highest mean transit time by customer**\nSol Stores · 324.67 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · volume < 16 L · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-055/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Mean transit time by customer**\nAzul Market · 111.61 hours\nCoral House · 285.64 hours\nLima Home · 129.09 hours\nSerra Goods · 207.57 hours\nSol Stores · 320.69 hours\nVerde Shop · 161.69 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight >= 1.1 kg\nSão Paulo time",
+          "reference": "**Mean transit time by customer**\nAzul Market · 111.96 hours\nCoral House · 287.99 hours\nLima Home · 128.87 hours\nSerra Goods · 200.65 hours\nSol Stores · 325.46 hours\nVerde Shop · 160.95 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-064/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "From SP01 to Rio de Janeiro, delivered within 2064 hours of dispatch\n\nLuna Freight  437/437 (**100.0%**)\nSwift Parcel  400/400 (**100.0%**)\nPico Express  370/370 (**100.0%**)\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time",
+          "reference": "From SP01 to Rio de Janeiro, delivered by the promised date\n\nPico Express  161/176 (**91.5%**)\nLuna Freight  196/215 (**91.2%**)\nSwift Parcel  147/171 (**86.0%**)\n\nDeliveries · Sep 24, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time"
+        },
+        "R6-093/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n423\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · late\nSão Paulo time",
+          "reference": "**Deliveries**\n1\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-093/3": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n150\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · carrier Swift Parcel · late\nSão Paulo time",
+          "reference": "**Deliveries**\n0\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · carrier Swift Parcel · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-096/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n528\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "reference": null
+        }
+      },
+      "deadline_mismatch": [
+        "R6-061/2",
+        "R6-062/2",
+        "R6-065/1",
+        "R6-065/2"
+      ],
+      "other_nonverbatim": [
+        "R6-008/1"
+      ],
+      "stricter_pass_count": 48
+    },
+    "preference": {
+      "numeric_openings": 81,
+      "correct_type": 76,
+      "misroutes": {
+        "R6-027": [
+          "weight",
+          "unavailable"
+        ],
+        "R6-033": [
+          "weight",
+          "count"
+        ],
+        "R6-041": [
+          "volume",
+          "count"
+        ],
+        "R6-051": [
+          "transit duration",
+          "late hours and fraction of transit time"
+        ],
+        "R6-070": [
+          "carrier performance",
+          "late hours and fraction of transit time"
+        ]
+      },
+      "correct_type_failed_opening": {
+        "incorrect": 10,
+        "withheld": 15
+      },
+      "passing_numeric_openings": 51,
+      "failed_after_passing_opening": 12,
+      "passed_turns": 89,
+      "incorrect_turns": {
+        "R6-001/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Parcels shipped by warehouse**\nIB01 · 1,451\nSP01 · 5,267\n\nDispatches · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Parcels shipped by warehouse**\nIB01 · 239\nSP01 · 829\n\nDispatches · Nov 23, 2026 – Dec 18, 2026\nSão Paulo time"
+        },
+        "R6-010/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Highest distinct customers by shipper**\nAtlas Supply · 2\nNova Trade · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by carrier**\nLuna Freight · 2\nPico Express · 2\nSwift Parcel · 2\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-011/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 2\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight >= 3 kg\nSão Paulo time",
+          "reference": "**Distinct customers by shipper**\nAtlas Supply · 2\nCedar Textiles · 1\nNova Trade · 2\nVale Goods · 1\n\nDeliveries · Nov 4, 2026 – Dec 18, 2026 · city Belo Horizonte · weight > 3 kg\nSão Paulo time"
+        },
+        "R6-021/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nSwift Parcel · 162.92 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-022/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum freight by carrier**\nPico Express · 98.02 BRL\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time <= 936 hours · volume > 12 L · weight < 2 kg\nSão Paulo time",
+          "reference": "**Maximum freight by carrier**\nLuna Freight · 90.40 BRL\nPico Express · 31.48 BRL\nSwift Parcel · 25.61 BRL\n\nDeliveries · Nov 10, 2026 – Dec 18, 2026 · volume > 12 L · weight < 2 kg\nSão Paulo time"
+        },
+        "R6-027/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Maximum transit time**\n1,436.05 hours\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · transit time > 96 hours\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 196.07 kg\nPico Express · 170.80 kg\nSwift Parcel · 208.17 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-028/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total weight by carrier**\nLuna Freight · 135.87 kg\nPico Express · 110.77 kg\nSwift Parcel · 140.06 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time <= 96 hours · volume <= 15.000 L\nSão Paulo time",
+          "reference": "**Total weight by carrier**\nLuna Freight · 196.07 kg\nPico Express · 170.80 kg\nSwift Parcel · 208.17 kg\n\nDeliveries · Oct 29, 2026 – Dec 18, 2026 · transit time > 96 hours · volume <= 15 L\nSão Paulo time"
+        },
+        "R6-034/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Lowest minimum weight by shipper**\nAtlas Supply · 0.05 kg\nNova Trade · 0.05 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time",
+          "reference": "**Minimum weight by shipper**\nAtlas Supply · 0.05 kg\nCedar Textiles · 0.20 kg\nNova Trade · 0.05 kg\nVale Goods · 0.20 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-035/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum weight by shipper**\nCedar Textiles · 14.05 kg\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · on time · transit time < 1776 hours · volume < 8 L\nSão Paulo time",
+          "reference": "**Maximum weight by shipper**\nAtlas Supply · 7.10 kg\nCedar Textiles · 14.05 kg\nNova Trade · 5.83 kg\nVale Goods · 8.80 kg\n\nDeliveries · Oct 6, 2026 – Dec 18, 2026 · on time · volume < 8 L\nSão Paulo time"
+        },
+        "R6-039/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Total volume**\n3,198.63 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight > 1.25 kg\nSão Paulo time",
+          "reference": "**Total volume**\n3,275.64 L\n\nDeliveries · Nov 1, 2026 – Nov 30, 2026 · shipper Nova Trade · weight >= 1.25 kg\nSão Paulo time"
+        },
+        "R6-041/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Median volume**\n5.89 L\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Median volume**\n5.72 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-042/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Median volume**\n5.67 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight < 2.5 kg\nSão Paulo time",
+          "reference": "**Median volume**\n5.72 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-044/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest maximum volume by warehouse**\nSP01 · 77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time >= 120 hours · weight <= 2.5 kg\nSão Paulo time",
+          "reference": "**Maximum volume**\n77.40 L\n\nDeliveries · Nov 6, 2026 – Dec 18, 2026 · city Rio de Janeiro · transit time > 120 hours · weight <= 2.5 kg\nSão Paulo time"
+        },
+        "R6-049/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 27 late deliveries out of 466.\n\n**4,097.56 hours late** across 59,676.32 hours in transit. The delay fraction was 0.06866 (**6.87%**).\n\nDeliveries · Nov 19, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time"
+        },
+        "R6-051/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Atlas Supply** had 78 late deliveries out of 1208.\n\n**11,624.03 hours late** across 154,937.57 hours in transit. The delay fraction was 0.07502 (**7.50%**).\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply\nSão Paulo time",
+          "reference": "**Mean transit time**\n453.44 hours\n\nDeliveries · Sep 27, 2026 – Dec 18, 2026 · shipper Atlas Supply · late\nSão Paulo time"
+        },
+        "R6-053/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Highest mean transit time by customer**\nSol Stores · 304.87 hours\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026\nSão Paulo time",
+          "reference": "**Highest mean transit time by customer**\nSol Stores · 324.67 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · volume < 16 L · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-055/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Mean transit time by customer**\nAzul Market · 111.61 hours\nCoral House · 285.64 hours\nLima Home · 129.09 hours\nSerra Goods · 207.57 hours\nSol Stores · 320.69 hours\nVerde Shop · 161.69 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight >= 1.1 kg\nSão Paulo time",
+          "reference": "**Mean transit time by customer**\nAzul Market · 111.96 hours\nCoral House · 287.99 hours\nLima Home · 128.87 hours\nSerra Goods · 200.65 hours\nSol Stores · 325.46 hours\nVerde Shop · 160.95 hours\n\nDeliveries · Oct 25, 2026 – Dec 18, 2026 · weight > 1.1 kg\nSão Paulo time"
+        },
+        "R6-064/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "From SP01 to Rio de Janeiro, delivered within 2064 hours of dispatch\n\nLuna Freight  437/437 (**100.0%**)\nSwift Parcel  400/400 (**100.0%**)\nPico Express  370/370 (**100.0%**)\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time",
+          "reference": "From SP01 to Rio de Janeiro, delivered by the promised date\n\nPico Express  161/176 (**91.5%**)\nLuna Freight  196/215 (**91.2%**)\nSwift Parcel  147/171 (**86.0%**)\n\nDeliveries · Sep 24, 2026 – Dec 18, 2026 · city Rio de Janeiro · warehouse SP01\nSão Paulo time"
+        },
+        "R6-093/2": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n423\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · late\nSão Paulo time",
+          "reference": "**Deliveries**\n1\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-093/3": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n150\n\nDeliveries · Jun 20, 2026 – Dec 18, 2026 · carrier Swift Parcel · late\nSão Paulo time",
+          "reference": "**Deliveries**\n0\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · carrier Swift Parcel · customer Serra Goods · late · warehouse IB01\nSão Paulo time"
+        },
+        "R6-096/1": {
+          "checked": true,
+          "verdict": "correct",
+          "observed": "**Deliveries**\n528\n\nDeliveries · Oct 14, 2026 – Dec 18, 2026 · warehouse IB01\nSão Paulo time",
+          "reference": null
+        }
+      },
+      "deadline_mismatch": [
+        "R6-061/2",
+        "R6-062/2",
+        "R6-065/1",
+        "R6-065/2"
+      ],
+      "other_nonverbatim": [
+        "R6-008/1"
+      ],
+      "stricter_pass_count": 48
+    }
+  },
+  "comparisons": {
+    "supervised_vs_previous": {
+      "changed_passes": [
+        "R6-036",
+        "R6-038",
+        "R6-046",
+        "R6-047",
+        "R6-067"
+      ],
+      "different_transcripts": [
+        "R6-026",
+        "R6-027",
+        "R6-028",
+        "R6-033",
+        "R6-036",
+        "R6-038",
+        "R6-041",
+        "R6-042",
+        "R6-044",
+        "R6-046",
+        "R6-047",
+        "R6-052",
+        "R6-067",
+        "R6-093",
+        "R6-095"
+      ],
+      "numeric_opening_type_fixed": [
+        "R6-025",
+        "R6-026",
+        "R6-027",
+        "R6-028",
+        "R6-029",
+        "R6-032",
+        "R6-036",
+        "R6-038",
+        "R6-041",
+        "R6-042",
+        "R6-044",
+        "R6-046",
+        "R6-052",
+        "R6-067",
+        "R6-095"
+      ],
+      "fixed_type_first_grade": {
+        "withheld": 5,
+        "incorrect": 5,
+        "passed": 5
+      },
+      "fixed_type_chat_grade": {
+        "withheld": 6,
+        "incorrect": 5,
+        "passed": 4
+      },
+      "pass_changes_by_turn": [
+        "R6-036/1",
+        "R6-038/1",
+        "R6-046/1",
+        "R6-047/2",
+        "R6-067/1",
+        "R6-067/2",
+        "R6-095/1"
+      ],
+      "transitions": {
+        "withheld to incorrect": 7,
+        "incorrect to passed": 4,
+        "withheld to passed": 3,
+        "incorrect to withheld": 1
+      }
+    },
+    "preference_vs_previous": {
+      "changed_passes": [
+        "R6-036",
+        "R6-038",
+        "R6-046",
+        "R6-047",
+        "R6-067"
+      ],
+      "different_transcripts": [
+        "R6-026",
+        "R6-027",
+        "R6-028",
+        "R6-036",
+        "R6-038",
+        "R6-041",
+        "R6-042",
+        "R6-044",
+        "R6-046",
+        "R6-047",
+        "R6-052",
+        "R6-067",
+        "R6-093",
+        "R6-095"
+      ],
+      "numeric_opening_type_fixed": [
+        "R6-025",
+        "R6-026",
+        "R6-028",
+        "R6-029",
+        "R6-032",
+        "R6-036",
+        "R6-038",
+        "R6-042",
+        "R6-044",
+        "R6-046",
+        "R6-052",
+        "R6-067",
+        "R6-095"
+      ],
+      "fixed_type_first_grade": {
+        "withheld": 5,
+        "incorrect": 3,
+        "passed": 5
+      },
+      "fixed_type_chat_grade": {
+        "withheld": 6,
+        "incorrect": 3,
+        "passed": 4
+      },
+      "pass_changes_by_turn": [
+        "R6-036/1",
+        "R6-038/1",
+        "R6-046/1",
+        "R6-047/2",
+        "R6-067/1",
+        "R6-067/2",
+        "R6-095/1"
+      ],
+      "transitions": {
+        "withheld to incorrect": 5,
+        "incorrect to passed": 4,
+        "withheld to passed": 3,
+        "incorrect to withheld": 1
+      }
+    },
+    "preference_vs_supervised": {
+      "changed_passes": [],
+      "different_transcripts": [
+        "R6-027",
+        "R6-033",
+        "R6-041"
+      ],
+      "numeric_opening_type_fixed": [],
+      "fixed_type_first_grade": {},
+      "fixed_type_chat_grade": {},
+      "pass_changes_by_turn": [],
+      "transitions": {
+        "incorrect to withheld": 3,
+        "withheld to incorrect": 1
+      }
+    }
+  }
+}

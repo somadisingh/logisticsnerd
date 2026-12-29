@@ -1,0 +1,51 @@
+{
+  "weights": "e71b62a9ec3cf1c5b0c8d1fab1d09b14b6f968f02413a8f0c2251cf30c54b45a",
+  "tag": "parcel-phase5-109-baseline",
+  "sources": {
+    "docs/parcel-phase6-recovery/plan.md": "0b84150bb2fd3f247a82fa22d1b44a2f799048e75ecf156bd0cea8c9c79581b6",
+    "docs/parcel-phase6-recovery/protocol.md": "35f70bd83c24857edf66c7645a596f43816abdadddff373731497ff99a36e0d7",
+    "docs/parcel-phase6-recovery/pairs.json": "6af0affae67c6438857c164dcfd725791b99150dbf602aa98c16eae4adb95a22",
+    "docs/parcel-phase6-recovery/review.md": "8adad8c3bd81ba6cb39d1f8bfbe985f8f136dd9c04961a1e064f74ee0a21297d",
+    "scripts/p6r_common.py": "d0cbc2dbde20b09d80cf0fc1a9e61997aeaed38ea0882bc3ddc1252214c9a4a7",
+    "scripts/p6r_data.py": "f9fae76cd5aca973cad4dd0d0eb7e41251872726b77eda8937bae7b5bfd9ea81",
+    "scripts/p6r_review.py": "b3658ea6a42a079344d637c95a937e481e54a59e531b6db284b8643793cfd485",
+    "scripts/p6r_prompt.mjs": "ce3b37ba3283705a6dc924f61d469f332ddc86f74af4fa936799626563064cf6",
+    "scripts/p6r_head.py": "e82e3d6499b2173d248ef55c4b71d46da4bfbb487c7c38aa6b387a49ef84cbda",
+    "scripts/p6r_features.py": "97a2b00e7780504d59aae23f53e0c979dc93c03b9ba7e412e9ad68aa93b819f4",
+    "scripts/p6r_fit.py": "5944285b6d47ecd9b6906b7a3ed278e28eddd6621f717bb4ce7dff63f866c5f6",
+    "scripts/parcel6_train.py": "0dea3968e0c6a16c2e7924ee2bc17f43a716f08ec11dd647ab570ea6c981afee",
+    "scripts/parcel6_landscape.py": "0ac21495a9a6d4255898e407b622292d161c04c887181d89203f40425b6788df",
+    "scripts/parcel-sft.sh": "f2d967577d01bef14195c1f25325158fa0ce5bda0f5938b16bd16c96cbd62afc",
+    "scripts/guide_mlx.py": "1ac8183dce9b178384697ca1fe94c78edcc5784e65ee2ef39b5f8b15983c27f5",
+    "scripts/parcel5_baseline.py": "d8d9a5efb9926250a8c133a6f20d45b049d08ce54a5db130c2d495c3fc0322fd",
+    "scripts/ministral_conversation.py": "fde7af3810e49b506bd694de350318c35aa7a60710d1d33c72ce27e8d3b7fb41",
+    "scripts/ministral_eval.py": "2a305c38fcb4321b0393296246e3d7a590bab1ad5c5b306eafbd0a802ffcfe8d",
+    "scripts/p6r_training_general.py": "fa369e33f6e3f1bab09fb503e837c90b30e9b7ae6bdd803089aef63a8b280e36",
+    "scripts/p6r_training_service.py": "26ed7250c3ca4b3229add7cad4b5dffc780ef5cbe1bc44ff655b587afd4f9554",
+    "scripts/p6r_training_sizes.py": "66ca466052ec336b3c30e77b15a353b3074e3e7d3fa0a08459ab4680e64fe796"
+  },
+  "messages": "4709ed8cb92465ab13b2244f16ff5a25af7cd5256be04b027468387ed3318ed7",
+  "rows": "a72cb0f430731754eace662eade65c80f546cc4c5b33de40b43491ccf4225573",
+  "seeds": [
+    41,
+    73,
+    109
+  ],
+  "methods": [
+    "supervised",
+    "dpo",
+    "pair",
+    "anchored"
+  ],
+  "rates": [
+    0.001,
+    0.004
+  ],
+  "epochs": [
+    1,
+    2,
+    4,
+    8,
+    12
+  ]
+}

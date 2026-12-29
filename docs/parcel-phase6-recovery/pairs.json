@@ -1,0 +1,5402 @@
+[
+  {
+    "id": "customer-billing-frequency-1",
+    "split": "train",
+    "family": "customer-billing-frequency",
+    "question": "When Azul Market gets billed for freight, how many delivered parcels is that this month?",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "customer-billing-frequency-2",
+    "split": "train",
+    "family": "customer-billing-frequency",
+    "question": "For the shipping invoice review, just tally the deliveries into Lima Home.",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "customer-billing-frequency-3",
+    "split": "train",
+    "family": "customer-billing-frequency",
+    "question": "Doing billing for Verde Shop. Need a delivery count for the previous month.",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "customer-billing-frequency-4",
+    "split": "train",
+    "family": "customer-billing-frequency",
+    "question": "Leave the reais off the ledger this time. Number of parcels delivered to Sol Stores?",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "customer-billing-frequency-5",
+    "split": "train",
+    "family": "customer-billing-frequency",
+    "question": "I know what we charged Coral House. What's the number of deliveries behind it for last week?",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "carriers-used-per-origin-1",
+    "split": "train",
+    "family": "carriers-used-per-origin",
+    "question": "Checking courier fees by depot. How many different carriers did each warehouse use?",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "carriers-used-per-origin-2",
+    "split": "train",
+    "family": "carriers-used-per-origin",
+    "question": "Before I price out contracts, give me the number of unique delivery companies per origin.",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "carriers-used-per-origin-3",
+    "split": "train",
+    "family": "carriers-used-per-origin",
+    "question": "For the budget, tally distinct couriers at each shipping site in the last 39 days.",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "carriers-used-per-origin-4",
+    "split": "train",
+    "family": "carriers-used-per-origin",
+    "question": "Not how much each carrier charged. Count the different carriers serving SP01.",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "carriers-used-per-origin-5",
+    "split": "train",
+    "family": "carriers-used-per-origin",
+    "question": "Our invoice lists lots of line items. How many separate carriers delivered out of IB01?",
+    "chosen": "count",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "trip-incidence-1",
+    "split": "train",
+    "family": "trip-incidence",
+    "question": "Forget the route score, I just need each courier's number of trips in September.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "trip-incidence-2",
+    "split": "train",
+    "family": "trip-incidence",
+    "question": "Can we see the count of completed runs on SP01 to São Paulo per company rather than percentages?",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "trip-incidence-3",
+    "split": "train",
+    "family": "trip-incidence",
+    "question": "For the carrier review I need a tally of deliveries from IB01 to Rio per transport company.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "trip-incidence-4",
+    "split": "train",
+    "family": "trip-incidence",
+    "question": "Swift Parcel, how many consignments did they actually deliver yesterday?",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "trip-incidence-5",
+    "split": "train",
+    "family": "trip-incidence",
+    "question": "Put the delivery companies side by side with the number of parcels each dropped off.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "carrier-network-breadth-1",
+    "split": "train",
+    "family": "carrier-network-breadth",
+    "question": "Who served the greatest number of distinct destination cities among the couriers?",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "carrier-network-breadth-2",
+    "split": "train",
+    "family": "carrier-network-breadth",
+    "question": "Looking at coverage by transport provider, count different cities reached by each.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "carrier-network-breadth-3",
+    "split": "train",
+    "family": "carrier-network-breadth",
+    "question": "For Luna Freight, how many towns did that courier deliver into over the last 16 days?",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "carrier-network-breadth-4",
+    "split": "train",
+    "family": "carrier-network-breadth",
+    "question": "For each of our delivery companies I'd like a tally of unique destinations at city level from IB01.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "carrier-network-breadth-5",
+    "split": "train",
+    "family": "carrier-network-breadth",
+    "question": "Compare delivery networks by counting cities per courier. No timeliness test.",
+    "chosen": "count",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "shipper-late-piece-tally-1",
+    "split": "train",
+    "family": "shipper-late-piece-tally",
+    "question": "For Cedar Textiles, what's the number of packages that came in behind schedule?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "shipper-late-piece-tally-2",
+    "split": "train",
+    "family": "shipper-late-piece-tally",
+    "question": "Don't total the hours. How many Vale Goods deliveries missed the promise?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "shipper-late-piece-tally-3",
+    "split": "train",
+    "family": "shipper-late-piece-tally",
+    "question": "Last month, give me the late parcel tally per sender for the delay review.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "shipper-late-piece-tally-4",
+    "split": "train",
+    "family": "shipper-late-piece-tally",
+    "question": "Counting missed promises on outbound orders from Nova Trade. Number delivered late?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "shipper-late-piece-tally-5",
+    "split": "train",
+    "family": "shipper-late-piece-tally",
+    "question": "Which shipper accounts for the fewest late deliveries, counting pieces?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-customers-1",
+    "split": "train",
+    "family": "punctual-customers",
+    "question": "In the delay report, how many different customers got anything on time?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-customers-2",
+    "split": "train",
+    "family": "punctual-customers",
+    "question": "Tally distinct buyers whose deliveries made the promise last week.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-customers-3",
+    "split": "train",
+    "family": "punctual-customers",
+    "question": "Prompt arrivals only. How many unique recipients does Swift Parcel have on those?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-customers-4",
+    "split": "train",
+    "family": "punctual-customers",
+    "question": "For the last 22 days, give me a count of customers with punctual deliveries.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-customers-5",
+    "split": "train",
+    "family": "punctual-customers",
+    "question": "Instead of measuring lateness, count distinct buyers receiving parcels by the due date.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "short-journey-census-1",
+    "split": "train",
+    "family": "short-journey-census",
+    "question": "How many deliveries spent less than 57 hours travelling?",
+    "chosen": "count",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-journey-census-2",
+    "split": "train",
+    "family": "short-journey-census",
+    "question": "Do a tally by destination of parcels with a journey lasting at least 13 days.",
+    "chosen": "count",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-journey-census-3",
+    "split": "train",
+    "family": "short-journey-census",
+    "question": "Count the packages on the road for exactly 100 hours. Does that happen?",
+    "chosen": "count",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-journey-census-4",
+    "split": "train",
+    "family": "short-journey-census",
+    "question": "I'd like a breakdown by warehouse of how many trips were over 11 days long.",
+    "chosen": "count",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-journey-census-5",
+    "split": "train",
+    "family": "short-journey-census",
+    "question": "Need a piece count on the speedy runs, transit at or below 29 hours.",
+    "chosen": "count",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "heavyweight-by-buyer-1",
+    "split": "train",
+    "family": "heavyweight-by-buyer",
+    "question": "Customers with large boxes, how many deliveries per customer weighed over 8 kg?",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-by-buyer-2",
+    "split": "train",
+    "family": "heavyweight-by-buyer",
+    "question": "A piece is heavy here if it's 4700 g or more. Who received the most such pieces?",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-by-buyer-3",
+    "split": "train",
+    "family": "heavyweight-by-buyer",
+    "question": "How many items did Verde Shop get above 5.25 kilograms in weight?",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-by-buyer-4",
+    "split": "train",
+    "family": "heavyweight-by-buyer",
+    "question": "I need the number in each buyer's heavy freight column. Include parcels above 850 g.",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-by-buyer-5",
+    "split": "train",
+    "family": "heavyweight-by-buyer",
+    "question": "Count by recipient for packages under 0.9 kg. No combined weight needed.",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "cube-oversize-units-1",
+    "split": "train",
+    "family": "cube-oversize-units",
+    "question": "One figure for each city showing how many boxes filled more than 42 litres.",
+    "chosen": "count",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-oversize-units-2",
+    "split": "train",
+    "family": "cube-oversize-units",
+    "question": "Tiny parcel study. Number of deliveries below 3100 cm3, please?",
+    "chosen": "count",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-oversize-units-3",
+    "split": "train",
+    "family": "cube-oversize-units",
+    "question": "For this month's cartons up to 8 L, give me the parcel total in units.",
+    "chosen": "count",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-oversize-units-4",
+    "split": "train",
+    "family": "cube-oversize-units",
+    "question": "Looking for a tally of packages larger than 0.052 m³ on the Rio deliveries.",
+    "chosen": "count",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-oversize-units-5",
+    "split": "train",
+    "family": "cube-oversize-units",
+    "question": "Which destination had the most boxes occupying 18 litres or more?",
+    "chosen": "count",
+    "rejected": "volume"
+  },
+  {
+    "id": "hands-on-intake-1",
+    "split": "train",
+    "family": "hands-on-intake",
+    "question": "I know how receiving works now. Give me what SP01 took in yesterday in units.",
+    "chosen": "count",
+    "rejected": "guide"
+  },
+  {
+    "id": "hands-on-intake-2",
+    "split": "train",
+    "family": "hands-on-intake",
+    "question": "Can you run the incoming goods count for the last 19 days here?",
+    "chosen": "count",
+    "rejected": "guide"
+  },
+  {
+    "id": "hands-on-intake-3",
+    "split": "train",
+    "family": "hands-on-intake",
+    "question": "On my first shift I want the actual quantity received at IB01 in the previous week.",
+    "chosen": "count",
+    "rejected": "guide"
+  },
+  {
+    "id": "hands-on-intake-4",
+    "split": "train",
+    "family": "hands-on-intake",
+    "question": "Show me a real result for units booked in over 6 weeks rather than the instructions.",
+    "chosen": "count",
+    "rejected": "guide"
+  },
+  {
+    "id": "hands-on-intake-5",
+    "split": "train",
+    "family": "hands-on-intake",
+    "question": "I've found the receiving page. Need yesterday's inbound parcel tally by site.",
+    "chosen": "count",
+    "rejected": "guide"
+  },
+  {
+    "id": "dispatch-records-1",
+    "split": "train",
+    "family": "dispatch-records",
+    "question": "Warehouse dispatch record total in pieces for a 12 day window, please.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "dispatch-records-2",
+    "split": "train",
+    "family": "dispatch-records",
+    "question": "Loading bay numbers. How many units did the warehouses ship out this month?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "dispatch-records-3",
+    "split": "train",
+    "family": "dispatch-records",
+    "question": "Just tell me what left our sites in parcel counts during the last fortnight.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "dispatch-records-4",
+    "split": "train",
+    "family": "dispatch-records",
+    "question": "I need the tally of outbound shipments at SP01 for the warehouse log.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "dispatch-records-5",
+    "split": "train",
+    "family": "dispatch-records",
+    "question": "Record check for yesterday, quantity sent out from IB01?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "distinct-sender-footprint-1",
+    "split": "train",
+    "family": "distinct-sender-footprint",
+    "question": "How many different sellers do we have in the parcel data over the last 2 months?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "distinct-sender-footprint-2",
+    "split": "train",
+    "family": "distinct-sender-footprint",
+    "question": "Ignore the order count. I want unique senders on completed runs this week so far.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "distinct-sender-footprint-3",
+    "split": "train",
+    "family": "distinct-sender-footprint",
+    "question": "Check the register for me, number of shippers whose goods were delivered yesterday?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "distinct-sender-footprint-4",
+    "split": "train",
+    "family": "distinct-sender-footprint",
+    "question": "Can we measure supplier participation as a count of distinct sending businesses?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "distinct-sender-footprint-5",
+    "split": "train",
+    "family": "distinct-sender-footprint",
+    "question": "Count the parties we ship for, once per sender in the past 34 days.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "courier-buyer-intersections-1",
+    "split": "dev",
+    "family": "courier-buyer-intersections",
+    "question": "Tally unique accounts served by each courier, buyer side only.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "courier-buyer-intersections-2",
+    "split": "dev",
+    "family": "courier-buyer-intersections",
+    "question": "Who has the fewest different clients receiving packages among the carriers?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "courier-buyer-intersections-3",
+    "split": "dev",
+    "family": "courier-buyer-intersections",
+    "question": "Count distinct customer names for deliveries handled by Luna Freight this month.",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "courier-buyer-intersections-4",
+    "split": "dev",
+    "family": "courier-buyer-intersections",
+    "question": "If we collapse repeated buyers to one per carrier, how many buyers remain per carrier?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "courier-buyer-intersections-5",
+    "split": "dev",
+    "family": "courier-buyer-intersections",
+    "question": "Can you give vendor management the count of delivery recipients by transport partner?",
+    "chosen": "count",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "late-city-comparison-1",
+    "split": "dev",
+    "family": "late-city-comparison",
+    "question": "By destination city, how many consignments missed the promised day last month?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-city-comparison-2",
+    "split": "dev",
+    "family": "late-city-comparison",
+    "question": "We're reviewing delays geographically. City with the lowest number of late packages?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-city-comparison-3",
+    "split": "dev",
+    "family": "late-city-comparison",
+    "question": "Separate out the overdue arrivals by town and give a piece total for each.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-city-comparison-4",
+    "split": "dev",
+    "family": "late-city-comparison",
+    "question": "Missed delivery dates into Belo Horizonte yesterday, how many parcels did that affect?",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-city-comparison-5",
+    "split": "dev",
+    "family": "late-city-comparison",
+    "question": "For the delay meeting I need the highest city tally of parcels that came in late.",
+    "chosen": "count",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "exact-mass-channel-1",
+    "split": "dev",
+    "family": "exact-mass-channel",
+    "question": "How many deliveries have a recorded mass of exactly 500 g from each sender?",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "exact-mass-channel-2",
+    "split": "dev",
+    "family": "exact-mass-channel",
+    "question": "Equal to a kilo, no allowance either side. Count those for me by shipper.",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "exact-mass-channel-3",
+    "split": "dev",
+    "family": "exact-mass-channel",
+    "question": "Number of 2.5 kg shipments by sending account, using exact parcel weight?",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "exact-mass-channel-4",
+    "split": "dev",
+    "family": "exact-mass-channel",
+    "question": "For Atlas Supply, did we deliver any parcels weighing 740 grams exactly? Give the count.",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "exact-mass-channel-5",
+    "split": "dev",
+    "family": "exact-mass-channel",
+    "question": "I'd like the exact 1200 g category in delivered units per supplier.",
+    "chosen": "count",
+    "rejected": "weight"
+  },
+  {
+    "id": "courier-mean-price-1",
+    "split": "train",
+    "family": "courier-mean-price",
+    "question": "What do the couriers cost on average per completed delivery?",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-mean-price-2",
+    "split": "train",
+    "family": "courier-mean-price",
+    "question": "Per delivery company, show the mean amount billed for transport last month.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-mean-price-3",
+    "split": "train",
+    "family": "courier-mean-price",
+    "question": "I have the trip counts. Now I'd like mean freight paid per carrier.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-mean-price-4",
+    "split": "train",
+    "family": "courier-mean-price",
+    "question": "How many reais did a shipment with Luna Freight cost on average this week?",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-mean-price-5",
+    "split": "train",
+    "family": "courier-mean-price",
+    "question": "Average transport charge by logistics provider, using deliveries over the last 38 days.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-middle-bill-1",
+    "split": "train",
+    "family": "buyer-middle-bill",
+    "question": "What's the typical parcel charge for each buyer? Use the median.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-middle-bill-2",
+    "split": "train",
+    "family": "buyer-middle-bill",
+    "question": "Give me the middle shipping price for purchases delivered to Sol Stores.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-middle-bill-3",
+    "split": "train",
+    "family": "buyer-middle-bill",
+    "question": "For Lima Home deliveries in the prior month, find the median freight cost.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-middle-bill-4",
+    "split": "train",
+    "family": "buyer-middle-bill",
+    "question": "By customer show the median delivery charge rather than the number of orders.",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-middle-bill-5",
+    "split": "train",
+    "family": "buyer-middle-bill",
+    "question": "Who paid the smallest median freight charge among our receiving accounts?",
+    "chosen": "freight charge",
+    "rejected": "count"
+  },
+  {
+    "id": "route-cheapest-operator-1",
+    "split": "train",
+    "family": "route-cheapest-operator",
+    "question": "Compare couriers from IB01 to Rio de Janeiro by the lowest mean freight cost.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "route-cheapest-operator-2",
+    "split": "train",
+    "family": "route-cheapest-operator",
+    "question": "On the SP01 run into São Paulo, which carrier has the best average shipping price in BRL?",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "route-cheapest-operator-3",
+    "split": "train",
+    "family": "route-cheapest-operator",
+    "question": "To Belo Horizonte from SP01, name the carrier with the cheapest median transport fee.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "route-cheapest-operator-4",
+    "split": "train",
+    "family": "route-cheapest-operator",
+    "question": "Don't score speed on the IB01 to São Paulo lane. Rank couriers by smallest average cost.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "route-cheapest-operator-5",
+    "split": "train",
+    "family": "route-cheapest-operator",
+    "question": "For SP01 to Rio shipments, which delivery company charged the least on average?",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "miss-expense-1",
+    "split": "train",
+    "family": "miss-expense",
+    "question": "Total transport fees on consignments that missed their promise, by customer please.",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "miss-expense-2",
+    "split": "train",
+    "family": "miss-expense",
+    "question": "What have we spent shipping late-arriving parcels into São Paulo over 7 weeks?",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "miss-expense-3",
+    "split": "train",
+    "family": "miss-expense",
+    "question": "For Azul Market only, sum the charges for deliveries after the deadline.",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "miss-expense-4",
+    "split": "train",
+    "family": "miss-expense",
+    "question": "We're costing missed promises. How much in total shipping charges on those deliveries last month?",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "miss-expense-5",
+    "split": "train",
+    "family": "miss-expense",
+    "question": "Add the freight amounts on overdue deliveries shipped by Cedar Textiles.",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "price-of-punctuality-1",
+    "split": "train",
+    "family": "price-of-punctuality",
+    "question": "What was our average delivery charge on boxes that arrived on time for Serra Goods?",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "price-of-punctuality-2",
+    "split": "train",
+    "family": "price-of-punctuality",
+    "question": "Give me the median shipping amount on Vale Goods parcels that met the promise.",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "price-of-punctuality-3",
+    "split": "train",
+    "family": "price-of-punctuality",
+    "question": "For early or punctual arrivals, compare average freight charges per destination.",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "price-of-punctuality-4",
+    "split": "train",
+    "family": "price-of-punctuality",
+    "question": "Can I see the biggest transport fee among shipments delivered by their due date?",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "price-of-punctuality-5",
+    "split": "train",
+    "family": "price-of-punctuality",
+    "question": "For this month's on-time drops only, what's the lowest freight cost we recorded?",
+    "chosen": "freight charge",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "heavy-freight-pricing-1",
+    "split": "train",
+    "family": "heavy-freight-pricing",
+    "question": "Show me the average fee for getting boxes above 4800 g to the customer.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-freight-pricing-2",
+    "split": "train",
+    "family": "heavy-freight-pricing",
+    "question": "For deliveries weighing at least 7 kg, was the median freight high? Give the BRL amount.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-freight-pricing-3",
+    "split": "train",
+    "family": "heavy-freight-pricing",
+    "question": "Where's the highest mean shipping cost by city on parcels heavier than 1350 grams?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-freight-pricing-4",
+    "split": "train",
+    "family": "heavy-freight-pricing",
+    "question": "Give me the median freight charged on items exceeding 0.75 kg from warehouse IB01.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-freight-pricing-5",
+    "split": "train",
+    "family": "heavy-freight-pricing",
+    "question": "Sort out the bulky weights above 11 kg and tell me the total cost to ship them.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "partial-rate-mass-1",
+    "split": "train",
+    "family": "partial-rate-mass",
+    "question": "I have a parcel weighing 2.35 kg. What's my estimated delivery charge to Belo Horizonte?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "partial-rate-mass-2",
+    "split": "train",
+    "family": "partial-rate-mass",
+    "question": "Can we price a 620 g package into Rio if I haven't measured the carton yet?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "partial-rate-mass-3",
+    "split": "train",
+    "family": "partial-rate-mass",
+    "question": "Need a freight quote. All I have so far is the 9 kg weight.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "partial-rate-mass-4",
+    "split": "train",
+    "family": "partial-rate-mass",
+    "question": "How much to get a 1400 gram box to Sao Paulo? I'll get the volume shortly.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "partial-rate-mass-5",
+    "split": "train",
+    "family": "partial-rate-mass",
+    "question": "Planning to ship to Rio de Janeiro, parcel comes in at 3200 g. Estimate the fee?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "tiny-box-rates-1",
+    "split": "train",
+    "family": "tiny-box-rates",
+    "question": "I want the delivery cost per parcel on average for boxes under 3400 cm³.",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "tiny-box-rates-2",
+    "split": "train",
+    "family": "tiny-box-rates",
+    "question": "Find the median freight amount for completed deliveries no larger than 6.7 litres.",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "tiny-box-rates-3",
+    "split": "train",
+    "family": "tiny-box-rates",
+    "question": "For SP01 deliveries below 0.003 m3, how much did freight come to altogether?",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "tiny-box-rates-4",
+    "split": "train",
+    "family": "tiny-box-rates",
+    "question": "Can you give freight in reais on average by sender for cartons up to 9 L?",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "tiny-box-rates-5",
+    "split": "train",
+    "family": "tiny-box-rates",
+    "question": "Of deliveries taking less than 14000 cm3, which one had the largest charge? Just the amount.",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "partial-rate-cube-1",
+    "split": "train",
+    "family": "partial-rate-cube",
+    "question": "Quote needed into Sao Paulo for a 31 litre carton. Weight is still to come.",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "partial-rate-cube-2",
+    "split": "train",
+    "family": "partial-rate-cube",
+    "question": "Can you price a consignment with 0.046 m³ of space going to Belo Horizonte?",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "partial-rate-cube-3",
+    "split": "train",
+    "family": "partial-rate-cube",
+    "question": "Estimate freight on my shipment to Rio de Janeiro, volume 5600 cm3.",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "partial-rate-cube-4",
+    "split": "train",
+    "family": "partial-rate-cube",
+    "question": "I've got the capacity, 12 L. What's it likely to cost to send this box?",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "partial-rate-cube-5",
+    "split": "train",
+    "family": "partial-rate-cube",
+    "question": "Could you estimate transport fees for a parcel occupying 8800 cm3 bound for São Paulo?",
+    "chosen": "freight charge",
+    "rejected": "volume"
+  },
+  {
+    "id": "short-transit-spend-1",
+    "split": "train",
+    "family": "short-transit-spend",
+    "question": "For journeys under 45 hours, show mean shipping charges for each city.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-transit-spend-2",
+    "split": "train",
+    "family": "short-transit-spend",
+    "question": "Past deliveries with transit no longer than 9 days. What was the highest shipping cost?",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-transit-spend-3",
+    "split": "train",
+    "family": "short-transit-spend",
+    "question": "How much did we spend in total sending parcels that arrived within 61 hours of dispatch?",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-transit-spend-4",
+    "split": "train",
+    "family": "short-transit-spend",
+    "question": "Lima Home, boxes on the road for fewer than 6 days, median freight please.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "short-transit-spend-5",
+    "split": "train",
+    "family": "short-transit-spend",
+    "question": "Add the freight for deliveries that got to their destination in under 77 hours.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "practical-price-check-1",
+    "split": "train",
+    "family": "practical-price-check",
+    "question": "I understand what a quote is, can I have an estimate for sending to Rio now?",
+    "chosen": "freight charge",
+    "rejected": "guide"
+  },
+  {
+    "id": "practical-price-check-2",
+    "split": "train",
+    "family": "practical-price-check",
+    "question": "Please run the shipping estimate for a parcel to Belo Horizonte. What's the charge?",
+    "chosen": "freight charge",
+    "rejected": "guide"
+  },
+  {
+    "id": "practical-price-check-3",
+    "split": "train",
+    "family": "practical-price-check",
+    "question": "Instead of a walkthrough give me the actual median cost of shipping to São Paulo.",
+    "chosen": "freight charge",
+    "rejected": "guide"
+  },
+  {
+    "id": "practical-price-check-4",
+    "split": "train",
+    "family": "practical-price-check",
+    "question": "I'm new to the quoting screen. Get me a freight estimate on this parcel please.",
+    "chosen": "freight charge",
+    "rejected": "guide"
+  },
+  {
+    "id": "practical-price-check-5",
+    "split": "train",
+    "family": "practical-price-check",
+    "question": "I can fill in missing details. Can you work out likely delivery charges for me?",
+    "chosen": "freight charge",
+    "rejected": "guide"
+  },
+  {
+    "id": "maximum-depot-outlay-1",
+    "split": "train",
+    "family": "maximum-depot-outlay",
+    "question": "Most expensive shipment by dispatch site, just show the maximum freight value per warehouse.",
+    "chosen": "freight charge",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "maximum-depot-outlay-2",
+    "split": "train",
+    "family": "maximum-depot-outlay",
+    "question": "I need the single biggest carriage fee recorded at each shipping depot.",
+    "chosen": "freight charge",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "maximum-depot-outlay-3",
+    "split": "train",
+    "family": "maximum-depot-outlay",
+    "question": "For completed deliveries from SP01 in the last 15 days, what's the highest freight amount?",
+    "chosen": "freight charge",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "maximum-depot-outlay-4",
+    "split": "train",
+    "family": "maximum-depot-outlay",
+    "question": "Show the peak transport charge of packages shipped out of IB01 last week.",
+    "chosen": "freight charge",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "maximum-depot-outlay-5",
+    "split": "train",
+    "family": "maximum-depot-outlay",
+    "question": "How expensive was the priciest delivery last month in freight terms?",
+    "chosen": "freight charge",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "drawn-out-transit-bills-1",
+    "split": "dev",
+    "family": "drawn-out-transit-bills",
+    "question": "What was the typical shipping cost for runs over 234 hours? Give the median.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "drawn-out-transit-bills-2",
+    "split": "dev",
+    "family": "drawn-out-transit-bills",
+    "question": "Total delivery spend for trips longer than two weeks in transit, please.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "drawn-out-transit-bills-3",
+    "split": "dev",
+    "family": "drawn-out-transit-bills",
+    "question": "Of parcels that took at least 17 days to get there, how much did the cheapest cost to ship?",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "drawn-out-transit-bills-4",
+    "split": "dev",
+    "family": "drawn-out-transit-bills",
+    "question": "For trips lasting over 137 hours, what's the average amount spent on transport per buyer?",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "drawn-out-transit-bills-5",
+    "split": "dev",
+    "family": "drawn-out-transit-bills",
+    "question": "I want freight cost for long hauls over 21 days, specifically the median BRL figure.",
+    "chosen": "freight charge",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "lightweight-cheapest-1",
+    "split": "dev",
+    "family": "lightweight-cheapest",
+    "question": "Look for the lowest delivery charge for packages under 450 grams.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "lightweight-cheapest-2",
+    "split": "dev",
+    "family": "lightweight-cheapest",
+    "question": "How cheap was the cheapest delivery of a parcel weighing at most 1.4 kg?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "lightweight-cheapest-3",
+    "split": "dev",
+    "family": "lightweight-cheapest",
+    "question": "Which sender had the smallest average freight on anything weighing less than 825 g?",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "lightweight-cheapest-4",
+    "split": "dev",
+    "family": "lightweight-cheapest",
+    "question": "Get me minimum shipping cost by destination on boxes under 3 kg.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "lightweight-cheapest-5",
+    "split": "dev",
+    "family": "lightweight-cheapest",
+    "question": "Freight on the lighter orders, please. Minimum charge for weights below 6600 grams.",
+    "chosen": "freight charge",
+    "rejected": "weight"
+  },
+  {
+    "id": "high-cost-lane-1",
+    "split": "dev",
+    "family": "high-cost-lane",
+    "question": "From SP01 into Rio, rank the carriers by highest average delivery fee.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "high-cost-lane-2",
+    "split": "dev",
+    "family": "high-cost-lane",
+    "question": "Which courier has the priciest median charge on the IB01 run to São Paulo?",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "high-cost-lane-3",
+    "split": "dev",
+    "family": "high-cost-lane",
+    "question": "No timeliness comparison, I want the highest single freight amount per courier into Rio de Janeiro.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "high-cost-lane-4",
+    "split": "dev",
+    "family": "high-cost-lane",
+    "question": "Show what the most expensive trip cost per provider on SP01 to Belo Horizonte.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "high-cost-lane-5",
+    "split": "dev",
+    "family": "high-cost-lane",
+    "question": "For each transport company I need the top freight charge for deliveries on the IB01 to Rio lane.",
+    "chosen": "freight charge",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "courier-duration-range-1",
+    "split": "train",
+    "family": "courier-duration-range",
+    "question": "How many hours did each carrier's slowest trip take?",
+    "chosen": "transit duration",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-duration-range-2",
+    "split": "train",
+    "family": "courier-duration-range",
+    "question": "Longest haul for Swift Parcel. I want the elapsed journey time.",
+    "chosen": "transit duration",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-duration-range-3",
+    "split": "train",
+    "family": "courier-duration-range",
+    "question": "For each delivery company, show the most hours a parcel spent in transit in the last 42 days.",
+    "chosen": "transit duration",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-duration-range-4",
+    "split": "train",
+    "family": "courier-duration-range",
+    "question": "Need the maximum travel time we saw with Luna Freight over the past quarter.",
+    "chosen": "transit duration",
+    "rejected": "count"
+  },
+  {
+    "id": "courier-duration-range-5",
+    "split": "train",
+    "family": "courier-duration-range",
+    "question": "Can I get the longest delivery duration by courier, expressed in days?",
+    "chosen": "transit duration",
+    "rejected": "count"
+  },
+  {
+    "id": "freight-review-hours-1",
+    "split": "train",
+    "family": "freight-review-hours",
+    "question": "I'm reviewing freight charges, but right now I need the mean journey time per shipper.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "freight-review-hours-2",
+    "split": "train",
+    "family": "freight-review-hours",
+    "question": "For the cost report, show how long parcels travelled on average from IB01.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "freight-review-hours-3",
+    "split": "train",
+    "family": "freight-review-hours",
+    "question": "For Cedar Textiles replace the money column with the median number of hours on the road.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "freight-review-hours-4",
+    "split": "train",
+    "family": "freight-review-hours",
+    "question": "Skip the delivery prices. What was the average time to get a box to Rio?",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "freight-review-hours-5",
+    "split": "train",
+    "family": "freight-review-hours",
+    "question": "Inside the freight review we're comparing average travel durations by destination.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "late-travel-mean-1",
+    "split": "train",
+    "family": "late-travel-mean",
+    "question": "For late parcels into São Paulo what was the average trip length in hours?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-travel-mean-2",
+    "split": "train",
+    "family": "late-travel-mean",
+    "question": "On the ones that missed the due date, tell me how long in transit on average for each courier.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-travel-mean-3",
+    "split": "train",
+    "family": "late-travel-mean",
+    "question": "From dispatch to arrival, mean elapsed time for Nova Trade's tardy deliveries.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-travel-mean-4",
+    "split": "train",
+    "family": "late-travel-mean",
+    "question": "Lateness is a filter. I want journey hours on average for those delayed arrivals.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-travel-mean-5",
+    "split": "train",
+    "family": "late-travel-mean",
+    "question": "Can you average the actual time spent travelling on shipments delivered behind schedule last month?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-journey-extreme-1",
+    "split": "train",
+    "family": "punctual-journey-extreme",
+    "question": "For punctual deliveries into Belo Horizonte from IB01, what was our fastest transit time?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-journey-extreme-2",
+    "split": "train",
+    "family": "punctual-journey-extreme",
+    "question": "On shipments that made the deadline, get the longest duration from warehouse to customer.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-journey-extreme-3",
+    "split": "train",
+    "family": "punctual-journey-extreme",
+    "question": "What's the minimum transit time on the punctual packages out of SP01?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-journey-extreme-4",
+    "split": "train",
+    "family": "punctual-journey-extreme",
+    "question": "For each destination find the longest trip in hours among those that met the delivery date.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctual-journey-extreme-5",
+    "split": "train",
+    "family": "punctual-journey-extreme",
+    "question": "Time taken by the fastest of Coral House's on-time orders?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "completed-hours-1",
+    "split": "train",
+    "family": "completed-hours",
+    "question": "Add up all hours between shipping and delivery on Serra Goods orders, including early arrivals.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "completed-hours-2",
+    "split": "train",
+    "family": "completed-hours",
+    "question": "Show the total time parcels were travelling to the buyer under shipper Vale Goods.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "completed-hours-3",
+    "split": "train",
+    "family": "completed-hours",
+    "question": "For each account we deliver to, sum the complete trip durations across last month.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "completed-hours-4",
+    "split": "train",
+    "family": "completed-hours",
+    "question": "How much journey time did Atlas Supply boxes accumulate from dispatch to delivery?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "completed-hours-5",
+    "split": "train",
+    "family": "completed-hours",
+    "question": "Collect all hours spent en route for Azul Market, not just the hours after deadlines.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "median-by-provider-1",
+    "split": "train",
+    "family": "median-by-provider",
+    "question": "I need the middle travel time for each delivery company on SP01 departures.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "median-by-provider-2",
+    "split": "train",
+    "family": "median-by-provider",
+    "question": "Can we compare median hours in transit across couriers for the last 47 days?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "median-by-provider-3",
+    "split": "train",
+    "family": "median-by-provider",
+    "question": "Per carrier I want the median trip duration in hours.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "median-by-provider-4",
+    "split": "train",
+    "family": "median-by-provider",
+    "question": "Checking typical speed. Which company has the lowest median dispatch-to-delivery time?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "median-by-provider-5",
+    "split": "train",
+    "family": "median-by-provider",
+    "question": "For deliveries into Belo Horizonte show each transport firm's median time on the road.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "fastest-lane-time-1",
+    "split": "train",
+    "family": "fastest-lane-time",
+    "question": "How quickly did the fastest parcel get to Rio de Janeiro from SP01, measured in hours?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "fastest-lane-time-2",
+    "split": "train",
+    "family": "fastest-lane-time",
+    "question": "From IB01 to Belo Horizonte, what's the minimum elapsed shipment time?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "fastest-lane-time-3",
+    "split": "train",
+    "family": "fastest-lane-time",
+    "question": "I want the quickest transit recorded by each courier on the SP01 to São Paulo route.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "fastest-lane-time-4",
+    "split": "train",
+    "family": "fastest-lane-time",
+    "question": "For IB01 runs into Rio compare the carriers' shortest journey durations.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "fastest-lane-time-5",
+    "split": "train",
+    "family": "fastest-lane-time",
+    "question": "On our São Paulo lane out of IB01, show the fewest hours between dispatch and arrival.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "worst-average-trip-1",
+    "split": "train",
+    "family": "worst-average-trip",
+    "question": "Which warehouse has the slowest average trip time into São Paulo?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "worst-average-trip-2",
+    "split": "train",
+    "family": "worst-average-trip",
+    "question": "Compare providers on average duration and tell me who took the longest.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "worst-average-trip-3",
+    "split": "train",
+    "family": "worst-average-trip",
+    "question": "From IB01 what was the highest mean delivery time by city?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "worst-average-trip-4",
+    "split": "train",
+    "family": "worst-average-trip",
+    "question": "Which of our carriers shows the worst average hours on the road for orders to Verde Shop?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "worst-average-trip-5",
+    "split": "train",
+    "family": "worst-average-trip",
+    "question": "Where are we seeing the longest journeys on average? Break the winner out by sender.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "heavyweight-speed-1",
+    "split": "train",
+    "family": "heavyweight-speed",
+    "question": "For shipments with mass above 9300 grams, how many hours did transit average?",
+    "chosen": "transit duration",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-speed-2",
+    "split": "train",
+    "family": "heavyweight-speed",
+    "question": "Show the shortest travel time by warehouse on loads of at least 6 kg.",
+    "chosen": "transit duration",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-speed-3",
+    "split": "train",
+    "family": "heavyweight-speed",
+    "question": "Which city had the biggest average journey time for parcels over 1325 g?",
+    "chosen": "transit duration",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-speed-4",
+    "split": "train",
+    "family": "heavyweight-speed",
+    "question": "Median delivery duration on orders heavier than 13 kilograms out of SP01?",
+    "chosen": "transit duration",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavyweight-speed-5",
+    "split": "train",
+    "family": "heavyweight-speed",
+    "question": "For large shipments over 2.75 kg, tell me how many hours the slowest took.",
+    "chosen": "transit duration",
+    "rejected": "weight"
+  },
+  {
+    "id": "small-carton-speed-1",
+    "split": "train",
+    "family": "small-carton-speed",
+    "question": "How long was the average journey on parcels under 8.2 L?",
+    "chosen": "transit duration",
+    "rejected": "volume"
+  },
+  {
+    "id": "small-carton-speed-2",
+    "split": "train",
+    "family": "small-carton-speed",
+    "question": "I want elapsed time for boxes smaller than 10000 cm3. Median across finished trips, please.",
+    "chosen": "transit duration",
+    "rejected": "volume"
+  },
+  {
+    "id": "small-carton-speed-3",
+    "split": "train",
+    "family": "small-carton-speed",
+    "question": "For tiny consignments up to 5 litres, give maximum transit hours by customer.",
+    "chosen": "transit duration",
+    "rejected": "volume"
+  },
+  {
+    "id": "small-carton-speed-4",
+    "split": "train",
+    "family": "small-carton-speed",
+    "question": "Which provider has the lowest average trip duration on boxes below 0.017 m³?",
+    "chosen": "transit duration",
+    "rejected": "volume"
+  },
+  {
+    "id": "small-carton-speed-5",
+    "split": "train",
+    "family": "small-carton-speed",
+    "question": "Find the minimum dispatch-to-delivery hours for shipping volumes under 6900 cm³.",
+    "chosen": "transit duration",
+    "rejected": "volume"
+  },
+  {
+    "id": "shipment-clock-example-1",
+    "split": "train",
+    "family": "shipment-clock-example",
+    "question": "Can you calculate the actual mean time in transit for my deliveries this month?",
+    "chosen": "transit duration",
+    "rejected": "guide"
+  },
+  {
+    "id": "shipment-clock-example-2",
+    "split": "train",
+    "family": "shipment-clock-example",
+    "question": "Now that I understand the transit metric give me last week's median time in hours.",
+    "chosen": "transit duration",
+    "rejected": "guide"
+  },
+  {
+    "id": "shipment-clock-example-3",
+    "split": "train",
+    "family": "shipment-clock-example",
+    "question": "Show me a real number for average journey length in hours across the last 26 days.",
+    "chosen": "transit duration",
+    "rejected": "guide"
+  },
+  {
+    "id": "shipment-clock-example-4",
+    "split": "train",
+    "family": "shipment-clock-example",
+    "question": "I read the help on shipping times. What's the shortest time from dispatch to delivery in our data?",
+    "chosen": "transit duration",
+    "rejected": "guide"
+  },
+  {
+    "id": "shipment-clock-example-5",
+    "split": "train",
+    "family": "shipment-clock-example",
+    "question": "Get the actual transit report please. Highest travel time in hours for yesterday's arrivals.",
+    "chosen": "transit duration",
+    "rejected": "guide"
+  },
+  {
+    "id": "historic-transport-time-1",
+    "split": "train",
+    "family": "historic-transport-time",
+    "question": "Dispatch-to-drop elapsed time for the fastest parcel on record to Lima Home?",
+    "chosen": "transit duration",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "historic-transport-time-2",
+    "split": "train",
+    "family": "historic-transport-time",
+    "question": "I'm looking for historical trip time only. Give me the mean for IB01 last month.",
+    "chosen": "transit duration",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "historic-transport-time-3",
+    "split": "train",
+    "family": "historic-transport-time",
+    "question": "On completed shipments in September, what's the longest time on the road?",
+    "chosen": "transit duration",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "historic-transport-time-4",
+    "split": "train",
+    "family": "historic-transport-time",
+    "question": "For packages received by Sol Stores, what's the typical delivery time? Use the median duration.",
+    "chosen": "transit duration",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "historic-transport-time-5",
+    "split": "train",
+    "family": "historic-transport-time",
+    "question": "How long was the shortest journey into Rio over the last 64 days?",
+    "chosen": "transit duration",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "total-carrier-hours-1",
+    "split": "dev",
+    "family": "total-carrier-hours",
+    "question": "In our transport review, how many hours did all trips for each courier add up to?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "total-carrier-hours-2",
+    "split": "dev",
+    "family": "total-carrier-hours",
+    "question": "Compare total time spent carrying parcels across providers for the past month.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "total-carrier-hours-3",
+    "split": "dev",
+    "family": "total-carrier-hours",
+    "question": "On the IB01 to Rio run, add up trip hours for each carrier.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "total-carrier-hours-4",
+    "split": "dev",
+    "family": "total-carrier-hours",
+    "question": "For Pico Express, combined journey duration of all deliveries for the last 36 days?",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "total-carrier-hours-5",
+    "split": "dev",
+    "family": "total-carrier-hours",
+    "question": "List courier names with accumulated dispatch-to-arrival time in hours.",
+    "chosen": "transit duration",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "invoice-window-volume-1",
+    "split": "dev",
+    "family": "invoice-window-volume",
+    "question": "For last month's freight invoices I need time in transit by buyer, longest trip each.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "invoice-window-volume-2",
+    "split": "dev",
+    "family": "invoice-window-volume",
+    "question": "I already know what we spent. What's the maximum time a package took getting to Lima Home?",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "invoice-window-volume-3",
+    "split": "dev",
+    "family": "invoice-window-volume",
+    "question": "For our accounts team, which recipient has the highest median time from shipping to delivery?",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "invoice-window-volume-4",
+    "split": "dev",
+    "family": "invoice-window-volume",
+    "question": "Take our delivery charge review and give each customer's peak hours travelling instead.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "invoice-window-volume-5",
+    "split": "dev",
+    "family": "invoice-window-volume",
+    "question": "Forget billing. Show me the fastest recorded delivery duration per receiving account.",
+    "chosen": "transit duration",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "overrun-trip-minima-1",
+    "split": "dev",
+    "family": "overrun-trip-minima",
+    "question": "Of all deliveries after their due date, what's the least time a box spent travelling?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "overrun-trip-minima-2",
+    "split": "dev",
+    "family": "overrun-trip-minima",
+    "question": "I want the shortest elapsed journey to each city where the promise was missed.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "overrun-trip-minima-3",
+    "split": "dev",
+    "family": "overrun-trip-minima",
+    "question": "For Cedar Textiles only, minimum hours on the road among the deliveries that were late.",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "overrun-trip-minima-4",
+    "split": "dev",
+    "family": "overrun-trip-minima",
+    "question": "When the parcel came behind schedule, what's the fastest shipping-to-delivery time we still achieved?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "overrun-trip-minima-5",
+    "split": "dev",
+    "family": "overrun-trip-minima",
+    "question": "Which courier had the quickest average transit time on late parcels?",
+    "chosen": "transit duration",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "weigh-depot-output-1",
+    "split": "train",
+    "family": "weigh-depot-output",
+    "question": "We've counted the shipments, how heavy were they altogether from IB01?",
+    "chosen": "weight",
+    "rejected": "count"
+  },
+  {
+    "id": "weigh-depot-output-2",
+    "split": "train",
+    "family": "weigh-depot-output",
+    "question": "Give me total kilos delivered from SP01 over the last month.",
+    "chosen": "weight",
+    "rejected": "count"
+  },
+  {
+    "id": "weigh-depot-output-3",
+    "split": "train",
+    "family": "weigh-depot-output",
+    "question": "Our parcel tally needs a companion number. Sum of weight sent from each warehouse please.",
+    "chosen": "weight",
+    "rejected": "count"
+  },
+  {
+    "id": "weigh-depot-output-4",
+    "split": "train",
+    "family": "weigh-depot-output",
+    "question": "What was the combined mass of all the parcels shipped out yesterday?",
+    "chosen": "weight",
+    "rejected": "count"
+  },
+  {
+    "id": "weigh-depot-output-5",
+    "split": "train",
+    "family": "weigh-depot-output",
+    "question": "For deliveries from each depot last week, report kilograms in total rather than units.",
+    "chosen": "weight",
+    "rejected": "count"
+  },
+  {
+    "id": "sender-scale-peak-1",
+    "split": "train",
+    "family": "sender-scale-peak",
+    "question": "I've got freight charges by sender. What was the heaviest parcel from each?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "sender-scale-peak-2",
+    "split": "train",
+    "family": "sender-scale-peak",
+    "question": "For a quote audit I need to see the maximum weight handled by each shipper.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "sender-scale-peak-3",
+    "split": "train",
+    "family": "sender-scale-peak",
+    "question": "What did the heaviest consignment out of Cedar Textiles weigh?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "sender-scale-peak-4",
+    "split": "train",
+    "family": "sender-scale-peak",
+    "question": "Charge band review. Show the largest mass in grams per sender in November.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "sender-scale-peak-5",
+    "split": "train",
+    "family": "sender-scale-peak",
+    "question": "Just how heavy did boxes shipped by Nova Trade get over the last 40 days?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "pricing-reference-1",
+    "split": "train",
+    "family": "pricing-reference",
+    "question": "We're redoing rate sheets for Rio. What's our average shipment weight to that city?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "pricing-reference-2",
+    "split": "train",
+    "family": "pricing-reference",
+    "question": "Use actual deliveries to get a typical weight in kg for the São Paulo tariff. Take the median.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "pricing-reference-3",
+    "split": "train",
+    "family": "pricing-reference",
+    "question": "My quote form needs a sample parcel mass. Use the average from completed SP01 deliveries.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "pricing-reference-4",
+    "split": "train",
+    "family": "pricing-reference",
+    "question": "What is the mean scale reading of boxes sent to Belo Horizonte? I'll price them elsewhere.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "pricing-reference-5",
+    "split": "train",
+    "family": "pricing-reference",
+    "question": "Could you find the median parcel weight for the lane from IB01 to Rio before we request a rate?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "weight-fast-deliveries-1",
+    "split": "train",
+    "family": "weight-fast-deliveries",
+    "question": "On trips shorter than 95 hours which package was the heaviest in grams?",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "weight-fast-deliveries-2",
+    "split": "train",
+    "family": "weight-fast-deliveries",
+    "question": "Deliveries in under 3 days, how much did they weigh in all?",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "weight-fast-deliveries-3",
+    "split": "train",
+    "family": "weight-fast-deliveries",
+    "question": "For packages on the road less than 80 hours find median weight.",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "weight-fast-deliveries-4",
+    "split": "train",
+    "family": "weight-fast-deliveries",
+    "question": "Quick trips only. What did our average parcel weigh if we got it there within 5 days?",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "weight-fast-deliveries-5",
+    "split": "train",
+    "family": "weight-fast-deliveries",
+    "question": "List combined kilos by destination for shipments whose transit time was below 7 days.",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "dense-candidates-1",
+    "split": "train",
+    "family": "dense-candidates",
+    "question": "For cartons no bigger than 8 L, give me the highest recorded weight.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "dense-candidates-2",
+    "split": "train",
+    "family": "dense-candidates",
+    "question": "How heavy was the heaviest of the tiny parcels below 850 cm3?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "dense-candidates-3",
+    "split": "train",
+    "family": "dense-candidates",
+    "question": "Within our small box group under 0.01 m³, show peak mass by customer.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "dense-candidates-4",
+    "split": "train",
+    "family": "dense-candidates",
+    "question": "Sort shippers by maximum parcel weight on anything taking under 2400 cm3.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "dense-candidates-5",
+    "split": "train",
+    "family": "dense-candidates",
+    "question": "The capacity cut is 14 litres or less. Tell me the top weight in that batch.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "reverse-cube-1",
+    "split": "train",
+    "family": "reverse-cube",
+    "question": "Our storage spreadsheet has volume already. What's the greatest weight shipped from SP01?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "reverse-cube-2",
+    "split": "train",
+    "family": "reverse-cube",
+    "question": "Can we leave out cubic metres and get the median kilograms per box?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "reverse-cube-3",
+    "split": "train",
+    "family": "reverse-cube",
+    "question": "For the scale team I need mean parcel mass to Azul Market regardless of size.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "reverse-cube-4",
+    "split": "train",
+    "family": "reverse-cube",
+    "question": "Litres are irrelevant to me. I need a total in kg for deliveries to Rio.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "reverse-cube-5",
+    "split": "train",
+    "family": "reverse-cube",
+    "question": "Physical weight is what matters here. Besides the cube figures on file I need average weight per customer.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "roomy-average-1",
+    "split": "train",
+    "family": "roomy-average",
+    "question": "If we only look at parcels over 23000 cm3, what do they weigh on average?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "roomy-average-2",
+    "split": "train",
+    "family": "roomy-average",
+    "question": "Large cartons, at least 19 L each. Give me a median weight for those deliveries.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "roomy-average-3",
+    "split": "train",
+    "family": "roomy-average",
+    "question": "For boxes bigger than 0.035 m3 can I see typical mass by warehouse, using the mean?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "roomy-average-4",
+    "split": "train",
+    "family": "roomy-average",
+    "question": "Average kilos per package when shipping volume exceeds 16 litres?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "roomy-average-5",
+    "split": "train",
+    "family": "roomy-average",
+    "question": "I want a median scale weight on items with more than 11000 cm3 of volume.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "lift-threshold-1",
+    "split": "train",
+    "family": "lift-threshold",
+    "question": "We know the load occupies a lot of space. How many kilos went out of SP01 in October overall?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "lift-threshold-2",
+    "split": "train",
+    "family": "lift-threshold",
+    "question": "Leave floor space aside and add up the physical weight shipped to Verde Shop.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "lift-threshold-3",
+    "split": "train",
+    "family": "lift-threshold",
+    "question": "The van has room. What does the full load from Atlas Supply last week weigh?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "lift-threshold-4",
+    "split": "train",
+    "family": "lift-threshold",
+    "question": "For lifting equipment selection I need the highest parcel weight that went by Swift Parcel.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "lift-threshold-5",
+    "split": "train",
+    "family": "lift-threshold",
+    "question": "Checking if we need a bigger lift rather than more storage. Largest mass per delivery site?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "understood-weighing-1",
+    "split": "train",
+    "family": "understood-weighing",
+    "question": "I get what the weight field means now. Calculate mean package weight to Serra Goods.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "understood-weighing-2",
+    "split": "train",
+    "family": "understood-weighing",
+    "question": "No need for the manual, just give me our median parcel mass.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "understood-weighing-3",
+    "split": "train",
+    "family": "understood-weighing",
+    "question": "I'd like real data this time. What was the heaviest delivery to Lima Home last month?",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "understood-weighing-4",
+    "split": "train",
+    "family": "understood-weighing",
+    "question": "Yes I know it's reported in grams. What's the sum for Cedar Textiles?",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "understood-weighing-5",
+    "split": "train",
+    "family": "understood-weighing",
+    "question": "Already familiar with the scale statistics. Run the minimum parcel weight report for October.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "courier-payload-1",
+    "split": "train",
+    "family": "courier-payload",
+    "question": "Checking payloads by courier. Can I see a list of average parcel weights?",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "courier-payload-2",
+    "split": "train",
+    "family": "courier-payload",
+    "question": "Show me how heavy a normal shipment with Luna Freight is, using median kg.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "courier-payload-3",
+    "split": "train",
+    "family": "courier-payload",
+    "question": "Tell me which carrier has the heaviest individual delivery on file, with its weight.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "courier-payload-4",
+    "split": "train",
+    "family": "courier-payload",
+    "question": "Which courier moves the lightest parcels on average? Return grams.",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "courier-payload-5",
+    "split": "train",
+    "family": "courier-payload",
+    "question": "How much did a Pico Express delivery weigh at maximum across the whole period?",
+    "chosen": "weight",
+    "rejected": "guide"
+  },
+  {
+    "id": "shipping-weight-1",
+    "split": "train",
+    "family": "shipping-weight",
+    "question": "Shipping scale check. Give the lowest recorded parcel mass for September.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "shipping-weight-2",
+    "split": "train",
+    "family": "shipping-weight",
+    "question": "Include the package as dispatched. What was our lightest delivery from IB01?",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "shipping-weight-3",
+    "split": "train",
+    "family": "shipping-weight",
+    "question": "Use weights on file. How little did the lightest São Paulo box weigh?",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "shipping-weight-4",
+    "split": "train",
+    "family": "shipping-weight",
+    "question": "What's the smallest measured shipment weight for Sol Stores? I'll worry about packaging later.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "shipping-weight-5",
+    "split": "train",
+    "family": "shipping-weight",
+    "question": "Carton and all, find the lowest weight parcel sent by Vale Goods.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "extremes-calendar-1",
+    "split": "train",
+    "family": "extremes-calendar",
+    "question": "For the last 19 days I want our heaviest shipment by mass.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "extremes-calendar-2",
+    "split": "train",
+    "family": "extremes-calendar",
+    "question": "Check the parcels we delivered on Monday for the greatest recorded weight.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "extremes-calendar-3",
+    "split": "train",
+    "family": "extremes-calendar",
+    "question": "Was our biggest parcel heavy last November? Give me its actual weight, highest of the month.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "extremes-calendar-4",
+    "split": "train",
+    "family": "extremes-calendar",
+    "question": "Highest weight in grams on shipments last week, please.",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "extremes-calendar-5",
+    "split": "train",
+    "family": "extremes-calendar",
+    "question": "How heavy is the heaviest package over the past 3 months?",
+    "chosen": "weight",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "low-rate-band-1",
+    "split": "dev",
+    "family": "low-rate-band",
+    "question": "For freight planning, ignore prices and find the smallest weight for each destination city.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "low-rate-band-2",
+    "split": "dev",
+    "family": "low-rate-band",
+    "question": "How light was the lightest parcel we paid to ship to Belo Horizonte?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "low-rate-band-3",
+    "split": "dev",
+    "family": "low-rate-band",
+    "question": "I need the bottom end of our weight range to check the carrier tariff to Rio. Minimum grams please.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "low-rate-band-4",
+    "split": "dev",
+    "family": "low-rate-band",
+    "question": "Rank each city by weight of its lightest delivery so I can fix the base rate.",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "low-rate-band-5",
+    "split": "dev",
+    "family": "low-rate-band",
+    "question": "Cheapest band check, what's the minimum parcel mass shipped into São Paulo?",
+    "chosen": "weight",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "who-orders-heavy-1",
+    "split": "dev",
+    "family": "who-orders-heavy",
+    "question": "Never mind the box dimensions, which customer gets the most kilos overall?",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "who-orders-heavy-2",
+    "split": "dev",
+    "family": "who-orders-heavy",
+    "question": "Who's at the top by total delivery weight? I want buyer names, leave capacity out.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "who-orders-heavy-3",
+    "split": "dev",
+    "family": "who-orders-heavy",
+    "question": "List customers from least to most mass received in November, using total weight.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "who-orders-heavy-4",
+    "split": "dev",
+    "family": "who-orders-heavy",
+    "question": "Find the account that took the smallest combined number of kilograms, regardless of parcel size.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "who-orders-heavy-5",
+    "split": "dev",
+    "family": "who-orders-heavy",
+    "question": "Buying team wants all recipients ranked by weight delivered to them, no cubic units.",
+    "chosen": "weight",
+    "rejected": "volume"
+  },
+  {
+    "id": "month-window-weight-1",
+    "split": "dev",
+    "family": "month-window-weight",
+    "question": "I have a transit report already. Median parcel weight over the past 16 days?",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "month-window-weight-2",
+    "split": "dev",
+    "family": "month-window-weight",
+    "question": "Use last quarter as the period and give me average kilos per shipment.",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "month-window-weight-3",
+    "split": "dev",
+    "family": "month-window-weight",
+    "question": "What was the mean weight sent out in September? No trip time breakdown.",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "month-window-weight-4",
+    "split": "dev",
+    "family": "month-window-weight",
+    "question": "For deliveries last month can I get median mass per parcel in grams?",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "month-window-weight-5",
+    "split": "dev",
+    "family": "month-window-weight",
+    "question": "I'm after weights averaged over all October shipments, regardless of days en route.",
+    "chosen": "weight",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "space-per-box-1",
+    "split": "train",
+    "family": "space-per-box",
+    "question": "We have counts of boxes delivered. Find the mean space each took up in litres.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "space-per-box-2",
+    "split": "train",
+    "family": "space-per-box",
+    "question": "Tell me the typical volume of one shipment, using median cubic centimetres.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "space-per-box-3",
+    "split": "train",
+    "family": "space-per-box",
+    "question": "What was the average carton volume for all those deliveries in October?",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "space-per-box-4",
+    "split": "train",
+    "family": "space-per-box",
+    "question": "I've only got the number of parcels. Can you pull average cubic metres per delivery in the last month?",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "space-per-box-5",
+    "split": "train",
+    "family": "space-per-box",
+    "question": "Space consumed by an average package over the past 12 days, please.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "estimate-reference-carton-1",
+    "split": "train",
+    "family": "estimate-reference-carton",
+    "question": "I need a sample size to get a freight estimate. Give me the median volume of a delivery to Lima Home.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-reference-carton-2",
+    "split": "train",
+    "family": "estimate-reference-carton",
+    "question": "We're putting together quotes, can I get the average box capacity shipped by Nova Trade?",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-reference-carton-3",
+    "split": "train",
+    "family": "estimate-reference-carton",
+    "question": "Filling in the price form for Rio. What's the average package volume to that city in cubic centimetres?",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-reference-carton-4",
+    "split": "train",
+    "family": "estimate-reference-carton",
+    "question": "To model our shipping fees, find the most cubic metres in a single shipment to Serra Goods.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-reference-carton-5",
+    "split": "train",
+    "family": "estimate-reference-carton",
+    "question": "Help me choose a representative volume in litres for the tariff. Mean for orders to Sol Stores?",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "package-billing-space-1",
+    "split": "train",
+    "family": "package-billing-space",
+    "question": "For billing, rank the customers by how much space their deliveries took altogether.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "package-billing-space-2",
+    "split": "train",
+    "family": "package-billing-space",
+    "question": "I already have freight amounts, need total volume per buying account in the last 45 days.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "package-billing-space-3",
+    "split": "train",
+    "family": "package-billing-space",
+    "question": "Which customer gets the most cubic metres overall? Our rates depend on that.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "package-billing-space-4",
+    "split": "train",
+    "family": "package-billing-space",
+    "question": "The bill is split by recipient. Give me the combined volume for each of them in November.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "package-billing-space-5",
+    "split": "train",
+    "family": "package-billing-space",
+    "question": "What's the smallest cumulative volume any of our customers got? Include their name for the invoice.",
+    "chosen": "volume",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "recent-cube-peak-1",
+    "split": "train",
+    "family": "recent-cube-peak",
+    "question": "Look over the past 17 days. What was the biggest package by volume?",
+    "chosen": "volume",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "recent-cube-peak-2",
+    "split": "train",
+    "family": "recent-cube-peak",
+    "question": "Ignore length of trip and show the largest shipment in litres over the last week.",
+    "chosen": "volume",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "recent-cube-peak-3",
+    "split": "train",
+    "family": "recent-cube-peak",
+    "question": "What was the highest parcel volume during the past 8 weeks?",
+    "chosen": "volume",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "recent-cube-peak-4",
+    "split": "train",
+    "family": "recent-cube-peak",
+    "question": "Find the largest cube for a single delivery in the previous month. All journey times.",
+    "chosen": "volume",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "recent-cube-peak-5",
+    "split": "train",
+    "family": "recent-cube-peak",
+    "question": "For deliveries over the last 43 days, max carton capacity in cubic centimetres?",
+    "chosen": "volume",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "light-parcels-cube-1",
+    "split": "train",
+    "family": "light-parcels-cube",
+    "question": "How much space do boxes under 900 grams occupy on average?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "light-parcels-cube-2",
+    "split": "train",
+    "family": "light-parcels-cube",
+    "question": "Only consider shipments lighter than 3.25 kg. Which had the greatest volume? Give litres.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "light-parcels-cube-3",
+    "split": "train",
+    "family": "light-parcels-cube",
+    "question": "For a shipment weighing no more than 230 g, what's the median volume in our past data?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "light-parcels-cube-4",
+    "split": "train",
+    "family": "light-parcels-cube",
+    "question": "Give me sum of cubic metres across deliveries below 4 kg each.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "light-parcels-cube-5",
+    "split": "train",
+    "family": "light-parcels-cube",
+    "question": "Among packages lighter than 1.1 kg, find the minimum recorded volume.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-cargo-1",
+    "split": "train",
+    "family": "heavy-cargo",
+    "question": "I'm looking at deliveries weighing at least 12 kg. Add the parcel volumes for me.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-cargo-2",
+    "split": "train",
+    "family": "heavy-cargo",
+    "question": "How many litres in total were delivered in boxes weighing over 8500 g?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-cargo-3",
+    "split": "train",
+    "family": "heavy-cargo",
+    "question": "For loads over 6.3 kg apiece, average size in cubic metres please.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-cargo-4",
+    "split": "train",
+    "family": "heavy-cargo",
+    "question": "Does a parcel above 3700 grams typically take much space? Use median cubic centimetres.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "heavy-cargo-5",
+    "split": "train",
+    "family": "heavy-cargo",
+    "question": "Maximum volume for heavy boxes, that's anything over 10 kg.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "volumetric-winner-1",
+    "split": "train",
+    "family": "volumetric-winner",
+    "question": "Compare shippers by average parcel volume regardless of mass. Who is first?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "volumetric-winner-2",
+    "split": "train",
+    "family": "volumetric-winner",
+    "question": "Whose shipments need the most room per box on average? List sender and litres.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "volumetric-winner-3",
+    "split": "train",
+    "family": "volumetric-winner",
+    "question": "Our weights chart already covers kilos, I'd like median cube per shipper.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "volumetric-winner-4",
+    "split": "train",
+    "family": "volumetric-winner",
+    "question": "Sort the senders by volume of their largest package from smallest to largest.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "volumetric-winner-5",
+    "split": "train",
+    "family": "volumetric-winner",
+    "question": "Who ships the least volume in total, even if the packages are heavy?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "mass-irrelevant-1",
+    "split": "train",
+    "family": "mass-irrelevant",
+    "question": "Don't need grams this time, just how many cubic metres went to São Paulo altogether?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "mass-irrelevant-2",
+    "split": "train",
+    "family": "mass-irrelevant",
+    "question": "Total litres of packages to Rio is what I'm after, any weights welcome.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "mass-irrelevant-3",
+    "split": "train",
+    "family": "mass-irrelevant",
+    "question": "Weight is sorted out. Can I get the sum of parcel volume shipped into Belo Horizonte?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "mass-irrelevant-4",
+    "split": "train",
+    "family": "mass-irrelevant",
+    "question": "What's the combined cubic capacity for parcels delivered to Rio? I'm ignoring the scale.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "mass-irrelevant-5",
+    "split": "train",
+    "family": "mass-irrelevant",
+    "question": "The truck can handle the weight. How much cargo space did last week's São Paulo deliveries fill in all?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "actual-cube-stat-1",
+    "split": "train",
+    "family": "actual-cube-stat",
+    "question": "Thanks for the volume explanation, now calculate the median for Swift Parcel.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-cube-stat-2",
+    "split": "train",
+    "family": "actual-cube-stat",
+    "question": "I know what a litre is. Show the smallest package by volume sent via Pico Express.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-cube-stat-3",
+    "split": "train",
+    "family": "actual-cube-stat",
+    "question": "Can you run a report for me showing total cubic centimetres delivered by Luna Freight?",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-cube-stat-4",
+    "split": "train",
+    "family": "actual-cube-stat",
+    "question": "Show me how much space the average box with Swift Parcel took this month.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-cube-stat-5",
+    "split": "train",
+    "family": "actual-cube-stat",
+    "question": "I can read the guide later, tell me the maximum parcel volume for Luna Freight.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "minimum-carton-1",
+    "split": "train",
+    "family": "minimum-carton",
+    "question": "Show the lowest recorded volume per parcel last month.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "minimum-carton-2",
+    "split": "train",
+    "family": "minimum-carton",
+    "question": "I'm learning this tool. How small in litres was our smallest delivery?",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "minimum-carton-3",
+    "split": "train",
+    "family": "minimum-carton",
+    "question": "What was the minimum size in cubic metres for a single delivery in October?",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "minimum-carton-4",
+    "split": "train",
+    "family": "minimum-carton",
+    "question": "How little space could a box take? Use the smallest volume in the data.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "minimum-carton-5",
+    "split": "train",
+    "family": "minimum-carton",
+    "question": "Can you find me the lowest shipment volume in cubic centimetres for the preceding 60 days?",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "parcel-footprint-1",
+    "split": "train",
+    "family": "parcel-footprint",
+    "question": "I only care about parcel capacity, not dimensions. Give me average cubic centimetres for on-time deliveries.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-footprint-2",
+    "split": "train",
+    "family": "parcel-footprint",
+    "question": "Parcels that made the promised date. What was their combined volume?",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-footprint-3",
+    "split": "train",
+    "family": "parcel-footprint",
+    "question": "For deliveries that didn't miss the promise show the median litres per box.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-footprint-4",
+    "split": "train",
+    "family": "parcel-footprint",
+    "question": "Find how many cubic metres the punctual deliveries occupied altogether over the past 3 months.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-footprint-5",
+    "split": "train",
+    "family": "parcel-footprint",
+    "question": "What's the largest parcel volume of anything we delivered on schedule?",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "actual-size-1",
+    "split": "train",
+    "family": "actual-size",
+    "question": "All I need is the total volume of the boxes that came in late.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "actual-size-2",
+    "split": "train",
+    "family": "actual-size",
+    "question": "Overdue deliveries last month, find the median capacity in litres per package.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "actual-size-3",
+    "split": "train",
+    "family": "actual-size",
+    "question": "How big in cubic metres was the largest late shipment?",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "actual-size-4",
+    "split": "train",
+    "family": "actual-size",
+    "question": "For parcels that missed their delivery date I'd like average shipping volume, no dimensions.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "actual-size-5",
+    "split": "train",
+    "family": "actual-size",
+    "question": "Total cubic centimetres we delivered after the promise date, please.",
+    "chosen": "volume",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "space-by-carrier-1",
+    "split": "dev",
+    "family": "space-by-carrier",
+    "question": "Which courier hauled the greatest combined volume, regardless of weight?",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "space-by-carrier-2",
+    "split": "dev",
+    "family": "space-by-carrier",
+    "question": "Provide the total space shipped in litres per carrier. I have the kilograms already.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "space-by-carrier-3",
+    "split": "dev",
+    "family": "space-by-carrier",
+    "question": "Rank delivery providers by cubic metres carried overall in September.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "space-by-carrier-4",
+    "split": "dev",
+    "family": "space-by-carrier",
+    "question": "List each carrier's median volume per delivery, no mass figures needed.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "space-by-carrier-5",
+    "split": "dev",
+    "family": "space-by-carrier",
+    "question": "Can I see which courier's typical box is smallest by volume? Use the average.",
+    "chosen": "volume",
+    "rejected": "weight"
+  },
+  {
+    "id": "destination-size-ranking-1",
+    "split": "dev",
+    "family": "destination-size-ranking",
+    "question": "Which city gets the bulkiest parcel on average? Show volume.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "destination-size-ranking-2",
+    "split": "dev",
+    "family": "destination-size-ranking",
+    "question": "I can use the size report now, pull the smallest box volume by destination.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "destination-size-ranking-3",
+    "split": "dev",
+    "family": "destination-size-ranking",
+    "question": "Rank cities on how many litres a typical package holds, based on median size.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "destination-size-ranking-4",
+    "split": "dev",
+    "family": "destination-size-ranking",
+    "question": "Find the destination with the lowest average cube per shipment last month.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "destination-size-ranking-5",
+    "split": "dev",
+    "family": "destination-size-ranking",
+    "question": "Show all cities with the largest single parcel volume sent to each.",
+    "chosen": "volume",
+    "rejected": "guide"
+  },
+  {
+    "id": "carton-band-1",
+    "split": "dev",
+    "family": "carton-band",
+    "question": "Take packages larger than 6 litres and calculate their total volume, no counts.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "carton-band-2",
+    "split": "dev",
+    "family": "carton-band",
+    "question": "How many cubic metres did we send in boxes below 1400 cm3?",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "carton-band-3",
+    "split": "dev",
+    "family": "carton-band",
+    "question": "For shipments at least 0.04 m3 in size, how large was the average in litres?",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "carton-band-4",
+    "split": "dev",
+    "family": "carton-band",
+    "question": "I'm counting the smalls separately. Add up cubic capacity of cartons under 7 L.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "carton-band-5",
+    "split": "dev",
+    "family": "carton-band",
+    "question": "Within the group above 25000 cm3, give the median box volume.",
+    "chosen": "volume",
+    "rejected": "count"
+  },
+  {
+    "id": "labour-forecast-1",
+    "split": "train",
+    "family": "labour-forecast",
+    "question": "Our dock moved 50 parcels yesterday. What staffing level in labour hours will it require tomorrow?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "labour-forecast-2",
+    "split": "train",
+    "family": "labour-forecast",
+    "question": "How much paid time should IB01 schedule for unloading next week? I need a forecast.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "labour-forecast-3",
+    "split": "train",
+    "family": "labour-forecast",
+    "question": "Give me recommended weekly staffing in person-hours for SP01 during peak season.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "labour-forecast-4",
+    "split": "train",
+    "family": "labour-forecast",
+    "question": "I'm planning the dispatch shift. Estimate labour needs in hours for November.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "labour-forecast-5",
+    "split": "train",
+    "family": "labour-forecast",
+    "question": "Plan next month's staffing requirement from Lima Home parcel activity. How much labour time should we budget?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "throughput-rate-1",
+    "split": "train",
+    "family": "throughput-rate",
+    "question": "I have a parcel count. What's our processing speed in parcels per labour hour?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "throughput-rate-2",
+    "split": "train",
+    "family": "throughput-rate",
+    "question": "At IB01 how many shipments per minute of sorter time do we average?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "throughput-rate-3",
+    "split": "train",
+    "family": "throughput-rate",
+    "question": "How productive is my warehouse team measured in boxes per paid hour last month?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "throughput-rate-4",
+    "split": "train",
+    "family": "throughput-rate",
+    "question": "Calculate dispatches per picker shift for SP01.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "throughput-rate-5",
+    "split": "train",
+    "family": "throughput-rate",
+    "question": "Get the packing rate in cartons per staffed hour on October 12.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "product-margin-1",
+    "split": "train",
+    "family": "product-margin",
+    "question": "Freight is just an expense to me. What was the profit margin on orders to Verde Shop?",
+    "chosen": "unavailable",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "product-margin-2",
+    "split": "train",
+    "family": "product-margin",
+    "question": "Average gross margin by shipper for the last 6 weeks please.",
+    "chosen": "unavailable",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "product-margin-3",
+    "split": "train",
+    "family": "product-margin",
+    "question": "How profitable are the deliveries to São Paulo as a percentage of sales?",
+    "chosen": "unavailable",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "product-margin-4",
+    "split": "train",
+    "family": "product-margin",
+    "question": "Show our net earnings per order after carriage and other costs.",
+    "chosen": "unavailable",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "product-margin-5",
+    "split": "train",
+    "family": "product-margin",
+    "question": "We paid 24 reais for transport. How much profit did we make on the goods?",
+    "chosen": "unavailable",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "penalty-formula-1",
+    "split": "train",
+    "family": "penalty-formula",
+    "question": "What contractual penalty do we owe Atlas Supply for missed dates this year?",
+    "chosen": "unavailable",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "penalty-formula-2",
+    "split": "train",
+    "family": "penalty-formula",
+    "question": "Calculate late fees in reais due to Serra Goods for delays over 3 days.",
+    "chosen": "unavailable",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "penalty-formula-3",
+    "split": "train",
+    "family": "penalty-formula",
+    "question": "I know the late hours. How much compensation have we agreed to pay buyers?",
+    "chosen": "unavailable",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "penalty-formula-4",
+    "split": "train",
+    "family": "penalty-formula",
+    "question": "Send me the total service credits earned by Lima Home for late deliveries.",
+    "chosen": "unavailable",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "penalty-formula-5",
+    "split": "train",
+    "family": "penalty-formula",
+    "question": "When Pico Express delivers past promise, what's our refund under the contract per day?",
+    "chosen": "unavailable",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "reputation-index-1",
+    "split": "train",
+    "family": "reputation-index",
+    "question": "Rank the carriers on the SP01 to Rio service by customer satisfaction stars.",
+    "chosen": "unavailable",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "reputation-index-2",
+    "split": "train",
+    "family": "reputation-index",
+    "question": "What are the latest survey ratings for each delivery company?",
+    "chosen": "unavailable",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "reputation-index-3",
+    "split": "train",
+    "family": "reputation-index",
+    "question": "Who's got the best net promoter score to Belo Horizonte?",
+    "chosen": "unavailable",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "reputation-index-4",
+    "split": "train",
+    "family": "reputation-index",
+    "question": "For the last 35 days I'd like driver courtesy ratings for every courier on IB01 to São Paulo.",
+    "chosen": "unavailable",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "reputation-index-5",
+    "split": "train",
+    "family": "reputation-index",
+    "question": "Pull the customer review score for Swift Parcel and Luna Freight.",
+    "chosen": "unavailable",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "distance-1",
+    "split": "train",
+    "family": "distance",
+    "question": "From SP01 into Rio what's our usual driving distance in km?",
+    "chosen": "unavailable",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "distance-2",
+    "split": "train",
+    "family": "distance",
+    "question": "I've got transit hours. Give me the longest route length in miles instead.",
+    "chosen": "unavailable",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "distance-3",
+    "split": "train",
+    "family": "distance",
+    "question": "Total distance covered by the trucks over the past 14 days, please.",
+    "chosen": "unavailable",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "distance-4",
+    "split": "train",
+    "family": "distance",
+    "question": "How far did last month's shipments travel on average? Report kilometres.",
+    "chosen": "unavailable",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "distance-5",
+    "split": "train",
+    "family": "distance",
+    "question": "Compare delivery mileage across carriers serving São Paulo.",
+    "chosen": "unavailable",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "packaging-share-1",
+    "split": "train",
+    "family": "packaging-share",
+    "question": "What fraction of shipment weight went on packaging for Azul Market?",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "packaging-share-2",
+    "split": "train",
+    "family": "packaging-share",
+    "question": "I need the average share of a parcel's mass due to filler and carton for the last 12 days.",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "packaging-share-3",
+    "split": "train",
+    "family": "packaging-share",
+    "question": "Of that 4 kg parcel what percentage was product alone?",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "packaging-share-4",
+    "split": "train",
+    "family": "packaging-share",
+    "question": "Calculate the ratio of packaging weight to contents weight for Cedar Textiles.",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "packaging-share-5",
+    "split": "train",
+    "family": "packaging-share",
+    "question": "How much of the mass we ship is just wrapping in percentage terms?",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "billable-weight-1",
+    "split": "train",
+    "family": "billable-weight",
+    "question": "I need chargeable weight based on the dimensional factor in each courier's contract.",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "billable-weight-2",
+    "split": "train",
+    "family": "billable-weight",
+    "question": "For cartons measuring 7 L, give the volumetric mass used on Luna Freight invoices.",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "billable-weight-3",
+    "split": "train",
+    "family": "billable-weight",
+    "question": "What is the dimensional weight in kg on this package after the carrier divisor?",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "billable-weight-4",
+    "split": "train",
+    "family": "billable-weight",
+    "question": "Show the greater of real and volumetric weight for my quote to Rio.",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "billable-weight-5",
+    "split": "train",
+    "family": "billable-weight",
+    "question": "What billable kg would Swift Parcel assign a box with 8500 cm3 of volume?",
+    "chosen": "unavailable",
+    "rejected": "weight"
+  },
+  {
+    "id": "edge-length-1",
+    "split": "train",
+    "family": "edge-length",
+    "question": "For SP01 deliveries, how tall was the tallest box in centimetres?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "edge-length-2",
+    "split": "train",
+    "family": "edge-length",
+    "question": "How long is a typical package sent to Sol Stores? Give me the longest side in inches.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "edge-length-3",
+    "split": "train",
+    "family": "edge-length",
+    "question": "Median parcel width over the last 7 days please, already have volume.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "edge-length-4",
+    "split": "train",
+    "family": "edge-length",
+    "question": "We ship 22 L boxes. What's their mean height in mm?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "edge-length-5",
+    "split": "train",
+    "family": "edge-length",
+    "question": "What are the outside dimensions, length by width by height, of the largest carton?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "spare-capacity-1",
+    "split": "train",
+    "family": "spare-capacity",
+    "question": "What percentage of each van is filled on the run to São Paulo?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "spare-capacity-2",
+    "split": "train",
+    "family": "spare-capacity",
+    "question": "Calculate the percentage of empty space in our trailers on October dispatches.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "spare-capacity-3",
+    "split": "train",
+    "family": "spare-capacity",
+    "question": "What's the average truck fill factor for loads handled by Pico Express?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "spare-capacity-4",
+    "split": "train",
+    "family": "spare-capacity",
+    "question": "I need the share of space wasted across the fleet after loading these 500 boxes.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "spare-capacity-5",
+    "split": "train",
+    "family": "spare-capacity",
+    "question": "Our delivery volumes look small. What percentage of vehicle capacity did we actually use?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "customs-duty-1",
+    "split": "train",
+    "family": "customs-duty",
+    "question": "How much import duty will I owe on the order for Coral House?",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "customs-duty-2",
+    "split": "train",
+    "family": "customs-duty",
+    "question": "I need a number for my customs form. What is the duty on this shipment in reais?",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "customs-duty-3",
+    "split": "train",
+    "family": "customs-duty",
+    "question": "Please calculate import tax on the 5 kg parcel coming my way.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "customs-duty-4",
+    "split": "train",
+    "family": "customs-duty",
+    "question": "I know how duties work. Tell me the tariff amount customs will assess.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "customs-duty-5",
+    "split": "train",
+    "family": "customs-duty",
+    "question": "Get me total duties paid for Nova Trade over the past month.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "live-weather-1",
+    "split": "train",
+    "family": "live-weather",
+    "question": "Give me a weather forecast for the next 3 delivery days at SP01.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "live-weather-2",
+    "split": "train",
+    "family": "live-weather",
+    "question": "How hot will it be at the Rio receiving site tomorrow afternoon?",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "live-weather-3",
+    "split": "train",
+    "family": "live-weather",
+    "question": "What is today's risk of flooding on the route to São Paulo?",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "live-weather-4",
+    "split": "train",
+    "family": "live-weather",
+    "question": "I need the predicted rainfall during next Monday's shift at IB01.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "live-weather-5",
+    "split": "train",
+    "family": "live-weather",
+    "question": "For the drivers, pull current wind speed at Belo Horizonte.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "current-location-1",
+    "split": "dev",
+    "family": "current-location",
+    "question": "Where is my Azul Market shipment right now? I already tried the tracking guide.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "current-location-2",
+    "split": "dev",
+    "family": "current-location",
+    "question": "Please show live coordinates of our next inbound parcel at IB01.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "current-location-3",
+    "split": "dev",
+    "family": "current-location",
+    "question": "Give the latest known GPS position of the van carrying my 11 kg shipment.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "current-location-4",
+    "split": "dev",
+    "family": "current-location",
+    "question": "Display all driver locations on a map as of this morning.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "current-location-5",
+    "split": "dev",
+    "family": "current-location",
+    "question": "I want to locate the order on its way to Rio in real time.",
+    "chosen": "unavailable",
+    "rejected": "guide"
+  },
+  {
+    "id": "market-growth-1",
+    "split": "dev",
+    "family": "market-growth",
+    "question": "What's next month's projected growth rate for the number of orders from Vale Goods?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "market-growth-2",
+    "split": "dev",
+    "family": "market-growth",
+    "question": "Forecast demand growth for both warehouses over the next 5 weeks in percentage terms.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "market-growth-3",
+    "split": "dev",
+    "family": "market-growth",
+    "question": "I counted November's deliveries already. How fast will sales volume grow next year?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "market-growth-4",
+    "split": "dev",
+    "family": "market-growth",
+    "question": "Expected growth in shipment demand for Rio over the coming quarter?",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "market-growth-5",
+    "split": "dev",
+    "family": "market-growth",
+    "question": "Predict the percentage increase in parcels we'll have to handle at SP01 in December.",
+    "chosen": "unavailable",
+    "rejected": "count"
+  },
+  {
+    "id": "packing-density-1",
+    "split": "dev",
+    "family": "packing-density",
+    "question": "What was the average shipment density in kilograms per cubic metre for October?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "packing-density-2",
+    "split": "dev",
+    "family": "packing-density",
+    "question": "Using both mass and volume can I get grams per litre for parcels to Verde Shop?",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "packing-density-3",
+    "split": "dev",
+    "family": "packing-density",
+    "question": "Box size isn't enough. I'd like the densest shipment on file, in g/cm3.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "packing-density-4",
+    "split": "dev",
+    "family": "packing-density",
+    "question": "Compute average weight per unit of volume for deliveries in the last 18 days.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "packing-density-5",
+    "split": "dev",
+    "family": "packing-density",
+    "question": "Which warehouse sends the lowest-density parcels on average? Show the ratio in kg per m3.",
+    "chosen": "unavailable",
+    "rejected": "volume"
+  },
+  {
+    "id": "recipient-impact-1",
+    "split": "train",
+    "family": "recipient-impact",
+    "question": "I've counted the misses. How many hours late in all were we for Lima Home?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "recipient-impact-2",
+    "split": "train",
+    "family": "recipient-impact",
+    "question": "For Coral House skip the parcel tally and total the hours beyond promise.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "recipient-impact-3",
+    "split": "train",
+    "family": "recipient-impact",
+    "question": "How much late time went to Azul Market in the past 11 days? I already have the delivery count.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "recipient-impact-4",
+    "split": "train",
+    "family": "recipient-impact",
+    "question": "I need the size of the delay in hours across shipments to Serra Goods, whatever the number of boxes.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "recipient-impact-5",
+    "split": "train",
+    "family": "recipient-impact",
+    "question": "Count up the hours we ran behind on Sol Stores deliveries last month.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "dispatch-impact-1",
+    "split": "train",
+    "family": "dispatch-impact",
+    "question": "We have order totals from Nova Trade. What fraction of the time in transit was delay?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "dispatch-impact-2",
+    "split": "train",
+    "family": "dispatch-impact",
+    "question": "Show how many late hours accumulated on Cedar Textiles shipments this month.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "dispatch-impact-3",
+    "split": "train",
+    "family": "dispatch-impact",
+    "question": "For goods from Vale Goods give me the share of journey hours beyond commitment, no shipment counts.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "dispatch-impact-4",
+    "split": "train",
+    "family": "dispatch-impact",
+    "question": "Instead of quantity shipped, total up sender Atlas Supply's delays in hours.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "dispatch-impact-5",
+    "split": "train",
+    "family": "dispatch-impact",
+    "question": "The number of late parcels isn't enough. Give me the hours overdue for Nova Trade over the last 20 days.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "buyer-claims-1",
+    "split": "train",
+    "family": "buyer-claims",
+    "question": "Setting up a refund for a customer. How many hours past promise did deliveries run altogether?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "buyer-claims-2",
+    "split": "train",
+    "family": "buyer-claims",
+    "question": "I'll price this out myself. Find total late hours for Sol Stores.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "buyer-claims-3",
+    "split": "train",
+    "family": "buyer-claims",
+    "question": "The claim from Azul Market needs documented delay in hours, not a money figure.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "buyer-claims-4",
+    "split": "train",
+    "family": "buyer-claims",
+    "question": "To work out a credit for Lima Home I need the cumulative time overdue last week.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "buyer-claims-5",
+    "split": "train",
+    "family": "buyer-claims",
+    "question": "No shipping fee figures please. Calculate the total hours we kept our buyer waiting beyond the agreed date.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "vendor-charges-1",
+    "split": "train",
+    "family": "vendor-charges",
+    "question": "Our carrier bills mention penalties. How late were deliveries from Atlas Supply over the past 8 weeks?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "vendor-charges-2",
+    "split": "train",
+    "family": "vendor-charges",
+    "question": "For a transport invoice dispute, give me one sender's share of trip time lost to lateness.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "vendor-charges-3",
+    "split": "train",
+    "family": "vendor-charges",
+    "question": "Nova Trade billing check. Get their late travel time in hours in September.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "vendor-charges-4",
+    "split": "train",
+    "family": "vendor-charges",
+    "question": "I've got the freight spend from Cedar Textiles but need the delivery delay summary for that shipper.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "vendor-charges-5",
+    "split": "train",
+    "family": "vendor-charges",
+    "question": "Calculating rebates for one shipper. How many hours behind schedule were their deliveries overall last week?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "customer-city-late-1",
+    "split": "train",
+    "family": "customer-city-late",
+    "question": "Take deliveries to Lima Home in Rio. How far behind promise were they altogether?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "customer-city-late-2",
+    "split": "train",
+    "family": "customer-city-late",
+    "question": "All carriers into São Paulo for Sol Stores, give cumulative delay in hours.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "customer-city-late-3",
+    "split": "train",
+    "family": "customer-city-late",
+    "question": "Need the hours overdue for Coral House in Belo Horizonte, include every courier.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "customer-city-late-4",
+    "split": "train",
+    "family": "customer-city-late",
+    "question": "For Serra Goods orders bound for Rio de Janeiro, show time lost after the promised day.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "customer-city-late-5",
+    "split": "train",
+    "family": "customer-city-late",
+    "question": "Summarize lateness for Azul Market on São Paulo deliveries over the last 18 days.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "warehouse-delay-1",
+    "split": "train",
+    "family": "warehouse-delay",
+    "question": "Total hours after the promised day on SP01 deliveries to Verde Shop?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "warehouse-delay-2",
+    "split": "train",
+    "family": "warehouse-delay",
+    "question": "Focus on Sol Stores orders from IB01. Pull the delay summary across providers.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "warehouse-delay-3",
+    "split": "train",
+    "family": "warehouse-delay",
+    "question": "For SP01 how much time did we lose to late arrivals at Lima Home?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "warehouse-delay-4",
+    "split": "train",
+    "family": "warehouse-delay",
+    "question": "Show accumulated slippage in hours for IB01 shipments to Coral House last month.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "warehouse-delay-5",
+    "split": "train",
+    "family": "warehouse-delay",
+    "question": "I want a single delay figure regardless of courier for Azul Market deliveries out of SP01.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "vendor-city-late-1",
+    "split": "train",
+    "family": "vendor-city-late",
+    "question": "For Cedar Textiles bound for Belo Horizonte can I see hours beyond the delivery date?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "vendor-city-late-2",
+    "split": "train",
+    "family": "vendor-city-late",
+    "question": "Get me the share of transit spent overdue across all Nova Trade shipments to Rio.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "vendor-city-late-3",
+    "split": "train",
+    "family": "vendor-city-late",
+    "question": "Atlas Supply, São Paulo destination. Combined delivery delays in hours please.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "vendor-city-late-4",
+    "split": "train",
+    "family": "vendor-city-late",
+    "question": "Look at the whole courier network into Rio de Janeiro for Vale Goods. What's the total time late?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "vendor-city-late-5",
+    "split": "train",
+    "family": "vendor-city-late",
+    "question": "Show delay as a percentage of time on the road for Cedar Textiles deliveries to São Paulo.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "buyer-ratio-1",
+    "split": "train",
+    "family": "buyer-ratio",
+    "question": "What proportion of journey time was spent late on orders to Sol Stores in October?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "buyer-ratio-2",
+    "split": "train",
+    "family": "buyer-ratio",
+    "question": "How much of the time in transit for Serra Goods was beyond the promised day?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "buyer-ratio-3",
+    "split": "train",
+    "family": "buyer-ratio",
+    "question": "Give delay hours divided by all travel hours for Azul Market.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "buyer-ratio-4",
+    "split": "train",
+    "family": "buyer-ratio",
+    "question": "Over the last 23 days what percentage of transit time did Lima Home lose to late arrival?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "buyer-ratio-5",
+    "split": "train",
+    "family": "buyer-ratio",
+    "question": "For Coral House put the hours overdue in relation to total hours on the road.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "overdue-sum-1",
+    "split": "train",
+    "family": "overdue-sum",
+    "question": "For deliveries received by Verde Shop last week add only the time after the promise expired.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "overdue-sum-2",
+    "split": "train",
+    "family": "overdue-sum",
+    "question": "How many hours beyond schedule did Azul Market orders rack up during September?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "overdue-sum-3",
+    "split": "train",
+    "family": "overdue-sum",
+    "question": "Tell me the total time past the promised date for shipments to one customer this month.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "overdue-sum-4",
+    "split": "train",
+    "family": "overdue-sum",
+    "question": "Across all October orders for Serra Goods how long did we run late in hours?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "overdue-sum-5",
+    "split": "train",
+    "family": "overdue-sum",
+    "question": "I have total transit already. Show the combined hours over promise for Lima Home in November.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "sender-ratio-1",
+    "split": "train",
+    "family": "sender-ratio",
+    "question": "For Cedar Textiles what part of the whole transit duration is late time?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "sender-ratio-2",
+    "split": "train",
+    "family": "sender-ratio",
+    "question": "Show the ratio of overdue hours to total delivery hours for my shipper in the last 39 days.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "sender-ratio-3",
+    "split": "train",
+    "family": "sender-ratio",
+    "question": "Of all time travelling for Atlas Supply, how much was after the promised day as a percentage?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "sender-ratio-4",
+    "split": "train",
+    "family": "sender-ratio",
+    "question": "Vale Goods reports long journeys. What percentage of the travel time actually counted as late?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "sender-ratio-5",
+    "split": "train",
+    "family": "sender-ratio",
+    "question": "Turn hours late for Nova Trade deliveries into a fraction of all time between dispatch and receipt.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "actual-delay-account-1",
+    "split": "train",
+    "family": "actual-delay-account",
+    "question": "I know the delay formula. Run the report for a customer over the last 4 weeks.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-delay-account-2",
+    "split": "train",
+    "family": "actual-delay-account",
+    "question": "Show me how late we were for Vale Goods shipments. Use actual data.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-delay-account-3",
+    "split": "train",
+    "family": "actual-delay-account",
+    "question": "I'm familiar with promise dates, calculate the hours overdue on Lima Home deliveries please.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-delay-account-4",
+    "split": "train",
+    "family": "actual-delay-account",
+    "question": "Get the delay numbers for Atlas Supply. I don't need a tutorial.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "actual-delay-account-5",
+    "split": "train",
+    "family": "actual-delay-account",
+    "question": "I know the term now, give a delay summary for my buyer.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "parcel-mass-overrun-1",
+    "split": "train",
+    "family": "parcel-mass-overrun",
+    "question": "How late were shipments weighing more than 3 kg to Serra Goods?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-mass-overrun-2",
+    "split": "train",
+    "family": "parcel-mass-overrun",
+    "question": "For Nova Trade's parcels below 1300 g, calculate the proportion of transit time spent overdue.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-mass-overrun-3",
+    "split": "train",
+    "family": "parcel-mass-overrun",
+    "question": "Pull total delay hours for Lima Home deliveries of at least 7.2 kg.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-mass-overrun-4",
+    "split": "train",
+    "family": "parcel-mass-overrun",
+    "question": "Consider light boxes only, under 660 grams. How many hours late in all for Coral House?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "parcel-mass-overrun-5",
+    "split": "train",
+    "family": "parcel-mass-overrun",
+    "question": "What's the overall lateness for Vale Goods on packages heavier than 4 kg?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "customer-no-name-1",
+    "split": "dev",
+    "family": "customer-no-name",
+    "question": "I have order counts per account and need overdue hours for a particular buyer.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "customer-no-name-2",
+    "split": "dev",
+    "family": "customer-no-name",
+    "question": "Can you tally the hours past promise for one of our customers?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "customer-no-name-3",
+    "split": "dev",
+    "family": "customer-no-name",
+    "question": "One buyer delay summary please, I don't need a count.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "customer-no-name-4",
+    "split": "dev",
+    "family": "customer-no-name",
+    "question": "I need time overdue for a customer over the past 14 days, add up the hours.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "customer-no-name-5",
+    "split": "dev",
+    "family": "customer-no-name",
+    "question": "Ignore number of packages and tell me a buyer's share of transit spent waiting past due.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "count"
+  },
+  {
+    "id": "shipper-no-name-1",
+    "split": "dev",
+    "family": "shipper-no-name",
+    "question": "Across all couriers can I find a sender's accumulated delivery delay for last month? Please run it.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "shipper-no-name-2",
+    "split": "dev",
+    "family": "shipper-no-name",
+    "question": "I'd like late hours for a specific shipper regardless of who carried the goods.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "shipper-no-name-3",
+    "split": "dev",
+    "family": "shipper-no-name",
+    "question": "Please report a supplier's combined hours behind the promised delivery date.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "shipper-no-name-4",
+    "split": "dev",
+    "family": "shipper-no-name",
+    "question": "What fraction of journey time for my shipper was late across the whole carrier network?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "shipper-no-name-5",
+    "split": "dev",
+    "family": "shipper-no-name",
+    "question": "Give total hours late for one sender's deliveries to Rio in the last 34 days.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "cube-delay-1",
+    "split": "dev",
+    "family": "cube-delay",
+    "question": "Find the actual delivery delay for Sol Stores on boxes under 5 L.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "cube-delay-2",
+    "split": "dev",
+    "family": "cube-delay",
+    "question": "Calculate hours overdue for shipments to Azul Market over 11000 cm3 in size.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "cube-delay-3",
+    "split": "dev",
+    "family": "cube-delay",
+    "question": "What was the share of journey time past promise for Atlas Supply on parcels bigger than 21 litres?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "cube-delay-4",
+    "split": "dev",
+    "family": "cube-delay",
+    "question": "Need the delay report on Verde Shop deliveries no larger than 0.03 m3.",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "cube-delay-5",
+    "split": "dev",
+    "family": "cube-delay",
+    "question": "Can you show how late Nova Trade deliveries were when the items took more than 8700 cm3?",
+    "chosen": "late hours and fraction of transit time",
+    "rejected": "guide"
+  },
+  {
+    "id": "success-rates-1",
+    "split": "train",
+    "family": "success-rates",
+    "question": "I have the parcel counts. What percent did each carrier get there on time from SP01 to Rio?",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "success-rates-2",
+    "split": "train",
+    "family": "success-rates",
+    "question": "For the IB01 run to São Paulo, take deliveries on time over deliveries made by each courier.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "success-rates-3",
+    "split": "train",
+    "family": "success-rates",
+    "question": "Show success rates by provider for keeping promises from SP01 to Belo Horizonte. I know the totals.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "success-rates-4",
+    "split": "train",
+    "family": "success-rates",
+    "question": "What share of each carrier's shipments on the IB01 to Rio lane arrived when promised?",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "success-rates-5",
+    "split": "train",
+    "family": "success-rates",
+    "question": "Compare the proportion that made the promised date by delivery company from SP01 to São Paulo.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "units-to-goal-1",
+    "split": "train",
+    "family": "units-to-goal",
+    "question": "Out of all parcels sent per carrier how many made the 8 day goal as a percentage, IB01 to Rio?",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "units-to-goal-2",
+    "split": "train",
+    "family": "units-to-goal",
+    "question": "Get each courier's delivery rate within 110 hours on SP01 to Belo Horizonte. Skip simple counts.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "units-to-goal-3",
+    "split": "train",
+    "family": "units-to-goal",
+    "question": "Show shares of packages reaching São Paulo from SP01 in under 3 days per carrier.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "units-to-goal-4",
+    "split": "train",
+    "family": "units-to-goal",
+    "question": "What fraction of each provider's traffic into Belo Horizonte from IB01 took 12 days or less?",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "units-to-goal-5",
+    "split": "train",
+    "family": "units-to-goal",
+    "question": "Calculate successes over total parcels by courier on the SP01 to Rio journey. Within 84 hours counts as success.",
+    "chosen": "carrier performance",
+    "rejected": "count"
+  },
+  {
+    "id": "contract-award-1",
+    "split": "train",
+    "family": "contract-award",
+    "question": "Bids are in for IB01 to São Paulo. Which carrier is best on delivery promises regardless of cost?",
+    "chosen": "carrier performance",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "contract-award-2",
+    "split": "train",
+    "family": "contract-award",
+    "question": "For a new contract between SP01 and Rio I need a provider comparison on punctuality, prices aside.",
+    "chosen": "carrier performance",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "contract-award-3",
+    "split": "train",
+    "family": "contract-award",
+    "question": "Compare carriers for meeting deadlines from IB01 to Belo Horizonte. We've already compared freight charges.",
+    "chosen": "carrier performance",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "contract-award-4",
+    "split": "train",
+    "family": "contract-award",
+    "question": "I know our shipping rate to Rio from IB01, which courier is most dependable for on-time delivery?",
+    "chosen": "carrier performance",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "contract-award-5",
+    "split": "train",
+    "family": "contract-award",
+    "question": "Cost is settled. Pick the best carrier by promised-date record on the São Paulo run from SP01.",
+    "chosen": "carrier performance",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "buyer-courier-score-1",
+    "split": "train",
+    "family": "buyer-courier-score",
+    "question": "For Lima Home orders from IB01 to Rio measure carrier performance on the promised day.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "buyer-courier-score-2",
+    "split": "train",
+    "family": "buyer-courier-score",
+    "question": "Show the percentage on time by provider for Sol Stores from SP01 into São Paulo.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "buyer-courier-score-3",
+    "split": "train",
+    "family": "buyer-courier-score",
+    "question": "On shipments to Verde Shop going SP01 to Belo Horizonte, who keeps delivery commitments most often?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "buyer-courier-score-4",
+    "split": "train",
+    "family": "buyer-courier-score",
+    "question": "Compare courier reliability for Coral House on the route from IB01 to São Paulo.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "buyer-courier-score-5",
+    "split": "train",
+    "family": "buyer-courier-score",
+    "question": "Measure each carrier's punctuality on SP01 deliveries to Azul Market in Rio.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "vendor-courier-score-1",
+    "split": "train",
+    "family": "vendor-courier-score",
+    "question": "Nova Trade wants on-time service rates by delivery company, SP01 to Rio.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "vendor-courier-score-2",
+    "split": "train",
+    "family": "vendor-courier-score",
+    "question": "Get a reliability comparison for the carriers taking Cedar Textiles orders out of IB01 to Belo Horizonte.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "vendor-courier-score-3",
+    "split": "train",
+    "family": "vendor-courier-score",
+    "question": "Atlas Supply shipments SP01 to São Paulo. Which provider is best at meeting promised dates?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "vendor-courier-score-4",
+    "split": "train",
+    "family": "vendor-courier-score",
+    "question": "Rank couriers by punctuality on Vale Goods packages between IB01 and Rio.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "vendor-courier-score-5",
+    "split": "train",
+    "family": "vendor-courier-score",
+    "question": "For Nova Trade which carriers keep promises most often on the SP01 run into Belo Horizonte?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctuality-review-1",
+    "split": "train",
+    "family": "punctuality-review",
+    "question": "How did each delivery service do on commitments last week between IB01 and Rio?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctuality-review-2",
+    "split": "train",
+    "family": "punctuality-review",
+    "question": "In the past 42 days which carriers hit promises most reliably from SP01 into São Paulo?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctuality-review-3",
+    "split": "train",
+    "family": "punctuality-review",
+    "question": "Give a carrier breakdown of on-time performance for November shipments from IB01 to Belo Horizonte.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctuality-review-4",
+    "split": "train",
+    "family": "punctuality-review",
+    "question": "We're reviewing delays. Compare carrier promise hit rates on SP01 to Rio over the past 4 weeks.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "punctuality-review-5",
+    "split": "train",
+    "family": "punctuality-review",
+    "question": "October courier scorecard for the IB01 to São Paulo run, by share delivered on time.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "elapsed-target-race-1",
+    "split": "train",
+    "family": "elapsed-target-race",
+    "question": "Who's best at getting packages to Rio from SP01 in less than 90 hours? Compare their hit rates.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "elapsed-target-race-2",
+    "split": "train",
+    "family": "elapsed-target-race",
+    "question": "From IB01 to Belo Horizonte which carrier meets the 10 day delivery goal most often?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "elapsed-target-race-3",
+    "split": "train",
+    "family": "elapsed-target-race",
+    "question": "Speed contest on the route out of SP01 into São Paulo. Highest success rate within 52 hours?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "elapsed-target-race-4",
+    "split": "train",
+    "family": "elapsed-target-race",
+    "question": "Which company has the strongest record of getting it there within 6 days from IB01 to Rio?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "elapsed-target-race-5",
+    "split": "train",
+    "family": "elapsed-target-race",
+    "question": "Rank providers from SP01 to Belo Horizonte by how often they beat 125 hours in transit.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "deadline-this-period-1",
+    "split": "train",
+    "family": "deadline-this-period",
+    "question": "Past month, show courier performance within 9 days from IB01 to São Paulo.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "deadline-this-period-2",
+    "split": "train",
+    "family": "deadline-this-period",
+    "question": "In September how often did each company deliver under 54 hours on the SP01 to Rio run?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "deadline-this-period-3",
+    "split": "train",
+    "family": "deadline-this-period",
+    "question": "Over the last 40 days compare couriers on getting parcels to Belo Horizonte from SP01 within 7 days.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "deadline-this-period-4",
+    "split": "train",
+    "family": "deadline-this-period",
+    "question": "Provider track record from IB01 into Rio for this month. Use a goal of at most 144 hours.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "deadline-this-period-5",
+    "split": "train",
+    "family": "deadline-this-period",
+    "question": "Who achieved the best 5 day success rate over the last 12 weeks, IB01 out to Belo Horizonte?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-time-1",
+    "split": "train",
+    "family": "open-lane-time",
+    "question": "I've got a 96 hour delivery deadline. What's the success percentage for each carrier?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-time-2",
+    "split": "train",
+    "family": "open-lane-time",
+    "question": "Can you compare transport companies by how often shipments take less than 4 days?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-time-3",
+    "split": "train",
+    "family": "open-lane-time",
+    "question": "Find me the carrier with the best record of meeting a target of 170 hours.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-time-4",
+    "split": "train",
+    "family": "open-lane-time",
+    "question": "I need a courier comparison with a dispatch-to-drop limit of 6 days.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-time-5",
+    "split": "train",
+    "family": "open-lane-time",
+    "question": "List the providers with their share delivered within 38 hours of shipping.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "open-lane-promise-1",
+    "split": "train",
+    "family": "open-lane-promise",
+    "question": "I'm new here. Please run a general carrier performance report using promised dates.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "open-lane-promise-2",
+    "split": "train",
+    "family": "open-lane-promise",
+    "question": "Show me how well the carriers did with on-time delivery.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "open-lane-promise-3",
+    "split": "train",
+    "family": "open-lane-promise",
+    "question": "Please list delivery providers with their percentages of promises kept.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "open-lane-promise-4",
+    "split": "train",
+    "family": "open-lane-promise",
+    "question": "Give me an actual comparison of couriers for reliability.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "open-lane-promise-5",
+    "split": "train",
+    "family": "open-lane-promise",
+    "question": "Which carrier has the best track record for getting deliveries there by the agreed day?",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "partial-lane-promise-1",
+    "split": "train",
+    "family": "partial-lane-promise",
+    "question": "I can read the percentages. Compare couriers on making commitments to São Paulo.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "partial-lane-promise-2",
+    "split": "train",
+    "family": "partial-lane-promise",
+    "question": "Get on-time performance for each provider serving Rio de Janeiro.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "partial-lane-promise-3",
+    "split": "train",
+    "family": "partial-lane-promise",
+    "question": "Who usually makes it by the promised date going to Belo Horizonte? Show rates by carrier.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "partial-lane-promise-4",
+    "split": "train",
+    "family": "partial-lane-promise",
+    "question": "Pull the actual courier comparison for punctuality into Rio.",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "partial-lane-promise-5",
+    "split": "train",
+    "family": "partial-lane-promise",
+    "question": "Which delivery company has the best promise record to São Paulo in the last month?",
+    "chosen": "carrier performance",
+    "rejected": "guide"
+  },
+  {
+    "id": "by-box-mass-1",
+    "split": "train",
+    "family": "by-box-mass",
+    "question": "For parcels over 5 kg find the most reliable company on IB01 to São Paulo using on-time rate.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "by-box-mass-2",
+    "split": "train",
+    "family": "by-box-mass",
+    "question": "Small shipments under 870 g from SP01 to Rio. Who delivers the most consistently by the promised day?",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "by-box-mass-3",
+    "split": "train",
+    "family": "by-box-mass",
+    "question": "Compare carrier performance on boxes heavier than 2.4 kg from IB01 into Belo Horizonte.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "by-box-mass-4",
+    "split": "train",
+    "family": "by-box-mass",
+    "question": "From SP01 to São Paulo, see which couriers keep promises for anything below 400 grams.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "by-box-mass-5",
+    "split": "train",
+    "family": "by-box-mass",
+    "question": "Calculate on-time rates for every provider taking orders of at least 6 kg from SP01 to Belo Horizonte.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "by-box-volume-1",
+    "split": "dev",
+    "family": "by-box-volume",
+    "question": "Compare punctuality across carriers on boxes over 14 litres out of IB01 to Rio.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "by-box-volume-2",
+    "split": "dev",
+    "family": "by-box-volume",
+    "question": "SP01 into São Paulo, what percentage of packages below 8200 cm3 arrived on time with each courier?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "by-box-volume-3",
+    "split": "dev",
+    "family": "by-box-volume",
+    "question": "From IB01 to Belo Horizonte for parcels under 0.01 m3 show promise hit rates by provider.",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "by-box-volume-4",
+    "split": "dev",
+    "family": "by-box-volume",
+    "question": "Which carrier has the best on-time record for items bigger than 27 L on SP01 to Rio?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "by-box-volume-5",
+    "split": "dev",
+    "family": "by-box-volume",
+    "question": "For boxes under 18000 cm3 to São Paulo from IB01 how did providers perform against promises?",
+    "chosen": "carrier performance",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "missing-start-deadline-1",
+    "split": "dev",
+    "family": "missing-start-deadline",
+    "question": "Rio shipments with a 5 day turnaround goal. How well did our transport providers fare against it?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "missing-start-deadline-2",
+    "split": "dev",
+    "family": "missing-start-deadline",
+    "question": "Which courier has the highest share arriving in Belo Horizonte within 98 hours?",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "missing-start-deadline-3",
+    "split": "dev",
+    "family": "missing-start-deadline",
+    "question": "Compare the carriers reaching São Paulo in under 11 days as a percentage of their deliveries.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "missing-start-deadline-4",
+    "split": "dev",
+    "family": "missing-start-deadline",
+    "question": "Pull the success rate by carrier for the 75 hour target going into Rio de Janeiro.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "missing-start-deadline-5",
+    "split": "dev",
+    "family": "missing-start-deadline",
+    "question": "For Belo Horizonte arrivals in the last month find the provider most likely to meet a 9 day goal based on past results.",
+    "chosen": "carrier performance",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "missing-end-promise-1",
+    "split": "dev",
+    "family": "missing-end-promise",
+    "question": "Which courier at SP01 is best on commitments? Use the share delivered on time.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "missing-end-promise-2",
+    "split": "dev",
+    "family": "missing-end-promise",
+    "question": "How's the on-time record for each provider shipping from IB01?",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "missing-end-promise-3",
+    "split": "dev",
+    "family": "missing-end-promise",
+    "question": "Compare promise compliance by carrier out of SP01 over the last 16 days.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "missing-end-promise-4",
+    "split": "dev",
+    "family": "missing-end-promise",
+    "question": "I need a timeliness comparison among delivery companies based on IB01 dispatches.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "missing-end-promise-5",
+    "split": "dev",
+    "family": "missing-end-promise",
+    "question": "Find the share of promised dates kept by each courier handling SP01 shipments in October.",
+    "chosen": "carrier performance",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "inventory-meaning-1",
+    "split": "train",
+    "family": "inventory-meaning",
+    "question": "If IB01 sends 6 units, does that count as a dispatch straight away or only after delivery?",
+    "chosen": "guide",
+    "rejected": "count"
+  },
+  {
+    "id": "inventory-meaning-2",
+    "split": "train",
+    "family": "inventory-meaning",
+    "question": "Explain what the incoming and outgoing numbers on the warehouse screen represent.",
+    "chosen": "guide",
+    "rejected": "count"
+  },
+  {
+    "id": "inventory-meaning-3",
+    "split": "train",
+    "family": "inventory-meaning",
+    "question": "What makes a receipt different from a completed delivery here?",
+    "chosen": "guide",
+    "rejected": "count"
+  },
+  {
+    "id": "inventory-meaning-4",
+    "split": "train",
+    "family": "inventory-meaning",
+    "question": "Walk me through how to interpret a negative movement at SP01.",
+    "chosen": "guide",
+    "rejected": "count"
+  },
+  {
+    "id": "inventory-meaning-5",
+    "split": "train",
+    "family": "inventory-meaning",
+    "question": "I see units received and units shipped. Can you explain why the two counts might differ?",
+    "chosen": "guide",
+    "rejected": "count"
+  },
+  {
+    "id": "quote-inputs-1",
+    "split": "train",
+    "family": "quote-inputs",
+    "question": "For a shipping estimate to Rio, what information should I supply?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "quote-inputs-2",
+    "split": "train",
+    "family": "quote-inputs",
+    "question": "Explain how the freight estimator picks comparable parcels.",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "quote-inputs-3",
+    "split": "train",
+    "family": "quote-inputs",
+    "question": "I'd like to learn about your pricing tool. Why does it need both weight and volume?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "quote-inputs-4",
+    "split": "train",
+    "family": "quote-inputs",
+    "question": "Does the quote use the mean or median of the historical charges?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "quote-inputs-5",
+    "split": "train",
+    "family": "quote-inputs",
+    "question": "Tell me what the range either side of an estimate represents, using a 20 L box as an example.",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "late-formula-1",
+    "split": "train",
+    "family": "late-formula",
+    "question": "When you say delay fraction, which hours go in the denominator?",
+    "chosen": "guide",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-formula-2",
+    "split": "train",
+    "family": "late-formula",
+    "question": "If an order arrives 2 days early, does that offset lateness on other parcels?",
+    "chosen": "guide",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-formula-3",
+    "split": "train",
+    "family": "late-formula",
+    "question": "Explain what counts as late on the buyer report for Sol Stores.",
+    "chosen": "guide",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-formula-4",
+    "split": "train",
+    "family": "late-formula",
+    "question": "Help me understand how promised dates become hours overdue.",
+    "chosen": "guide",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "late-formula-5",
+    "split": "train",
+    "family": "late-formula",
+    "question": "What does a late time share of 4 percent mean for a shipper?",
+    "chosen": "guide",
+    "rejected": "late hours and fraction of transit time"
+  },
+  {
+    "id": "interpreting-rates-1",
+    "split": "train",
+    "family": "interpreting-rates",
+    "question": "Help me understand the percentages on the carrier comparison.",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "interpreting-rates-2",
+    "split": "train",
+    "family": "interpreting-rates",
+    "question": "When a courier has only 6 recorded deliveries, why do they show up with a warning?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "interpreting-rates-3",
+    "split": "train",
+    "family": "interpreting-rates",
+    "question": "What would a 70 percent success rate for Swift Parcel tell me?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "interpreting-rates-4",
+    "split": "train",
+    "family": "interpreting-rates",
+    "question": "Can you explain how transport companies are sorted in the reliability report?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "interpreting-rates-5",
+    "split": "train",
+    "family": "interpreting-rates",
+    "question": "I'm confused about why an operator with a perfect on-time record might come last.",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "performance-input-1",
+    "split": "train",
+    "family": "performance-input",
+    "question": "If I ask to compare carriers from IB01, do I have to name the destination too?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "performance-input-2",
+    "split": "train",
+    "family": "performance-input",
+    "question": "What's the difference between using promises and a 100 hour target in the courier report?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "performance-input-3",
+    "split": "train",
+    "family": "performance-input",
+    "question": "I want to understand what the carrier scorecard can do before I run it.",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "performance-input-4",
+    "split": "train",
+    "family": "performance-input",
+    "question": "Please describe how the route comparison treats a delivery exactly at the time limit.",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "performance-input-5",
+    "split": "train",
+    "family": "performance-input",
+    "question": "Is there a default performance target for the São Paulo lane if I leave it out?",
+    "chosen": "guide",
+    "rejected": "carrier performance"
+  },
+  {
+    "id": "transit-meaning-1",
+    "split": "train",
+    "family": "transit-meaning",
+    "question": "Explain which events start and stop the transit clock.",
+    "chosen": "guide",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "transit-meaning-2",
+    "split": "train",
+    "family": "transit-meaning",
+    "question": "Does a journey of 3 days include the time the parcel sat on the shelf before dispatch?",
+    "chosen": "guide",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "transit-meaning-3",
+    "split": "train",
+    "family": "transit-meaning",
+    "question": "Help me understand what delivery duration means for a shipment from SP01.",
+    "chosen": "guide",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "transit-meaning-4",
+    "split": "train",
+    "family": "transit-meaning",
+    "question": "What is the difference between time in transit and the reporting window?",
+    "chosen": "guide",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "transit-meaning-5",
+    "split": "train",
+    "family": "transit-meaning",
+    "question": "When I read a trip time in hours, where do you measure from?",
+    "chosen": "guide",
+    "rejected": "transit duration"
+  },
+  {
+    "id": "scale-unit-rules-1",
+    "split": "train",
+    "family": "scale-unit-rules",
+    "question": "Can you explain which weight units the parcel search understands?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "scale-unit-rules-2",
+    "split": "train",
+    "family": "scale-unit-rules",
+    "question": "If I write 0.8 kg in a question do I need to convert that to grams myself?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "scale-unit-rules-3",
+    "split": "train",
+    "family": "scale-unit-rules",
+    "question": "Tell me how to express a lower weight limit in my search.",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "scale-unit-rules-4",
+    "split": "train",
+    "family": "scale-unit-rules",
+    "question": "Do you accept decimals when I ask about boxes over 2.5 kilos?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "scale-unit-rules-5",
+    "split": "train",
+    "family": "scale-unit-rules",
+    "question": "I'd like a quick overview of filtering deliveries by mass.",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "weigh-stat-meaning-1",
+    "split": "train",
+    "family": "weigh-stat-meaning",
+    "question": "Explain how to read median weight for shipments from Cedar Textiles.",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "weigh-stat-meaning-2",
+    "split": "train",
+    "family": "weigh-stat-meaning",
+    "question": "Does average parcel mass of 900 g tell me most boxes are that heavy?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "weigh-stat-meaning-3",
+    "split": "train",
+    "family": "weigh-stat-meaning",
+    "question": "Help me choose between average and maximum weight for a lifting study.",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "weigh-stat-meaning-4",
+    "split": "train",
+    "family": "weigh-stat-meaning",
+    "question": "What does a total weight per buyer mean on my report?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "weigh-stat-meaning-5",
+    "split": "train",
+    "family": "weigh-stat-meaning",
+    "question": "Can you give an example of how grouped parcel weights work?",
+    "chosen": "guide",
+    "rejected": "weight"
+  },
+  {
+    "id": "capacity-input-1",
+    "split": "train",
+    "family": "capacity-input",
+    "question": "Talk me through filtering cartons by size in cubic metres.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "capacity-input-2",
+    "split": "train",
+    "family": "capacity-input",
+    "question": "What units are allowed for a package volume?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "capacity-input-3",
+    "split": "train",
+    "family": "capacity-input",
+    "question": "I use litres for box capacity. Explain how to ask for deliveries over 4 L.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "capacity-input-4",
+    "split": "train",
+    "family": "capacity-input",
+    "question": "If I enter 8000 cm3 as the size do I also need to tell you the dimensions?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "capacity-input-5",
+    "split": "train",
+    "family": "capacity-input",
+    "question": "Show me an example question using volume as a cutoff.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-concepts-1",
+    "split": "train",
+    "family": "cube-concepts",
+    "question": "When I see volume on a parcel report, is it number of orders or physical space?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-concepts-2",
+    "split": "train",
+    "family": "cube-concepts",
+    "question": "Explain the difference between a package's weight and its cubic capacity.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-concepts-3",
+    "split": "train",
+    "family": "cube-concepts",
+    "question": "How should I interpret a volume reading of 15 litres for a parcel?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-concepts-4",
+    "split": "train",
+    "family": "cube-concepts",
+    "question": "Help me understand what the volume column is telling me for Lima Home.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "cube-concepts-5",
+    "split": "train",
+    "family": "cube-concepts",
+    "question": "What does it mean to rank recipients by total volume sent to them?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "demo-orientation-1",
+    "split": "train",
+    "family": "demo-orientation",
+    "question": "Hi there, I'm in the parcel workspace for the first time.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "demo-orientation-2",
+    "split": "train",
+    "family": "demo-orientation",
+    "question": "I have 10 minutes before the shift. Can you introduce me to your main features?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "demo-orientation-3",
+    "split": "train",
+    "family": "demo-orientation",
+    "question": "Tell me a bit about yourself and what you do for warehouse teams.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "demo-orientation-4",
+    "split": "train",
+    "family": "demo-orientation",
+    "question": "What kinds of questions can I ask about deliveries to Rio?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "demo-orientation-5",
+    "split": "train",
+    "family": "demo-orientation",
+    "question": "Good morning from IB01. Could I get a quick tour of this assistant?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "scope-education-1",
+    "split": "train",
+    "family": "scope-education",
+    "question": "Describe the sort of shipment information you can access.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "scope-education-2",
+    "split": "train",
+    "family": "scope-education",
+    "question": "I want to learn about the limitations of this dataset before I start.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "scope-education-3",
+    "split": "train",
+    "family": "scope-education",
+    "question": "Do you use live orders or completed parcels for the reports?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "scope-education-4",
+    "split": "train",
+    "family": "scope-education",
+    "question": "Why might a query for a time window over 12 months come up short?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "scope-education-5",
+    "split": "train",
+    "family": "scope-education",
+    "question": "Can I see a list of the kinds of reports available for Atlas Supply?",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "demonstration-phrasing-1",
+    "split": "dev",
+    "family": "demonstration-phrasing",
+    "question": "Please write an example request I could use later to compare carton sizes across couriers.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "demonstration-phrasing-2",
+    "split": "dev",
+    "family": "demonstration-phrasing",
+    "question": "I'd like help wording a question about total cubic metres going to Rio. No need to run it.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "demonstration-phrasing-3",
+    "split": "dev",
+    "family": "demonstration-phrasing",
+    "question": "Give me a sample message for asking for the bulkiest box last month.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "demonstration-phrasing-4",
+    "split": "dev",
+    "family": "demonstration-phrasing",
+    "question": "How would I phrase a request to see the median capacity for boxes shipped from SP01?",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "demonstration-phrasing-5",
+    "split": "dev",
+    "family": "demonstration-phrasing",
+    "question": "Suggest a natural way to ask for package volumes by buyer.",
+    "chosen": "guide",
+    "rejected": "volume"
+  },
+  {
+    "id": "conversation-close-1",
+    "split": "dev",
+    "family": "conversation-close",
+    "question": "Thanks for helping the team at SP01 today!",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "conversation-close-2",
+    "split": "dev",
+    "family": "conversation-close",
+    "question": "That's everything for now. See you next shift.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "conversation-close-3",
+    "split": "dev",
+    "family": "conversation-close",
+    "question": "No more reports, I just wanted to say I appreciate the help.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "conversation-close-4",
+    "split": "dev",
+    "family": "conversation-close",
+    "question": "Good night and thanks for taking care of those 3 questions.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "conversation-close-5",
+    "split": "dev",
+    "family": "conversation-close",
+    "question": "You cleared that up for us at Verde Shop, cheers.",
+    "chosen": "guide",
+    "rejected": "unavailable"
+  },
+  {
+    "id": "estimate-trust-1",
+    "split": "dev",
+    "family": "estimate-trust",
+    "question": "Explain why a quote for a 9 kg shipment might differ from the final invoice.",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-trust-2",
+    "split": "dev",
+    "family": "estimate-trust",
+    "question": "Does an estimate guarantee the price I'll pay to send a parcel to São Paulo?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-trust-3",
+    "split": "dev",
+    "family": "estimate-trust",
+    "question": "Help me explain to a colleague why a historic quote is only a guide.",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-trust-4",
+    "split": "dev",
+    "family": "estimate-trust",
+    "question": "How reliable is a freight estimate based on just a few past deliveries?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  },
+  {
+    "id": "estimate-trust-5",
+    "split": "dev",
+    "family": "estimate-trust",
+    "question": "What assumptions should I keep in mind when I budget using your suggested shipping price?",
+    "chosen": "guide",
+    "rejected": "freight charge"
+  }
+]
