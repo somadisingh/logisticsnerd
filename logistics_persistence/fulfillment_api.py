@@ -63,6 +63,13 @@ def register_routes(app: FastAPI, connection: Callable, public_json: Callable, l
         return JSONResponse(public_json(fulfillment.guidance_snapshot(conn, order_ref)),
                             headers={'Cache-Control': 'no-store'})
 
+    @app.get(prefix + '/alerts')
+    def alerts(as_of: date | None = None,
+               expiry_within_days: Annotated[int, Query(ge=0, le=365)] = 30,
+               conn: Any = Depends(connection)) -> Any:
+        return public_json(fulfillment.stock_alerts(
+            conn, as_of=as_of, expiry_within_days=expiry_within_days))
+
     @app.get(prefix + '/shipments')
     def shipments(conn: Any = Depends(connection)) -> Any:
         return public_json(fulfillment.list_shipments(conn))

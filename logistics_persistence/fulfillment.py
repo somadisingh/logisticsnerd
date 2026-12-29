@@ -6,9 +6,11 @@ retain stock.py's transactions, locks, command identities and replay results.
 from __future__ import annotations
 
 from contextlib import contextmanager
+from datetime import date, datetime, timezone
 
 from . import records, stock
 from .errors import NotFound, ValidationError
+from .stock_alerts import build_stock_alerts
 
 
 @contextmanager
@@ -161,6 +163,30 @@ def guidance_snapshot(conn, order_ref, *, shipment_id=None):
             result['shipment'] = {key: shipment[key] for key in ('shipment_id', 'shipment_number', 'status')}
             result['shipment']['line_count'] = len(shipment['lines'])
         return result
+
+
+def stock_alerts(conn, as_of=None, expiry_within_days=30):
+    """Expired/expiring/held lots, reservation pressure and demand shortfall."""
+    if as_of is None:
+        as_of = datetime.now(timezone.utc).date()
+    elif isinstance(as_of, str):
+        try:
+            as_of = date.fromisoformat(as_of)
+        except ValueError:
+            raise ValidationError('as_of must be a YYYY-MM-DD date') from None
+    if type(expiry_within_days) is not int or not 0 <= expiry_within_days <= 365:
+        raise ValidationError('expiry_within_days must be an integer from 0 through 365')
+    with _snapshot(conn):
+        lots = [dict(row) for row in conn.execute(
+            'SELECT * FROM logistics.stock_lot_levels ORDER BY lot_id').fetchall()]
+        levels = [dict(row) for row in conn.execute(
+            'SELECT item_id,location_id,on_hand,reserved FROM logistics.stock_levels '
+            'ORDER BY item_id,location_id').fetchall()]
+        demands = [dict(row) for row in conn.execute(
+            'SELECT demand_line_id,order_ref,item_id,quantity,reserved,shipped,delivered,status '
+            'FROM logistics.demand_fulfillment ORDER BY demand_line_id').fetchall()]
+    return build_stock_alerts(as_of=as_of, expiry_within_days=expiry_within_days,
+                              lots=lots, levels=levels, demands=demands)
 
 
 def list_shipments(conn):
