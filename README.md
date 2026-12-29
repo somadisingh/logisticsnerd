@@ -4,7 +4,9 @@
 
 On the provisioned Mac, run `npm run demo:parcels` and open [Ask LogisticsNerd](http://127.0.0.1:5187/). Choose an editable example for customer or shipper delay, warehouse flow, freight cost or carrier performance. The temporary database contains 6,718 historical Olist deliveries with fictional parties and warehouse activity. [Questions, dataset checks and optional persistent migration](docs/parcel-demo.md).
 
-**Previous 109** (`both109`) is the default parcel model and the [control for future comparisons](docs/logistics-planner-roadmap.md#current-decision). Both `npm run demo:parcels` and its legacy alias `npm run demo:phase33` use it. The 16-layer adapter handles coverage only. Stock Ministral handles the other decisions. The application checks the catalog, permissions and evidence before issuing read-only SQL. Verify the displayed measure, dates and filters.
+**[Frozen Pre7](models/parcel-pre7/README.md)** is the [Phase 7 research baseline](docs/logistics-planner-roadmap.md#current-decision) on this branch. Use tag `parcel-pre7-baseline` for the exact weights and live research launcher.
+
+**Previous 109** (`both109`) remains the default demo model and comparison control. Both `npm run demo:parcels` and its legacy alias `npm run demo:phase33` use it. The 16-layer adapter handles coverage only. Stock Ministral handles the other decisions. The application checks the catalog, permissions and evidence before issuing read-only SQL. Verify the displayed measure, dates and filters.
 
 The branch includes the [adapter](models/parcel-109/) and requires the provisioned MLX base model. Use a full checkout with tags. Run `.venv/bin/python scripts/parcel5_baseline.py` to verify the checkpoint and scores against `parcel-phase5-109-baseline`. The [corrected 3.3 results](docs/parcel-pre5-review.md) are historical. See the [final comparison](docs/parcel-sft16-daily/README.md).
 

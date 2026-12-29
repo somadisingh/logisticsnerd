@@ -1,6 +1,6 @@
 # LogisticsNerd · Nine-phase plan for model-driven analytics
 
-**Previous 109** is the default parcel model and the control for all future experiments. Its frozen research tag is `parcel-phase5-109-baseline`. [Corrected Phase 3.3](parcel-pre5-review.md) is archived as the pre-training reference under `parcel-phase33-corrected-baseline`. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the training grids, experiment designs, examples and release thresholds. The numbering below governs implementation.
+**[Frozen Pre7](../models/parcel-pre7/README.md)** is the Phase 7 research baseline under `parcel-pre7-baseline`. Previous 109 remains the demo default and long-term control. Its frozen research tag is `parcel-phase5-109-baseline`. [Corrected Phase 3.3](parcel-pre5-review.md) is archived as the pre-training reference under `parcel-phase33-corrected-baseline`. The [Ministral research plan](standalone/results/ministral-improvement-plan-2026-12-13.md) retains the training grids, experiment designs, examples and release thresholds. The numbering below governs implementation.
 
 | Phase | Deliverable | Source in the Ministral plan | Decision to move forward |
 | --- | --- | --- | --- |
@@ -19,6 +19,12 @@
 | 9 | Specialized looped reasoning research | Remaining neural architecture work in 9 | Justify added complexity against the inference and state experiments in 2–3. |
 
 ## Current decision
+
+Use the [Pre7 supervised extension](parcel-pre7/decision.md) for the first pass through Phase 7. Keep the 109 coverage adapter, the [Phase 6 supervised output selector](parcel-phase6-recovery/decision.md) and the Pre7 disputed-context projection. Preserve both earlier controls. The [preference experiments](parcel-phase6/results.md) and excluded duration, planning and verification projections remain research records. The targeted result was 21/47 complete conversations compared with 19/47 for both controls. The two gains share a use case. This freeze establishes a research starting point only.
+
+After the first pass through all nine phases, revisit each phase for further R&D. Preserve the tagged checkpoints, comparisons and unresolved questions between passes. Revisit supported versus unsupported planning, verifier errors on valid filters, and context transfer across customers, measures and topic changes. Evaluate future changes independently against the frozen variants.
+
+## Phase 5 control
 
 Phase 5 is closed. The [selected checkpoint](parcel-phase5-109.json) is `both109`, the previous 16-layer, rank-8 coverage adapter trained with seed 109 and Adam bias correction. Only the existing coverage decision uses this adapter. Reference review, write classification and all other stages use the stock model. Split 109 remains a separate experimental comparator.
 
