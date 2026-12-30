@@ -63,6 +63,10 @@ def register_routes(app: FastAPI, connection: Callable, public_json: Callable, l
         return JSONResponse(public_json(fulfillment.guidance_snapshot(conn, order_ref)),
                             headers={'Cache-Control': 'no-store'})
 
+    @app.get(prefix + '/order-progress')
+    def order_progress(conn: Any = Depends(connection)) -> Any:
+        return public_json(fulfillment.order_progress(conn))
+
     @app.get(prefix + '/shipments')
     def shipments(conn: Any = Depends(connection)) -> Any:
         return public_json(fulfillment.list_shipments(conn))

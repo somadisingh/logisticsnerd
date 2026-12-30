@@ -9,6 +9,7 @@ from contextlib import contextmanager
 
 from . import records, stock
 from .errors import NotFound, ValidationError
+from .order_progress import build_order_progress
 
 
 @contextmanager
@@ -234,3 +235,9 @@ def record_tracking_event(conn, *, shipment_id, event, occurred_at, idempotency_
     _require_shipment(conn, shipment_id)
     return stock.record_tracking_event(conn, shipment_id, event, occurred_at,
                                        idempotency_key, detail=detail)
+
+
+def order_progress(conn):
+    """Per-order shipped/outstanding rollup over the workspace views."""
+    data = workspace(conn)
+    return build_order_progress(data["orders"], data["shipments"])
