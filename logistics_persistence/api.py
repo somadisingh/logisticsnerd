@@ -306,6 +306,12 @@ def create_app(
     def progress(purchase_order_id: PositivePathInt, conn: Any = Depends(connection)) -> Any:
         return invoke(conn, "purchase_progress", {"purchase_order_id": purchase_order_id})
 
+    @app.get("/api/purchasing/inbound")
+    def inbound(conn: Any = Depends(connection), as_of: date | None = None,
+                due_within_days: Annotated[int, Query(ge=0, le=365)] = 14) -> Any:
+        return invoke(conn, "inbound_purchases",
+                      {"as_of": as_of, "due_within_days": due_within_days})
+
     @app.post("/api/purchasing/deliveries", status_code=201)
     def delivery(body: DeliveryInput, conn: Any = Depends(connection)) -> Any:
         return invoke(conn, "receive_delivery", body.model_dump())

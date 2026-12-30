@@ -555,3 +555,24 @@ def compare_suppliers(conn, *, demand_line_id, now=None, budget_minor=None):
     return dict(feasible=result.feasible, quantity_to_purchase=int(needed), total_minor=result.total_cents,
                 allocations=[dict(quote_version_id=int(a.quote_id), quantity=a.quantity, total_minor=a.total_cents)
                              for a in result.allocations], explanations=list(result.explanations))
+
+
+def inbound_purchases(conn, *, as_of=None, due_within_days=14):
+    """Approved purchase lines still to arrive, against quote expected dates."""
+    from .inbound import build_inbound_report
+    cutoff = _date(as_of, "as_of") if as_of is not None else datetime.now(timezone.utc).date()
+    rows = conn.execute("""SELECT p.id AS purchase_order_id,l.id AS po_line_id,
+        p.supplier_id,l.item_id,p.currency,q.expected_date,
+        l.quantity AS ordered_quantity,
+        COALESCE(r.received_quantity,0)::bigint AS received_quantity
+        FROM logistics.purchase_order_lines l
+        JOIN logistics.purchase_orders p ON p.id=l.purchase_order_id
+        JOIN logistics.quote_versions q ON q.id=l.quote_version_id
+        LEFT JOIN (SELECT po_line_id,sum(quantity) AS received_quantity
+                   FROM logistics.receipt_lines GROUP BY po_line_id) r ON r.po_line_id=l.id
+        WHERE p.status='approved' ORDER BY q.expected_date,l.id""").fetchall()
+    try:
+        return build_inbound_report([dict(row) for row in rows], as_of=cutoff,
+                                    due_within_days=due_within_days)
+    except ValueError as error:
+        raise RuleViolation(str(error)) from error
